@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jonas Ch. 06 — Hormones sexuelles (HTML + Voix d'Alex)</title>
+  <link rel="stylesheet" href="assets/style_ch06.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine_jonas.js"></script>
+  <script>
+    window.JONAS_CH06 = {
+      num: "06",
+      dias: "Dias 1–39 (2026–2027 + notes orales)",
+      title: "Hormones sexuelles",
+      subtitle: "Tout comprendre pas à pas : axe hypothalamo-hypophyso-gonadique & paradoxe GnRH, androgènes/PDE5/prostate, œstrogènes/SERM/fulvestrant, cancer du sein avant/après ménopause, progestatifs/THS et contraception (+ urgence).",
+      chapterMp3: "Audio_Chapitres_MP3/Ch06_Hormones_Sexuelles_Jonas_Voix_Alex.mp3",
+      mnemo: "<strong>Tamoxifène = Tapisse l'endomètre</strong> (cancer endomètre × 2–3 + thrombose × 2–3 ; active par CYP2D6) · <strong>Raloxifène = Renforce l'os</strong> (bloque sein ET utérus) · <strong>Anti-aromatases = Après ménopause</strong> (graisse, zéro thrombose) · <strong>Progestatifs grossesse = C21 uniquement</strong> (prégnanes) · <strong>HBP = 1er choix α₁-bloquant, 2ᵉ choix 5α-réductase</strong> (6 mois, PSA ÷ 2).",
+      molTable: [
+        ["Testostérone / DHT (gel, IM, undécanoate p.o.) · Mestérolone", "Récepteur AR (+ conversion locale en DHT et œstradiol)", "Substitution androgénique (inactive p.o. sauf undécanoate/mestérolone : 1er passage foie)", "Hypogonadisme masculin. <strong>Ne restaure PAS la spermatogenèse !</strong> Dopage (×20–30) : cœur, foie, atrophie testiculaire."],
+        ["Sildénafil · Vardénafil · Avanafil · Tadalafil (Inhibiteurs PDE5)", "Phosphodiestérase de type 5 (PDE5) des corps caverneux", "Empêchent la destruction du GMPc formé par le NO → vasodilatation → érection", "Impuissance (<strong>uniquement si stimulation sexuelle !</strong>). Tadalafil : 12 h. <strong>CI absolue : dérivés nitrés / molsidomine</strong> (hypotension grave). CYP3A4."],
+        ["Alprostadil (PGE₁)", "Récepteurs PGE₁ des corps caverneux", "Vasodilatation directe (sans stimulation)", "Injection intracaverneuse · EI : <strong>priapisme</strong>."],
+        ["Acétate de cyprotérone (Anti-androgène stéroïdien)", "Récepteur AR (antagoniste) + frein gonadotrope", "Bloque testostérone &amp; DHT sur AR", "Puberté précoce · <strong>début superagoniste GnRH</strong> (couvre la flambée) · hirsutisme (SOPK). <strong>Jamais simple contraceptif</strong> (+ EE : thrombose !). EI : azoospermie."],
+        ["Flutamide · Bicalutamide · Enzalutamide · Apalutamide · Darolutamide", "Récepteur AR (anti-androgènes non stéroïdiens)", "Empêchent la liaison testostérone/DHT sur la tumeur prostatique", "Cancer de la prostate métastasé/inopérable (<strong>avec castration</strong>). Bicalutamide ↑ AVK · Enza/Apalutamide : <strong>convulsions</strong>. EI : gynécomastie, foie, ostéoporose."],
+        ["Finastéride · Dutastéride (Inhibiteurs 5α-réductase)", "Enzyme 5α-réductase", "Empêchent la conversion Testostérone → DHT (plus affine)", "<strong>HBP (&gt; 30 ml), 2ᵉ choix</strong> après α₁-bloquant (tamsulosine). Effet en <strong>6 mois</strong> · <strong>PSA baisse de 50 %</strong> · <strong>Tératogènes</strong> (préservatif !) · dépression."],
+        ["Abiratérone", "Enzyme CYP17 (synthèse des androgènes)", "Bloque la fabrication de tous les androgènes (testicule + surrénale + tumeur)", "Cancer de la prostate <strong>métastasé au diagnostic</strong> (avec superagoniste GnRH)."],
+        ["Goséréline · Leuproréline · Triptoréline · Buséréline (Superagonistes GnRH)", "Récepteurs hypophysaires de la GnRH (en CONTINU)", "Flambée initiale puis <strong>désensibilisation</strong> (1 sem.) → LH/FSH ↓ → <strong>castration médicale réversible</strong> (3–4 sem.)", "Peptides (inactifs p.o.). Prostate (couvrir flambée par cyprotérone) · <strong>Sein ER+ AVANT ménopause</strong> · endométriose, fibromes, puberté précoce. EI : ostéoporose, bouffées."],
+        ["Dégarélix · Rélugolix · Cétrorélix · Ganirélix · Linzagolix (Antagonistes GnRH)", "Récepteurs hypophysaires de la GnRH (blocage direct)", "Bloquent immédiatement LH/FSH <strong>SANS flambée initiale</strong>", "Dégarélix/rélugolix : prostate · Cétrorélix/ganirélix : <strong>FIV</strong> (évite ovulation précoce) · Linzagolix : fibromes/endométriose."],
+        ["Clomifène · Gonadoréline (pulses) · hCG / HMG", "Hypothalamus (clomifène = anti-ER) · Hypophyse · Gonades", "<strong>Allument l'axe</strong> : clomifène lève le rétrocontrôle → LH/FSH ↑ → ovulation", "Infertilité / induction ovulation · EI gonadotrophines : <strong>grossesses multiples</strong>."],
+        ["Estradiol (gel, implant) · Estriol (crème) · Éthinylestradiol (p.o.)", "Récepteurs ERα / ERβ", "Effets œstrogéniques (éthinylestradiol résiste au foie grâce au 17α-éthinyle)", "THS ménopause · Contraception · Estriol = atrophie vaginale. <strong>3 risques</strong> : thrombose (foie), cancer endomètre (si pas de progestatif), cancer sein."],
+        ["Tamoxifène (SERM · 20 mg/j p.o.)", "Récepteurs ER (tissu-dépendant)", "<strong>Antagoniste dans le sein</strong> · <strong>Agoniste partiel</strong> endomètre, os, coagulation. Pro-drogue activée par <strong>CYP2D6</strong>", "Sein ER+ adjuvant <strong>AVANT (5 ans) et APRÈS (2 ans) ménopause</strong>. EI : <strong>thrombose × 2–3</strong>, <strong>cancer endomètre × 2–3</strong>. Éviter fluoxétine/paroxétine (CYP2D6) !"],
+        ["Raloxifène · Bazédoxifène (SERM)", "Récepteurs ER", "<strong>Antagoniste sein ET endomètre</strong> · <strong>Agoniste os</strong> &amp; coagulation", "<strong>Ostéoporose post-ménopausique</strong> (fractures vertébrales ↓). Zéro sur-risque utérin ! EI : crampes jambes, thrombose."],
+        ["Fulvestrant (250 mg IM 1×/mois)", "Récepteurs ER (antagoniste pur)", "Empêche la dimérisation de ER et provoque sa <strong>dégradation</strong> (T½ 40 j)", "Cancer du sein ER+ métastasé chez la femme ménopausée (après échec/CI des autres)."],
+        ["Anastrozole · Létrozole (rév.) · Exémestane (irrév.)", "Enzyme <strong>aromatase</strong> (tissu adipeux)", "Empêchent la conversion des androgènes en œstrogènes dans la graisse", "<strong>1er choix Sein ER+ APRÈS ménopause</strong> (inutiles avant !). <strong>PAS de risque thrombotique</strong> · EI : <strong>ostéoporose</strong>, arthralgies-myalgies."],
+        ["Progestérone micronisée · Prégnanes C21 (médroxyprogestérone, dydrogestérone…)", "Récepteur PR", "Endomètre sécrétoire, glaire épaisse ; <strong>seuls les C21</strong> utilisables pendant la grossesse", "THS (≥ 12 j/cycle si utérus) · Contraception IM (médroxyprogestérone : <strong>méningiome à fortes doses</strong>, 2025)."],
+        ["Lévonorgestrel (2ᵉ gén.) · Désogestrel / Gestodène (3ᵉ) · Drospirénone", "Récepteur PR (+ effets androgènes variables)", "Contraception (rétrocontrôle + glaire + endomètre) · Drospirénone = anti-minéralocorticoïde", "Combinés : thrombose <strong>plus haute</strong> avec gestodène/désogestrel/drospirénone que lévonorgestrel. Progestatif seul (désogestrel ± 1 h, implant étonogestrel, DIU LNG) : <strong>zéro sur-risque thrombose</strong> !"],
+        ["Mifépristone (RU486) · Ulipristal (30 mg)", "Récepteur PR (antagoniste / modulateur)", "Mifépristone bloque PR (et GR) → IVG · Ulipristal bloque/retarde l'ovulation", "<strong>Contraception d'urgence</strong> : Lévonorgestrel (<strong>72 h</strong>, 1,5 mg) vs Ulipristal (<strong>5 jours</strong>, 30 mg — bloque ensuite le lévonorgestrel dans le même cycle !) vs DIU cuivre."]
+      ],
+      openQuestions: [
+        {
+          tag: "Question phare (tombée 3 fois !)",
+          q: "Comparez les modes d'action, indications (avant/après ménopause) et effets indésirables du tamoxifène, de la goséréline et de l'anastrozole.",
+          ans: "<strong>1. Tamoxifène (SERM)</strong> : antagoniste ER dans le sein (agoniste partiel ailleurs ; pro-drogue CYP2D6). Sein ER+ <strong>avant (5 ans) et après (2 ans) ménopause</strong>. EI : bouffées, <strong>thrombose × 2–3</strong>, <strong>cancer endomètre × 2–3</strong>.<br><strong>2. Goséréline (superagoniste GnRH en continu)</strong> : flambée initiale puis désensibilisation → LH/FSH ↓ → castration médicale réversible en 3–4 sem. Prostate et sein ER+ <strong>avant ménopause</strong>. EI : bouffées, atrophie vaginale, <strong>ostéoporose</strong>, impuissance.<br><strong>3. Anastrozole (inhibiteur aromatase réversible)</strong> : bloque conversion androgènes → œstrogènes dans la graisse. 1er choix sein ER+ <strong>après ménopause uniquement</strong>. EI : <strong>ostéoporose</strong>, arthralgies/myalgies — <strong>pas de risque thrombotique</strong>."
+        },
+        {
+          tag: "Question rédigée (5 points)",
+          q: "Les associations œstroprogestatives augmentent le risque thrombo-embolique, mais ce risque varie selon les molécules. Expliquez.",
+          ans: "Le risque vient d'abord de l'<strong>œstrogène</strong> qui stimule la production hépatique de <strong>facteurs de coagulation</strong> (effet dose-dépendant → d'où les pilules à 20–35 µg d'éthinylestradiol) : TVP × 3 → embolie pulmonaire. Le <strong>progestatif module</strong> ce risque : il est plus élevé avec <strong>gestodène, désogestrel, drospirénone</strong> et <strong>cyprotérone</strong> (jamais simple contraceptif !) qu'avec le <strong>lévonorgestrel</strong>. Risque majoré par le <strong>tabac</strong> et l'âge <strong>&gt; 35 ans</strong> → arrêter <strong>4 semaines avant</strong> une chirurgie à risque."
+        },
+        {
+          tag: "Janvier 2026 (0,5 pt)",
+          q: "Quel est le mode d'action des médicaments utilisés pour ralentir la croissance de la glande dans l'HBP ? Quelle précaution sur le PSA ?",
+          ans: "Ce sont les <strong>inhibiteurs de la 5α-réductase</strong> (<strong>finastéride, dutastéride</strong>) : ils empêchent la conversion de la <strong>testostérone en dihydrotestostérone (DHT)</strong>, qui stimule la croissance prostatique. C'est le <strong>2ᵉ choix</strong> (HBP &gt; 30 ml, après α₁-bloquant tamsulosine). Effet évalué après <strong>6 mois</strong> ; le <strong>PSA baisse de ~50 %</strong> (à prendre en compte pour le dépistage du cancer) ; tératogènes."
+        },
+        {
+          tag: "Question très régulière (oral oct. 2026)",
+          q: "Comparez les options de contraception d'urgence (délais, mécanismes et interaction clé entre elles).",
+          ans: "<strong>1. Lévonorgestrel</strong> : 1,5 mg en 1 prise dans les <strong>72 h</strong> (retarde le pic de LH et l'ovulation ; peut être repris plusieurs fois).<br><strong>2. Ulipristal</strong> (modulateur PR) : 30 mg en 1 prise jusqu'à <strong>5 jours</strong>. <strong>Piège clé :</strong> après prise d'ulipristal, le lévonorgestrel devient inefficace dans le même cycle (si nouvelle urgence → reprendre ulipristal).<br><strong>3. Stérilet au cuivre</strong> : la méthode d'urgence la plus efficace.<br>NB : les inducteurs du CYP3A4 réduisent l'efficacité de l'ulipristal et du lévonorgestrel."
+        },
+        {
+          tag: "Compréhension physiologique",
+          q: "Pourquoi donner de la testostérone à un homme hypogonadique ne restaure-t-il pas sa spermatogenèse ? Comment restaurer sa fertilité ?",
+          ans: "La spermatogenèse exige à la fois de la <strong>FSH</strong> (cellules de Sertoli) et une concentration <strong>très élevée de testostérone dans le testicule</strong> (cellules de Leydig stimulées par la LH). La testostérone exogène corrige libido/muscles mais n'atteint pas un taux intratesticulaire suffisant et <strong>freine LH et FSH par rétrocontrôle négatif</strong>. Pour la fertilité, il faut relancer l'axe : <strong>gonadoréline en pulses</strong> ou <strong>gonadotrophines (hCG + HMG)</strong>."
+        },
+        {
+          tag: "Piège classique PDE5",
+          q: "Expliquez le mécanisme d'action du sildénafil / tadalafil, pourquoi la stimulation sexuelle est indispensable et l'interaction absolument contre-indiquée.",
+          ans: "La stimulation sexuelle libère du <strong>NO</strong> dans les corps caverneux → hausse du <strong>GMPc</strong> → vasodilatation → érection. La <strong>PDE5</strong> dégrade ce GMPc. Les « -afil » inhibent la PDE5 → le GMPc reste élevé. <strong>Sans stimulation, pas de NO, donc pas de GMPc → aucun effet !</strong> <strong>CI absolue : dérivés nitrés ou molsidomine</strong> (apportent aussi du NO/GMPc → potentialisation → <strong>hypotension grave mortelle</strong>)."
+        }
+      ],
+      scenes: [
+        /* ════════════════════════════════════════════════════════════════
+           SCÈNE 1 : L'AXE HYPOTHALAMO-HYPOPHYSO-GONADIQUE & PARADOXE GnRH
+           ════════════════════════════════════════════════════════════════ */
+        {
+          id: "axe_gnrh",
+          tabTitle: "Axe Gonadique & Paradoxe GnRH",
+          svg: `
+          <svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="jArrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/></marker>
+              <marker id="jArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#16a34a"/></marker>
+              <marker id="jArrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/></marker>
+            </defs>
+            <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="420" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">Axe Hypothalamus → Hypophyse → Gonades : allumer (pulses) ou éteindre (continu)</text>
+
+            <!-- Étage 1 : Hypothalamus -->
+            <rect x="285" y="60" width="270" height="58" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/>
+            <text x="420" y="84" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5b21b6">1. HYPOTHALAMUS</text>
+            <text id="gnrhModeTxt" x="420" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">Libère la GnRH EN PULSES (toutes les 60–90 min)</text>
+
+            <!-- Signal Pulses (normal) -->
+            <g id="pulseSignal">
+              <path id="pGnrh" d="M420,120 L420,172" stroke="#7c3aed" stroke-width="3" marker-end="url(#jArrB)"/>
+              <circle r="5" fill="#22d3ee" filter="url(#vbGlow)"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#pGnrh"/></animateMotion></circle>
+              <circle r="5" fill="#a78bfa" filter="url(#vbGlow)"><animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite"><mpath href="#pGnrh"/></animateMotion></circle>
+              <text x="442" y="150" font-size="10.5" font-weight="800" fill="#a78bfa">⚡ Pulses rythmés</text>
+            </g>
+
+            <!-- Signal Continu (Superagoniste) -->
+            <g id="contSignal" opacity="0">
+              <line x1="420" y1="120" x2="420" y2="172" stroke="#f87171" stroke-width="8" stroke-linecap="round"/>
+              <text x="442" y="148" font-size="11" font-weight="800" fill="#dc2626">🔥 FLUX CONTINU (saturant !)</text>
+            </g>
+
+            <!-- Étage 2 : Hypophyse -->
+            <rect id="hypoBox" x="285" y="176" width="270" height="62" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+            <text x="420" y="201" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d4ed8">2. HYPOPHYSE (Récepteur GnRH)</text>
+            <text id="lhfshTxt" x="420" y="223" text-anchor="middle" font-size="11.5" font-weight="800" fill="#16a34a">Libère LH &amp; FSH ✓</text>
+
+            <!-- Flèches vers Gonades -->
+            <path id="pHom" d="M350,240 L210,286" stroke="#2563eb" stroke-width="2.6" marker-end="url(#jArrB)"/>
+            <path id="pFem" d="M490,240 L630,286" stroke="#db2777" stroke-width="2.6" marker-end="url(#jArrB)"/>
+            <circle r="4.5" fill="#38bdf8" filter="url(#vbGlow)"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#pHom"/></animateMotion></circle>
+            <circle r="4.5" fill="#f472b6" filter="url(#vbGlow)"><animateMotion dur="2s" begin="0.4s" repeatCount="indefinite"><mpath href="#pFem"/></animateMotion></circle>
+
+            <!-- Étage 3 : Gonades Homme (gauche) & Femme (droite) -->
+            <g id="gonHomme">
+              <rect x="44" y="288" width="356" height="98" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+              <text x="222" y="311" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">♂ TESTICULES (LH → Leydig · FSH → Sertoli)</text>
+              <text x="222" y="331" text-anchor="middle" font-size="11" fill="#7c2d12">Testostérone (4–10 mg/j) + FSH = spermatogenèse</text>
+              <text x="222" y="351" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ea580c">→ 5α-réductase : DHT (prostate, barbe)</text>
+              <text x="222" y="370" text-anchor="middle" font-size="10.8" font-weight="700" fill="#db2777">→ Aromatase : Œstradiol (os, épiphyses, rétrocontrôle)</text>
+            </g>
+
+            <g id="gonFemme">
+              <rect x="440" y="288" width="356" height="98" rx="13" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+              <text x="618" y="311" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9d174d">♀ OVAIRES + GRAISSE (post-ménopause)</text>
+              <text x="618" y="331" text-anchor="middle" font-size="11" fill="#9d174d">LH → thèque (androgènes) · FSH → granulosa (aromatase)</text>
+              <text x="618" y="351" text-anchor="middle" font-size="10.8" font-weight="700" fill="#be185d">→ Œstradiol + Progestérone (ovulation, cycle)</text>
+              <text x="618" y="370" text-anchor="middle" font-size="10.5" fill="#9d174d">Après ménopause : œstrogènes issus de la GRAISSE</text>
+            </g>
+
+            <!-- Encadré Gauche : Allumer l'axe (Clomifène / Gonadoréline) -->
+            <g id="boxLightOn" opacity="0">
+              <rect x="40" y="64" width="228" height="148" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+              <text x="154" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">🟢 ALLUMER L'AXE (Fertilité)</text>
+              <text x="54" y="112" font-size="11" font-weight="800" fill="#15803d">• Clomifène (anti-œstrogène) :</text>
+              <text x="62" y="128" font-size="10.3" fill="#14532d">lève le frein → LH, FSH ↑ → ovulation</text>
+              <text x="54" y="150" font-size="11" font-weight="800" fill="#15803d">• Gonadoréline EN PULSES :</text>
+              <text x="62" y="166" font-size="10.3" fill="#14532d">pompe pulsatile → relance l'hypophyse</text>
+              <text x="54" y="188" font-size="11" font-weight="800" fill="#15803d">• hCG (≈LH) &amp; HMG (≈FSH) IM :</text>
+              <text x="62" y="203" font-size="10.3" fill="#dc2626">EI : grossesses multiples !</text>
+            </g>
+
+            <!-- Encadré Droit : Superagonistes en continu (Paradoxe) -->
+            <g id="boxSuperAg" opacity="0">
+              <rect x="572" y="60" width="234" height="178" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="689" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">🔥 SUPERAGONISTES EN CONTINU</text>
+              <text x="689" y="102" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b91c1c">Goséréline · Leupro · Tripto · Buséréline</text>
+              <text x="586" y="126" font-size="10.8" fill="#7f1d1d">1. Jours 1–7 : FLAMBÉE initiale !</text>
+              <text x="596" y="142" font-size="10" font-weight="700" fill="#ea580c">→ Couvrir par cyprotérone (prostate)</text>
+              <text x="586" y="164" font-size="10.8" fill="#7f1d1d">2. ~1 sem. : récepteurs désensibilisés</text>
+              <text x="586" y="186" font-size="10.8" font-weight="800" fill="#dc2626">3. 3–4 sem. : CASTRATION RÉVERSIBLE</text>
+              <text x="586" y="206" font-size="10" fill="#7f1d1d">Peptides (inactifs p.o.) · Sein pré-ménop.,</text>
+              <text x="586" y="222" font-size="10" fill="#7f1d1d">prostate, endométriose, puberté précoce</text>
+            </g>
+
+            <!-- Encadré Gauche bas : Antagonistes GnRH (Zéro flambée) -->
+            <g id="boxAntagGnrh" opacity="0">
+              <rect x="40" y="64" width="228" height="174" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="154" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">🛡️ ANTAGONISTES DE LA GnRH</text>
+              <text x="154" y="106" text-anchor="middle" font-size="10.8" font-weight="800" fill="#16a34a">Blocage immédiat · ZÉRO flambée ✓</text>
+              <text x="54" y="132" font-size="10.8" font-weight="800" fill="#1e40af">• Dégarélix, Rélugolix :</text>
+              <text x="62" y="148" font-size="10.2" fill="#1e3a8a">cancer de la prostate</text>
+              <text x="54" y="170" font-size="10.8" font-weight="800" fill="#1e40af">• Cétrorélix, Ganirélix (SC) :</text>
+              <text x="62" y="186" font-size="10.2" fill="#1e3a8a">évitent une ovulation précoce en FIV</text>
+              <text x="54" y="208" font-size="10.8" font-weight="800" fill="#1e40af">• Linzagolix :</text>
+              <text x="62" y="224" font-size="10.2" fill="#1e3a8a">fibromes utérins &amp; endométriose</text>
+            </g>
+          </svg>
+          `,
+          reset(svg) {
+            svgSet(svg, "#pulseSignal", { opacity: 1 });
+            svgSet(svg, "#contSignal, #boxLightOn, #boxSuperAg, #boxAntagGnrh", { opacity: 0 });
+            svgSet(svg, "#hypoBox", { fill: "rgba(23, 37, 84, 0.70)", stroke: "#38bdf8" });
+            svg.querySelector("#gnrhModeTxt").textContent = "Libère la GnRH EN PULSES (toutes les 60–90 min)";
+            svg.querySelector("#lhfshTxt").textContent = "Libère LH & FSH ✓";
+            svg.querySelector("#lhfshTxt").style.fill = "#34d399";
+          },
+          steps: [
+            {
+              badge: "Physiologie clé",
+              color: "purple",
+              fx: [420, 200],
+              title: "1. La GnRH en pulses pilote LH & FSH (+ double rôle de la testostérone)",
+              text: "L'hypothalamus libère la <strong>GnRH par pulses</strong> toutes les 60–90 min, ce qui commande à l'hypophyse de sécréter <strong>LH et FSH</strong>. Chez l'homme, la testostérone se transforme localement en <strong>DHT</strong> (5α-réductase → prostate) et en <strong>œstradiol</strong> (aromatase → os, épiphyses, rétrocontrôle).",
+              deep: "<strong>Pourquoi donner de la testostérone seule ne rend pas fertile ?</strong> La spermatogenèse exige la <strong>FSH</strong> (cellules de Sertoli) ET un taux intratesticulaire très élevé de testostérone (LH → Leydig). La testostérone exogène freine LH et FSH par rétrocontrôle négatif → arrêt des spermatozoïdes !",
+              examNote: "Chez l'homme aussi, l'<strong>œstradiol formé par l'aromatase</strong> assure la minéralisation osseuse, la soudure des épiphyses et une partie du rétrocontrôle négatif !",
+              apply(svg) {}
+            },
+            {
+              badge: "Allumer l'axe",
+              color: "green",
+              fx: [154, 140],
+              title: "2. Relancer la fertilité : Clomifène, Gonadoréline pulsatile, hCG/HMG",
+              text: "Pour stimuler une ovulation ou une spermatogenèse, on rallume l'axe : le <strong>clomifène</strong> (anti-œstrogène hypothalamique) lève le rétrocontrôle négatif → pic de LH/FSH. On peut aussi donner la <strong>gonadoréline en pulses</strong> (pompe) ou directement <strong>hCG (≈LH) + HMG (≈FSH)</strong> en IM.",
+              deep: "Imagine le <strong>clomifène</strong> comme quelqu'un qui coupe les freins de l'hypothalamus : en croyant qu'il n'y a plus d'œstrogènes, l'hypothalamus accélère et libère plein de GnRH → LH/FSH → ovulation.",
+              examNote: "Effet indésirable classique des gonadotrophines IM (hCG/HMG) : <strong>grossesses multiples</strong> (et hyperstimulation ovarienne).",
+              apply(svg) {
+                svgSet(svg, "#boxLightOn", { opacity: 1, addClass: "glow-cyan" });
+              }
+            },
+            {
+              badge: "Paradoxe GnRH",
+              color: "red",
+              fx: [680, 155],
+              title: "3. Le paradoxe des superagonistes en continu → Castration médicale",
+              text: "Si on donne un <strong>superagoniste de la GnRH en continu</strong> (goséréline, leuproréline, triptoréline, buséréline — peptides inactifs per os), les récepteurs hypophysaires subissent d'abord une <strong>flambée initiale</strong> puis se <strong>désensibilisent en ~1 semaine</strong> → LH/FSH tombent → <strong>castration médicale réversible en 3–4 semaines</strong> !",
+              deep: "Pourquoi ce paradoxe ? L'hypophyse a besoin d'un rythme (pulses ON/OFF) pour rester sensible. Un signal continu la sature tellement qu'elle internalise et éteint ses récepteurs GnRH !",
+              examNote: "Dans le cancer de la prostate, toujours associer de la <strong>cyprotérone</strong> au début pour bloquer la <strong>flambée de testostérone</strong> des premiers jours !",
+              apply(svg) {
+                svgSet(svg, "#pulseSignal", { opacity: 0 });
+                svgSet(svg, "#contSignal, #boxSuperAg", { opacity: 1, addClass: "glow-red" });
+                svgSet(svg, "#hypoBox", { fill: "rgba(127, 29, 29, 0.72)", stroke: "#f87171" });
+                svg.querySelector("#gnrhModeTxt").textContent = "Superagoniste administré EN CONTINU (implant/dépôt)";
+                svg.querySelector("#lhfshTxt").textContent = "Désensibilisée → LH & FSH ↓↓ (Castration 3–4 sem.)";
+                svg.querySelector("#lhfshTxt").style.fill = "#fca5a5";
+              }
+            },
+            {
+              badge: "Antagonistes GnRH",
+              color: "blue",
+              fx: [154, 155],
+              title: "4. Antagonistes de la GnRH : blocage immédiat SANS flambée",
+              text: "Les <strong>antagonistes de la GnRH</strong> bloquent directement le récepteur hypophysaire dès le premier jour, sans aucune stimulation initiale : <strong>dégarélix / rélugolix</strong> (prostate), <strong>cétrorélix / ganirélix</strong> SC (empêcher une ovulation trop précoce en FIV) et <strong>linzagolix</strong> (fibromes, endométriose).",
+              deep: "Avantage simple sur les superagonistes : pas de pic hormonal au démarrage, donc pas besoin de couvrir une flambée tumorale !",
+              examNote: "Retiens les 3 couples d'indications : dégarélix/rélugolix = prostate · cétrorélix/ganirélix = FIV · linzagolix = fibromes/endométriose.",
+              apply(svg) {
+                svgSet(svg, "#pulseSignal", { opacity: 0 });
+                svgSet(svg, "#boxAntagGnrh, #boxSuperAg", { opacity: 1 });
+                svgSet(svg, "#hypoBox", { fill: "rgba(30, 58, 138, 0.78)", stroke: "#38bdf8" });
+                svg.querySelector("#lhfshTxt").textContent = "Récepteur bloqué d'emblée → LH & FSH ↓ (0 flambée)";
+                svg.querySelector("#lhfshTxt").style.fill = "#93c5fd";
+              }
+            }
+          ]
+        },
+
+        /* ════════════════════════════════════════════════════════════════
+           SCÈNE 2 : ANDROGÈNES, PDE5 (ÉRECTION) & PROSTATE (HBP + CANCER)
+           ════════════════════════════════════════════════════════════════ */
+        {
+          id: "andro_prostate",
+          tabTitle: "Érection (PDE5) & Prostate (HBP / Cancer)",
+          svg: `
+          <svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="pArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/></marker>
+            </defs>
+            <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="420" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">Inhibiteurs de la PDE5 (Érection) · Hypertrophie Bénigne (HBP) · Cancer de la Prostate</text>
+
+            <!-- Zone HAUT : Cascade Érection / PDE5 -->
+            <g id="zonePDE5">
+              <rect x="42" y="62" width="756" height="148" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="62" y="86" font-size="13" font-weight="800" fill="#1d4ed8">A. ÉRECTION : pourquoi les inhibiteurs de PDE5 (« -afil ») exigent une stimulation sexuelle</text>
+
+              <rect x="62" y="106" width="150" height="58" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+              <text x="137" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Stimulation sexuelle</text>
+              <text x="137" y="148" text-anchor="middle" font-size="10.5" fill="#16a34a">→ libère du NO</text>
+
+              <path id="erF1" d="M214,135 L268,135" stroke="#2563eb" stroke-width="2.6" marker-end="url(#pArr)"/>
+              <circle r="4.5" fill="#22d3ee" filter="url(#vbGlow)"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#erF1"/></animateMotion></circle>
+
+              <rect x="274" y="106" width="166" height="58" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+              <text x="357" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">GMPc ↑ (corps cav.)</text>
+              <text x="357" y="148" text-anchor="middle" font-size="10.5" fill="#14532d">Vasodilatation → Érection</text>
+
+              <path d="M442,135 L498,135" stroke="#dc2626" stroke-width="2.5" marker-end="url(#pArr)"/>
+              <rect x="504" y="106" width="124" height="58" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+              <text x="566" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">Enzyme PDE5</text>
+              <text x="566" y="148" text-anchor="middle" font-size="10" fill="#b91c1c">Détruit le GMPc</text>
+
+              <!-- Bloqueur Sildénafil / Tadalafil -->
+              <g id="blkPDE5" opacity="0">
+                <rect x="642" y="96" width="142" height="96" rx="10" fill="#ea580c"/>
+                <text x="713" y="118" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">⛔ -AFIL (PDE5)</text>
+                <text x="713" y="136" text-anchor="middle" font-size="10" fill="#ffedd5">Sildénafil · Tadalafil (12 h)</text>
+                <text x="713" y="156" text-anchor="middle" font-size="10" font-weight="800" fill="#fef08a">⛔ JAMAIS + NITRÉS /</text>
+                <text x="713" y="172" text-anchor="middle" font-size="10" font-weight="800" fill="#fef08a">MOLSIDOMINE (HypoTA !)</text>
+              </g>
+              <text x="62" y="194" font-size="11" font-weight="700" fill="#1e3a8a">Sans stimulation = pas de NO = pas de GMPc à protéger ! · Alprostadil (PGE₁ intracaverneux) → EI : priapisme.</text>
+            </g>
+
+            <!-- Zone BAS GAUCHE : HBP (> 30 ml) -->
+            <g id="zoneHBP" opacity="0.25">
+              <rect x="42" y="226" width="368" height="162" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+              <text x="226" y="250" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">B. HBP (&gt; 30 ml) : 1er vs 2ᵉ choix</text>
+
+              <rect x="60" y="264" width="332" height="44" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="226" y="283" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">1er choix : α₁-bloquant (Tamsulosine, Alfuzosine)</text>
+              <text x="226" y="299" text-anchor="middle" font-size="10.2" fill="#14532d">Relâche le col vésical (rapide) · NE réduit PAS le volume</text>
+
+              <rect x="60" y="318" width="332" height="58" rx="9" fill="#ea580c"/>
+              <text x="226" y="338" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">2ᵉ choix : Finastéride · Dutastéride (5α-réductase)</text>
+              <text x="226" y="354" text-anchor="middle" font-size="10.2" fill="#ffedd5">Testostérone ✗➔ DHT → Prostate ↓ après 6 MOIS</text>
+              <text x="226" y="369" text-anchor="middle" font-size="10" font-weight="800" fill="#fef08a">PSA ÷ 2 (dépistage !) · TÉRATOGÈNES (préservatif)</text>
+            </g>
+
+            <!-- Zone BAS DROITE : Cancer Prostate -->
+            <g id="zoneProstCa" opacity="0.25">
+              <rect x="430" y="226" width="368" height="162" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+              <text x="614" y="250" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">C. CANCER DE LA PROSTATE (3 niveaux)</text>
+
+              <rect x="448" y="264" width="332" height="34" rx="8" fill="#ffffff" stroke="#dc2626"/>
+              <text x="614" y="285" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">1. Castration : Superagoniste GnRH ou Dégarélix</text>
+
+              <rect x="448" y="305" width="332" height="36" rx="8" fill="#ffffff" stroke="#7c3aed"/>
+              <text x="614" y="321" text-anchor="middle" font-size="10.8" font-weight="800" fill="#5b21b6">2. Anti-androgènes (AR) : Cyprotérone (flambée)</text>
+              <text x="614" y="335" text-anchor="middle" font-size="10" fill="#6d28d9">ou -lutamides (bicalu ↑ AVK · enza/apa → convulsions !)</text>
+
+              <rect x="448" y="348" width="332" height="30" rx="8" fill="#7c3aed"/>
+              <text x="614" y="367" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3. Métastases : + ABIRATÉRONE (bloque CYP17)</text>
+            </g>
+          </svg>
+          `,
+          reset(svg) {
+            svgSet(svg, "#blkPDE5", { opacity: 0 });
+            svgSet(svg, "#zoneHBP, #zoneProstCa", { opacity: 0.25 });
+            svgSet(svg, "#zonePDE5", { opacity: 1 });
+          },
+          steps: [
+            {
+              badge: "Androgènes & PDE5",
+              color: "blue",
+              fx: [566, 135],
+              title: "1. Impuissance : comment les inhibiteurs de PDE5 protègent le GMPc",
+              text: "Lors d'une <strong>stimulation sexuelle</strong>, les nerfs libèrent du <strong>NO</strong>, qui fait monter le <strong>GMPc</strong> dans le muscle lisse des corps caverneux → vasodilatation → érection. La <strong>PDE5</strong> détruit ce GMPc : <strong>sildénafil, vardénafil, avanafil et tadalafil (12 h)</strong> la bloquent !",
+              deep: "<strong>Pourquoi pas d'érection sans stimulation ?</strong> Les « -afil » ne fabriquent pas de GMPc eux-mêmes : ils empêchent simplement qu'on le détruise. S'il n'y a pas de stimulation, il n'y a pas de NO, donc pas de GMPc à protéger !",
+              examNote: "<strong>Contre-indication mortelle :</strong> jamais avec les <strong>dérivés nitrés</strong> ou la <strong>molsidomine</strong> (eux aussi apportent du NO/GMPc → hypotension gravissime). Métabolisme CYP3A4.",
+              apply(svg) {
+                svgSet(svg, "#blkPDE5", { opacity: 1, addClass: "glow-cyan" });
+              }
+            },
+            {
+              badge: "HBP > 30 ml",
+              color: "orange",
+              fx: [226, 330],
+              title: "2. HBP : α₁-bloquant (1er choix) vs Finastéride / Dutastéride (2ᵉ choix)",
+              text: "Dans l'hypertrophie bénigne de la prostate (&gt; 30 ml), le <strong>1er choix</strong> est un <strong>α₁-bloquant</strong> (tamsulosine, alfuzosine : soulage vite en relâchant le col vésical). Le <strong>2ᵉ choix</strong> bloque la <strong>5α-réductase</strong> (<strong>finastéride, dutastéride</strong>) : la testostérone ne devient plus DHT → la glande rétrécit.",
+              deep: "La <strong>DHT</strong> a une affinité bien plus forte pour le récepteur androgénique prostatique que la testostérone : couper la 5α-réductase affame la croissance prostatique, mais il faut <strong>attendre 6 mois</strong> pour juger l'effet.",
+              examNote: "Question janvier 2026 ! Retiens 2 pièges clés : le <strong>PSA baisse de ~50 %</strong> (ne pas rater un cancer !) et ils sont <strong>tératogènes</strong> (préservatif si partenaire sans contraception).",
+              apply(svg) {
+                svgSet(svg, "#blkPDE5, #zoneHBP", { opacity: 1 });
+                svgSet(svg, "#zonePDE5", { opacity: 0.45 });
+              }
+            },
+            {
+              badge: "Cancer Prostate",
+              color: "red",
+              fx: [614, 320],
+              title: "3. Cancer de la prostate : Castration + Anti-androgènes + Abiratérone",
+              text: "On associe une <strong>castration</strong> (superagoniste GnRH en continu ou antagoniste dégarélix) avec un <strong>anti-androgène</strong> qui bloque le récepteur AR (<strong>cyprotérone</strong> pour couvrir la flambée initiale, ou les non-stéroïdiens <strong>-lutamides</strong> : flutamide, bicalutamide, enzalutamide, apalutamide, darolutamide).",
+              deep: "Si le cancer est déjà <strong>métastasé au diagnostic</strong>, on ajoute l'<strong>abiratérone</strong>, qui bloque l'enzyme <strong>CYP17</strong> : cela coupe même les androgènes résiduels fabriqués par les surrénales et la tumeur elle-même !",
+              examNote: "Interactions / EI à savoir : <strong>bicalutamide</strong> renforce les <strong>AVK</strong> · <strong>enzalutamide &amp; apalutamide</strong> exposent aux <strong>convulsions</strong> · EI communs : gynécomastie, bouffées, foie, ostéoporose.",
+              apply(svg) {
+                svgSet(svg, "#blkPDE5, #zoneHBP, #zoneProstCa", { opacity: 1 });
+                svgSet(svg, "#zonePDE5", { opacity: 0.45 });
+              }
+            }
+          ]
+        },
+
+        /* ════════════════════════════════════════════════════════════════
+           SCÈNE 3 : ŒSTROGÈNES, SERM (TAMOXIFÈNE vs RALOXIFÈNE) & FULVESTRANT
+           ════════════════════════════════════════════════════════════════ */
+        {
+          id: "serms",
+          tabTitle: "Œstrogènes, SERM & Fulvestrant",
+          svg: `
+          <svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="420" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">Les 4 tissus cibles des Œstrogènes : comparer Tamoxifène, Raloxifène et Fulvestrant</text>
+
+            <!-- Bandeau molécule active en haut -->
+            <rect id="sermBanner" x="150" y="56" width="540" height="44" rx="12" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+            <text id="sermTitle" x="420" y="83" text-anchor="middle" font-size="14" font-weight="800" fill="#9d174d">ŒSTROGÈNES (Estradiol / Éthinylestradiol) : Agonistes partout</text>
+
+            <!-- Les 4 organes en grille 2x2 -->
+            <!-- 1. SEIN -->
+            <rect id="orgSein" x="48" y="118" width="360" height="114" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="228" y="144" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b">1. SEIN (Récepteur ER+)</text>
+            <text id="seinAct" x="228" y="174" text-anchor="middle" font-size="13.5" font-weight="800" fill="#dc2626">▲ AGONISTE (prolifération)</text>
+            <text id="seinSub" x="228" y="200" text-anchor="middle" font-size="11" fill="#7f1d1d">Risque de cancer du sein (lié à la durée)</text>
+
+            <!-- 2. ENDOMÈTRE / UTÉRUS -->
+            <rect id="orgUterus" x="432" y="118" width="360" height="114" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="612" y="144" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b">2. ENDOMÈTRE (Utérus)</text>
+            <text id="utAct" x="612" y="174" text-anchor="middle" font-size="13.5" font-weight="800" fill="#dc2626">▲ AGONISTE (prolifération)</text>
+            <text id="utSub" x="612" y="200" text-anchor="middle" font-size="11" fill="#7f1d1d">Cancer de l'endomètre si pas de progestatif !</text>
+
+            <!-- 3. OS -->
+            <rect id="orgOs" x="48" y="248" width="360" height="114" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+            <text x="228" y="274" text-anchor="middle" font-size="14" font-weight="800" fill="#166534">3. OS (Densité osseuse)</text>
+            <text id="osAct" x="228" y="304" text-anchor="middle" font-size="13.5" font-weight="800" fill="#16a34a">✓ AGONISTE (résorption ↓)</text>
+            <text id="osSub" x="228" y="330" text-anchor="middle" font-size="11" fill="#14532d">Protège contre l'ostéoporose (via OPG ↑)</text>
+
+            <!-- 4. FOIE / COAGULATION -->
+            <rect id="orgFoie" x="432" y="248" width="360" height="114" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+            <text x="612" y="274" text-anchor="middle" font-size="14" font-weight="800" fill="#c2410c">4. FOIE (Coagulation &amp; Lipides)</text>
+            <text id="foieAct" x="612" y="304" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ea580c">⚠️ AGONISTE (facteurs coag. ↑)</text>
+            <text id="foieSub" x="612" y="330" text-anchor="middle" font-size="11" fill="#7c2d12">Risque de thrombose veineuse profonde (TVP)</text>
+
+            <!-- Alerte CYP2D6 / Fulvestrant bas -->
+            <g id="sermAlert" opacity="0">
+              <rect x="48" y="370" width="744" height="28" rx="7" fill="#7c3aed"/>
+              <text id="sermAlertTxt" x="420" y="389" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">⚠️ Tamoxifène = pro-drogue activée par CYP2D6 → éviter fluoxétine &amp; paroxétine !</text>
+            </g>
+          </svg>
+          `,
+          reset(svg) {
+            svgSet(svg, "#sermAlert", { opacity: 0 });
+            svgSet(svg, "#orgSein", { fill: "rgba(127, 29, 29, 0.62)", stroke: "#f87171" });
+            svgSet(svg, "#orgUterus", { fill: "rgba(127, 29, 29, 0.62)", stroke: "#f87171" });
+            svgSet(svg, "#orgOs", { fill: "rgba(6, 78, 59, 0.62)", stroke: "#34d399" });
+            svgSet(svg, "#orgFoie", { fill: "rgba(124, 45, 18, 0.58)", stroke: "#fb923c" });
+          },
+          steps: [
+            {
+              badge: "Œstrogènes",
+              color: "orange",
+              fx: [420, 200],
+              title: "1. Œstrogènes naturels vs Éthinylestradiol : les 3 grands risques",
+              text: "L'<strong>estradiol</strong> subit un fort 1er passage hépatique (préférer gel/implant) ; l'<strong>éthinylestradiol</strong> résiste au foie grâce à son groupe 17α-éthinyle (oral). Ils protègent l'os mais entraînent <strong>3 risques</strong> : ① <strong>thrombose</strong> (foie), ② <strong>cancer de l'endomètre</strong> (si pas de progestatif), ③ <strong>cancer du sein</strong>.",
+              deep: "Pourquoi le foie est-il si important ? Les œstrogènes augmentent la synthèse hépatique des <strong>facteurs de coagulation</strong>, de l'angiotensinogène, de la CBG et de la TBG → d'où le risque thrombo-embolique dès le début du traitement.",
+              examNote: "CI absolues : cancer du sein, antécédent thrombo-embolique, grossesse, insuffisance hépatique grave. Crème vaginale = <strong>estriol</strong>.",
+              apply(svg) {
+                svg.querySelector("#sermTitle").textContent = "ŒSTROGÈNES (Estradiol / Éthinylestradiol) : Agonistes sur les 4 tissus";
+                svg.querySelector("#seinAct").textContent = "▲ AGONISTE (prolifération)";
+                svg.querySelector("#seinSub").textContent = "Risque de cancer du sein (lié à la durée)";
+                svg.querySelector("#utAct").textContent = "▲ AGONISTE (prolifération)";
+                svg.querySelector("#utSub").textContent = "Cancer de l'endomètre si pas de progestatif !";
+                svg.querySelector("#osAct").textContent = "✓ AGONISTE (résorption ↓)";
+                svg.querySelector("#osSub").textContent = "Protège contre l'ostéoporose (via OPG ↑)";
+                svg.querySelector("#foieAct").textContent = "⚠️ AGONISTE (facteurs coag. ↑)";
+                svg.querySelector("#foieSub").textContent = "Risque de thrombose veineuse profonde (TVP)";
+              }
+            },
+            {
+              badge: "SERM : Tamoxifène",
+              color: "purple",
+              fx: [228, 174],
+              title: "2. Tamoxifène : bloque le SEIN, mais stimule encore l'ENDOMÈTRE !",
+              text: "Un <strong>SERM</strong> change de comportement selon le tissu ! Le <strong>tamoxifène</strong> (20 mg/j p.o.) est <strong>antagoniste dans le sein</strong> (traite le cancer ER+ avant et après ménopause), mais reste <strong>agoniste partiel</strong> sur l'<strong>endomètre</strong> (cancer × 2–3), l'os et la coagulation (<strong>thrombose × 2–3</strong>).",
+              deep: "<strong>Piège pharmacocinétique majeur :</strong> le tamoxifène est une <strong>pro-drogue</strong> activée par le <strong>CYP2D6</strong> en 4-OH-tamoxifène. Si la patiente prend un antidépresseur inhibiteur du CYP2D6 (<strong>fluoxétine, paroxétine</strong>), le tamoxifène devient moins efficace !",
+              examNote: "Durée optimale : <strong>5 ans</strong> (non ménopausée, + castration) ou <strong>2 ans</strong> (ménopausée → relais anti-aromatase si résistance).",
+              apply(svg) {
+                svg.querySelector("#sermTitle").textContent = "TAMOXIFÈNE (SERM) : Antagoniste SEIN · Agoniste partiel Endomètre, Os, Foie";
+                svgSet(svg, "#orgSein", { fill: "rgba(6, 95, 70, 0.78)", stroke: "#34d399" });
+                svg.querySelector("#seinAct").textContent = "⛔ ANTAGONISTE (bloque ER+) ✓";
+                svg.querySelector("#seinSub").textContent = "Traite le cancer du sein ER+ (avant & après ménop.)";
+                svgSet(svg, "#orgUterus", { fill: "rgba(153, 27, 27, 0.78)", stroke: "#f87171" });
+                svg.querySelector("#utAct").textContent = "⚠️ AGONISTE PARTIEL (tapisse !)";
+                svg.querySelector("#utSub").textContent = "Cancer de l'endomètre × 2 à 3 !";
+                svg.querySelector("#osAct").textContent = "✓ AGONISTE PARTIEL";
+                svg.querySelector("#osSub").textContent = "Préserve relativement la densité osseuse";
+                svg.querySelector("#foieAct").textContent = "⚠️ AGONISTE PARTIEL";
+                svg.querySelector("#foieSub").textContent = "Risque de thrombose veineuse × 2 à 3";
+                svg.querySelector("#sermAlertTxt").textContent = "⚠️ Pro-drogue activée par CYP2D6 → NE PAS associer à fluoxétine ou paroxétine !";
+                svgSet(svg, "#sermAlert", { opacity: 1 });
+              }
+            },
+            {
+              badge: "SERM : Raloxifène",
+              color: "green",
+              fx: [612, 174],
+              title: "3. Raloxifène : bloque le SEIN ET l'UTÉRUS, protège l'OS",
+              text: "Contrairement au tamoxifène, le <strong>raloxifène</strong> (et bazédoxifène) est <strong>antagoniste dans l'endomètre</strong> (donc zéro cancer de l'utérus !) et <strong>agoniste sur l'os</strong> → indiqué en prévention de l'<strong>ostéoporose post-ménopausique</strong> (réduit les fractures vertébrales).",
+              deep: "Retiens simplement l'unique case qui change entre Tamoxifène et Raloxifène : l'<strong>endomètre</strong> ! Le tamoxifène le stimule, le raloxifène le bloque.",
+              examNote: "EI du raloxifène : <strong>crampes des jambes</strong>, bouffées de chaleur, et <strong>thrombose veineuse</strong> (agoniste coagulation).",
+              apply(svg) {
+                svg.querySelector("#sermTitle").textContent = "RALOXIFÈNE (SERM) : Antagoniste SEIN + UTÉRUS · Agoniste OS (Ostéoporose)";
+                svgSet(svg, "#orgSein", { fill: "rgba(6, 95, 70, 0.78)", stroke: "#34d399" });
+                svg.querySelector("#seinAct").textContent = "⛔ ANTAGONISTE ✓";
+                svg.querySelector("#seinSub").textContent = "Protège aussi le tissu mammaire";
+                svgSet(svg, "#orgUterus", { fill: "rgba(6, 95, 70, 0.78)", stroke: "#34d399" });
+                svg.querySelector("#utAct").textContent = "⛔ ANTAGONISTE ✓ (≠ Tamoxifène !)";
+                svg.querySelector("#utSub").textContent = "Aucun sur-risque de cancer de l'endomètre";
+                svgSet(svg, "#orgOs", { fill: "rgba(6, 95, 70, 0.85)", stroke: "#34d399" });
+                svg.querySelector("#osAct").textContent = "★ AGONISTE FORT (Renforce l'os)";
+                svg.querySelector("#osSub").textContent = "Indication : ostéoporose post-ménopausique";
+                svg.querySelector("#foieAct").textContent = "⚠️ AGONISTE";
+                svg.querySelector("#foieSub").textContent = "EI : thrombose veineuse + crampes des jambes";
+                svg.querySelector("#sermAlertTxt").textContent = "💡 Mnémotechnique : Raloxifène Renforce l'os sans toucher l'utérus · Tamoxifène Tapisse l'endomètre !";
+                svgSet(svg, "#sermAlert", { opacity: 1 });
+              }
+            },
+            {
+              badge: "Antagoniste pur",
+              color: "red",
+              fx: [420, 210],
+              title: "4. Fulvestrant : l'antagoniste PUR qui détruit le récepteur ER",
+              text: "Le <strong>fulvestrant</strong> n'est pas un SERM : c'est un <strong>antagoniste pur</strong> partout. Il empêche la dimérisation du récepteur des œstrogènes et déclenche sa <strong>dégradation complète</strong>. Administré à <strong>250 mg IM 1×/mois</strong> (T½ ~40 jours).",
+              deep: "Quand le cancer du sein ER+ métastasé chez une femme ménopausée résiste au tamoxifène ou aux anti-aromatases, le fulvestrant supprime purement et simplement le récepteur ER !",
+              examNote: "Seul destructeur du récepteur ER du cours (SERD) · 1 injection IM par mois · Sein ER+ métastasé post-ménopausé.",
+              apply(svg) {
+                svg.querySelector("#sermTitle").textContent = "FULVESTRANT (Antagoniste PUR) : Empêche la dimérisation et DÉGRADE ER !";
+                svgSet(svg, "#orgSein", { fill: "rgba(91, 33, 182, 0.78)", stroke: "#a78bfa" });
+                svg.querySelector("#seinAct").textContent = "💥 DÉGRADE LE RÉCEPTEUR ER";
+                svg.querySelector("#seinSub").textContent = "Sein ER+ métastasé (ménopausée, après échec/CI)";
+                svgSet(svg, "#orgUterus", { fill: "rgba(30, 41, 59, 0.82)", stroke: "#94a3b8" });
+                svg.querySelector("#utAct").textContent = "⛔ ANTAGONISTE PUR";
+                svg.querySelector("#utSub").textContent = "Aucun effet agoniste utérin";
+                svgSet(svg, "#orgOs", { fill: "rgba(127, 29, 29, 0.65)", stroke: "#f87171" });
+                svg.querySelector("#osAct").textContent = "⛔ ANTAGONISTE PUR";
+                svg.querySelector("#osSub").textContent = "Perte de protection osseuse";
+                svg.querySelector("#foieAct").textContent = "⚠️ Thrombose × 2–3";
+                svg.querySelector("#foieSub").textContent = "250 mg IM 1×/mois (T½ ~40 jours)";
+                svg.querySelector("#sermAlertTxt").textContent = "Fulvestrant = antagoniste pur (dégrade ER) · Tous les anti-sein sauf anti-aromatases ont un risque thrombose × 2–3 !";
+                svgSet(svg, "#sermAlert", { opacity: 1 });
+              }
+            }
+          ]
+        },
+
+        /* ════════════════════════════════════════════════════════════════
+           SCÈNE 4 : CANCER DU SEIN ER+ — LA GRANDE QUESTION D'EXAMEN
+           ════════════════════════════════════════════════════════════════ */
+        {
+          id: "cancer_sein",
+          tabTitle: "Cancer du Sein ER+ (Question ×3)",
+          svg: `
+          <svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="sArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/></marker>
+            </defs>
+            <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="420" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">Cancer du sein ER+ : AVANT vs APRÈS ménopause &amp; les 3 médicaments à comparer</text>
+
+            <!-- Colonne 1 : Goséréline (Étage 1 : Hypophyse) -->
+            <g id="colGos">
+              <rect x="40" y="64" width="242" height="316" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/>
+              <text x="161" y="90" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5b21b6">1. GOSÉRÉLINE / BUSÉRÉLINE</text>
+              <rect x="64" y="102" width="194" height="28" rx="7" fill="#7c3aed"/>
+              <text x="161" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Étage : HYPOPHYSE (GnRH)</text>
+              <text x="54" y="154" font-size="11" font-weight="800" fill="#4c1d95">Mécanisme :</text>
+              <text x="54" y="172" font-size="10.5" fill="#5b21b6">Superagoniste EN CONTINU</text>
+              <text x="54" y="188" font-size="10.5" fill="#5b21b6">→ désensibilisation GnRH</text>
+              <text x="54" y="204" font-size="10.5" fill="#5b21b6">→ LH/FSH ↓ → Castration 3–4 sem.</text>
+              <rect x="54" y="220" width="214" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="161" y="239" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">QUAND ? AVANT ménopause</text>
+              <text x="161" y="255" text-anchor="middle" font-size="10" fill="#1e3a8a">(car ovaires encore actifs !) + Prostate</text>
+              <text x="54" y="286" font-size="11" font-weight="800" fill="#dc2626">Effets indésirables :</text>
+              <text x="54" y="304" font-size="10.5" fill="#991b1b">• Bouffées, atrophie vaginale</text>
+              <text x="54" y="322" font-size="10.5" font-weight="800" fill="#dc2626">• OSTÉOPOROSE</text>
+              <text x="54" y="340" font-size="10.5" fill="#991b1b">• Thrombose × 2–3 (ménopause)</text>
+              <text x="54" y="362" font-size="10" fill="#4c1d95">Voie : implant/injection (peptide)</text>
+            </g>
+
+            <!-- Colonne 2 : Anastrozole / Létrozole / Exémestane (Étage 2 : Graisse / Aromatase) -->
+            <g id="colAna" opacity="0.25">
+              <rect x="299" y="64" width="242" height="316" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+              <text x="420" y="90" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c2410c">2. ANASTROZOLE / LÉTROZOLE</text>
+              <rect x="323" y="102" width="194" height="28" rx="7" fill="#ea580c"/>
+              <text x="420" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Étage : AROMATASE (Graisse)</text>
+              <text x="313" y="154" font-size="11" font-weight="800" fill="#9a3412">Mécanisme :</text>
+              <text x="313" y="172" font-size="10.5" fill="#7c2d12">Bloque l'aromatase (rév. ;</text>
+              <text x="313" y="188" font-size="10.5" fill="#7c2d12">exémestane = irréversible)</text>
+              <text x="313" y="204" font-size="10.5" fill="#7c2d12">→ Androgènes ✗➔ Œstrogènes</text>
+              <rect x="313" y="220" width="214" height="44" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="420" y="239" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">QUAND ? APRÈS ménopause (1er)</text>
+              <text x="420" y="255" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">⛔ PAS avant (ovaire compense !)</text>
+              <text x="313" y="286" font-size="11" font-weight="800" fill="#dc2626">Effets indésirables :</text>
+              <text x="313" y="304" font-size="10.5" font-weight="800" fill="#dc2626">• OSTÉOPOROSE · Arthralgies</text>
+              <text x="313" y="322" font-size="10.5" fill="#991b1b">• Myalgies · Bouffées de chaleur</text>
+              <text x="313" y="344" font-size="11" font-weight="800" fill="#16a34a">✓ ZÉRO RISQUE THROMBOTIQUE !</text>
+              <text x="313" y="364" font-size="10" fill="#7c2d12">Voie : per os 1×/jour</text>
+            </g>
+
+            <!-- Colonne 3 : Tamoxifène (Étage 3 : Récepteur ER du sein) -->
+            <g id="colTam" opacity="0.25">
+              <rect x="558" y="64" width="242" height="316" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="679" y="90" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d4ed8">3. TAMOXIFÈNE (SERM)</text>
+              <rect x="582" y="102" width="194" height="28" rx="7" fill="#2563eb"/>
+              <text x="679" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Étage : RÉCEPTEUR ER (Sein)</text>
+              <text x="572" y="154" font-size="11" font-weight="800" fill="#1e40af">Mécanisme :</text>
+              <text x="572" y="172" font-size="10.5" fill="#1e3a8a">Antagoniste ER dans le sein</text>
+              <text x="572" y="188" font-size="10.5" fill="#1e3a8a">Agoniste partiel endomètre/os</text>
+              <text x="572" y="204" font-size="10.5" fill="#1e3a8a">Pro-drogue activée par CYP2D6</text>
+              <rect x="572" y="220" width="214" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+              <text x="679" y="239" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">QUAND ? AVANT (5 ans) ET</text>
+              <text x="679" y="255" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">APRÈS ménopause (2 ans)</text>
+              <text x="572" y="286" font-size="11" font-weight="800" fill="#dc2626">Effets indésirables :</text>
+              <text x="572" y="304" font-size="10.5" font-weight="800" fill="#dc2626">• CANCER ENDOMÈTRE × 2–3</text>
+              <text x="572" y="322" font-size="10.5" font-weight="800" fill="#dc2626">• THROMBOSE × 2–3</text>
+              <text x="572" y="340" font-size="10.5" fill="#991b1b">• Bouffées de chaleur</text>
+              <text x="572" y="362" font-size="10" fill="#1e3a8a">Voie : 20 mg/j p.o. (pas de fluoxétine)</text>
+            </g>
+          </svg>
+          `,
+          reset(svg) {
+            svgSet(svg, "#colGos", { opacity: 1 });
+            svgSet(svg, "#colAna, #colTam", { opacity: 0.25 });
+          },
+          steps: [
+            {
+              badge: "Avant ménopause",
+              color: "purple",
+              fx: [161, 200],
+              title: "1. Avant la ménopause : bloquer les ovaires (Goséréline) et/ou le sein",
+              text: "Chez la femme non ménopausée, les ovaires fabriquent massivement des œstrogènes sous contrôle hypophysaire. On éteint donc les ovaires avec un <strong>superagoniste GnRH en continu (goséréline, buséréline)</strong> et/ou on bloque le récepteur du sein par le <strong>tamoxifène</strong>.",
+              deep: "<strong>Pourquoi les anti-aromatases ne marchent-elles PAS avant la ménopause ?</strong> Si on bloque l'aromatase chez une femme jeune, la baisse d'œstrogènes déclenche un rétrocontrôle positif → LH et FSH montent en flèche → les ovaires fabriquent encore plus d'œstrogènes !",
+              examNote: "C'est LA logique que Jonas adore : <strong>avant ménopause</strong> = ovaires (GnRH / tamoxifène) · <strong>après ménopause</strong> = graisse (anti-aromatases).",
+              apply(svg) {}
+            },
+            {
+              badge: "Après ménopause",
+              color: "orange",
+              fx: [420, 200],
+              title: "2. Après la ménopause : 1er choix = Anti-aromatases (Anastrozole, Létrozole, Exémestane)",
+              text: "Après la ménopause, les ovaires sont au repos : les seuls œstrogènes viennent de la conversion des androgènes dans la <strong>graisse</strong> par l'<strong>aromatase</strong>. <strong>Anastrozole, létrozole</strong> (réversibles) et <strong>exémestane</strong> (irréversible) coupent cette source sans créer de <strong>risque thrombotique</strong> !",
+              deep: "Contrairement au tamoxifène, les anti-aromatases suppriment l'œstrogène même dans l'os : d'où leurs EI caractéristiques — <strong>ostéoporose</strong> et <strong>douleurs articulaires/musculaires</strong> (arthralgies, myalgies) — mais zéro risque de cancer utérin ni de thrombose !",
+              examNote: "Si la question demande « lequel n'augmente PAS le risque de thrombose ? » → les <strong>anti-aromatases</strong> !",
+              apply(svg) {
+                svgSet(svg, "#colAna", { opacity: 1, addClass: "glow-cyan" });
+              }
+            },
+            {
+              badge: "Tableau 3 colonnes",
+              color: "blue",
+              fx: [679, 200],
+              title: "3. Récapitulatif 3 colonnes : la question tombée 3 fois à l'examen",
+              text: "En examen, dessine immédiatement ces 3 colonnes : <strong>1. Goséréline</strong> (étage hypophyse, avant ménopause) · <strong>2. Anastrozole</strong> (étage aromatase/graisse, après ménopause, 0 thrombose) · <strong>3. Tamoxifène</strong> (étage récepteur ER, avant &amp; après, cancer endomètre + thrombose).",
+              deep: "Moyen simple pour ne jamais les mélanger : remonte l'axe du haut vers le bas → <strong>G</strong>oséréline (cerveau/GnRH) → <strong>A</strong>nastrozole (graisse/Aromatase) → <strong>T</strong>amoxifène (tumeur/Récepteur ER).",
+              examNote: "Ajoute <strong>fulvestrant</strong> si la question demande le traitement métastasé post-ménopausé après échec.",
+              apply(svg) {
+                svgSet(svg, "#colAna, #colTam", { opacity: 1 });
+              }
+            }
+          ]
+        },
+
+        /* ════════════════════════════════════════════════════════════════
+           SCÈNE 5 : PROGESTATIFS & MÉNOPAUSE (THS)
+           ════════════════════════════════════════════════════════════════ */
+        {
+          id: "progest_ths",
+          tabTitle: "Progestatifs & Ménopause (THS)",
+          svg: `
+          <svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="420" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">Familles de Progestatifs &amp; Règles d'or du Traitement Hormonal Substitutif (THS)</text>
+
+            <!-- Haut : Les familles de progestatifs -->
+            <g id="progFam">
+              <rect x="40" y="60" width="244" height="118" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+              <text x="162" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">PRÉGNANES (C21) &amp; Naturelle</text>
+              <text x="54" y="106" font-size="10.5" fill="#14532d">• Progestérone : p.o. si <tspan font-weight="800">micronisée</tspan></text>
+              <text x="54" y="124" font-size="10.5" fill="#14532d">• Médroxyprogestérone, dydrogestérone</text>
+              <text x="54" y="144" font-size="10.5" font-weight="800" fill="#15803d">✓ SEULS permis pdt la GROSSESSE !</text>
+              <text x="54" y="162" font-size="10" font-weight="700" fill="#dc2626">⚠️ Médroxy fortes doses → méningiome</text>
+
+              <rect x="298" y="60" width="244" height="118" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+              <text x="420" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">ESTRANES · GONANES · DROSP.</text>
+              <text x="312" y="106" font-size="10.5" fill="#7c2d12">• Estranes (noréthistérone) : androgènes</text>
+              <text x="312" y="125" font-size="10.5" fill="#7c2d12">• Gonanes : lévonorgestrel (2ᵉ),</text>
+              <text x="322" y="140" font-size="10.5" fill="#7c2d12">désogestrel, gestodène (3ᵉ : − androg.)</text>
+              <text x="312" y="162" font-size="10.5" font-weight="700" fill="#ea580c">• Drospirénone : anti-minéralocorticoïde</text>
+
+              <rect x="556" y="60" width="244" height="118" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+              <text x="678" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">MODULATEURS / ANTAG. PR</text>
+              <text x="570" y="112" font-size="11" font-weight="800" fill="#4c1d95">• Mifépristone (RU486) :</text>
+              <text x="580" y="128" font-size="10.5" fill="#5b21b6">antagoniste PR (+ GR) → IVG</text>
+              <text x="570" y="152" font-size="11" font-weight="800" fill="#4c1d95">• Ulipristal (30 mg) :</text>
+              <text x="580" y="168" font-size="10.5" fill="#5b21b6">contraception d'urgence (5 jours)</text>
+            </g>
+
+            <!-- Bas : Ménopause (THS) : Avec vs Sans Utérus -->
+            <g id="thsRules" opacity="0">
+              <rect x="40" y="196" width="372" height="186" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="226" y="222" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d4ed8">THS : FEMME AVEC UTÉRUS</text>
+              <rect x="60" y="236" width="332" height="44" rx="9" fill="#2563eb"/>
+              <text x="226" y="255" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Œstrogène + PROGESTATIF ≥ 12 j / cycle</text>
+              <text x="226" y="271" text-anchor="middle" font-size="10" fill="#dbeafe">(Obligatoire sinon cancer de l'endomètre !)</text>
+              <text x="60" y="304" font-size="11" fill="#1e3a8a">• Dose la plus faible, durée la plus courte</text>
+              <text x="60" y="324" font-size="11" fill="#dc2626">• Étude 2020 : avec médroxyprogestérone → sein ↑</text>
+              <text x="60" y="344" font-size="11" font-weight="700" fill="#1e40af">• PAS un contraceptif · PAS pour l'ostéoporose !</text>
+              <text x="60" y="366" font-size="10.5" fill="#475569">• Atrophie vaginale isolée → crème d'estriol locale</text>
+            </g>
+
+            <g id="thsNoUt" opacity="0">
+              <rect x="428" y="196" width="372" height="186" rx="14" fill="#fdf2f8" stroke="#db2777" stroke-width="2.2"/>
+              <text x="614" y="222" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9d174d">THS : SANS UTÉRUS &amp; ALTERNATIVES</text>
+              <rect x="448" y="236" width="332" height="44" rx="9" fill="#16a34a"/>
+              <text x="614" y="255" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Femme hystérectomisée : ŒSTROGÈNE SEUL</text>
+              <text x="614" y="271" text-anchor="middle" font-size="10" fill="#dcfce7">Étude 2020 : moins de cancers du sein que placebo !</text>
+              <text x="448" y="304" font-size="11" fill="#9d174d">• Bilan global : os +, côlon ↓, mais RIEN pour le cœur</text>
+              <text x="448" y="324" font-size="11" fill="#9d174d">• Prévention ostéoporose → préférer RALOXIFÈNE</text>
+              <text x="448" y="344" font-size="11" font-weight="700" fill="#be185d">• Si échec bouffées : clonidine ou tibolone</text>
+              <text x="448" y="366" font-size="10.5" fill="#9d174d">  (tibolone = 19-norstéroïde progest./œstrog./androg.)</text>
+            </g>
+          </svg>
+          `,
+          reset(svg) {
+            svgSet(svg, "#progFam", { opacity: 1 });
+            svgSet(svg, "#thsRules, #thsNoUt", { opacity: 0 });
+          },
+          steps: [
+            {
+              badge: "Progestatifs",
+              color: "green",
+              fx: [420, 120],
+              title: "1. Reconnaître les familles de progestatifs (+ piège grossesse & méningiome)",
+              text: "La progestérone naturelle n'est active par la bouche que si elle est <strong>micronisée</strong>. Les <strong>prégnanes (C21)</strong> (médroxyprogestérone, dydrogestérone) sont les <strong>seuls utilisables pendant la grossesse</strong>. Les <strong>estranes</strong> sont androgènes ; les <strong>gonanes</strong> (lévonorgestrel, désogestrel, gestodène) et la <strong>drospirénone</strong> (dérivée spironolactone) le sont moins.",
+              deep: "Pourquoi différencier ces familles ? Parce que leurs effets secondaires changent (les plus androgènes donnent plus d'acné, tandis que les moins androgènes comme gestodène/désogestrel/drospirénone donnent plus de thromboses en pilule combinée !).",
+              examNote: "Nouveauté 2025 des diapos : <strong>médroxyprogestérone à fortes doses → risque de méningiome</strong> !",
+              apply(svg) {}
+            },
+            {
+              badge: "THS avec utérus",
+              color: "blue",
+              fx: [226, 280],
+              title: "2. THS à la ménopause : si l'utérus est présent, progestatif ≥ 12 j/cycle !",
+              text: "Si la femme a toujours son utérus, un œstrogène seul fait proliférer l'endomètre → cancer ! Il faut donc <strong>toujours associer un progestatif au moins 12 jours par cycle</strong>, à la <strong>dose la plus faible</strong> et le <strong>moins longtemps possible</strong>.",
+              deep: "Attention aux fausses idées : le THS n'est <strong>pas un contraceptif</strong> et ne s'utilise <strong>pas pour prévenir l'ostéoporose</strong> à long terme (rapport bénéfice/risque défavorable → utiliser le raloxifène).",
+              examNote: "Pour une simple atrophie vaginale sans bouffées, une <strong>crème locale d'estriol</strong> suffit.",
+              apply(svg) {
+                svgSet(svg, "#thsRules", { opacity: 1, addClass: "glow-cyan" });
+              }
+            },
+            {
+              badge: "Étude 2020 & Alternatives",
+              color: "purple",
+              fx: [614, 280],
+              title: "3. Sans utérus (Étude 2020) & Alternatives aux bouffées (Clonidine, Tibolone)",
+              text: "Point oral sur lequel Jonas a insisté : selon l'<strong>étude de 2020</strong>, chez une femme sans utérus prenant de l'<strong>œstrogène seul</strong>, il y a même <strong>moins de cancers du sein</strong> que sous placebo — alors que l'ajout de médroxyprogestérone l'augmente !",
+              deep: "Le THS protège l'os et réduit le cancer colorectal, mais n'apporte <strong>aucun bénéfice cardiovasculaire</strong>. Si les bouffées résistent : <strong>clonidine</strong> ou <strong>tibolone</strong> (triple action progestative, œstrogénique et androgénique).",
+              examNote: "CI du THS : cancer du sein, antécédent thrombo-embolique, insuffisance hépatique grave.",
+              apply(svg) {
+                svgSet(svg, "#thsRules, #thsNoUt", { opacity: 1 });
+              }
+            }
+          ]
+        },
+
+        /* ════════════════════════════════════════════════════════════════
+           SCÈNE 6 : CONTRACEPTION, RISQUE THROMBO-EMBOLIQUE & URGENCE
+           ════════════════════════════════════════════════════════════════ */
+        {
+          id: "contraception",
+          tabTitle: "Contraception, Thrombose & Urgence",
+          svg: `
+          <svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="cArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/></marker>
+            </defs>
+            <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="420" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">Contraception combinée vs Progestatif seul · Risque Thrombo-Embolique · Urgence</text>
+
+            <!-- Haut : Pilule combinée & Risque TVP -->
+            <g id="pillTop">
+              <rect x="40" y="58" width="372" height="162" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="226" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">1. PILULE COMBINÉE (EE 20–35 µg + Progestatif)</text>
+              <text x="58" y="106" font-size="11" font-weight="800" fill="#16a34a">• Effet principal : rétrocontrôle → PAS D'OVULATION</text>
+              <text x="58" y="126" font-size="10.8" fill="#1e3a8a">• + Glaire épaisse + endomètre défavorable</text>
+              <text x="58" y="148" font-size="10.8" fill="#1e3a8a">• Enchaîner plaquettes : <tspan font-weight="800">monophasique</tspan> seulement</text>
+              <text x="58" y="168" font-size="10.8" fill="#1e3a8a">• Quick start / oubli &gt; 12 h : <tspan font-weight="800">appoint 7 jours</tspan></text>
+              <text x="58" y="190" font-size="10.5" font-weight="700" fill="#dc2626">• Pire oubli : reprendre trop tard après les 7 j d'arrêt</text>
+              <text x="58" y="208" font-size="10.2" fill="#475569">• E2 (1–3 mg) ou Estétrol E4 (15 mg) aussi possibles</text>
+            </g>
+
+            <g id="tvpBox" opacity="0.25">
+              <rect x="428" y="58" width="372" height="162" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="614" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">2. RISQUE THROMBO-EMBOLIQUE (Question 5 pts !)</text>
+              <text x="446" y="106" font-size="11" font-weight="800" fill="#dc2626">• Œstrogène → foie : facteurs coagulation ↑ → TVP × 3</text>
+              <text x="446" y="128" font-size="10.8" font-weight="800" fill="#991b1b">• Risque + ÉLEVÉ : Gestodène, Désogestrel,</text>
+              <text x="458" y="144" font-size="10.8" font-weight="800" fill="#991b1b">Drospirénone &amp; Cyprotérone (&gt; Lévonorgestrel)</text>
+              <text x="446" y="168" font-size="10.8" fill="#7f1d1d">• Aggravé par : <tspan font-weight="800">TABAC + ÂGE &gt; 35 ans</tspan></text>
+              <text x="446" y="190" font-size="11" font-weight="800" fill="#dc2626">• ARRÊTER 4 SEMAINES AVANT UNE CHIRURGIE !</text>
+              <text x="446" y="208" font-size="10.2" fill="#7f1d1d">• Cyprotérone + EE : jamais comme simple contraceptif</text>
+            </g>
+
+            <!-- Bas gauche : Progestatifs seuls + Interactions -->
+            <g id="progOnly" opacity="0">
+              <rect x="40" y="234" width="372" height="154" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+              <text x="226" y="258" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">3. PROGESTATIFS SEULS &amp; INTERACTIONS</text>
+              <text x="58" y="280" font-size="10.8" font-weight="800" fill="#15803d">✓ ZÉRO hausse de thrombose (fumeuse &gt; 35 ans, allait.)</text>
+              <text x="58" y="300" font-size="10.5" fill="#14532d">• Désogestrel p.o. : ovulation ↓ 60–80 % → <tspan font-weight="800">heure fixe ± 1 h</tspan></text>
+              <text x="58" y="318" font-size="10.5" fill="#14532d">• Implant étonogestrel (3 ans) · DIU lévonorgestrel (5 ans)</text>
+              <text x="58" y="338" font-size="10.5" font-weight="800" fill="#dc2626">⚠️ Efficacité ↓ : Inducteurs CYP3A4 (rifampicine,</text>
+              <text x="68" y="354" font-size="10.5" fill="#991b1b">carbamazépine, millepertuis, ritonavir), ORLISTAT,</text>
+              <text x="68" y="370" font-size="10.5" fill="#991b1b">diarrhée / vomissements → appoint 7 jours !</text>
+            </g>
+
+            <!-- Bas droite : Contraception d'urgence (Frise chronologique) -->
+            <g id="urgBox" opacity="0">
+              <rect x="428" y="234" width="372" height="154" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/>
+              <text x="614" y="258" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">4. CONTRACEPTION D'URGENCE (Très fréquent !)</text>
+
+              <rect x="446" y="272" width="160" height="58" rx="9" fill="#2563eb"/>
+              <text x="526" y="292" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">LÉVONORGESTREL</text>
+              <text x="526" y="308" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fef08a">≤ 72 h · 1,5 mg (1×)</text>
+              <text x="526" y="323" text-anchor="middle" font-size="9.5" fill="#dbeafe">Retarde pic LH · répétable</text>
+
+              <rect x="620" y="272" width="162" height="58" rx="9" fill="#7c3aed"/>
+              <text x="701" y="292" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">ULIPRISTAL (PR)</text>
+              <text x="701" y="308" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fef08a">≤ 5 JOURS · 30 mg</text>
+              <text x="701" y="323" text-anchor="middle" font-size="9.5" fill="#ede9fe">Bloque LNG dans même cycle !</text>
+
+              <rect x="446" y="340" width="336" height="36" rx="8" fill="#16a34a"/>
+              <text x="614" y="362" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">★ Stérilet au CUIVRE = le plus efficace · Inducteurs 3A4 ↓ LNG &amp; Uli</text>
+            </g>
+          </svg>
+          `,
+          reset(svg) {
+            svgSet(svg, "#pillTop", { opacity: 1 });
+            svgSet(svg, "#tvpBox", { opacity: 0.25 });
+            svgSet(svg, "#progOnly, #urgBox", { opacity: 0 });
+          },
+          steps: [
+            {
+              badge: "Pilule combinée",
+              color: "blue",
+              fx: [226, 130],
+              title: "1. Comment bloque la pilule combinée (21+7 j, patch, anneau)",
+              text: "L'association <strong>éthinylestradiol (20–35 µg) + progestatif</strong> exerce un <strong>rétrocontrôle négatif</strong> qui coupe GnRH, LH et FSH → <strong>blocage de l'ovulation</strong> (effet principal), renforcé par une glaire épaisse et un endomètre inhospitalier.",
+              deep: "<strong>Précisions orales de Jonas :</strong> on ne peut enchaîner deux plaquettes sans pause qu'avec une pilule <strong>monophasique</strong>. Le moment le plus risqué pour un oubli est de reprendre trop tard après les 7 jours d'arrêt !",
+              examNote: "Démarrage en cours de cycle (« quick start ») ou oubli &gt; 12 h → méthode barrière d'<strong>appoint pendant 7 jours</strong>.",
+              apply(svg) {}
+            },
+            {
+              badge: "Thrombose ×3 (5 pts)",
+              color: "red",
+              fx: [614, 135],
+              title: "2. Risque thrombo-embolique : pourquoi il varie selon les molécules",
+              text: "L'œstrogène stimule le foie à produire plus de <strong>facteurs de coagulation</strong> (TVP × 3 → embolie pulmonaire), mais le <strong>progestatif module ce risque</strong> : il est <strong>plus élevé avec gestodène, désogestrel, drospirénone et cyprotérone</strong> qu'avec le <strong>lévonorgestrel</strong>.",
+              deep: "C'est pour cette raison qu'on préfère le lévonorgestrel en 1ʳᵉ intention et qu'on <strong>n'utilise JAMAIS cyprotérone + éthinylestradiol comme simple contraceptif</strong> (réservé à l'acné androgénique résistante).",
+              examNote: "Question à 5 points ! N'oublie jamais : <strong>tabac + &gt; 35 ans</strong> et <strong>arrêter 4 semaines avant une chirurgie à risque</strong>.",
+              apply(svg) {
+                svgSet(svg, "#tvpBox", { opacity: 1, addClass: "glow-red" });
+              }
+            },
+            {
+              badge: "Progestatifs seuls & CYP3A4",
+              color: "green",
+              fx: [226, 310],
+              title: "3. Progestatifs seuls (0 thrombose) & Interactions qui annulent la pilule",
+              text: "Sans œstrogène, les <strong>progestatifs seuls</strong> (désogestrel p.o., implant étonogestrel 3 ans, DIU lévonorgestrel 5 ans) <strong>n'augmentent pas le risque thrombotique</strong> → parfaits chez la fumeuse &gt; 35 ans ou pendant l'allaitement ! Le désogestrel n'inhibe l'ovulation que dans 60–80 % des cycles → <strong>heure fixe ± 1 h</strong>.",
+              deep: "<strong>Attention aux interactions qui causent des grossesses non désirées :</strong> tous les <strong>inducteurs du CYP3A4</strong> (rifampicine, carbamazépine, phénytoïne, millepertuis, ritonavir), mais aussi l'<strong>orlistat</strong> (diarrhée grasse qui emporte la pilule lipophile) !",
+              examNote: "Autres options : drospirénone seule (24+4) · médroxyprogestérone IM trimestrielle (attention méningiome à fortes doses).",
+              apply(svg) {
+                svgSet(svg, "#tvpBox, #progOnly", { opacity: 1 });
+              }
+            },
+            {
+              badge: "Urgence (Très régulier !)",
+              color: "purple",
+              fx: [614, 310],
+              title: "4. Contraception d'urgence : Lévonorgestrel (72 h) vs Ulipristal (5 j) vs DIU Cuivre",
+              text: "Trois options à connaître parfaitement : <strong>lévonorgestrel</strong> (1,5 mg en 1 prise, délai <strong>72 h</strong>, retarde le pic de LH), <strong>ulipristal</strong> (30 mg modulateur PR, délai <strong>5 jours</strong>), et le <strong>stérilet au cuivre</strong> (le plus efficace de tous).",
+              deep: "<strong>Le piège sur lequel Jonas insiste à l'oral :</strong> l'<strong>ulipristal bloque l'action du lévonorgestrel dans le même cycle</strong> ! Si une femme a déjà pris de l'ulipristal et a besoin d'une 2ᵉ urgence dans le même cycle, il faut redonner de l'ulipristal (alors que le lévonorgestrel seul peut être repris plusieurs fois).",
+              examNote: "Les inducteurs du CYP3A4 réduisent aussi l'efficacité de l'ulipristal et du lévonorgestrel !",
+              apply(svg) {
+                svgSet(svg, "#tvpBox, #progOnly, #urgBox", { opacity: 1 });
+              }
+            }
+          ]
+        }
+      ]
+    };
+
+    window.initJonasChapter(window.JONAS_CH06);
+  </script>
+</body>
+</html>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 09 — Insuline &amp; Antidiabétiques | Pr J.-C. Jonas</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine_jonas_hub.js"></script>
+  <script>
+    window.JONAS_CHAPTER_DATA = {
+      id: "j09",
+      num: "09",
+      mp3File: "Ch09_Insuline_Antidiabetiques_Voix_Alex.mp3",
+      dias: "Dias 1–93 + NEJM 2025 · Version Cours Intégral (2026–2027)",
+      title: "Insuline & Antidiabétiques",
+      subtitle: "Cours complet : DT1/DT2 & UKPDS/ACCORD, toutes les insulines (ultrarapides, NPH, glargine pH 4, dégludec 40h, ★ hebdomadaires), hypoglycémie/glucagon, SU & glinides (KATP), metformine (AMPK), pioglitazone (PPARγ), GLP-1 / gliptines / ★ tirzépatide, gliflozines (SGLT2 cœur/rein) et ★ Zimislecel.",
+      prev: "Ch08_Calcium_VitD_Osteoporose_Jonas.html",
+      next: null,
+      mnemo: "<strong>« Metformine = 1er choix (AMPK, arrêt 48h contraste) · Glargine = pH 4,0 claire · Tirzépatide = GIP+GLP-1 · SGLT2 = C-C, IC/IRC ±DT2, acidocétose euglycémique ! »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Cible / Récepteur",
+            "Action & PK clé",
+            "Indication clinique / Piège",
+            "Dia"
+      ],
+      "rows": [
+            [
+                  "Insulines ultrarapides (Lispro, Aspart, Glulisine)",
+                  "Récepteur insuline (tyrosine kinase)",
+                  "Action < 15 min, pic 0,5–1,5 h, durée 3–4 h (claires, SC ou IV)",
+                  "Bolus prandiaux DT1/DT2, pompes, acidocétose (IV)",
+                  "Dia 20–25"
+            ],
+            [
+                  "Insuline rapide humaine / NPH (Isophane)",
+                  "Récepteur insuline",
+                  "Rapide = claire, 4–6 h (SC/IV) · NPH = trouble (protamine), 10–16 h (SC seul)",
+                  "Schémas classiques / mélanges fixes · ⚠ Lipodystrophie, hypokaliémie, hypos",
+                  "Dia 20–25"
+            ],
+            [
+                  "Insuline Glargine (100 / 300 UI/mL)",
+                  "Récepteur insuline (lente sans pic)",
+                  "Solution CLAIRE pH 4,0 → précipite à pH 7,4 (20–24 h ; 300 UI > 24 h)",
+                  "Insuline basale · ⚠ NE PAS mélanger, confusion malvoyants, CI grossesse !",
+                  "Dia 23, 27"
+            ],
+            [
+                  "Insuline Détémir / Dégludec / ★ Efsitora & Icodec",
+                  "Récepteur insuline (ultra-lente / hebdo)",
+                  "Dégludec = pH neutre, multihexamères 40 h (mélangeable) · Efsitora/Icodec = 1×/sem.",
+                  "Insuline basale (moins d'hypoglycémies nocturnes)",
+                  "Dia 26–27"
+            ],
+            [
+                  "Glucagon (IM/SC 0,5–1 mg ou nasal 3 mg)",
+                  "Récepteur glucagon hépatique (Gs)",
+                  "Stimule glycogénolyse hépatique → remonte vite la glycémie (T½ 3–6 min)",
+                  "Hypoglycémie sévère AVEC perte de conscience (ou glucose IV 10–15 g)",
+                  "Dia 32–34"
+            ],
+            [
+                  "Diazoxide / Octréotide",
+                  "Ouvre canal KATP (diazoxide) / SSTR (octréotide)",
+                  "Inhibent la sécrétion excessive d'insuline par les cellules β",
+                  "Insulinome / hypersécrétion tumorale d'insuline",
+                  "Dia 32, 40"
+            ],
+            [
+                  "Gliclazide / Glimépiride (Sulfonylurées)",
+                  "Fermeture canal KATP (SUR1 cellule β)",
+                  "↑ Exocytose insuline (même si glycémie basse !) · ★ Glibenclamide/Glipizide arrêtés",
+                  "DT2 (20–30 min avant repas) · EI : HYPOGLYCÉMIE, poids, allergie croisée sulfamidés",
+                  "Dia 40–43"
+            ],
+            [
+                  "Répaglinide (Glinide)",
+                  "Fermeture canal KATP (action rapide/courte)",
+                  "Contrôle le pic postprandial (juste avant repas) · CYP3A4 & CYP2C8",
+                  "DT2 · CI insuffisance hépatique grave · ⚠ INTERACTION GEMFIBROZIL !",
+                  "Dia 44–45"
+            ],
+            [
+                  "Metformine (Biguanide)",
+                  "Complexe I mitochondrial → AMPK (foie)",
+                  "↓ Néoglucogenèse, ↑ sensibilité · 0 hypo, 0 poids, ↓ mortalité CV (UKPDS)",
+                  "1er CHOIX DT2 · Élim. rénale · Arrêt 48h contraste/chir. · EI : GI, B12, acidose lactique",
+                  "Dia 46–50"
+            ],
+            [
+                  "Pioglitazone (Glitazone / TZD)",
+                  "Agoniste récepteur nucléaire PPARγ",
+                  "Insulinosensibilisateur lent (1–2 mois) · CYP2C8 (interaction gemfibrozil)",
+                  "DT2 (restreint) · EI : ŒDÈMES/IC (CI IC + éviter insuline), fractures (↓OPG), cancer VESSIE",
+                  "Dia 51–55"
+            ],
+            [
+                  "Acarbose (Inhibiteur α-glucosidase)",
+                  "α-glucosidases intestinales",
+                  "Ralentit digestion et absorption des glucides → ↓ pic postprandial",
+                  "DT2 (prévention/adjuvant) · EI : flatulences, troubles digestifs",
+                  "Dia 38–39, 89"
+            ],
+            [
+                  "Liraglutide / Dulaglutide / Sémaglutide",
+                  "Agonistes récepteur GLP-1",
+                  "↑ Insuline glucose-dép., ↓ glucagon, ↓ vidange, ↓ poids, ↓ mortalité CV",
+                  "DT2 & obésité (Ozempic® SC 1×/sem ; Rybelsus® p.o. jeûne 8h+30 min) · CI gastroparésie",
+                  "Dia 56–62"
+            ],
+            [
+                  "Sitagliptine / Vilda- / Saxa- / Linagliptine",
+                  "Inhibiteurs sélectifs DPP-4 (Gliptines)",
+                  "↑ GLP-1 & GIP endogènes postprandiaux · Poids NEUTRE, peu de nausées/hypos",
+                  "DT2 (p.o.) · Élimination rénale SAUF LINAGLIPTINE (OK en IRC) · Vilda/Alo : foie",
+                  "Dia 63–68"
+            ],
+            [
+                  "★ Tirzépatide",
+                  "Agoniste DOUBLE récepteurs GIP + GLP-1",
+                  "Synergie GIP+GLP-1 → > sémaglutide sur HbA1c (−2,3 %) & poids (−13 %)",
+                  "DT2 & Obésité (BMI > 30 ou > 27+comorb. ; 2,5→15 mg) · CI grossesse, personnes âgées",
+                  "Dia 69–73"
+            ],
+            [
+                  "Dapagliflozine / Empagliflozine / Canagliflozine",
+                  "Inhibiteurs SGLT2 (tubule proximal, liaison C-C)",
+                  "↓ Seuil rénal de glucosurie → ↓ glycémie, ↓ poids, ↓ PAS (indép. insuline)",
+                  "DT2 · IC FE réduite (Dapa/Empa, ±DT2) · IRC (Cana/Dapa, ±DT2) · EI : acidocétose euglyc., génitales ×2, amputation ×2",
+                  "Dia 74–88"
+            ],
+            [
+                  "★ Zimislecel (NEJM 2025)",
+                  "Thérapie cellulaire (îlots dérivés cellules souches)",
+                  "Perfusé dans la veine porte → restaure sécrétion endogène d'insuline",
+                  "DT1 avec hypoglycémies sévères (nécessite immunosuppression)",
+                  "NEJM 2025"
+            ]
+      ]
+},
+      cardSummary: [
+      [
+            "1. Insulines",
+            "Seules rapides/ultrarapides en IV · Glargine = pH 4,0 claire (ne pas mélanger, CI grossesse) · Dégludec = 40 h neutre · ★ Hebdos : Efsitora, Icodec."
+      ],
+      [
+            "2. KATP & Metformine",
+            "SU (gliclazide, glimépiride) & Répaglinide (⚠ gemfibrozil) = HYPO + poids · Metformine (AMPK) = 1er choix, 0 hypo, ↓ CV, arrêt 48h contraste, B12, acidose lactique."
+      ],
+      [
+            "3. Incrétines",
+            "GLP-1 (sémaglutide/lira/dula) & ★ Tirzépatide (GIP+GLP-1) = forte ↓ poids, CI gastroparésie/grossesse · Gliptines = poids neutre (Linagliptine non rénale)."
+      ],
+      [
+            "4. Gliflozines",
+            "Liaison C-C (vs phloridzine) → SGLT2 · IC (Dapa/Empa) & IRC (Cana/Dapa) AVEC/SANS DT2 · EI : acidocétose EUGLYCÉMIQUE, infections génitales ×2, amputations ×2."
+      ]
+],
+      openQuestions: [
+      {
+            "q": "Quelles sont les particularités pharmacocinétiques et précautions majeures de l'insuline glargine par rapport à l'insuline dégludec ?",
+            "a": "• <strong>Glargine</strong> : solution <strong>claire acide à pH 4,0</strong> qui précipite dans le tissu sous-cutané (pH 7,4) → <strong>ne jamais mélanger</strong> avec une autre insuline, <strong>risque de confusion</strong> avec une rapide chez les malvoyants, <strong>contre-indiquée pendant la grossesse</strong> (durée 20–24 h ; > 24 h en 300 UI/mL).<br>• <strong>Dégludec</strong> : <strong>pH neutre</strong> (mélangeable), forme des multihexamères sous-cutanés → durée jusqu'à <strong>40 h</strong> (moins d'hypoglycémies nocturnes)."
+      },
+      {
+            "q": "Expliquez le mécanisme, les avantages et les règles de sécurité (contre-indications / arrêt temporaire) de la metformine.",
+            "a": "Inhibiteur faible du <strong>complexe I mitochondrial → active l'AMPK</strong> → diminue la néoglucogenèse hépatique. <strong>Avantages</strong> : 0 hypoglycémie, 0 prise de poids, <strong>↓ mortalité CV (UKPDS)</strong>. <strong>Sécurité</strong> : élimination rénale pure → risque d'<strong>acidose lactique</strong> (CI IR sévère, IC, IH, alcool ; prudence AINS), <strong>arrêt temporaire pour chirurgie et 48 h lors d'un produit de contraste iodé</strong>, surveiller la <strong>carence en vitamine B12</strong>."
+      },
+      {
+            "q": "Pourquoi les gliflozines sont-elles actives par voie orale contrairement à la phloridzine ? Citez leurs bénéfices hors diabète et leurs 3 effets indésirables majeurs.",
+            "a": "La phloridzine a une liaison <strong>O-glycoside</strong> détruite par les glucosidases intestinales ; les gliflozines ont une <strong>liaison C-C stable</strong>. <strong>Hors DT2</strong> : cardioprotection en <strong>IC à FE réduite (Dapa, Empa</strong> ; non confirmé pour ertugliflozine) et néphroprotection en <strong>IRC (Cana, Dapa)</strong>. <strong>3 EI majeurs</strong> : <strong>acidocétose euglycémique</strong> (à glycémie normale !), <strong>infections génitales ×2 / fasciite nécrosante du périnée</strong>, et <strong>amputations membres inférieurs ×2</strong>."
+      },
+      {
+            "q": "Comparez les analogues du GLP-1, le tirzépatide et les gliptines (cible, poids, tolérance, insuffisance rénale).",
+            "a": "• <strong>Analogues GLP-1</strong> (liraglutide, dulaglutide, sémaglutide) : agonistes GLP-1R, <strong>perte de poids + ↓ mortalité CV</strong>, nausées, CI gastroparésie (Rybelsus® p.o. : jeûne 8h + 30 min).<br>• <strong>Tirzépatide</strong> : <strong>agoniste double GIP + GLP-1</strong> → encore plus puissant sur HbA1c et poids (DT2 + obésité).<br>• <strong>Gliptines</strong> : inhibiteurs <strong>DPP-4</strong> (p.o.), <strong>poids neutre</strong>, peu de nausées ; élimination rénale <strong>SAUF la linagliptine</strong> (OK en IRC)."
+      },
+      {
+            "q": "Quelle est la cible des sulfonylurées et du répaglinide ? Citez deux mises à jour / pièges importants (retraits, interaction, allergie).",
+            "a": "Ils <strong>ferment le canal KATP (SUR1)</strong> de la cellule β → exocytose d'insuline indépendante de la glycémie → <strong>hypoglycémie et prise de poids</strong>. Pièges : 1) <strong>Glibenclamide (oct. 2024) et glipizide (fév. 2025) arrêtés</strong> (restent gliclazide, glimépiride) + <strong>allergie croisée aux sulfamidés antibactériens</strong> ; 2) <strong>Répaglinide</strong> (prise juste avant repas, CYP2C8) : <strong>interaction majeure avec le gemfibrozil</strong> et CI en insuffisance hépatique grave."
+      },
+      {
+            "q": "Comment traiter une hypoglycémie sévère avec perte de conscience, et pourquoi les β-bloquants posent-ils problème chez le diabétique ?",
+            "a": "Avec perte de conscience : <strong>glucagon 0,5–1 mg IM/SC</strong> (ou <strong>3 mg en spray nasal</strong>), ou <strong>10–15 g de glucose hypertonique IV</strong> (ne pas donner per os à cause du risque de fausse déglutition !). Les <strong>β-bloquants masquent les symptômes adrénergiques</strong> de l'hypoglycémie (tachycardie, tremblements) et en retardent le diagnostic."
+      }
+],
+      scenes: [
+        {
+          id: "s0",
+          tabTitle: "1. DT1/DT2, HbA1c & 5 Organes Cibles",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Diabète (DT1 vs DT2), Diagnostic, HbA1c (UKPDS / ACCORD) &amp; Complications (Dias 1–18)</text>
+
+  <g id="j9s0Def" opacity="0">
+    <rect x="40" y="58" width="372" height="160" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">DT1 vs DT2 &amp; Critères Diagnostiques</text>
+    <text x="54" y="102" font-size="10.5" font-weight="700" fill="#1e3a8a">• Glycémie à jeun normale &lt; 100 mg/dL · Prédiabète 100–126</text>
+    <text x="54" y="120" font-size="10.5" font-weight="800" fill="#dc2626">• DT1 : destruction auto-immune ≥ 70 % cellules β → acidocétose</text>
+    <text x="54" y="138" font-size="10.5" font-weight="700" fill="#166534">• DT2 : insulino-résistance + insulinopénie + hyperglucagonémie</text>
+    <text x="54" y="158" font-size="10.5" fill="#1e3a8a">• Prévention DT2 (Finnish DPS) : hygiène de vie = −58 % de risque</text>
+    <text x="54" y="176" font-size="10" fill="#64748b">  (supérieure à metformine et acarbose !)</text>
+    <text x="54" y="196" font-size="10" font-weight="700" fill="#5b21b6">• Conversion HbA1c : mmol/mol = (% × 11) − 24</text>
+  </g>
+
+  <g id="j9s0Cib" opacity="0">
+    <rect x="428" y="58" width="372" height="160" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Cibles HbA1c : UKPDS vs ACCORD (Dias 12–15)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#14532d">• Complications : micro- (rétine, rein, nerf) &amp; macro-angiopathie</text>
+    <text x="444" y="122" font-size="10.5" font-weight="800" fill="#166534">• UKPDS 35 : chaque −1 % HbA1c → −37 % microvasc., −21 % décès</text>
+    <text x="444" y="142" font-size="10.5" font-weight="700" fill="#1d4ed8">• Cible standard : HbA1c &lt; 7 % (ADA) ou &lt; 6,5 % (IDF)</text>
+    <text x="444" y="164" font-size="10.5" font-weight="800" fill="#dc2626">⚠ Étude ACCORD : viser TROP BAS augmente les</text>
+    <text x="444" y="182" font-size="10.5" font-weight="800" fill="#991b1b">  hypoglycémies sévères ET la mortalité !</text>
+  </g>
+
+  <g id="j9s0Map" opacity="0">
+    <rect x="40" y="236" width="760" height="150" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="420" y="260" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">Les 5 Organes Cibles des Antidiabétiques (Schéma De Fronzo, Dia 39)</text>
+    <text x="58" y="286" font-size="10.5" font-weight="700" fill="#78350f">1. Pancréas (↑ sécrétion insuline) : Sulfonylurées, Glinides, Analogues GLP-1, Gliptines (DPP-4)</text>
+    <text x="58" y="308" font-size="10.5" font-weight="700" fill="#166534">2. Foie (↓ production glucose) : Metformine (Biguanide), Pioglitazone (Glitazone), GLP-1 / Gliptines</text>
+    <text x="58" y="330" font-size="10.5" font-weight="700" fill="#1d4ed8">3. Muscle / Graisse (↑ sensibilité) : Pioglitazone (PPARγ), Metformine · 4. Intestin : Acarbose (α-glucosidase)</text>
+    <text x="58" y="352" font-size="10.5" font-weight="800" fill="#7c3aed">5. Rein (↑ glucosurie, indépendant de l'insuline !) : Gliflozines (Inhibiteurs SGLT2) + Insuline si requis</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j9s0Def','j9s0Cib','j9s0Map'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "1. DT1/DT2, HbA1c & 5 Organes Cibles",
+              color: "#2563eb",
+              fx: [420, 210],
+              title: "1. DT1 (auto-immun ≥ 70 % cellules β) vs DT2, cibles HbA1c (UKPDS vs ACCORD) et 5 organes cibles.",
+              text: "Bien connaître le message des deux grandes études : UKPDS (−1 % HbA1c = −37 % microvasculaire) MAIS ACCORD (viser trop bas augmente hypoglycémies et mortalité) et la carte des 5 organes cibles.",
+              why: "Bien connaître le message des deux grandes études : UKPDS (−1 % HbA1c = −37 % microvasculaire) MAIS ACCORD (viser trop bas augmente hypoglycémies et mortalité) et la carte des 5 organes cibles.",
+              slideImg: "assets/figs/ch09/ch09_cibles_dt2.png",
+              slideDia: "Dia 39 — Les 5 organes cibles du traitement du DT2 (De Fronzo)",
+              slideCaption: "Pancréas (SU, glinides, GLP-1, gliptines), Foie (metformine, glitazones), Intestin (acarbose), Muscle/Graisse (glitazones, metformine) et Rein (gliflozines).",
+              examNote: "UKPDS : −1 % HbA1c = −37 % microvasc. · ACCORD : viser trop bas ↑ mortalité/hypos ! Conversion : mmol/mol = (% × 11) − 24.",
+              apply(svg) { ['j9s0Def','j9s0Cib','j9s0Map'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s1",
+          tabTitle: "2. Insulines & Urgence Hypoglycémie",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Toutes les Insulines : Ultrarapides, Rapides, NPH, Lentes &amp; Hebdomadaires (Dias 19–30)</text>
+
+  <g id="j9s1Rap" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Ultrarapides, Rapide &amp; Intermédiaire (NPH)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="800" fill="#1d4ed8">• Ultrarapides (Lispro, Aspart, Glulisine) : clair, SC/IV</text>
+    <text x="54" y="118" font-size="10" fill="#1e3a8a">  Début &lt; 15 min · pic 0,5–1,5 h · durée 3–4 h (repas !)</text>
+    <text x="54" y="138" font-size="10.5" font-weight="700" fill="#1e3a8a">• Rapide humaine (Régulière) : clair, SC/IV (seules en IV !)</text>
+    <text x="54" y="154" font-size="10" fill="#1e40af">  Début 0,5–1 h · pic 2–3 h · durée 4–6 h</text>
+    <text x="54" y="174" font-size="10.5" font-weight="700" fill="#5b21b6">• NPH (Isophane, protamine) : TROUBLE (cloudy), SC seul</text>
+    <text x="54" y="190" font-size="10" fill="#4c1d95">  Début 1–4 h · pic 6–10 h · durée 10–16 h</text>
+  </g>
+
+  <g id="j9s1Len" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Lentes, Ultra-Lentes &amp; ★ Hebdomadaires (Dia 23, 27)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#dc2626">• GLARGINE (pH 4,0 → précipite à pH 7,4 ! 20–24 h) :</text>
+    <text x="444" y="118" font-size="10" fill="#7f1d1d">  NE PAS mélanger · CLAIRE (confusion malvoyants !) · CI grossesse</text>
+    <text x="444" y="135" font-size="10" fill="#14532d">  Glargine 300 UI/mL : &gt; 24 h, moins d'hypos nocturnes</text>
+    <text x="444" y="154" font-size="10.5" font-weight="700" fill="#166534">• DÉTÉMIR (myristoyl, lie albumine) · DÉGLUDEC (multihexam.,</text>
+    <text x="444" y="170" font-size="10" fill="#14532d">  pH neutre, durée 40 h, 3×/sem., mélangeable !)</text>
+    <text x="444" y="192" font-size="10.5" font-weight="800" fill="#7c3aed">★ NOUVEAU : Hebdomadaires EFSITORA &amp; ICODEC !</text>
+  </g>
+
+  <g id="j9s1Ei" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">Schémas, Effets Indésirables &amp; Urgence Hypoglycémie (Dias 28–33)</text>
+    <text x="58" y="286" font-size="10.5" font-weight="700" fill="#1e3a8a">• Schéma basal-prandial : 50 % basale + 50 % prandiale (0,5–0,7 UI/kg/j) · Pompes / pancréas artificiel</text>
+    <text x="58" y="308" font-size="10.5" font-weight="700" fill="#7f1d1d">• EI : Hypoglycémie (&lt; 2,8 mM / 50 mg/dL — masquée par β-bloquants !), Lipodystrophie (varier sites !), Hypokaliémie (ACD)</text>
+    <text x="58" y="332" font-size="10.5" font-weight="800" fill="#dc2626">• Hypo SANS perte de conscience → glucose p.o. · AVEC perte de conscience → GLUCAGON 0,5–1 mg IM/SC ou 3 mg spray nasal</text>
+    <text x="58" y="354" font-size="10.5" font-weight="700" fill="#166534">  (ou 10–15 g glucose IV hypertonique) · Insulinome : chirurgie, diazoxide (ouvre KATP) ou octréotide !</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j9s1Rap','j9s1Len','j9s1Ei'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "2. Insulines & Urgence Hypoglycémie",
+              color: "#16a34a",
+              fx: [420, 210],
+              title: "1. Ultrarapides (lispro, aspart, glulisine), Rapide (seules IV !) et NPH (trouble, protamine).",
+              text: "Seules les insulines rapides/ultrarapides (claires) peuvent être injectées en IV ; la NPH est une suspension trouble à la protamine (SC uniquement).",
+              why: "Seules les insulines rapides/ultrarapides (claires) peuvent être injectées en IV ; la NPH est une suspension trouble à la protamine (SC uniquement).",
+              slideImg: "assets/figs/ch09/ch09_insulines_struct.png",
+              slideDia: "Dia 21 — Modifications structurales des analogues de l'insuline",
+              slideCaption: "Inversions/substitutions d'acides aminés empêchant la dimérisation (lispro, aspart, glulisine) ou prolongeant la durée d'action (glargine, détémir).",
+              examNote: "Seules les rapides / ultrarapides (claires) peuvent passer en IV ! Ultrarapides : lispro, aspart, glulisine (< 15 min, 3–4 h). NPH = trouble (10–16 h).",
+              apply(svg) { svg.getElementById('j9s1Rap').style.opacity=1; }
+            },
+            {
+              badge: "2. Insulines & Urgence Hypoglycémie",
+              color: "#16a34a",
+              fx: [420, 210],
+              title: "2. Lentes & Ultra-lentes : Glargine (pH 4,0 ! CI grossesse), Détémir, Dégludec (40 h) & ★ Efsitora/Icodec.",
+              text: "La glargine est acide (pH 4,0) et précipite en sous-cutané (pH 7,4) : NE PAS mélanger, solution CLAIRE (risque confusion malvoyants !), CI grossesse. Dégludec = pH neutre, 40 h.",
+              why: "La glargine est acide (pH 4,0) et précipite en sous-cutané (pH 7,4) : NE PAS mélanger, solution CLAIRE (risque confusion malvoyants !), CI grossesse. Dégludec = pH neutre, 40 h.",
+              slideImg: "assets/figs/ch09/ch09_glargine_pH4.png",
+              slideDia: "Dia 23 — Mécanisme de précipitation sous-cutanée de l'insuline Glargine (pH 4,0)",
+              slideCaption: "La glargine en solution acide pH 4,0 précipite dans le tissu sous-cutané à pH 7,4 et libère lentement ses monomères (20–24 h).",
+              examNote: "Glargine (pH 4,0) : ne pas mélanger, claire (confusion !), CI grossesse. Dégludec : pH neutre, 40 h, mélangeable. ★ Nouveauté : hebdomadaires Efsitora & Icodec.",
+              apply(svg) { ['j9s1Rap','j9s1Len'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            },
+            {
+              badge: "2. Insulines & Urgence Hypoglycémie",
+              color: "#16a34a",
+              fx: [420, 210],
+              title: "3. Courbes PK, lipodystrophie, hypokaliémie et traitement de l'hypoglycémie (Glucagon IM/nasal).",
+              text: "Bien connaître la définition (< 2,8 mM / 50 mg/dL), le masquage par les β-bloquants, et la conduite : conscient = glucose p.o. ; inconscient = glucagon 0,5–1 mg IM/SC ou 3 mg spray nasal, ou glucose IV.",
+              why: "Bien connaître la définition (< 2,8 mM / 50 mg/dL), le masquage par les β-bloquants, et la conduite : conscient = glucose p.o. ; inconscient = glucagon 0,5–1 mg IM/SC ou 3 mg spray nasal, ou glucose IV.",
+              slideImg: "assets/figs/ch09/ch09_insulines_courbes.png",
+              slideDia: "Dia 25 — Courbes pharmacocinétiques comparées des insulines",
+              slideCaption: "Comparaison visuelle des profils d'action : Ultrarapides (lispro/aspart/glulisine), Rapide, NPH, et Lente sans pic (glargine).",
+              examNote: "Hypo (< 2,8 mM, masquée par β-bloquants) : conscient → sucre p.o. ; inconscient → Glucagon 0,5–1 mg IM/SC ou 3 mg nasal (ou glucose IV). Varier sites (lipodystrophie).",
+              apply(svg) { ['j9s1Rap','j9s1Len','j9s1Ei'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s2",
+          tabTitle: "3. Sulfonylurées & Glinides (Canal KATP)",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Insulinosécrétagogues : Canal KATP, Sulfonylurées &amp; Glinides (Dias 40–45)</text>
+
+  <g id="j9s2Katp" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Mécanisme sur la Cellule β (Canal KATP · Dia 40)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="700" fill="#1e3a8a">• Canal KATP = 4 sous-unités Kir6.2 + 4 SUR1</text>
+    <text x="54" y="122" font-size="10.5" font-weight="800" fill="#166534">• SU &amp; Glinides se lient à SUR1 → FERMENT KATP →</text>
+    <text x="54" y="139" font-size="10.5" fill="#14532d">  dépolarisation → ouverture Ca²⁺ → EXOCYTOSE INSULINE</text>
+    <text x="54" y="162" font-size="10.5" font-weight="800" fill="#dc2626">• Fonctionnent même si glycémie basse → HYPOGLYCÉMIE !</text>
+    <text x="54" y="182" font-size="10.5" font-weight="700" fill="#5b21b6">• Inverse : DIAZOXIDE ouvre KATP (inhibe insuline)</text>
+  </g>
+
+  <g id="j9s2Su" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">Sulfonylurées (SU) &amp; ★ Retraits 2024–2025 (Dias 41–43)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#166534">• Restent disponibles : GLICLAZIDE &amp; GLIMÉPIRIDE</text>
+    <text x="444" y="120" font-size="10" font-weight="800" fill="#dc2626">  ★ Glibenclamide STOP oct. 2024 · Glipizide STOP fév. 2025 !</text>
+    <text x="444" y="140" font-size="10.5" fill="#78350f">• Prise 20–30 min avant repas · forte liaison albumine (CYP2C9)</text>
+    <text x="444" y="159" font-size="10.5" font-weight="700" fill="#dc2626">• EI : HYPOGLYCÉMIE (IR, âgés), prise de poids, allergie croisée</text>
+    <text x="444" y="177" font-size="10" fill="#78350f">  sulfamidés antibiotiques · Interactions : AINS, alcool, coumarines</text>
+  </g>
+
+  <g id="j9s2Gli" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Glinides : RÉPAGLINIDE (et Natéglinide) — Action Rapide Postprandiale (Dias 44–45)</text>
+    <text x="58" y="288" font-size="10.5" font-weight="700" fill="#14532d">• Même cible (canal KATP) mais action PLUS RAPIDE et PLUS COURTE que les SU → prise JUSTE AVANT le repas (0,5–4 mg)</text>
+    <text x="58" y="312" font-size="10.5" font-weight="700" fill="#1d4ed8">• Avantage : contrôle l'hyperglycémie postprandiale avec MOINS d'hypoglycémies graves que les SU</text>
+    <text x="58" y="336" font-size="10.5" font-weight="800" fill="#dc2626">• Métabolisme hépatique (CYP3A4 &amp; CYP2C8) → CI insuffisance hépatique grave · ⚠ INTERACTION MAJEURE avec GEMFIBROZIL !</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j9s2Katp','j9s2Su','j9s2Gli'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "3. Sulfonylurées & Glinides (Canal KATP)",
+              color: "#7c3aed",
+              fx: [420, 210],
+              title: "1. Cellule β et canal KATP (SUR1/Kir6.2) : fermeture → dépolarisation → Ca²⁺ → insuline.",
+              text: "Parce que les sulfonylurées et glinides ferment directement le canal KATP (SUR1) indépendamment du niveau de glucose, elles provoquent des hypoglycémies !",
+              why: "Parce que les sulfonylurées et glinides ferment directement le canal KATP (SUR1) indépendamment du niveau de glucose, elles provoquent des hypoglycémies !",
+              slideImg: "assets/figs/ch09/ch09_cellule_beta_katp.png",
+              slideDia: "Dia 40 — Mécanisme des insulinosécrétagogues sur la cellule β pancréatique",
+              slideCaption: "Fermeture du canal KATP (SUR1/Kir6.2) par sulfonylurées et glinides (vs ouverture par diazoxide) → dépolarisation → entrée de Ca²⁺ → exocytose d'insuline.",
+              examNote: "SU & Glinides ferment canal KATP (SUR1) → dépolarisation → ↑Ca²⁺ → insuline (même si glycémie basse → HYPOGLYCÉMIE !). Diazoxide ouvre KATP.",
+              apply(svg) { svg.getElementById('j9s2Katp').style.opacity=1; }
+            },
+            {
+              badge: "3. Sulfonylurées & Glinides (Canal KATP)",
+              color: "#7c3aed",
+              fx: [420, 210],
+              title: "2. Sulfonylurées (gliclazide, glimépiride ; ★ retraits 2024–2025) vs Glinides (répaglinide + gemfibrozil).",
+              text: "Noter la mise à jour 2026–2027 sur dia 41 : glibenclamide arrêté en oct. 2024 et glipizide en fév. 2025 ; allergie croisée aux sulfamidés antibactériens ; interaction majeure répaglinide + gemfibrozil (CYP2C8) !",
+              why: "Noter la mise à jour 2026–2027 sur dia 41 : glibenclamide arrêté en oct. 2024 et glipizide en fév. 2025 ; allergie croisée aux sulfamidés antibactériens ; interaction majeure répaglinide + gemfibrozil (CYP2C8) !",
+              slideImg: "assets/figs/ch09/ch09_su_struct.png",
+              slideDia: "Dia 41 — Structures des Sulfonylurées & retraits récents (2024–2025)",
+              slideCaption: "Acides faibles proches des sulfamidés antibiotiques (allergie croisée !). Glibenclamide arrêté oct. 2024 et glipizide fév. 2025 ; restent gliclazide et glimépiride.",
+              examNote: "SU : gliclazide, glimépiride (★ glibenclamide/glipizide arrêtés 2024–25) · allergie croisée sulfamidés · 20–30 min avant repas. Répaglinide : juste avant repas, CI IH grave, ⚠ interaction GEMFIBROZIL !",
+              apply(svg) { ['j9s2Katp','j9s2Su','j9s2Gli'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s3",
+          tabTitle: "4. Metformine, Pioglitazone & Acarbose",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Insulinosensibilisateurs : Metformine (1er Choix) &amp; Pioglitazone (Dias 46–55)</text>
+
+  <g id="j9s3Met" opacity="0">
+    <rect x="40" y="58" width="372" height="164" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">METFORMINE (Biguanide · 1er Choix DT2 Obèse)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="700" fill="#14532d">• Complexe I mitochondrial → ↑ AMP → active AMPK :</text>
+    <text x="54" y="119" font-size="10" fill="#14532d">  ↓ néoglucogenèse hépatique + ↑ captation glucose périph.</text>
+    <text x="54" y="138" font-size="10.5" font-weight="800" fill="#166534">• ZERO hypoglycémie · ZERO prise de poids · ↓ mortalité CV</text>
+    <text x="54" y="157" font-size="10.5" fill="#14532d">• Élimination RÉNALE pure (T½ 2–3 h) · 1–2 g/j (max 3 g/j)</text>
+    <text x="54" y="177" font-size="10.5" font-weight="800" fill="#dc2626">• EI : troubles GI (prendre aux repas/SR), carence Vit B12,</text>
+    <text x="54" y="194" font-size="10" font-weight="800" fill="#991b1b">  ACIDOSE LACTIQUE (CI IR/IC/IH/alcool ; arrêt 48h contraste/chir.)</text>
+  </g>
+
+  <g id="j9s3Pio" opacity="0">
+    <rect x="428" y="58" width="372" height="164" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">PIOGLITAZONE (Thiazolidinedione · PPARγ)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#9a3412">• Agoniste récepteur nucléaire PPARγ (graisse, muscle, foie)</text>
+    <text x="444" y="120" font-size="10.5" fill="#9a3412">• Effet lent à s'installer (1–2 mois) · 15–30 mg/j · CYP2C8</text>
+    <text x="444" y="140" font-size="10.5" font-weight="800" fill="#dc2626">• EI : RÉTENTION HYDROSODÉE (œdèmes, prise de poids,</text>
+    <text x="444" y="156" font-size="10" font-weight="800" fill="#991b1b">  DÉCOMPENSATION CARDIAQUE → CI IC + déconseillée avec insuline!)</text>
+    <text x="444" y="175" font-size="10.5" font-weight="700" fill="#7c2d12">• Fractures extrémités (×1,5–2, ↓ OPG) · Cancer VESSIE !</text>
+    <text x="444" y="193" font-size="10" fill="#9a3412">• Interaction : Gemfibrozil (CYP2C8)</text>
+  </g>
+
+  <g id="j9s3Aca" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Inhibiteurs des α-Glucosidases (Acarbose) &amp; Comparaison Metformine vs Glitazones</text>
+    <text x="58" y="288" font-size="10.5" font-weight="700" fill="#1e3a8a">• Acarbose / Miglitol : ralentissent la digestion intestinale des glucides → ↓ pics postprandiaux (EI : flatulences, diarrhées)</text>
+    <text x="58" y="314" font-size="10.5" font-weight="800" fill="#166534">• Metformine = 1er choix absolu (↓ poids, ↓ mortalité CV UKPDS, pas d'œdèmes, pas de fractures)</text>
+    <text x="58" y="340" font-size="10.5" font-weight="700" fill="#dc2626">• Pioglitazone = usage restreint (2e/3e ligne) à cause des œdèmes/IC, fractures osseuses et risque de cancer de la vessie</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j9s3Met','j9s3Pio','j9s3Aca'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "4. Metformine, Pioglitazone & Acarbose",
+              color: "#d97706",
+              fx: [420, 210],
+              title: "1. Metformine (Complexe I → AMPK) : 1er choix, 0 hypo, 0 poids, ↓ mortalité CV, acidose lactique & B12.",
+              text: "La metformine est le médicament roi du DT2 : élimination rénale pure, arrêt 48h avant produit de contraste iodé ou chirurgie, risque d'acidose lactique (IR sévère, IC, IH, alcool, AINS) et carence en Vit B12.",
+              why: "La metformine est le médicament roi du DT2 : élimination rénale pure, arrêt 48h avant produit de contraste iodé ou chirurgie, risque d'acidose lactique (IR sévère, IC, IH, alcool, AINS) et carence en Vit B12.",
+              slideImg: "assets/figs/ch09/ch09_metformine_ampk.png",
+              slideDia: "Dia 47 — Mécanisme cellulaire de la Metformine (Complexe I → AMPK)",
+              slideCaption: "Captation hépatique via OCT1, faible inhibition du complexe I mitochondrial → ↑ AMP → activation AMPK → répression de la néoglucogenèse hépatique.",
+              examNote: "Metformine : AMPK → ↓ glucose hépatique · 0 hypo, 0 poids, ↓ mortalité CV · Élim. rénale · Arrêt 48h contraste iodé / chir. · EI : GI (repas/SR), carence B12, acidose lactique !",
+              apply(svg) { svg.getElementById('j9s3Met').style.opacity=1; }
+            },
+            {
+              badge: "4. Metformine, Pioglitazone & Acarbose",
+              color: "#d97706",
+              fx: [420, 210],
+              title: "2. Pioglitazone (PPARγ : œdèmes/IC, fractures, cancer vessie) & Acarbose (α-glucosidases).",
+              text: "Bien connaître les 4 EI majeurs de la pioglitazone (rétention hydrosodée/décompensation cardiaque, fractures des extrémités par ↓ OPG, cancer de la vessie, interaction gemfibrozil) et son délai lent (1–2 mois).",
+              why: "Bien connaître les 4 EI majeurs de la pioglitazone (rétention hydrosodée/décompensation cardiaque, fractures des extrémités par ↓ OPG, cancer de la vessie, interaction gemfibrozil) et son délai lent (1–2 mois).",
+              examNote: "Pioglitazone (PPARγ, lent 1–2 mois) : œdèmes/IC (CI IC + éviter avec insuline), fractures (×1,5–2), cancer vessie, interaction gemfibrozil. Acarbose = ralentit digestion glucides.",
+              apply(svg) { ['j9s3Met','j9s3Pio','j9s3Aca'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s4",
+          tabTitle: "5. GLP-1, Gliptines (DPP-4) & Tirzépatide",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Voie des Incrétines : Analogues GLP-1, Gliptines (DPP-4) &amp; Tirzépatide (Dias 56–73)</text>
+
+  <g id="j9s4Glp" opacity="0">
+    <rect x="40" y="58" width="372" height="164" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Analogues du GLP-1 (Incrétinomimétiques)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="700" fill="#1e3a8a">• Liraglutide (1×/j), Dulaglutide (1×/sem.), Sémaglutide :</text>
+    <text x="54" y="118" font-size="10" fill="#1e40af">  Ozempic® (1×/sem. SC) · Rybelsus® (p.o. à jeun 8h, attendre 30 min)</text>
+    <text x="54" y="137" font-size="10.5" font-weight="800" fill="#166534">• ↑ Insuline glucose-dépend., ↓ glucagon, ↓ vidange, ↓ appétit</text>
+    <text x="54" y="155" font-size="10.5" font-weight="700" fill="#166534">• Perte de poids (obésité !) + ↓ mortalité CV (LEADER/SUSTAIN-6)</text>
+    <text x="54" y="175" font-size="10.5" font-weight="800" fill="#dc2626">• EI : Nausées/vomiss. · CI : grossesse, GASTROPARÉSIE</text>
+    <text x="54" y="193" font-size="10" fill="#64748b">  (Exénatide plus disponible ; pas recommandé avec SU/insuline)</text>
+  </g>
+
+  <g id="j9s4Dpp" opacity="0">
+    <rect x="428" y="58" width="372" height="164" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Gliptines (Inhibiteurs de la DPP-4 · Dias 63–68)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#14532d">• Sitagliptine, Vildagliptine, Saxagliptine, Linagliptine, Alogliptine</text>
+    <text x="444" y="121" font-size="10.5" fill="#14532d">• Bloquent DPP-4 → ↑ GLP-1 et GIP endogènes après les repas</text>
+    <text x="444" y="140" font-size="10.5" font-weight="800" fill="#1d4ed8">• Poids NEUTRE (ni perte ni prise) · Peu de nausées / hypos</text>
+    <text x="444" y="159" font-size="10.5" font-weight="700" fill="#5b21b6">• Élimination rénale SAUF LINAGLIPTINE (OK en IRC !)</text>
+    <text x="444" y="178" font-size="10" fill="#dc2626">• Sitagliptine : réduire si ClCr &lt; 50 · Vilda/Alo : surveiller foie</text>
+  </g>
+
+  <g id="j9s4Tir" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.5"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">★ Agoniste Double GIP + GLP-1 : TIRZÉPATIDE (Dias 69–73 · SURPASS-2)</text>
+    <text x="58" y="288" font-size="11" font-weight="800" fill="#4c1d95">• Active simultanément les récepteurs du GIP ET du GLP-1 → synergie sur glycémie ET perte de poids !</text>
+    <text x="58" y="312" font-size="10.5" font-weight="700" fill="#166534">• Supérieur au sémaglutide 1 mg sur l'HbA1c (−2,3 %) ET la perte de poids (−11 à −13 % dans SURPASS-2)</text>
+    <text x="58" y="336" font-size="10.5" fill="#4c1d95">• Indications : DT2 et Obésité (BMI &gt; 30 ou &gt; 27 avec comorbidités) · Titration par paliers de 2,5 mg jusqu'à 15 mg</text>
+    <text x="58" y="358" font-size="10.5" font-weight="700" fill="#dc2626">• CI : grossesse, allaitement, personnes âgées · EI : troubles GI, pancréatite, déshydratation, vidange gastrique ralentie</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j9s4Glp','j9s4Dpp','j9s4Tir'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "5. GLP-1, Gliptines (DPP-4) & Tirzépatide",
+              color: "#dc2626",
+              fx: [420, 210],
+              title: "1. Analogues GLP-1 (liraglutide, dulaglutide, sémaglutide SC/p.o.) vs Gliptines (DPP-4 : poids neutre, linagliptine IRC).",
+              text: "Comparer directement GLP-1 (injectable ou Rybelsus® p.o. à jeun 8h, perte de poids, ↓ mortalité CV, nausées, CI gastroparésie) et Gliptines (p.o., poids neutre, peu de nausées, linagliptine = seule non rénale !).",
+              why: "Comparer directement GLP-1 (injectable ou Rybelsus® p.o. à jeun 8h, perte de poids, ↓ mortalité CV, nausées, CI gastroparésie) et Gliptines (p.o., poids neutre, peu de nausées, linagliptine = seule non rénale !).",
+              examNote: "GLP-1 (sémaglutide, lira, dula) : ↓ poids, ↓ mortalité CV, nausées, CI gastroparésie · Rybelsus® p.o. = jeûne 8h + attendre 30 min. Gliptines (DPP-4) : poids neutre, LINAGLIPTINE = seule non rénale !",
+              apply(svg) { ['j9s4Glp','j9s4Dpp'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            },
+            {
+              badge: "5. GLP-1, Gliptines (DPP-4) & Tirzépatide",
+              color: "#dc2626",
+              fx: [420, 210],
+              title: "2. ★ Tirzépatide : agoniste double GIP + GLP-1 (SURPASS-2 : supérieur au sémaglutide sur HbA1c et poids).",
+              text: "Jonas consacre 5 slides (dias 69–73) au tirzépatide : double cible GIP + GLP-1, titration 2,5 → 15 mg, indications DT2 & obésité (BMI > 30 ou > 27 avec comorbidités), CI grossesse/personnes âgées.",
+              why: "Jonas consacre 5 slides (dias 69–73) au tirzépatide : double cible GIP + GLP-1, titration 2,5 → 15 mg, indications DT2 & obésité (BMI > 30 ou > 27 avec comorbidités), CI grossesse/personnes âgées.",
+              slideImg: "assets/figs/ch09/ch09_tirzepatide_meca.png",
+              slideDia: "Dia 69 — Mécanisme de l'agoniste double GIP / GLP-1 (Tirzépatide)",
+              slideCaption: "Synergie de l'activation des récepteurs GIP et GLP-1 sur la satiété, la sécrétion d'insuline, le glucagon et le tissu adipeux.",
+              examNote: "Tirzépatide = agoniste DOUBLE GIP + GLP-1 (DT2 + obésité BMI > 30 ou > 27+comorb. ; paliers 2,5 → 15 mg ; > sémaglutide dans SURPASS-2 ; CI grossesse/âgés).",
+              apply(svg) { ['j9s4Glp','j9s4Dpp','j9s4Tir'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s5",
+          tabTitle: "6. Gliflozines (SGLT2) : Cœur, Rein & EI",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Gliflozines (Inhibiteurs SGLT2) : Mécanisme, Protection Cœur/Rein &amp; EI (Dias 74–88)</text>
+
+  <g id="j9s5Mec" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">SGLT2 (Tubule Proximal) &amp; Liaison C-C (Dias 74–78)</text>
+    <text x="54" y="102" font-size="10.5" fill="#1e3a8a">• Dérivés de la phloridzine (écorce pommier) avec liaison</text>
+    <text x="54" y="118" font-size="10.5" font-weight="800" fill="#166534">  C-C INSENSIBLE aux glucosidases intestinales !</text>
+    <text x="54" y="138" font-size="10.5" font-weight="700" fill="#1d4ed8">• Canagliflozine, Dapagliflozine, Empagliflozine :</text>
+    <text x="54" y="155" font-size="10" fill="#1e3a8a">  bloquent SGLT2 (90 % réabsorption rénale glucose)</text>
+    <text x="54" y="175" font-size="10.5" font-weight="700" fill="#5b21b6">• Abaisse le seuil de glucosurie → perte calorique (↓ poids),</text>
+    <text x="54" y="192" font-size="10" fill="#4c1d95">  ↓ HbA1c 0,5–1,5 %, polyurie (200–600 mL/j), ↓ PAS (−2 à −5)</text>
+  </g>
+
+  <g id="j9s5Ben" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">★ Bénéfices Cœur &amp; Rein (AVEC OU SANS DT2 !)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#166534">• CARDIOPROTECTION (IC à FE réduite, AVEC OU SANS DT2) :</text>
+    <text x="444" y="119" font-size="10" fill="#14532d">  Dapagliflozine &amp; Empagliflozine (EMPA-REG −38 % décès CV,</text>
+    <text x="444" y="135" font-size="10" fill="#14532d">  −35 % hospit. IC ; DAPA-HF) · NON confirmé pour ertugliflozine !</text>
+    <text x="444" y="158" font-size="10.5" font-weight="800" fill="#1d4ed8">• NÉPHROPROTECTION (IRC, AVEC OU SANS DT2) :</text>
+    <text x="444" y="175" font-size="10" fill="#1e3a8a">  Canagliflozine &amp; Dapagliflozine (CREDENCE, DAPA-CKD)</text>
+    <text x="444" y="194" font-size="10" fill="#64748b">  CanaGfz : inhibe P-gp (↑ digoxine) · ↑ effet des diurétiques</text>
+  </g>
+
+  <g id="j9s5Ei" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">⚠ Effets Indésirables Majeurs des Gliflozines à Connaître (Dia 80)</text>
+    <text x="58" y="288" font-size="11" font-weight="800" fill="#dc2626">1. ACIDOCÉTOSE EUGLYCÉMIQUE (même à glycémie NORMALE ! — confirmé)</text>
+    <text x="58" y="312" font-size="10.5" font-weight="800" fill="#991b1b">2. INFECTIONS GÉNITALES ×2 (vulvovaginite, balanite) + risque de FASCIITE NÉCROSANTE DU PÉRINÉE (Fournier)</text>
+    <text x="58" y="336" font-size="10.5" font-weight="800" fill="#b45309">3. Risque accru (×2) d'AMPUTATION des membres inférieurs · Hypotension / déshydratation · ↑ calciurie</text>
+    <text x="58" y="358" font-size="10.5" font-weight="700" fill="#1e3a8a">• CI : Grossesse · Peu d'hypoglycémies (sauf si associées à une SU ou insuline)</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j9s5Mec','j9s5Ben','j9s5Ei'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "6. Gliflozines (SGLT2) : Cœur, Rein & EI",
+              color: "#0891b2",
+              fx: [420, 210],
+              title: "1. Chimie (phloridzine → liaison C-C stable) et abaissement du seuil rénal de glucosurie (SGLT2).",
+              text: "Question structure-activité classique : pourquoi la phloridzine naturelle ne marche-t-elle pas per os ? Liaison O-glycoside dégradée par les glucosidases intestinales ↔ cana/dapa/empagliflozine ont une liaison C-C résistante !",
+              why: "Question structure-activité classique : pourquoi la phloridzine naturelle ne marche-t-elle pas per os ? Liaison O-glycoside dégradée par les glucosidases intestinales ↔ cana/dapa/empagliflozine ont une liaison C-C résistante !",
+              slideImg: "assets/figs/ch09/ch09_gliflozines_struct.png",
+              slideDia: "Dia 75 — De la phloridzine (O-glycoside) aux gliflozines (liaison C-C stable)",
+              slideCaption: "Remplacement de la liaison O-glycoside sensible aux glucosidases par une liaison C-C stable dans canagliflozine, dapagliflozine et empagliflozine.",
+              examNote: "Phloridzine = O-glycoside dégradé ↔ Gliflozines = liaison C-C stable ! Bloquent SGLT2 (90 % réabsorption glucose) → abaissent le seuil rénal de glucosurie.",
+              apply(svg) { svg.getElementById('j9s5Mec').style.opacity=1; }
+            },
+            {
+              badge: "6. Gliflozines (SGLT2) : Cœur, Rein & EI",
+              color: "#0891b2",
+              fx: [420, 210],
+              title: "2. Protection cardiaque (Dapa/Empa) & rénale (Cana/Dapa) AVEC OU SANS DT2, et EI majeurs (acidocétose euglycémique !).",
+              text: "Savoir exactement quelles gliflozines sont indiquées en IC (Dapa, Empa — PAS ertugliflozine VERTIS-CV !) et en IRC (Cana, Dapa), et les 3 EI rouges : acidocétose à glycémie NORMALE, infections génitales ×2 / fasciite périnée, amputation ×2.",
+              why: "Savoir exactement quelles gliflozines sont indiquées en IC (Dapa, Empa — PAS ertugliflozine VERTIS-CV !) et en IRC (Cana, Dapa), et les 3 EI rouges : acidocétose à glycémie NORMALE, infections génitales ×2 / fasciite périnée, amputation ×2.",
+              slideImg: "assets/figs/ch09/ch09_sglt2_seuil.png",
+              slideDia: "Dia 78 — Abaissement du seuil rénal de glucosurie sous inhibiteur SGLT2",
+              slideCaption: "Courbe de réabsorption tubulaire : l'inhibition du cotransport Na⁺-glucose abaisse le seuil rénal et provoque une excrétion urinaire de glucose dès des glycémies modérées.",
+              examNote: "IC (avec/sans DT2) : Dapa & Empa (PAS ertugliflozine !). IRC (avec/sans DT2) : Cana & Dapa. EI majeurs : ACIDOCÉTOSE EUGLYCÉMIQUE, infections génitales ×2 / fasciite périnée, amputations ×2 !",
+              apply(svg) { ['j9s5Mec','j9s5Ben','j9s5Ei'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s6",
+          tabTitle: "7. Associations DT2, UKPDS & ★ Zimislecel",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Stratégie Globale DT2, Associations ADO &amp; ★ Nouveauté DT1 (Zimislecel) (Dias 89–93)</text>
+
+  <g id="j9s6Ass" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Associations Logiques autour de la Metformine (Dia 89)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="800" fill="#166534">1. Socle : Hygiène de vie + METFORMINE en 1re ligne</text>
+    <text x="54" y="122" font-size="10.5" fill="#14532d">2. Bithérapie / Trithérapie selon le profil du patient :</text>
+    <text x="54" y="140" font-size="10.5" font-weight="700" fill="#1d4ed8">   • IC ou IRC → GLIFLOZINE (SGLT2) prioritaire !</text>
+    <text x="54" y="158" font-size="10.5" font-weight="700" fill="#7c3aed">   • Obésité / Risque CV → GLP-1 ou TIRZÉPATIDE !</text>
+    <text x="54" y="176" font-size="10.5" fill="#14532d">   • Option orale neutre poids → Gliptine (DPP-4)</text>
+    <text x="54" y="194" font-size="10" fill="#dc2626">   • JAMAIS associer SU + Glinide (même cible KATP !)</text>
+  </g>
+
+  <g id="j9s6Uk" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Leçon UKPDS (Dia 93) &amp; ★ Thérapie Cellulaire DT1</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#1e3a8a">• UKPDS : le DT2 est une maladie PROGRESSIVE (déclin des</text>
+    <text x="444" y="118" font-size="10" fill="#1e40af">  cellules β → intensification progressive jusqu'à l'insuline)</text>
+    <text x="444" y="140" font-size="10.5" font-weight="800" fill="#7c3aed">★ NOUVEAU NEJM 2025 (DT1) : ZIMISLECEL</text>
+    <text x="444" y="158" font-size="10" fill="#4c1d95">  • Îlots allogéniques dérivés de cellules souches perfusés</text>
+    <text x="444" y="174" font-size="10" fill="#4c1d95">    dans la veine porte (DT1 avec hypos sévères) →</text>
+    <text x="444" y="191" font-size="10" font-weight="700" fill="#166534">    indépendance à l'insuline chez la majorité, MAIS immunosuppr.!</text>
+  </g>
+
+  <g id="j9s6Cmp" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">Tableau Flash Examen : Poids &amp; Risque d'Hypoglycémie des Classes</text>
+    <text x="58" y="288" font-size="10.5" font-weight="800" fill="#dc2626">• PRISE DE POIDS + HYPOGLYCÉMIE : Insuline · Sulfonylurées (gliclazide, glimépiride) · Glinides (répaglinide)</text>
+    <text x="58" y="312" font-size="10.5" font-weight="700" fill="#b45309">• PRISE DE POIDS SANS HYPO : Pioglitazone (œdèmes / IC) · POIDS NEUTRE SANS HYPO : Gliptines (DPP-4)</text>
+    <text x="58" y="336" font-size="10.5" font-weight="800" fill="#166534">• PERTE DE POIDS SANS HYPO : Metformine (légère) · Gliflozines (SGLT2) · Analogues GLP-1 · Tirzépatide (forte !)</text>
+    <text x="58" y="360" font-size="10.5" font-weight="700" fill="#1d4ed8">• Grossesse (diabète) : INSULINE (CI à presque tous les ADO et à la glargine !)</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j9s6Ass','j9s6Uk','j9s6Cmp'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "7. Associations DT2, UKPDS & ★ Zimislecel",
+              color: "#be185d",
+              fx: [420, 210],
+              title: "1. Stratégie d'associations ADO, bilan Poids/Hypoglycémie et ★ Zimislecel (NEJM 2025, DT1).",
+              text: "Vue synthétique finale pour répondre à n'importe quel cas clinique de Jonas : choisir la bonne bithérapie autour de la metformine, classer toutes les classes par poids/hypoglycémie, et citer Zimislecel en DT1.",
+              why: "Vue synthétique finale pour répondre à n'importe quel cas clinique de Jonas : choisir la bonne bithérapie autour de la metformine, classer toutes les classes par poids/hypoglycémie, et citer Zimislecel en DT1.",
+              examNote: "Socle DT2 : Hygiène de vie → Metformine → + SGLT2 (IC/IRC) ou GLP-1/Tirzépatide (obésité/CV). Jamais SU + Glinide. Grossesse = Insuline. ★ DT1 2025 : Zimislecel (cellules souches + immunosuppression).",
+              apply(svg) { ['j9s6Ass','j9s6Uk','j9s6Cmp'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initJonasChapter(window.JONAS_CHAPTER_DATA);
+  </script>
+</body>
+</html>

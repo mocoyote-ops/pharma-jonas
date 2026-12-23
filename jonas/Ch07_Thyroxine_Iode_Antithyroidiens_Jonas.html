@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 07 — Thyroxine, Iode &amp; Antithyroïdiens | Pr J.-C. Jonas</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine_jonas_hub.js"></script>
+  <script>
+    window.JONAS_CHAPTER_DATA = {
+      id: "j07",
+      num: "07",
+      mp3File: "Ch07_Thyroxine_Iode_Antithyroidiens_Voix_Alex.mp3",
+      dias: "Dias 1–20 · Version Cours Intégral (2026–2027)",
+      title: "Thyroxine, Iode & Antithyroïdiens",
+      subtitle: "Cours complet : synthèse (NIS, TPO), désiodases D1/D2 vs D3, axe HPT & tests, hypothyroïdie & lévothyroxine (marge étroite, grossesse, interactions Table 39-3), hyperthyroïdie, Lugol, I-123/I-131, PTU vs thiamazole/carbimazole et agranulocytose.",
+      prev: "Ch06_Hormones_Sexuelles_Jonas.html",
+      next: "Ch08_Calcium_VitD_Osteoporose_Jonas.html",
+      mnemo: "<strong>« Lévothyroxine = marge étroite + continuer grossesse · PTU = grossesse + bloque désiodase · Thiamazole = ×10 · Agranulocytose 1/200 (fièvre = médecin) ! »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Cible / Récepteur",
+            "Action & PK clé",
+            "Indication clinique / Piège",
+            "Dia"
+      ],
+      "rows": [
+            [
+                  "Lévothyroxine (T4)",
+                  "Précurseur T3 → récepteur nucléaire TR",
+                  "Substitutif thyroïdien (T½ 7 j, marge thérapeutique ÉTROITE)",
+                  "Hypothyroïdie (titration lente selon TSH ; CONTINUER grossesse ; CI angor)",
+                  "Dia 2, 10–11"
+            ],
+            [
+                  "Iodure de potassium (KI)",
+                  "Substrat thyroïde / saturation glande",
+                  "100 µg/j = prophylaxie ; dose forte = sature thyroïde (nucléaire)",
+                  "Prophylaxie carence (sel/pain) · Accident nucléaire (20 km / 100 km)",
+                  "Dia 10, 14"
+            ],
+            [
+                  "Lugol (5% I2 + 10% KI)",
+                  "TPO + sécrétion T3/T4 + vascularisation",
+                  "À forte dose : inhibe TPO, libération T3/T4 et débit sanguin (max 2–3 sem.)",
+                  "Préparation chirurgie thyroïde, crise thyrotoxique · CI grossesse ou I-131 prévu",
+                  "Dia 14"
+            ],
+            [
+                  "Perchlorate de sodium (NaClO4)",
+                  "Inhibiteur compétitif du symporteur NIS",
+                  "Bloque l'entrée d'iodure dans la cellule folliculaire",
+                  "Prévention de l'« Iode-Basedow » (2×500 mg 1 j avant et 2 j après contraste)",
+                  "Dia 3, 13, 16"
+            ],
+            [
+                  "Iode-123 (¹²³I)",
+                  "Captation par le tissu thyroïdien actif",
+                  "Émetteur diagnostique à demi-vie courte (~1 jour)",
+                  "Scintigraphie / imagerie diagnostique de la thyroïde ou des nodules",
+                  "Dia 15"
+            ],
+            [
+                  "Iode-131 (¹³¹I)",
+                  "Captation thyroïdienne → rayons β & γ",
+                  "Détruit la glande en 8–12 sem. (T½ ~8 j, portée 0,4–2 mm)",
+                  "Hyperthyroïdie / cancer thyroïde · CI grossesse, allaitement, jeune âge (+ T4 à vie)",
+                  "Dia 15"
+            ],
+            [
+                  "Propylthiouracile (PTU)",
+                  "Inhibiteur TPO ET 5'-désiodase périph.",
+                  "Bloque synthèse T4/T3 ET conversion T4→T3 (rapide, T½ 1h, passage plac. faible)",
+                  "Hyperthyroïdie (Graves-Basedow), PRÉFÉRÉ GROSSESSE · EI : agranulocytose 1/200",
+                  "Dia 16–18"
+            ],
+            [
+                  "Thiamazole (Méthimazole)",
+                  "Inhibiteur TPO (thioimidazole)",
+                  "10× plus puissant que PTU, T½ 4–6 h (1–2×/j), ne bloque pas désiodase",
+                  "Hyperthyroïdie (Graves-Basedow) · Réduire si IH sévère · EI : agranulocytose",
+                  "Dia 16–18"
+            ],
+            [
+                  "Carbimazole",
+                  "Prodrogue → Méthimazole (TPO)",
+                  "Métabolisé en thiamazole (thioimidazole ×10)",
+                  "Hyperthyroïdie (Graves-Basedow) · EI : agranulocytose 1/200 (NFS/sem. 6 sem.)",
+                  "Dia 16–18"
+            ],
+            [
+                  "Protiréline (TRH)",
+                  "Agoniste récepteur TRH hypophysaire",
+                  "Tripeptide Glu-His-Pro stimulant la TSH (200 µg IV, T½ ~5 min)",
+                  "Test diagnostique de l'axe hypothalamo-hypophyso-thyroïdien",
+                  "Dia 7"
+            ],
+            [
+                  "Thyrotrophine alpha (Thyrogen®)",
+                  "Agoniste récepteur TSH (recombinante)",
+                  "Glycoprotéine stimulant la thyroïde (900 µg IM, T½ ~1 h)",
+                  "Épreuves diagnostiques / suivi du cancer thyroïdien",
+                  "Dia 7"
+            ],
+            [
+                  "β-bloquants (ex. Propranolol)",
+                  "Antagonistes β-adrénergiques",
+                  "Calment tachycardie, tremblements et sueurs de l'hyperthyroïdie",
+                  "Traitement symptomatique de l'hyperthyroïdie et de l'Iode-Basedow",
+                  "Dia 13"
+            ]
+      ]
+},
+      cardSummary: [
+      [
+            "1. Synthèse",
+            "NIS (bloqué ClO4-/SCN-) → TPO iodation/couplage (bloqué PTU/MMI) → sécrétion (bloqué Li+/I- fort) → 5'-désiodase D1/D2 (T4→T3 active ×4, bloquée par PTU)."
+      ],
+      [
+            "2. Hypothyroïdie",
+            "Lévothyroxine (marge étroite) : débuter bas, suivre TSH, CONTINUER grossesse, espacer de Fer/Ca/IPP/antiacides, CI angor."
+      ],
+      [
+            "3. Iode & Isotopes",
+            "Lugol (max 2–3 sem. pré-op, CI grossesse/I-131) · I-123 = imagerie (1 j) · I-131 = destruction (8 j, CI grossesse/jeunes) · Nucléaire : 20/100 km."
+      ],
+      [
+            "4. Thioamides",
+            "Thiamazole/Carbimazole = 10× plus puissant (1–2×/j) · PTU = bloque aussi désiodase + PRÉFÉRÉ GROSSESSE · ⚠ Agranulocytose 1/200 (fièvre → médecin !)."
+      ]
+],
+      openQuestions: [
+      {
+            "q": "Comparez le propylthiouracile (PTU) et le thiamazole (méthimazole) : puissance, mécanisme périphérique, demi-vie, grossesse et effet indésirable majeur.",
+            "a": "• <strong>PTU</strong> : activité relative 1, T½ 1h (1–4×/j), bloque la TPO <strong>ET la 5'-désiodase périphérique</strong> (chute plus rapide de la T3), <strong>passage placentaire faible → préféré chez la femme enceinte</strong>.<br>• <strong>Thiamazole</strong> (et prodrogue <strong>carbimazole</strong>) : <strong>10× plus puissant</strong>, T½ 4–6h (1–2×/j), ne bloque pas la désiodase.<br>• EI majeur commun : <strong>agranulocytose (1/200)</strong> → fièvre = médecin en urgence + NFS 1×/semaine pendant 6 semaines."
+      },
+      {
+            "q": "Quelles sont les précautions et interactions majeures d'un traitement par lévothyroxine (T4) ?",
+            "a": "Médicament à <strong>marge thérapeutique-toxique étroite</strong> : débuter à faible dose et augmenter lentement selon la <strong>TSH</strong> ; <strong>poursuivre pendant la grossesse</strong> (développement SNC fœtal) ; CI en insuffisance coronarienne (angor) ; jamais contre l'obésité. Espacer de <strong>fer, calcium, antiacides Al³⁺, IPP, cholestyramine</strong> (↓ absorption) ; surveiller les <strong>inducteurs CYP3A4</strong> (rifampicine, carbamazépine, phénytoïne)."
+      },
+      {
+            "q": "Distinguons les rôles cliniques du Lugol, du perchlorate (NaClO4), de l'Iode-123 et de l'Iode-131.",
+            "a": "• <strong>Lugol</strong> (I2/KI fort) : inhibe TPO, libération T3/T4 et débit sanguin en pré-opératoire (max 2–3 sem. ; CI grossesse ou I-131 proche).<br>• <strong>NaClO4</strong> : bloque le symporteur NIS → prévention de l'<strong>Iode-Basedow</strong> (2×500 mg J-1 à J+2).<br>• <strong>I-123</strong> (T½ 1 j) : scintigraphie diagnostique.<br>• <strong>I-131</strong> (T½ 8 j, rayons β/γ) : destruction thyroïdienne en 8–12 sem. (CI grossesse, allaitement, jeune âge ; suivi de T4 à vie)."
+      },
+      {
+            "q": "Pourquoi l'amiodarone perturbe-t-elle fréquemment la fonction thyroïdienne ?",
+            "a": "Chaque comprimé d'amiodarone contient <strong>75 mg d'iode</strong> (750× le besoin quotidien de 100 µg/j !), pouvant déclencher une hypo- ou une hyperthyroïdie, et l'amiodarone <strong>inhibe également la conversion périphérique T4 → T3</strong> (5'-désiodase)."
+      },
+      {
+            "q": "Quel est le rôle des 5'-désiodases (D1, D2) versus la 5-désiodase (D3), et quel antithyroïdien bloque la voie activatrice ?",
+            "a": "Les <strong>5'-désiodases (D1, D2)</strong> convertissent la T4 (précurseur) en <strong>T3 active</strong> (4× plus affine pour le récepteur nucléaire). La <strong>5-désiodase (D3)</strong> convertit la T4 en <strong>reverse T3 (rT3) inactive</strong>. Seul le <strong>PTU</strong> (et non le méthimazole) inhibe la 5'-désiodase périphérique."
+      }
+],
+      scenes: [
+        {
+          id: "s0",
+          tabTitle: "1. Synthèse, Désiodases & Axe HPT",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Synthèse des Hormones Thyroïdiennes (NIS, TPO, Désiodases D1/D2 vs D3) (Dias 2–6)</text>
+
+  <g id="j7s0Syn" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Étapes A → F de la Synthèse (Dia 3)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="700" fill="#1e3a8a">A. Captation I⁻ (symporteur NIS) → bloqué par ClO4⁻, SCN⁻</text>
+    <text x="54" y="121" font-size="10.5" font-weight="800" fill="#dc2626">B. Iodation Tyr (TPO + H2O2 → MIT/DIT) → bloqué PTU / MMI</text>
+    <text x="54" y="140" font-size="10.5" font-weight="800" fill="#dc2626">C. Couplage (TPO → T4 / T3 sur Tg) → bloqué PTU / MMI</text>
+    <text x="54" y="159" font-size="10.5" font-weight="700" fill="#5b21b6">D. Résorption colloïde &amp; libération → bloqué par Li⁺, I⁻ fort</text>
+    <text x="54" y="180" font-size="10" fill="#1e40af">Apport minimum iode : 100 µg/j · Réserve colloïde : 6–8 mg</text>
+    <text x="54" y="198" font-size="10" font-weight="700" fill="#166534">Belgique : SEULE la lévothyroxine (T4) est utilisée !</text>
+  </g>
+
+  <g id="j7s0Des" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">T4 (précurseur) → T3 Active (×4) vs rT3 Inactive</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#166534">• 5'-désiodases (D1, D2) : T4 → T3 ACTIVE (foie, rein, cerveau)</text>
+    <text x="444" y="120" font-size="10" font-weight="800" fill="#dc2626">  → Inhibée en périphérie par le PTU (PAS par méthimazole !)</text>
+    <text x="444" y="140" font-size="10.5" font-weight="700" fill="#64748b">• 5-désiodase (D3) : T4 → reverse T3 (rT3) INACTIVE</text>
+    <text x="444" y="160" font-size="10.5" fill="#14532d">• T3 = 4× plus affine pour le récepteur nucléaire que T4</text>
+    <text x="444" y="180" font-size="10.5" fill="#14532d">• PK : T4 T½ ~7 jours (TBG) · T3 T½ ~1 jour</text>
+    <text x="444" y="198" font-size="10" fill="#14532d">• Effets : calorigène (↑O2), tonus β-adrénergique, croissance/SNC</text>
+  </g>
+
+  <g id="j7s0Axe" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">Axe Hypothalamo-Hypophyso-Thyroïdien &amp; Tests Diagnostiques (Dia 7)</text>
+    <text x="58" y="288" font-size="11" font-weight="700" fill="#78350f">• Hypothalamus (TRH + / Somatostatine −) → Hypophyse (TSH) → Thyroïde (T4 / T3) → Rétroaction négative sur TSH</text>
+    <text x="58" y="314" font-size="10.5" font-weight="800" fill="#1d4ed8">• Protiréline (TRH, 200 µg IV) : tripeptide Glu-His-Pro, T½ ~5 min → teste l'hypophyse</text>
+    <text x="58" y="338" font-size="10.5" font-weight="800" fill="#166534">• Thyrotrophine alpha recombinante (THYROGEN®, 900 µg IM) : glycoprotéine, T½ ~1 h → cancer thyroïdien / diagnostic</text>
+    <text x="58" y="362" font-size="10.5" font-weight="700" fill="#dc2626">• Si hypothyroïdie primaire → ↑↑ TSH → GOÎTRE (effet trophique de la TSH sur la glande !)</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j7s0Syn','j7s0Des','j7s0Axe'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "1. Synthèse, Désiodases & Axe HPT",
+              color: "#2563eb",
+              fx: [420, 210],
+              title: "1. Synthèse thyroïdienne (NIS, TPO, colloïde) et sites exacts des inhibiteurs.",
+              text: "La diapo 3 résume en 6 lettres (A à F) toute la pharmacologie de la thyroïde : A (NIS → ClO4-/SCN-), B & C (TPO → PTU/MMI), D (sécrétion → Li+/I- fort), F (désiodation → PTU).",
+              why: "La diapo 3 résume en 6 lettres (A à F) toute la pharmacologie de la thyroïde : A (NIS → ClO4-/SCN-), B & C (TPO → PTU/MMI), D (sécrétion → Li+/I- fort), F (désiodation → PTU).",
+              slideImg: "assets/figs/ch07/ch07_synthese_nis.png",
+              slideDia: "Dia 3 — Synthèse des hormones thyroïdiennes & sites d'inhibition",
+              slideCaption: "Transport actif de l'iodure (NIS), iodation et couplage par la TPO dans le colloïde, résorption et tableau récapitulatif des inhibiteurs (A à F).",
+              examNote: "NIS (A) bloqué par ClO4⁻/SCN⁻ · TPO (B, C) bloquée par PTU/thiamazole · Libération (D) bloquée par Li⁺ et I⁻ fort. Apport min : 100 µg/j.",
+              apply(svg) { svg.getElementById('j7s0Syn').style.opacity=1; }
+            },
+            {
+              badge: "1. Synthèse, Désiodases & Axe HPT",
+              color: "#2563eb",
+              fx: [420, 210],
+              title: "2. T4 (précurseur, T½ 7 j) → T3 active (×4, D1/D2) vs rT3 inactive (D3) & effets.",
+              text: "La T3 est 4× plus active sur le récepteur nucléaire que la T4 ; le PTU bloque les 5'-désiodases périphériques (D1), contrairement au méthimazole.",
+              why: "La T3 est 4× plus active sur le récepteur nucléaire que la T4 ; le PTU bloque les 5'-désiodases périphériques (D1), contrairement au méthimazole.",
+              slideImg: "assets/figs/ch07/ch07_desiodases.png",
+              slideDia: "Dia 4 — Conversion de la T4 en T3 (5'-désiodases D1/D2) ou en rT3 (D3)",
+              slideCaption: "L'enlèvement d'un iode en 5' par D1/D2 active la T4 en T3 ; l'enlèvement en 5 par D3 l'inactive en reverse T3.",
+              examNote: "D1/D2 (5'-désiodases) → T3 active (×4) · D3 (5-désiodase) → rT3 inactive. T4 T½ ~7 j ; T3 T½ ~1 j.",
+              apply(svg) { ['j7s0Syn','j7s0Des'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            },
+            {
+              badge: "1. Synthèse, Désiodases & Axe HPT",
+              color: "#2563eb",
+              fx: [420, 210],
+              title: "3. Axe hypothalamo-hypophyso-thyroïdien & tests (Protiréline TRH, Thyrotrophine alpha THYROGEN®).",
+              text: "Toute baisse de T4/T3 lève le frein sur l'hypophyse et fait grimper la TSH, dont l'effet trophique crée un goître.",
+              why: "Toute baisse de T4/T3 lève le frein sur l'hypophyse et fait grimper la TSH, dont l'effet trophique crée un goître.",
+              slideImg: "assets/figs/ch07/ch07_axe_hpt.png",
+              slideDia: "Dia 7 — Axe HPT et épreuves fonctionnelles",
+              slideCaption: "Régulation TRH / Somatostatine → TSH → T4/T3 et rétroaction négative ; tests à la protiréline (TRH) et à la thyrotrophine alpha (THYROGEN®).",
+              examNote: "Protiréline = TRH (tripeptide, 200 µg IV, T½ 5 min) · Thyrotrophine alpha (THYROGEN®, 900 µg IM, T½ 1 h).",
+              apply(svg) { ['j7s0Syn','j7s0Des','j7s0Axe'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s1",
+          tabTitle: "2. Hypothyroïdie, Lévothyroxine & Interactions",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Hypothyroïdie, Lévothyroxine (Marge Étroite) &amp; Interactions (Dias 8–11)</text>
+
+  <g id="j7s1Hyp" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Hypothyroïdie : Clinique &amp; Causes (Dia 8)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="700" fill="#dc2626">• Enfant : nanisme (réversible) / crétinisme (IRRÉVERSIBLE !)</text>
+    <text x="54" y="121" font-size="10.5" fill="#1e3a8a">• Adulte : ralentissement, hypothermie, myxœdème, coma</text>
+    <text x="54" y="142" font-size="10.5" font-weight="700" fill="#1e3a8a">• Causes primaires (↑ TSH → goître) : carence en iode,</text>
+    <text x="54" y="159" font-size="10" fill="#1e40af">  Hashimoto (auto-immune), chirurgie, I-131, antithyroïdiens</text>
+    <text x="54" y="179" font-size="10.5" fill="#1e3a8a">• Prophylaxie carence : Iodure 100 µg/j (sel / pain ; ↑ grossesse)</text>
+  </g>
+
+  <g id="j7s1T4" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Lévothyroxine (T4) : Règles d'Or (Dia 10)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#dc2626">⚠ MARGE THÉRAPEUTIQUE-TOXIQUE ÉTROITE !</text>
+    <text x="444" y="121" font-size="10.5" font-weight="700" fill="#14532d">• Débuter à FAIBLE dose, augmenter LENTEMENT (100–200 µg/j)</text>
+    <text x="444" y="140" font-size="10.5" font-weight="700" fill="#14532d">• Adapter selon la TSH (qui doit se normaliser)</text>
+    <text x="444" y="159" font-size="10.5" font-weight="800" fill="#1d4ed8">• CONTINUER pendant la GROSSESSE (dvpt SNC fœtal !)</text>
+    <text x="444" y="178" font-size="10.5" font-weight="800" fill="#dc2626">• CI : Insuffisance coronarienne (angor) · JAMAIS pour obésité !</text>
+  </g>
+
+  <g id="j7s1Int" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">Interactions Clés avec la Lévothyroxine (Table 39-3, Dia 11)</text>
+    <text x="58" y="286" font-size="10.5" font-weight="800" fill="#9a3412">1. ↓ Absorption intestinale (à espacer ! Prise à jeun) : Fer, Calcium, Antiacides Al³⁺, IPP, Cholestyramine, Sucralfate, Aliments</text>
+    <text x="58" y="310" font-size="10.5" font-weight="700" fill="#dc2626">2. ↑ Métabolisme hépatique (inducteurs CYP3A4 → ↑ besoin T4) : Rifampicine, Carbamazépine, Phénytoïne, Sertraline</text>
+    <text x="58" y="334" font-size="10.5" font-weight="700" fill="#5b21b6">3. ↓ Conversion T4 → T3 : AMIODARONE (très riche en iode : 75 mg/cp !) · Grossesse / Œstrogènes (↑ TBG → ↑ dose T4 !)</text>
+    <text x="58" y="358" font-size="10.5" font-weight="700" fill="#166534">4. ↓ Besoins en T4 : Âge &gt; 65 ans, androgénothérapie chez la femme</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j7s1Hyp','j7s1T4','j7s1Int'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "2. Hypothyroïdie, Lévothyroxine & Interactions",
+              color: "#16a34a",
+              fx: [420, 210],
+              title: "1. Hypothyroïdie (crétinisme irréversible, myxœdème, Hashimoto) & Lévothyroxine à marge étroite.",
+              text: "La lévothyroxine a une marge thérapeutique-toxique étroite : débuter bas, monter lentement selon la TSH, CONTINUER pendant la grossesse, CI en angor, JAMAIS pour maigrir !",
+              why: "La lévothyroxine a une marge thérapeutique-toxique étroite : débuter bas, monter lentement selon la TSH, CONTINUER pendant la grossesse, CI en angor, JAMAIS pour maigrir !",
+              slideImg: "assets/figs/ch07/ch07_t4_t3_struct.png",
+              slideDia: "Dia 2 — Chimie des dérivés iodés de la tyrosine (MIT, DIT, T4, T3, rT3)",
+              slideCaption: "Structures chimiques officielles de la thyroxine (T4, seule utilisée en Belgique), de la T3 active et de la rT3 inactive.",
+              examNote: "Lévothyroxine : marge étroite, titration lente selon TSH, CONTINUER grossesse, CI angor, JAMAIS pour obésité !",
+              apply(svg) { ['j7s1Hyp','j7s1T4'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            },
+            {
+              badge: "2. Hypothyroïdie, Lévothyroxine & Interactions",
+              color: "#16a34a",
+              fx: [420, 210],
+              title: "2. Interactions critiques de la Lévothyroxine (Table 39-3 : absorption, CYP3A4, grossesse).",
+              text: "Au comptoir et à l'examen : la T4 se prend à jeun, à distance du fer, calcium, antiacides, IPP et cholestyramine ; les inducteurs enzymatiques et la grossesse augmentent les besoins !",
+              why: "Au comptoir et à l'examen : la T4 se prend à jeun, à distance du fer, calcium, antiacides, IPP et cholestyramine ; les inducteurs enzymatiques et la grossesse augmentent les besoins !",
+              slideImg: "assets/figs/ch07/ch07_interactions_t4.png",
+              slideDia: "Dia 11 — Facteurs et médicaments influençant les besoins en Lévothyroxine (Table 39-3)",
+              slideCaption: "Médicaments réduisant l'absorption (fer, calcium, antiacides, IPP, cholestyramine), inducteurs du métabolisme hépatique (rifampicine, carbamazépine, phénytoïne) et amiodarone.",
+              examNote: "↓ Absorption T4 : Fer, Calcium, Antiacides, IPP, Cholestyramine, aliments. ↑ Métabolisme : Rifampicine, Carbamazépine, Phénytoïne. ↑ Besoins : Grossesse/œstrogènes.",
+              apply(svg) { ['j7s1Hyp','j7s1T4','j7s1Int'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s2",
+          tabTitle: "3. Hyperthyroïdie, Lugol & I-123 / I-131",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Hyperthyroïdie, Iode (Lugol / Nucléaire) &amp; Isotopes I-123 / I-131 (Dias 12–15)</text>
+
+  <g id="j7s2Hyp" opacity="0">
+    <rect x="40" y="58" width="372" height="156" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">Hyperthyroïdie &amp; « Iode-Basedow » (Dias 12–13)</text>
+    <text x="54" y="102" font-size="10.5" fill="#7f1d1d">• Clinique : ↑ tonus β (tachycardie, tremblements, sueurs, maigreur)</text>
+    <text x="54" y="121" font-size="10.5" font-weight="700" fill="#991b1b">• Graves-Basedow : auto-Ac TSI (goître diffus + exophtalmie)</text>
+    <text x="54" y="140" font-size="10.5" fill="#7f1d1d">• Adénome toxique (nodule chaud) · Adénome hypophysaire TSH</text>
+    <text x="54" y="161" font-size="10.5" font-weight="800" fill="#1d4ed8">• Iode-Basedow (produits contraste) : prévention NaClO4</text>
+    <text x="54" y="178" font-size="10" fill="#1e3a8a">  (2×500 mg 1 j avant et 2 j après) + β-bloquants symptomatiques</text>
+  </g>
+
+  <g id="j7s2Lug" opacity="0">
+    <rect x="428" y="58" width="372" height="156" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Lugol (Iode fort) &amp; Accident Nucléaire (Dia 14)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#1e3a8a">• Lugol (5 % I2 + 10 % KI, 6,3 mg/goutte) à forte dose :</text>
+    <text x="444" y="119" font-size="10" fill="#1e40af">  inhibe TPO + sécrétion T3/T4 + ↓ débit sanguin (pré-op !)</text>
+    <text x="444" y="136" font-size="10" font-weight="800" fill="#dc2626">  Max 2–3 semaines ! CI grossesse ou si I-131 prévu !</text>
+    <text x="444" y="158" font-size="10.5" font-weight="800" fill="#166534">• Accident nucléaire (sature la glande en KI) :</text>
+    <text x="444" y="175" font-size="10" fill="#14532d">  Rayon 20 km (100 km pour femmes enceintes / allaitantes / enfants)</text>
+  </g>
+
+  <g id="j7s2Iso" opacity="0">
+    <rect x="40" y="232" width="760" height="154" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="256" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Iode 123 (Imagerie) vs Iode 131 (Destruction Radio-isotopique) (Dia 15)</text>
+    <rect x="58" y="270" width="348" height="100" rx="8" fill="#ffffff" stroke="#86efac"/>
+    <text x="232" y="290" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Iode-123 : DIAGNOSTIC (Scintigraphie)</text>
+    <text x="72" y="312" font-size="10.5" fill="#1e3a8a">• T½ courte ~1 jour · faible dose (µCi)</text>
+    <text x="72" y="332" font-size="10.5" fill="#1e3a8a">• Capte dans le tissu thyroïdien ou nodule actif</text>
+    <text x="72" y="352" font-size="10.5" font-weight="700" fill="#166534">• Ne détruit pas la glande</text>
+
+    <rect x="428" y="270" width="354" height="100" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="605" y="290" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">Iode-131 : DESTRUCTION (Hyperthyroïdie / Cancer)</text>
+    <text x="442" y="310" font-size="10.5" fill="#7f1d1d">• T½ ~8 jours · rayons β &amp; γ (portée 0,4–2 mm → 8–12 sem.)</text>
+    <text x="442" y="328" font-size="10.5" font-weight="800" fill="#dc2626">• CI : GROSSESSE, allaitement, jeune âge !</text>
+    <text x="442" y="346" font-size="10" fill="#7f1d1d">• Chambre d'isolement + collecte liquides → T4 à vie ensuite !</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j7s2Hyp','j7s2Lug','j7s2Iso'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "3. Hyperthyroïdie, Lugol & I-123 / I-131",
+              color: "#7c3aed",
+              fx: [420, 210],
+              title: "1. Hyperthyroïdie (Graves-Basedow, adénome toxique, Iode-Basedow) & prévention par NaClO4.",
+              text: "L'Iode-Basedow après produit de contraste iodé se prévient chez les sujets à risque par du perchlorate de sodium (2×500 mg 1 j avant et 2 j après), et les symptômes β sont calmés par un β-bloquant.",
+              why: "L'Iode-Basedow après produit de contraste iodé se prévient chez les sujets à risque par du perchlorate de sodium (2×500 mg 1 j avant et 2 j après), et les symptômes β sont calmés par un β-bloquant.",
+              examNote: "Graves-Basedow = auto-Ac TSI (goître diffus + exophtalmie). Iode-Basedow : prévention NaClO4 (2×500 mg J-1 à J+2) + β-bloquants symptomatiques.",
+              apply(svg) { svg.getElementById('j7s2Hyp').style.opacity=1; }
+            },
+            {
+              badge: "3. Hyperthyroïdie, Lugol & I-123 / I-131",
+              color: "#7c3aed",
+              fx: [420, 210],
+              title: "2. Lugol (iode fort max 2–3 sem. pré-op ; CI grossesse/I-131) & accident nucléaire (20 / 100 km).",
+              text: "À forte dose, l'iode (Lugol) inhibe la TPO, la sécrétion et la vascularisation (effet Wolff-Chaikoff, utile 2–3 sem. avant chirurgie), mais il empêche ensuite la captation d'I-131 !",
+              why: "À forte dose, l'iode (Lugol) inhibe la TPO, la sécrétion et la vascularisation (effet Wolff-Chaikoff, utile 2–3 sem. avant chirurgie), mais il empêche ensuite la captation d'I-131 !",
+              examNote: "Lugol (6,3 mg/goutte) : pré-op max 2–3 sem. (↓ TPO, ↓ sécrétion, ↓ vascularisation) · CI grossesse ou I-131 prévu. Nucléaire : 20 km (100 km enfants/enceintes).",
+              apply(svg) { ['j7s2Hyp','j7s2Lug'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            },
+            {
+              badge: "3. Hyperthyroïdie, Lugol & I-123 / I-131",
+              color: "#7c3aed",
+              fx: [420, 210],
+              title: "3. Iode-123 (imagerie, T½ 1 j) vs Iode-131 (destruction β/γ en 8–12 sem., CI grossesse/jeunes).",
+              text: "Ne jamais confondre les deux isotopes : I-123 = diagnostic (T½ 1 j), I-131 = destruction (T½ 8 j, rayons β+γ, isolement, CI absolue grossesse/allaitement/jeune âge, suivi de T4 à vie).",
+              why: "Ne jamais confondre les deux isotopes : I-123 = diagnostic (T½ 1 j), I-131 = destruction (T½ 8 j, rayons β+γ, isolement, CI absolue grossesse/allaitement/jeune âge, suivi de T4 à vie).",
+              examNote: "I-123 = imagerie (T½ 1 j). I-131 = destruction (T½ 8 j, 8–12 sem., CI grossesse/allaitement/jeune âge, isolement, puis T4 à vie).",
+              apply(svg) { ['j7s2Hyp','j7s2Lug','j7s2Iso'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s3",
+          tabTitle: "4. Thioamides (PTU vs Thiamazole) & Agranulocytose",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Thioamides : PTU vs Thioimidazoles (Thiamazole / Carbimazole) &amp; Agranulocytose</text>
+
+  <g id="j7s3Cmp" opacity="0">
+    <rect x="40" y="58" width="372" height="164" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">PTU (Propylthiouracile · Thiourée)</text>
+    <text x="54" y="102" font-size="10.5" fill="#1e3a8a">• Activité relative = 1 · Liaison protéines 75 % · T½ = 1 h</text>
+    <text x="54" y="121" font-size="10.5" font-weight="800" fill="#166534">• Inhibe TPO ET inhibe 5'-DÉSIODASE périphérique !</text>
+    <text x="54" y="138" font-size="10" fill="#14532d">  → Action plus RAPIDE sur la T3 circulante (crise !)</text>
+    <text x="54" y="158" font-size="10.5" font-weight="800" fill="#db2777">• Passage placentaire FAIBLE → PRÉFÉRÉ GROSSESSE !</text>
+    <text x="54" y="178" font-size="10.5" fill="#1e3a8a">• Prises : 1–4× / jour · Effet immunosuppresseur (↓ TSI)</text>
+  </g>
+
+  <g id="j7s3Mmi" opacity="0">
+    <rect x="428" y="58" width="372" height="164" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Thiamazole (Méthimazole) &amp; Carbimazole</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#14532d">• Carbimazole = prodrogue métabolisée en Méthimazole</text>
+    <text x="444" y="121" font-size="10.5" font-weight="800" fill="#166534">• Activité relative = 10× (10 fois plus puissant que PTU)</text>
+    <text x="444" y="140" font-size="10.5" fill="#14532d">• Inhibe TPO (NE bloque PAS la désiodase périphérique)</text>
+    <text x="444" y="159" font-size="10.5" fill="#14532d">• T½ = 4–6 h · Non lié aux protéines · 1–2 prises / jour</text>
+    <text x="444" y="178" font-size="10.5" font-weight="700" fill="#dc2626">• Réduire dose si insuffisance hépatique sévère</text>
+  </g>
+
+  <g id="j7s3Agr" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">⚠ ALERTE EXAMEN : AGRANULOCYTOSE (1 patient / 200) &amp; Conduite à Tenir</text>
+    <text x="58" y="288" font-size="11" font-weight="800" fill="#dc2626">• Effet indésirable grave des thioamides : AGRANULOCYTOSE (1 / 200) + troubles cutanés + hépatites</text>
+    <text x="58" y="312" font-size="11" font-weight="800" fill="#991b1b">• Signal d'alarme au patient : FIÈVRE / mal de gorge → CONSULTER MÉDECIN EN URGENCE !</text>
+    <text x="58" y="336" font-size="11" font-weight="700" fill="#1e3a8a">• Surveillance : Formule sanguine 1× / semaine pendant les 6 premières semaines</text>
+    <text x="58" y="360" font-size="10.5" font-weight="700" fill="#166534">• Schémas : fortes doses puis réduction progressive (T4/TSH), OU « block &amp; replace » (excès + T4 substitutive)</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j7s3Cmp','j7s3Mmi','j7s3Agr'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "4. Thioamides (PTU vs Thiamazole) & Agranulocytose",
+              color: "#d97706",
+              fx: [420, 210],
+              title: "1. PTU (thiourée, bloque aussi 5'-désiodase, préféré grossesse) vs Thiamazole / Carbimazole (×10).",
+              text: "Le tableau comparatif PTU vs Thioimidazoles (dia 17) est un classique d'examen de Jonas : puissance (1 vs 10), désiodase (+ vs non), T½ (1h vs 4–6h), grossesse (PTU préféré).",
+              why: "Le tableau comparatif PTU vs Thioimidazoles (dia 17) est un classique d'examen de Jonas : puissance (1 vs 10), désiodase (+ vs non), T½ (1h vs 4–6h), grossesse (PTU préféré).",
+              slideImg: "assets/figs/ch07/ch07_thioamides_struct.png",
+              slideDia: "Dia 16 — Structures des Thioamides (PTU, Méthimazole, Carbimazole)",
+              slideCaption: "Propylthiouracile (thiourée), Méthimazole / Thiamazole (thioimidazole) et Carbimazole (prodrogue métabolisée en méthimazole).",
+              examNote: "PTU : activité 1, inhibe TPO + 5'-désiodase (rapide sur T3), T½ 1h, PRÉFÉRÉ GROSSESSE. Thiamazole / Carbimazole (prodrogue) : activité ×10, T½ 4–6h, 1–2×/j.",
+              apply(svg) { ['j7s3Cmp','j7s3Mmi'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            },
+            {
+              badge: "4. Thioamides (PTU vs Thiamazole) & Agranulocytose",
+              color: "#d97706",
+              fx: [420, 210],
+              title: "2. Posologie (décroissante ou « block & replace ») et AGRANULOCYTOSE (1/200 : fièvre → médecin !).",
+              text: "L'agranulocytose touche 1 patient sur 200 sous thioamides : toute fièvre impose un médecin en urgence, et une formule sanguine hebdomadaire est suivie pendant 6 semaines.",
+              why: "L'agranulocytose touche 1 patient sur 200 sous thioamides : toute fièvre impose un médecin en urgence, et une formule sanguine hebdomadaire est suivie pendant 6 semaines.",
+              examNote: "AGRANULOCYTOSE (1/200) : fièvre → médecin en urgence ! Formule sanguine 1×/semaine pendant 6 semaines.",
+              apply(svg) { ['j7s3Cmp','j7s3Mmi','j7s3Agr'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s4",
+          tabTitle: "5. TBG, Amiodarone & Synthèse Clinique",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Médicaments &amp; Fonction Thyroïdienne : TBG, Amiodarone &amp; Anions (Dias 16, 19–20)</text>
+
+  <g id="j7s4Tbg" opacity="0">
+    <rect x="40" y="58" width="372" height="156" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Modulateurs de la Liaison à la TBG (Dia 19)</text>
+    <text x="54" y="104" font-size="10.5" font-weight="800" fill="#166534">• ↑ Liaison TBG (↑ besoin T4) :</text>
+    <text x="54" y="122" font-size="10.5" fill="#14532d">  Œstrogènes, Grossesse, Tamoxifène, Méthadone, Hépatite</text>
+    <text x="54" y="148" font-size="10.5" font-weight="800" fill="#dc2626">• ↓ Liaison TBG :</text>
+    <text x="54" y="166" font-size="10.5" fill="#7f1d1d">  Glucocorticoïdes, Androgènes, Salicylés, AINS, Phénytoïne,</text>
+    <text x="54" y="182" font-size="10.5" fill="#7f1d1d">  Carbamazépine, Furosémide</text>
+  </g>
+
+  <g id="j7s4Ami" opacity="0">
+    <rect x="428" y="58" width="372" height="156" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">Sources Cachées d'Iode : Amiodarone &amp; Contraste</text>
+    <text x="444" y="104" font-size="10.5" font-weight="800" fill="#dc2626">• AMIODARONE : 75 mg d'iode / comprimé (750× l'apport !)</text>
+    <text x="444" y="122" font-size="10" fill="#78350f">  → Peut causer hypo- OU hyperthyroïdie + bloque 5'-désiodase</text>
+    <text x="444" y="144" font-size="10.5" font-weight="700" fill="#78350f">• Produits de contraste iodés (300–480 mg/mL)</text>
+    <text x="444" y="162" font-size="10.5" font-weight="700" fill="#78350f">• Povidone-iode (Bétadine®, 10 mg/mL)</text>
+    <text x="444" y="182" font-size="10.5" font-weight="700" fill="#1d4ed8">• Anions compétitifs NIS : ClO4⁻ (Iode-Basedow), TcO4⁻ (imagerie)</text>
+  </g>
+
+  <g id="j7s4Rec" opacity="0">
+    <rect x="40" y="234" width="760" height="152" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="258" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Synthèse Express : Quelle Molécule Choisir dans Chaque Situation ?</text>
+    <text x="58" y="284" font-size="10.5" font-weight="700" fill="#14532d">• Hypothyroïdie (y compris grossesse !) → LÉVOTHYROXINE (T4), dose progressive, contrôle TSH</text>
+    <text x="58" y="306" font-size="10.5" font-weight="700" fill="#1d4ed8">• Hyperthyroïdie Graves-Basedow standard → THIAMAZOLE / CARBIMAZOLE (10× plus puissant, 1–2×/j) + β-bloquant</text>
+    <text x="58" y="328" font-size="10.5" font-weight="800" fill="#db2777">• Hyperthyroïdie pendant la GROSSESSE ou crise rapide → PTU (passage placentaire faible + bloque T4→T3 !)</text>
+    <text x="58" y="350" font-size="10.5" font-weight="700" fill="#991b1b">• Préparation chirurgie thyroïde → LUGOL max 2–3 sem. · Prévention Iode-Basedow → PERCHLORATE NaClO4</text>
+    <text x="58" y="370" font-size="10.5" font-weight="700" fill="#5b21b6">• Destruction définitive (adénome / cancer, hors grossesse) → IODE-131 (suivi de T4 à vie)</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j7s4Tbg','j7s4Ami','j7s4Rec'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "5. TBG, Amiodarone & Synthèse Clinique",
+              color: "#dc2626",
+              fx: [420, 210],
+              title: "1. Modulateurs de la TBG, surcharge en iode (Amiodarone 75 mg/cp) et récapitulatif décisionnel.",
+              text: "L'amiodarone apporte 75 mg d'iode par comprimé (750× le besoin quotidien !) et bloque la 5'-désiodase : un piège classique en pharmacologie clinique.",
+              why: "L'amiodarone apporte 75 mg d'iode par comprimé (750× le besoin quotidien !) et bloque la 5'-désiodase : un piège classique en pharmacologie clinique.",
+              examNote: "Amiodarone = 75 mg d'iode/cp + bloque 5'-désiodase ! ↑TBG : œstrogènes/grossesse · ↓TBG : GC, androgènes, salicylés, phénytoïne.",
+              apply(svg) { ['j7s4Tbg','j7s4Ami','j7s4Rec'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initJonasChapter(window.JONAS_CHAPTER_DATA);
+  </script>
+</body>
+</html>

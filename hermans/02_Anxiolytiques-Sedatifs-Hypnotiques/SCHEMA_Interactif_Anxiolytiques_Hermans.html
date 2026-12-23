@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="creme">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Carte Interactive des Anxiolytiques &amp; Hypnotiques — Pr Hermans (Ch. 2 — 2026)</title>
+<style>
+  :root, [data-theme="creme"] {
+    --bg: #f8f5ef; --surface: #ffffff; --surface-2: #f2ede3; --border: #dfd7c8;
+    --text: #22201c; --muted: #655f55; --accent: #2c5f8a; --accent-soft: #e6eff7;
+    --z-top: rgba(217, 119, 134, 0.14); --z-top-b: rgba(190, 75, 95, 0.32); --z-top-t: #9a2f43;
+    --z-mid: rgba(34, 139, 94, 0.12); --z-mid-b: rgba(22, 120, 78, 0.30); --z-mid-t: #166534;
+    --z-bot: rgba(59, 130, 246, 0.12); --z-bot-b: rgba(37, 99, 235, 0.30); --z-bot-t: #1e40af;
+    --shadow: 0 4px 18px rgba(34, 32, 28, 0.06);
+  }
+  [data-theme="blanc"] {
+    --bg: #f7f9fc; --surface: #ffffff; --surface-2: #eef2f7; --border: #d8e0ea;
+    --text: #161e2e; --muted: #5a677a; --accent: #1d4ed8; --accent-soft: #e8f0fe;
+    --z-top: rgba(225, 29, 72, 0.08); --z-top-b: rgba(225, 29, 72, 0.25); --z-top-t: #9f1239;
+    --z-mid: rgba(22, 163, 74, 0.08); --z-mid-b: rgba(22, 163, 74, 0.25); --z-mid-t: #166534;
+    --z-bot: rgba(37, 99, 235, 0.08); --z-bot-b: rgba(37, 99, 235, 0.25); --z-bot-t: #1e40af;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="sauge"] {
+    --bg: #eef3ef; --surface: #fafcfa; --surface-2: #e3ece5; --border: #c9d9cc;
+    --text: #1c2820; --muted: #4f6356; --accent: #2d6a4f; --accent-soft: #dff0e6;
+    --z-top: rgba(196, 98, 112, 0.13); --z-top-b: rgba(176, 76, 90, 0.30); --z-top-t: #8c2f3e;
+    --z-mid: rgba(45, 106, 79, 0.11); --z-mid-b: rgba(45, 106, 79, 0.28); --z-mid-t: #1b4332;
+    --z-bot: rgba(59, 110, 165, 0.11); --z-bot-b: rgba(59, 110, 165, 0.28); --z-bot-t: #1e3a8a;
+    --shadow: 0 4px 18px rgba(28, 40, 32, 0.06);
+  }
+  [data-theme="nordique"] {
+    --bg: #edf1f5; --surface: #f8fafc; --surface-2: #e2e8f0; --border: #cbd5e1;
+    --text: #1e293b; --muted: #52637a; --accent: #3b6ea5; --accent-soft: #e0ecf8;
+    --z-top: rgba(190, 90, 110, 0.12); --z-top-b: rgba(175, 75, 95, 0.28); --z-top-t: #882d40;
+    --z-mid: rgba(34, 128, 90, 0.10); --z-mid-b: rgba(34, 128, 90, 0.26); --z-mid-t: #14532d;
+    --z-bot: rgba(59, 130, 246, 0.10); --z-bot-b: rgba(59, 130, 246, 0.26); --z-bot-t: #1d4ed8;
+    --shadow: 0 4px 18px rgba(30, 41, 59, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 30; }
+  .title-block h1 { margin: 0; font-size: 1.16rem; font-weight: 700; }
+  .title-block p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+  .theme-group { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+  .theme-btn { border: none; background: transparent; color: var(--muted); font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .theme-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .toolbar { max-width: 1440px; margin: 14px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.79rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .pill:hover { border-color: var(--accent); }
+  .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .pill.toggle-on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .pill.quiz-on { background: #b45309; color: #fff; border-color: #b45309; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .main-grid { max-width: 1440px; margin: 14px auto 28px; padding: 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+  @media (max-width: 1080px) { .main-grid { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+  .map-card { padding: 16px 18px 18px; }
+  .map-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .map-header h2 { margin: 0; font-size: 0.98rem; font-weight: 700; }
+  .map-subtitle { font-size: 0.77rem; color: var(--muted); }
+  .svg-wrap { width: 100%; overflow-x: auto; }
+  svg#chart { width: 100%; min-width: 680px; height: auto; display: block; user-select: none; }
+  .legend-bar { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.77rem; color: var(--muted); align-items: center; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .halo-green { width: 15px; height: 15px; border-radius: 50%; border: 2.5px dashed #15803d; display: inline-block; }
+  .halo-orange { width: 15px; height: 15px; border-radius: 50%; border: 2.5px dotted #c2410c; display: inline-block; }
+  .atypical-section { margin-top: 16px; padding: 14px 16px; }
+  .atypical-section h3 { margin: 0 0 4px; font-size: 0.94rem; font-weight: 700; }
+  .atypical-section p.sub { margin: 0 0 12px; font-size: 0.78rem; color: var(--muted); }
+  .atypical-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
+  .atyp-card { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+  .atyp-card:hover { border-color: var(--accent); }
+  .atyp-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .atyp-card .name { font-weight: 700; font-size: 0.87rem; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .atyp-card .brand { font-size: 0.74rem; color: var(--muted); margin-top: 1px; }
+  .atyp-card .mech { font-size: 0.76rem; margin-top: 5px; color: var(--text); }
+  .badge { font-size: 0.67rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+  .detail-panel { padding: 16px 18px; position: sticky; top: 74px; }
+  .detail-header { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .detail-title { margin: 0; font-size: 1.15rem; font-weight: 800; }
+  .detail-brand { font-size: 0.81rem; color: var(--muted); margin-top: 2px; }
+  .kv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .kv-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+  .kv-box .lbl { font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+  .kv-box .val { font-size: 0.85rem; font-weight: 700; margin-top: 2px; }
+  .section-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 13px 0 6px; }
+  .rec-row { display: grid; grid-template-columns: 118px 1fr 32px; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 0.77rem; }
+  .rec-bar-bg { height: 8.5px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .rec-bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+  .rec-val { text-align: right; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+  .info-box { background: var(--surface-2); border-left: 3.5px solid var(--accent); border-radius: 6px; padding: 9px 11px; font-size: 0.8rem; margin-top: 10px; }
+  .info-box.warn { border-left-color: #b91c1c; background: rgba(185, 28, 28, 0.07); }
+  .info-box.meta { border-left-color: #15803d; background: rgba(21, 128, 61, 0.07); }
+  .info-box strong { display: block; margin-bottom: 2px; font-size: 0.77rem; }
+  .compare-box { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--border); }
+  .compare-select { width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.81rem; font-weight: 600; }
+  .quiz-banner { display: none; background: #fef3c7; color: #78350f; border: 1px solid #f59e0b; border-radius: 10px; padding: 9px 14px; margin-bottom: 12px; font-size: 0.82rem; font-weight: 600; justify-content: space-between; align-items: center; gap: 10px; }
+  .quiz-banner.show { display: flex; }
+  .drug-node { cursor: pointer; transition: opacity 0.2s; }
+  .drug-node.dimmed { opacity: 0.16; }
+  .drug-node:hover circle.main-dot { stroke-width: 3; }
+  .drug-label { font-size: 12px; font-weight: 700; fill: var(--text); pointer-events: none; }
+  .drug-sub { font-size: 10px; font-weight: 600; fill: var(--muted); pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <h1>Carte Interactive des Anxiolytiques, Sédatifs &amp; Hypnotiques — Pr Hermans (Ch. 2 · 2026)</h1>
+    <p>Axe vertical : <strong>Demi-vie réelle (t½, échelle log 1h → 100h)</strong> · Axe horizontal : <strong>Usage clinique (Hypnotique α1 ↔ Anxiolytique α2 ↔ Épilepsie/Anesthésie)</strong> · 3<sup>e</sup> dimension : <strong>Phase II directe (3-OH)</strong> &amp; <strong>Métabolites actifs</strong></p>
+  </div>
+  <div class="theme-group">
+    <button class="theme-btn active" data-set-theme="creme">Crème</button>
+    <button class="theme-btn" data-set-theme="blanc">Blanc</button>
+    <button class="theme-btn" data-set-theme="sauge">Sauge</button>
+    <button class="theme-btn" data-set-theme="nordique">Nordique</button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="pill-group" id="familyFilters">
+    <button class="pill active" data-family="ALL">Tous</button>
+    <button class="pill" data-family="BZD_PHASE1"><span class="dot" style="background:#b91c1c"></span>BZD Phase I (métab. actifs)</button>
+    <button class="pill" data-family="BZD_PHASE2"><span class="dot" style="background:#15803d"></span>BZD Phase II (3-OH · âgés)</button>
+    <button class="pill" data-family="ZDRUG"><span class="dot" style="background:#1d4ed8"></span>Z-drugs (non-BZD α1)</button>
+    <button class="pill" data-family="BZD_SPEC"><span class="dot" style="background:#7c3aed"></span>BZD spécifiques (épilepsie/IV)</button>
+  </div>
+  <div class="pill-group">
+    <button class="pill toggle-on" id="btnMetabolites">➔ Flèches métabolites actifs</button>
+    <button class="pill toggle-on" id="btnPhase2">◎ Halos Phase II / Rebond</button>
+    <button class="pill" id="btnQuiz">🎯 Mode Test (Masquer noms)</button>
+  </div>
+</div>
+
+<div class="main-grid">
+  <div>
+    <div class="card map-card">
+      <div class="quiz-banner" id="quizBanner">
+        <span>🎯 Mode Test : devine chaque molécule selon sa demi-vie (Y) et son usage (X), puis clique pour révéler !</span>
+        <button class="pill" id="btnRevealAll" style="padding:4px 10px;font-size:0.75rem;">Tout révéler</button>
+      </div>
+      <div class="map-header">
+        <h2>Durée d'action (t½) × Indication principale × Métabolisme</h2>
+        <span class="map-subtitle">Clique sur une molécule pour voir son équivalence Diazépam 10 mg, ses 5 effets GABA-A et les pièges d'examen →</span>
+      </div>
+      <div class="svg-wrap">
+        <svg id="chart" viewBox="0 0 860 590" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="legend-bar">
+        <span class="legend-item"><span class="halo-green"></span> <strong>Halo vert</strong> = Phase II directe (3-OH, métabolites inactifs, sûr chez les âgés)</span>
+        <span class="legend-item"><span class="halo-orange"></span> <strong>Halo orange</strong> = t½ courte → risque élevé de <strong>rebond / sevrage rapide</strong></span>
+        <span class="legend-item"><span class="dot" style="background:#1d4ed8;width:11px;height:11px;"></span> <strong>Z-drugs</strong> = sélectifs α1 (pas myorelaxant ni anticonvulsivant)</span>
+      </div>
+    </div>
+
+    <div class="card atypical-section">
+      <h3>Autres anxiolytiques, hypnotiques &amp; modulateurs (hors BZD / Z-drugs — dont nouveauté 2026)</h3>
+      <p class="sub">Clique pour voir leur cible exacte (Orexine, Mélatonine, 5-HT1A, GABA-B, α2, β, H1, antidote Flumazénil).</p>
+      <div class="atypical-grid" id="atypicalGrid"></div>
+    </div>
+  </div>
+  <aside class="card detail-panel" id="detailPanel"></aside>
+</div>
+
+<script>
+const DRUGS = [
+  // === LONGUE DEMI-VIE (> 24h) ===
+  {
+    id: "flurazepam", name: "Flurazépam", brand: "Staurodorm®", family: "BZD_PHASE1",
+    familyLabel: "BZD longue durée (Phase I)", color: "#b91c1c",
+    tHalf: 75, tHalfText: "40–100 h (métab. actifs)", equiv: "15–60 mg (= 10 mg diazépam)",
+    xScore: -62, xLabel: "Hypnotique (insomnie)", phase2: false, reboundRisk: false,
+    effects: { ANX: 60, HYP: 92, CONV: 60, MYO: 60, AMN: 70 },
+    metabolite: "Métabolites actifs à très longue demi-vie (accumulation diurne !).",
+    summary: "BZD hypnotique à durée d'action très longue. Sédation résiduelle le lendemain.",
+    examTips: "Délicat chez les personnes âgées : accumulation, chutes, troubles mnésiques et somnolence diurne."
+  },
+  {
+    id: "prazepam", name: "Prazépam", brand: "Lysanxia® (gouttes)", family: "BZD_PHASE1",
+    familyLabel: "BZD longue durée (prodrogue Phase I)", color: "#b91c1c",
+    tHalf: 65, tHalfText: "30–100 h (via nordiazépam)", equiv: "30–60 mg (= 10 mg diazépam)",
+    xScore: 30, xLabel: "Anxiolytique (dosage en gouttes)", phase2: false, reboundRisk: false,
+    effects: { ANX: 88, HYP: 55, CONV: 65, MYO: 65, AMN: 50 },
+    metabolite: "Transformé en NORDIAZÉPAM (métabolite actif très longue t½) → puis OXAZÉPAM.",
+    summary: "Anxiolytique à longue durée d'action, disponible en gouttes pour un dosage personnalisé et un sevrage progressif.",
+    examTips: "Métabolites actifs longue t½ : moins de rebond rapide, mais risque d'accumulation (surtout âgé/insuffisance hépatique)."
+  },
+  {
+    id: "clorazepate", name: "Clorazépate", brand: "Tranxène®", family: "BZD_PHASE1",
+    familyLabel: "BZD longue durée (prodrogue Phase I)", color: "#b91c1c",
+    tHalf: 58, tHalfText: "40–100 h (via nordiazépam)", equiv: "10–30 mg (= 10 mg diazépam)",
+    xScore: 48, xLabel: "Anxiolytique", phase2: false, reboundRisk: false,
+    effects: { ANX: 86, HYP: 55, CONV: 70, MYO: 65, AMN: 50 },
+    metabolite: "Prodrogue convertie dans l'estomac en NORDIAZÉPAM (actif) → OXAZÉPAM.",
+    summary: "Anxiolytique classique à très longue durée d'action via le nordiazépam.",
+    examTips: "Fait partie de la cascade des métabolites actifs (en mauve sur la diapo 27 d'Hermans)."
+  },
+  {
+    id: "diazepam", name: "Diazépam", brand: "Valium®", family: "BZD_PHASE1",
+    familyLabel: "BZD 1,4 de référence (Phase I)", color: "#b91c1c",
+    tHalf: 48, tHalfText: "20–80 h (+ nordiazépam)", equiv: "10 mg (RÉFÉRENCE)",
+    xScore: 72, xLabel: "Anxiolytique + Épilepsie + Myorelaxant", phase2: false, reboundRisk: false,
+    effects: { ANX: 90, HYP: 75, CONV: 95, MYO: 92, AMN: 75 },
+    metabolite: "CYP → NORDIAZÉPAM (actif, très longue t½) + TÉMAZÉPAM → OXAZÉPAM (actif) → glucuronidation.",
+    summary: "Molécule de référence (10 mg). Très liposoluble → résorption orale rapide et passage BHE rapide. Utilisé dans l'anxiété, l'état de mal épileptique (IV ou canules rectales) et les spasmes musculaires.",
+    examTips: "Aussi utilisé pour le SEVRAGE des BZD à demi-vie courte (switch vers une BZD longue t½ puis diminution de 1/8 par 15 jours !). Sevrage peut apparaître jusqu'à 3 semaines après arrêt."
+  },
+  {
+    id: "clonazepam", name: "Clonazépam", brand: "Rivotril® (gouttes)", family: "BZD_SPEC",
+    familyLabel: "BZD antiépileptique (longue t½)", color: "#7c3aed",
+    tHalf: 34, tHalfText: "20–50 h", equiv: "2 mg (= 10 mg diazépam · puissant !)",
+    xScore: 86, xLabel: "Antiépileptique / Douleurs neuropath.", phase2: false, reboundRisk: false,
+    effects: { ANX: 70, HYP: 60, CONV: 98, MYO: 75, AMN: 60 },
+    metabolite: "Réduction hépatique (pas de métabolite actif majeur, mais longue t½ intrinsèque).",
+    summary: "Très puissant (2 mg = 10 mg diazépam). Principalement utilisé comme antiépileptique (aussi en pédiatrie, gouttes) et dans les douleurs neuropathiques.",
+    examTips: "Ne pas confondre avec le clobazam : clonazépam = Rivotril®, très puissant, épilepsie + douleurs neuropathiques."
+  },
+  {
+    id: "chlordiazepoxide", name: "Chlordiazépoxide", brand: "Librium®", family: "BZD_PHASE1",
+    familyLabel: "1re BZD historique (Phase I)", color: "#b91c1c",
+    tHalf: 28, tHalfText: "15–40 h (+ métab. actifs)", equiv: "25 mg",
+    xScore: 15, xLabel: "Anxiolytique (sevrage alcool)", phase2: false, reboundRisk: false,
+    effects: { ANX: 85, HYP: 60, CONV: 75, MYO: 70, AMN: 55 },
+    metabolite: "Cascade de métabolites actifs → déméthylchlordiazépoxide → démoxépam → NORDIAZÉPAM → OXAZÉPAM.",
+    summary: "BZD à longue durée d'action, historique, avec multiples métabolites actifs.",
+    examTips: "Sur le tableau de la diapo 28 : 15–40h, métabolites actifs = Oui, indication = Anxiété."
+  },
+
+  // === INTERMEDIAIRE (6 -> 24h) ===
+  {
+    id: "nitrazepam", name: "Nitrazépam", brand: "Mogadon®", family: "BZD_PHASE1",
+    familyLabel: "BZD hypnotique (moyenne-longue)", color: "#b91c1c",
+    tHalf: 22, tHalfText: "18–30 h", equiv: "5–10 mg",
+    xScore: -72, xLabel: "Hypnotique (insomnie)", phase2: false, reboundRisk: false,
+    effects: { ANX: 60, HYP: 92, CONV: 75, MYO: 70, AMN: 70 },
+    metabolite: "Réduction du groupement nitro (pas de nordiazépam mais t½ longue → somnolence matinale).",
+    summary: "Hypnotique classique (Mogadon®), risque de somnolence résiduelle le matin.",
+    examTips: "Attention chez la personne âgée (chutes nocturnes / hangover matinal)."
+  },
+  {
+    id: "clobazam", name: "Clobazam", brand: "Frisium® (1,5-BZD)", family: "BZD_SPEC",
+    familyLabel: "1,5-Benzodiazépine atypique", color: "#7c3aed",
+    tHalf: 20, tHalfText: "18–40 h (+ N-desméthylclobazam)", equiv: "10–30 mg",
+    xScore: 62, xLabel: "Anxiolytique peu sédatif + Épilepsie", phase2: false, reboundRisk: false,
+    effects: { ANX: 85, HYP: 35, CONV: 90, MYO: 45, AMN: 40 },
+    metabolite: "Métabolite actif N-desméthylclobazam.",
+    summary: "Benzodiazépine 1,5 (azotes en positions 1 et 5 au lieu de 1 et 4) : profil pharmacodynamique différent, moins sédatif !",
+    examTips: "Piège structurel (diapo 44) : Diazépam = 1,4-BZD vs Clobazam = 1,5-BZD (anxiolytique peu sédatif + antiépileptique)."
+  },
+  {
+    id: "bromazepam", name: "Bromazépam", brand: "Lexotan®", family: "BZD_PHASE1",
+    familyLabel: "BZD intermédiaire (Phase I)", color: "#b91c1c",
+    tHalf: 17, tHalfText: "15–20 h", equiv: "4,5–9 mg",
+    xScore: 22, xLabel: "Anxiolytique assez sédatif", phase2: false, reboundRisk: false,
+    effects: { ANX: 90, HYP: 75, CONV: 65, MYO: 70, AMN: 65 },
+    metabolite: "Oxydation hépatique (Phase I, CYP) → métabolite 3-hydroxy actif mais éliminé plus vite que nordiazépam.",
+    summary: "Très largement utilisé en Belgique (Lexotan®). Durée d'action moyenne, anxiolytique assez sédatif.",
+    examTips: "Souvent comparé à l'alprazolam (Xanax®) dans le cours : tous deux très prescrits, durée moyenne, assez sédatifs."
+  },
+  {
+    id: "alprazolam", name: "Alprazolam", brand: "Xanax® (Triazolo-BZD)", family: "BZD_PHASE1",
+    familyLabel: "Triazolo-BZD (durée moyenne)", color: "#b91c1c",
+    tHalf: 13, tHalfText: "12–15 h", equiv: "0,5–1 mg (très puissant !)",
+    xScore: 42, xLabel: "Anxiolytique (serait + α2)", phase2: false, reboundRisk: false,
+    effects: { ANX: 95, HYP: 72, CONV: 60, MYO: 60, AMN: 68 },
+    metabolite: "Dérivé triazolo : oxydé rapidement par CYP3A4 (attention inhibiteurs comme kétoconazole !).",
+    summary: "Top vente en Belgique ! Très puissant (0,5–1 mg = 10 mg diazépam). Serait un peu plus sélectif α2 (anxiolytique), mais reste assez sédatif.",
+    examTips: "Dépendance rapide et sevrage difficile. Sensible aux inhibiteurs du CYP3A4 (kétoconazole, ritonavir...)."
+  },
+  {
+    id: "temazepam", name: "Témazépam", brand: "(3-OH · retiré Belgique)", family: "BZD_PHASE2",
+    familyLabel: "BZD 3-hydroxy (Phase II directe)", color: "#15803d",
+    tHalf: 13.5, tHalfText: "10–20 h (métab. inactifs)", equiv: "15–60 mg",
+    xScore: -48, xLabel: "Hypnotique (retiré)", phase2: true, reboundRisk: false,
+    effects: { ANX: 60, HYP: 88, CONV: 60, MYO: 60, AMN: 65 },
+    metabolite: "Dérivé 3-OH → glucuronoconjugaison directe (Phase II uniquement) → métabolites INACTIFS.",
+    summary: "Fait partie du trio « L-O-T » (Lorazépam, Oxazépam, Témazépam) à métabolisme Phase II pur. Retiré en Belgique.",
+    examTips: "Résorption orale lente (comme oxazépam et lorazépam)."
+  },
+  {
+    id: "lorazepam", name: "Lorazépam", brand: "Temesta® (3-OH)", family: "BZD_PHASE2",
+    familyLabel: "BZD 3-hydroxy (Phase II directe)", color: "#15803d",
+    tHalf: 12, tHalfText: "10–15 h (métab. inactifs)", equiv: "2–8 mg (puissant)",
+    xScore: 0, xLabel: "Anxiété + Insomnie + Crises épilept.", phase2: true, reboundRisk: false,
+    effects: { ANX: 92, HYP: 82, CONV: 90, MYO: 70, AMN: 80 },
+    metabolite: "Dérivé 3-OH → UNIQUEMENT Phase II (glucuronoconjugaison) → métabolites INACTIFS, peu de variabilité individuelle !",
+    summary: "Grand classique (Temesta®). Très sûr chez les personnes âgées et insuffisants hépatiques car pas de Phase I / CYP. Utilisé aussi dans les crises d'épilepsie.",
+    examTips: "🎯 Incontournable à l'examen : « Pourquoi lorazépam / oxazépam chez la personne âgée ? » → 3-OH = Phase II directe uniquement, pas de métabolites actifs, pas d'accumulation !"
+  },
+  {
+    id: "lormetazepam", name: "Lormétazépam", brand: "Noctamid® (3-OH)", family: "BZD_PHASE2",
+    familyLabel: "BZD 3-hydroxy (Phase II directe)", color: "#15803d",
+    tHalf: 10, tHalfText: "10–12 h (métab. inactifs)", equiv: "1–2 mg (puissant)",
+    xScore: -60, xLabel: "Uniquement insomnie", phase2: true, reboundRisk: false,
+    effects: { ANX: 55, HYP: 94, CONV: 55, MYO: 55, AMN: 75 },
+    metabolite: "Dérivé 3-OH → glucuronoconjugaison directe (Phase II) → métabolites INACTIFS.",
+    summary: "Hypnotique de référence en Belgique (Noctamid®), uniquement indiqué dans l'insomnie. Profil plus sûr chez le sujet âgé que flurazépam/nitrazépam.",
+    examTips: "À petite dose, utilisé uniquement le soir pour l'insomnie."
+  },
+  {
+    id: "oxazepam", name: "Oxazépam", brand: "Seresta® (3-OH)", family: "BZD_PHASE2",
+    familyLabel: "BZD 3-hydroxy (Phase II directe)", color: "#15803d",
+    tHalf: 8, tHalfText: "6–10 h (métab. inactifs)", equiv: "15–100 mg (peu puissant)",
+    xScore: 16, xLabel: "Anxiété (personnes âgées)", phase2: true, reboundRisk: false,
+    effects: { ANX: 85, HYP: 70, CONV: 60, MYO: 60, AMN: 55 },
+    metabolite: "C'est le métabolite final commun de diazépam/prazépam/clorazépate ! Déjà 3-OH → glucuronidation directe (Phase II).",
+    summary: "Anxiolytique à résorption lente et métabolisme Phase II uniquement. Très faible risque d'accumulation.",
+    examTips: "Choix privilégié chez la personne âgée ou cirrhotique (avec lorazépam)."
+  },
+
+  // === ULTRA-COURTE (< 6h) ===
+  {
+    id: "zopiclone", name: "Zopiclone", brand: "Imovane® (Z-drug)", family: "ZDRUG",
+    familyLabel: "Hypnotique non-BZD (Z-drug)", color: "#1d4ed8",
+    tHalf: 5, tHalfText: "4–6 h (pas de métab. actif)", equiv: "7,5 mg (non-BZD)",
+    xScore: -66, xLabel: "Hypnotique (α1 + α2)", phase2: false, reboundRisk: false,
+    effects: { ANX: 35, HYP: 92, CONV: 10, MYO: 5, AMN: 50 },
+    metabolite: "Métabolisé sans métabolite actif prolongé. Goût métallique classique.",
+    summary: "Structure non-BZD mais se fixe sur le site BZD du GABA-A (affinité α1 et α2). Pas d'activité myorelaxante ni anticonvulsivante.",
+    examTips: "⚠️ Piège Hermans (diapo 53) : « Longuement présentés comme sans tolérance/dépendance, mais NE SE DISTINGUENT PAS des BZD ! »"
+  },
+  {
+    id: "triazolam", name: "Triazolam", brand: "Halcion® (Triazolo-BZD)", family: "BZD_PHASE1",
+    familyLabel: "Triazolo-BZD ultra-courte", color: "#b91c1c",
+    tHalf: 3, tHalfText: "2–4 h (très courte !)", equiv: "0,25–0,5 mg (ultra puissant !)",
+    xScore: -42, xLabel: "Insomnie (endormissement)", phase2: false, reboundRisk: true,
+    effects: { ANX: 55, HYP: 96, CONV: 65, MYO: 60, AMN: 92 },
+    metabolite: "Dérivé triazolo oxydé très rapidement (CYP3A4) → demi-vie ultra-courte (2–4h).",
+    summary: "Résorption rapide, élimination très rapide. Puissant hypnotique d'endormissement.",
+    examTips: "🎯 Exemple type du cours (diapo 34) : t½ de 4h → peut provoquer une ANXIÉTÉ DIURNE, agressivité (effet rebond) et amnésie antérograde ! Délicat chez les âgés."
+  },
+  {
+    id: "midazolam", name: "Midazolam", brand: "Dormicum® (IV uniq.)", family: "BZD_SPEC",
+    familyLabel: "BZD injectable ultra-courte", color: "#7c3aed",
+    tHalf: 2.5, tHalfText: "1,5–3 h", equiv: "7,5–15 mg",
+    xScore: 86, xLabel: "Anesthésie / Endoscopie / Palliatif (IV)", phase2: false, reboundRisk: false,
+    effects: { ANX: 70, HYP: 98, CONV: 85, MYO: 70, AMN: 96 },
+    metabolite: "Oxydation rapide CYP3A4.",
+    summary: "Uniquement par voie intraveineuse (non dispo per os en Belgique). Utilisé pour anesthésie, endoscopies, petite chirurgie et sédation palliative.",
+    examTips: "Effet amnésiant antérograde très recherché en petite chirurgie / endoscopie !"
+  },
+  {
+    id: "zolpidem", name: "Zolpidem", brand: "Stilnoct® (Z-drug)", family: "ZDRUG",
+    familyLabel: "Hypnotique non-BZD (Z-drug α1)", color: "#1d4ed8",
+    tHalf: 2.4, tHalfText: "1,5–3,5 h (rapide)", equiv: "10 mg (non-BZD)",
+    xScore: -80, xLabel: "Hypnotique pur (α1)", phase2: false, reboundRisk: true,
+    effects: { ANX: 15, HYP: 95, CONV: 5, MYO: 5, AMN: 60 },
+    metabolite: "Pas de métabolites actifs. Élimination rapide → pas de somnolence matinale.",
+    summary: "Sélectif de la sous-unité α1 (contrôle du sommeil). Effet rapide (30 min–2h), ne modifie pas les cycles du sommeil, pas d'effet myorelaxant/anticonvulsivant.",
+    examTips: "Même risque de tolérance et dépendance que les BZD en usage prolongé ! Traitement court uniquement."
+  },
+  {
+    id: "zaleplon", name: "Zaléplon", brand: "(Z-drug · retiré)", family: "ZDRUG",
+    familyLabel: "Hypnotique non-BZD (le + rapide)", color: "#1d4ed8",
+    tHalf: 1.2, tHalfText: "~1 h (le plus rapide)", equiv: "10 mg (retiré)",
+    xScore: -92, xLabel: "Endormissement pur (α1)", phase2: false, reboundRisk: true,
+    effects: { ANX: 10, HYP: 92, CONV: 5, MYO: 5, AMN: 45 },
+    metabolite: "Métabolisation ultra-rapide, aucun métabolite actif.",
+    summary: "Le plus rapide des Z-drugs (affinité α1), retiré du marché.",
+    examTips: "Cité sur la diapo 53 avec zolpidem et zopiclone."
+  }
+];
+
+const ATYPICALS = [
+  {
+    id: "daridorexant", name: "Daridorexant", brand: "Quviviq® 25/50 mg (NEW 2026)",
+    familyLabel: "DORA — Antagoniste des récepteurs de l'orexine", badgeColor: "#0284c7", badgeText: "NEW 2026 · 0 dépendance",
+    tHalfText: "8 h", equiv: "2 €/comprimé (2e intention)", xLabel: "Insomnie chronique (≥ 3 mois)",
+    effects: { ANX: 5, HYP: 90, CONV: 0, MYO: 0, AMN: 5 },
+    metabolite: "Demi-vie idéale de 8h (couvre la nuit sans somnolence matinale).",
+    summary: "Bloque les récepteurs de l'orexine (neuropeptide de l'éveil) au lieu de forcer l'inhibition GABA. 2e intention chez l'adulte si insomnie ≥ 3 mois avec impact diurne.",
+    examTips: "🆕 Ajouté dans le cours 2026 ! Avantage majeur : PAS de tolérance, PAS de dépendance, PAS d'effet rebond !"
+  },
+  {
+    id: "melatonine", name: "Mélatonine", brand: "Circadin® / OTC 2 mg",
+    familyLabel: "Hormone du sommeil (épiphyse / rythme circadien)", badgeColor: "#4f46e5", badgeText: "Circadien · >55 ans / Jet-lag",
+    tHalfText: "Courte (ou forme LP)", equiv: "2 mg per os", xLabel: "Désynchronisation circadienne",
+    effects: { ANX: 5, HYP: 55, CONV: 0, MYO: 0, AMN: 0 },
+    metabolite: "Forme LP = insomnie > 55 ans (calcification épiphyse). Forme normale = jet-lag (5 jours). Aussi TDAH 6–17 ans.",
+    summary: "Justifiée si désynchronisation du rythme circadien (jet-lag, travail posté, déficit lié à l'âge). Efficacité limitée dans l'insomnie primaire.",
+    examTips: "Pas avant 6 ans. Prix élevé, données de sécurité long terme limitées."
+  },
+  {
+    id: "flumazenil", name: "Flumazénil", brand: "Anexate® (IV)",
+    familyLabel: "Antagoniste compétitif du site BZD (GABA-A)", badgeColor: "#dc2626", badgeText: "Antidote surdosage BZD",
+    tHalfText: "Très courte (~1 h)", equiv: "Usage hospitalier IV", xLabel: "Réversion sédation / overdose",
+    effects: { ANX: 0, HYP: 0, CONV: 0, MYO: 0, AMN: 0 },
+    metabolite: "Demi-vie plus courte que la plupart des BZD → risque de re-sédation !",
+    summary: "Déplace les BZD de leur site allostérique sur le récepteur GABA-A.",
+    examTips: "⚠️ Peut déclencher un syndrome de SEVRAGE SÉVÈRE (convulsions !) chez un patient dépendant aux BZD !"
+  },
+  {
+    id: "buspirone", name: "Buspirone", brand: "(Hors-examen selon tableau)",
+    familyLabel: "Agoniste partiel 5-HT1A présynaptique", badgeColor: "#0f766e", badgeText: "Anxiété chronique · Non sédatif",
+    tHalfText: "Courte (effet retardé)", equiv: "Anxiété généralisée", xLabel: "Anxiolytique pur (lent)",
+    effects: { ANX: 75, HYP: 5, CONV: 0, MYO: 0, AMN: 0 },
+    metabolite: "Délai d'action de plusieurs semaines (≠ BZD).",
+    summary: "Efficace uniquement dans l'anxiété généralisée (pas en aigu). Aucun effet hypnotique, myorelaxant ou anticonvulsivant.",
+    examTips: "Les ISRS (paroxétine, sertraline, fluoxétine) sont aujourd'hui le vrai 1er choix de l'anxiété chronique."
+  },
+  {
+    id: "clonidine_prop", name: "Clonidine & Propranolol", brand: "Modulateurs noradrénergiques",
+    familyLabel: "Agoniste α2 (clonidine) · β-bloquant (propranolol)", badgeColor: "#b45309", badgeText: "Symptômes somatiques / Sevrage",
+    tHalfText: "Variable", equiv: "Anxiété somatique / Panique", xLabel: "Freine le système sympathique",
+    effects: { ANX: 65, HYP: 30, CONV: 0, MYO: 0, AMN: 0 },
+    metabolite: "Clonidine : ⚠️ arrêt brutal → crise hypertensive rebond !",
+    summary: "L'anxiété implique une hyperactivité noradrénergique (locus coeruleus). Clonidine (α2) : troubles paniques, sevrage opiacés/nicotine. Propranolol (β) : palpitations, tremblements (trac).",
+    examTips: "Propranolol agit sur les symptômes SOMATIQUES de l'anxiété (passe la BHE)."
+  },
+  {
+    id: "baclofene_propofol", name: "Baclofène & Propofol", brand: "Autres cibles GABA",
+    familyLabel: "Baclofène (GABA-B) · Propofol (GABA-A β2/β3)", badgeColor: "#6d28d9", badgeText: "Spasticité / Anesthésie",
+    tHalfText: "Variable", equiv: "Cibles GABA non-BZD", xLabel: "Myorelaxant / Anesthésique",
+    effects: { ANX: 10, HYP: 85, CONV: 20, MYO: 95, AMN: 80 },
+    metabolite: "Tétrazépam (Myolastan®) a été RETIRÉ du marché (Folia 2013).",
+    summary: "Baclofène : agoniste GABA-B médullaire (spasticité SEP, affections médullaires). Propofol : anesthésique IV activant GABA-A β2 (sédation) et β3 (analgésie).",
+    examTips: "Bien distinguer : BZD = modulateur allostérique GABA-A (α1/α2) vs Baclofène = agoniste GABA-B !"
+  }
+];
+
+const METABOLITE_ARROWS = [
+  { from: "diazepam", to: "oxazepam", label: "via nordiazépam (actif)", curve: 28 },
+  { from: "prazepam", to: "oxazepam", label: "nordiazépam (actif)", curve: -36 },
+  { from: "clorazepate", to: "oxazepam", label: "prodrogue → nordiazépam", curve: 44 }
+];
+
+let activeFamily = "ALL", showMetabolites = true, showPhase2 = true, quizMode = false, revealedIds = new Set(), selectedDrug = DRUGS.find(d => d.id === "lorazepam"), compareDrugId = "";
+const W = 860, H = 590, PAD = { top: 44, right: 34, bottom: 56, left: 78 }, PLOT_W = W - PAD.left - PAD.right, PLOT_H = H - PAD.top - PAD.bottom;
+
+function tHalfToY(h) {
+  // log10 from 1h (0) at bottom to 100h (2) at top
+  const norm = (2 - Math.log10(Math.max(1, Math.min(100, h)))) / 2;
+  return PAD.top + norm * PLOT_H;
+}
+function scoreToX(s) { return PAD.left + 34 + ((s + 100) / 200) * (PLOT_W - 68); }
+
+function renderChart() {
+  const svg = document.getElementById("chart");
+  const st = getComputedStyle(document.documentElement), g = v => st.getPropertyValue(v).trim();
+  const y100 = tHalfToY(100), y24 = tHalfToY(24), y6 = tHalfToY(6), y1 = tHalfToY(1);
+
+  let html = `<defs><marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#991b1b" /></marker></defs>
+  <rect x="${PAD.left}" y="${y100}" width="${PLOT_W}" height="${y24 - y100}" fill="${g('--z-top')}" stroke="${g('--z-top-b')}" stroke-width="1" />
+  <rect x="${PAD.left}" y="${y24}" width="${PLOT_W}" height="${y6 - y24}" fill="${g('--z-mid')}" stroke="${g('--z-mid-b')}" stroke-width="1" />
+  <rect x="${PAD.left}" y="${y6}" width="${PLOT_W}" height="${y1 - y6}" fill="${g('--z-bot')}" stroke="${g('--z-bot-b')}" stroke-width="1" />
+
+  <text x="${PAD.left + PLOT_W - 12}" y="${y100 + 21}" text-anchor="end" font-size="12.5" font-weight="800" fill="${g('--z-top-t')}">Longue demi-vie (&gt; 24 h)</text>
+  <text x="${PAD.left + PLOT_W - 12}" y="${y100 + 36}" text-anchor="end" font-size="10.8" font-weight="600" fill="${g('--z-top-t')}" opacity="0.85">Accumulation · Sevrage retardé · Utile pour décroissance</text>
+
+  <text x="${PAD.left + PLOT_W - 12}" y="${y24 + 21}" text-anchor="end" font-size="12.5" font-weight="800" fill="${g('--z-mid-t')}">Demi-vie intermédiaire (6 – 24 h)</text>
+  <text x="${PAD.left + PLOT_W - 12}" y="${y24 + 36}" text-anchor="end" font-size="10.8" font-weight="600" fill="${g('--z-mid-t')}" opacity="0.85">Zone des 3-OH (Phase II directe, sûrs chez âgés)</text>
+
+  <text x="${PAD.left + PLOT_W - 12}" y="${y6 + 21}" text-anchor="end" font-size="12.5" font-weight="800" fill="${g('--z-bot-t')}">Ultra-courte (&lt; 6 h)</text>
+  <text x="${PAD.left + PLOT_W - 12}" y="${y6 + 36}" text-anchor="end" font-size="10.8" font-weight="600" fill="${g('--z-bot-t')}" opacity="0.85">Endormissement / IV · Risque rebond &amp; amnésie</text>
+
+  <text x="${PAD.left + 10}" y="${PAD.top - 12}" text-anchor="start" font-size="11.5" font-weight="800" fill="#1d4ed8">← HYPNOTIQUE (α1 · 1 prise le soir)</text>
+  <text x="${scoreToX(10)}" y="${PAD.top - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="${g('--muted')}">ANXIOLYTIQUE (α2 · 3 prises)</text>
+  <text x="${PAD.left + PLOT_W - 10}" y="${PAD.top - 12}" text-anchor="end" font-size="11.5" font-weight="800" fill="#6d28d9">ÉPILEPSIE / IV / MYORELAX →</text>`;
+
+  [100, 48, 24, 12, 6, 3, 1].forEach(t => {
+    const y = tHalfToY(t);
+    html += `<line x1="${PAD.left - 6}" y1="${y}" x2="${PAD.left}" y2="${y}" stroke="${g('--text')}" stroke-width="1.3" />
+      <line x1="${PAD.left}" y1="${y}" x2="${PAD.left + PLOT_W}" y2="${y}" stroke="${g('--border')}" stroke-width="0.7" opacity="0.55" />
+      <text x="${PAD.left - 10}" y="${y + 4}" text-anchor="end" font-size="11.5" font-weight="700" fill="${g('--text')}">${t} h</text>`;
+  });
+  html += `<text transform="translate(20, ${PAD.top + PLOT_H / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="${g('--text')}">Demi-vie d'élimination (t½ en heures — échelle log)</text>`;
+
+  [{ s: -78, t: "Insomnie pure" }, { s: -32, t: "Insomnie / Mixte" }, { s: 18, t: "Anxiété" }, { s: 78, t: "Épilepsie / IV / Spasmes" }].forEach(xl => {
+    const x = scoreToX(xl.s);
+    html += `<line x1="${x}" y1="${PAD.top + PLOT_H}" x2="${x}" y2="${PAD.top + PLOT_H + 6}" stroke="${g('--muted')}" stroke-width="1.2" />
+      <text x="${x}" y="${PAD.top + PLOT_H + 21}" text-anchor="middle" font-size="11" font-weight="700" fill="${g('--muted')}">${xl.t}</text>`;
+  });
+  html += `<text x="${PAD.left + PLOT_W / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="800" fill="${g('--text')}">Indication clinique principale (Cours Pr Hermans 2026)</text>`;
+
+  if (showMetabolites) {
+    METABOLITE_ARROWS.forEach(arr => {
+      const d1 = DRUGS.find(d => d.id === arr.from), d2 = DRUGS.find(d => d.id === arr.to);
+      if (!d1 || !d2) return;
+      const op = (activeFamily === "ALL" || activeFamily === d1.family) ? 0.78 : 0.12;
+      const x1 = scoreToX(d1.xScore), y1 = tHalfToY(d1.tHalf), x2 = scoreToX(d2.xScore), y2 = tHalfToY(d2.tHalf);
+      const mx = (x1 + x2) / 2 + arr.curve, my = (y1 + y2) / 2;
+      const dx = x2 - mx, dy = y2 - my, dist = Math.hypot(dx, dy) || 1;
+      html += `<g opacity="${op}">
+        <path d="M ${x1} ${y1} Q ${mx} ${my} ${x2 - (dx / dist) * 15} ${y2 - (dy / dist) * 15}" fill="none" stroke="#991b1b" stroke-width="1.9" stroke-dasharray="5 3" marker-end="url(#arrRed)" />
+      </g>`;
+    });
+  }
+
+  DRUGS.forEach(d => {
+    const x = scoreToX(d.xScore), y = tHalfToY(d.tHalf);
+    const isSel = selectedDrug && selectedDrug.id === d.id, isDim = activeFamily !== "ALL" && d.family !== activeFamily;
+    const hide = quizMode && !revealedIds.has(d.id);
+    let lx = x + 13, ly = y + 4, anchor = "start";
+    if (["clonazepam", "midazolam", "diazepam"].includes(d.id)) { lx = x - 14; anchor = "end"; }
+    if (d.id === "clobazam") { lx = x - 14; ly = y - 8; anchor = "end"; }
+    if (d.id === "zaleplon") { lx = x + 13; ly = y + 2; }
+    if (d.id === "zolpidem") { lx = x + 13; ly = y - 6; }
+    if (d.id === "lorazepam") { lx = x - 14; ly = y - 6; anchor = "end"; }
+    if (d.id === "oxazepam") { lx = x + 14; ly = y + 12; }
+    if (d.id === "alprazolam") { lx = x + 14; ly = y + 4; }
+    if (d.id === "prazepam") { lx = x - 14; ly = y - 6; anchor = "end"; }
+    if (d.id === "clorazepate") { lx = x + 14; ly = y - 4; }
+
+    html += `<g class="drug-node ${isDim ? 'dimmed' : ''}" data-id="${d.id}">`;
+    if (showPhase2 && d.phase2) html += `<circle cx="${x}" cy="${y}" r="14.5" fill="rgba(21, 128, 61, 0.11)" stroke="#15803d" stroke-width="1.8" stroke-dasharray="3.5 2.5" />`;
+    if (showPhase2 && d.reboundRisk) html += `<circle cx="${x}" cy="${y}" r="14.5" fill="rgba(194, 65, 12, 0.09)" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="2 2.5" />`;
+    if (isSel) html += `<circle cx="${x}" cy="${y}" r="18.5" fill="none" stroke="#1d4ed8" stroke-width="2.5" opacity="0.85" />`;
+    html += `<circle class="main-dot" cx="${x}" cy="${y}" r="8.5" fill="${d.color}" stroke="#ffffff" stroke-width="2" />`;
+    html += `<text class="drug-label" x="${lx}" y="${ly}" text-anchor="${anchor}">${hide ? "???" : d.name}</text>`;
+    if (!hide && d.brand && !d.brand.startsWith("(")) html += `<text class="drug-sub" x="${lx}" y="${ly + 12}" text-anchor="${anchor}">${d.brand}</text>`;
+    html += `</g>`;
+  });
+  svg.innerHTML = html;
+  svg.querySelectorAll(".drug-node").forEach(n => n.addEventListener("click", () => {
+    const id = n.getAttribute("data-id"), drug = DRUGS.find(d => d.id === id);
+    if (drug) { if (quizMode) revealedIds.add(id); selectedDrug = drug; renderChart(); renderAtypicals(); renderDetail(); }
+  }));
+}
+
+function renderAtypicals() {
+  const grid = document.getElementById("atypicalGrid");
+  grid.innerHTML = ATYPICALS.map(a => {
+    const sel = selectedDrug && selectedDrug.id === a.id ? "selected" : "", hide = quizMode && !revealedIds.has(a.id);
+    return `<div class="atyp-card ${sel}" data-atyp-id="${a.id}">
+      <div class="name"><span>${hide ? "???" : a.name}</span><span class="badge" style="background:${a.badgeColor}18;color:${a.badgeColor};border:1px solid ${a.badgeColor}44;">${a.badgeText}</span></div>
+      <div class="brand">${hide ? "Clique pour révéler" : a.brand}</div>
+      <div class="mech">${a.familyLabel}</div>
+    </div>`;
+  }).join("");
+  grid.querySelectorAll(".atyp-card").forEach(c => c.addEventListener("click", () => {
+    const id = c.getAttribute("data-atyp-id"), item = ATYPICALS.find(a => a.id === id);
+    if (item) { if (quizMode) revealedIds.add(id); selectedDrug = item; renderChart(); renderAtypicals(); renderDetail(); }
+  }));
+}
+
+const effColor = k => ({ ANX: "#0f766e", HYP: "#1d4ed8", CONV: "#7c3aed", MYO: "#b45309", AMN: "#dc2626" }[k] || "#334155");
+const effLabel = k => ({ ANX: "Anxiolytique (α2)", HYP: "Hypnotique (α1)", CONV: "Anticonvulsivant", MYO: "Myorelaxant", AMN: "Amnésiant" }[k] || k);
+
+function renderDetail() {
+  const panel = document.getElementById("detailPanel"), d = selectedDrug;
+  if (!d) return;
+  const all = [...DRUGS, ...ATYPICALS], comp = all.find(x => x.id === compareDrugId);
+  const bars = ["ANX", "HYP", "CONV", "MYO", "AMN"].map(k => {
+    const v = d.effects[k] || 0;
+    const cHtml = comp ? `<div class="rec-bar-bg" style="height:6px;margin-top:2px;opacity:0.8;"><div class="rec-bar-fill" style="width:${comp.effects[k] || 0}%;background:#64748b;"></div></div>` : "";
+    return `<div class="rec-row"><span>${effLabel(k)}</span><div><div class="rec-bar-bg"><div class="rec-bar-fill" style="width:${v}%;background:${effColor(k)};"></div></div>${cHtml}</div><span class="rec-val">${v >= 75 ? "+++" : v >= 45 ? "++" : v >= 15 ? "+" : "0"}</span></div>`;
+  }).join("");
+
+  panel.innerHTML = `<div class="detail-header"><h3 class="detail-title">${d.name}</h3><div class="detail-brand">${d.brand || ""} · ${d.familyLabel}</div></div>
+    <div class="kv-row">
+      <div class="kv-box"><div class="lbl">Demi-vie (t½)</div><div class="val">${d.tHalfText}</div></div>
+      <div class="kv-box"><div class="lbl">Équiv. Diazépam 10 mg</div><div class="val">${d.equiv}</div></div>
+    </div>
+    <div class="section-lbl">Profil des 5 effets pharmacologiques</div>
+    ${bars}
+    ${comp ? `<div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">Barre grise fine = <strong>${comp.name}</strong></div>` : ""}
+    <div class="info-box"><strong>Mécanisme &amp; indication</strong>${d.summary}</div>
+    ${d.metabolite ? `<div class="info-box meta"><strong>➔ Métabolisme (Phase I vs Phase II)</strong>${d.metabolite}</div>` : ""}
+    <div class="info-box warn"><strong>🎯 Points clés examen Pr Hermans</strong>${d.examTips}</div>
+    <div class="compare-box">
+      <div class="section-lbl" style="margin-top:0;">Comparer avec une autre molécule</div>
+      <select class="compare-select" id="compareSelect">
+        <option value="">— Aucune comparaison —</option>
+        ${all.filter(x => x.id !== d.id).map(x => `<option value="${x.id}" ${x.id === compareDrugId ? "selected" : ""}>${x.name}</option>`).join("")}
+      </select>
+    </div>`;
+  document.getElementById("compareSelect").addEventListener("change", e => { compareDrugId = e.target.value; renderDetail(); });
+}
+
+document.querySelectorAll(".theme-btn").forEach(btn => btn.addEventListener("click", () => {
+  const t = btn.getAttribute("data-set-theme");
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("hermans_ad_theme", t);
+  document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b === btn));
+  renderChart();
+}));
+const savedTheme = localStorage.getItem("hermans_ad_theme");
+if (savedTheme) {
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-set-theme") === savedTheme));
+}
+document.querySelectorAll("#familyFilters .pill").forEach(btn => btn.addEventListener("click", () => {
+  activeFamily = btn.getAttribute("data-family");
+  document.querySelectorAll("#familyFilters .pill").forEach(b => b.classList.toggle("active", b === btn));
+  renderChart();
+}));
+document.getElementById("btnMetabolites").addEventListener("click", function() { showMetabolites = !showMetabolites; this.classList.toggle("toggle-on", showMetabolites); renderChart(); });
+document.getElementById("btnPhase2").addEventListener("click", function() { showPhase2 = !showPhase2; this.classList.toggle("toggle-on", showPhase2); renderChart(); });
+document.getElementById("btnQuiz").addEventListener("click", function() { quizMode = !quizMode; revealedIds.clear(); this.classList.toggle("quiz-on", quizMode); document.getElementById("quizBanner").classList.toggle("show", quizMode); renderChart(); renderAtypicals(); });
+document.getElementById("btnRevealAll").addEventListener("click", () => { DRUGS.forEach(d => revealedIds.add(d.id)); ATYPICALS.forEach(a => revealedIds.add(a.id)); renderChart(); renderAtypicals(); });
+
+renderChart(); renderAtypicals(); renderDetail();
+</script>
+</body>
+</html>

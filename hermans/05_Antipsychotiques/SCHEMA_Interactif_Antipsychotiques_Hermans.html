@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="creme">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Carte Interactive des Antipsychotiques — Pr Hermans (Ch. 5)</title>
+<style>
+  :root, [data-theme="creme"] {
+    --bg: #f8f5ef; --surface: #ffffff; --surface-2: #f2ede3; --border: #dfd7c8;
+    --text: #22201c; --muted: #655f55; --accent: #2c5f8a; --accent-soft: #e6eff7;
+    --z-top: rgba(185, 28, 28, 0.12); --z-top-b: rgba(185, 28, 28, 0.30); --z-top-t: #991b1b;
+    --z-mid: rgba(124, 58, 237, 0.10); --z-mid-b: rgba(124, 58, 237, 0.28); --z-mid-t: #5b21b6;
+    --z-bot: rgba(15, 118, 110, 0.12); --z-bot-b: rgba(15, 118, 110, 0.30); --z-bot-t: #115e59;
+    --shadow: 0 4px 18px rgba(34, 32, 28, 0.06);
+  }
+  [data-theme="blanc"] {
+    --bg: #f7f9fc; --surface: #ffffff; --surface-2: #eef2f7; --border: #d8e0ea;
+    --text: #161e2e; --muted: #5a677a; --accent: #1d4ed8; --accent-soft: #e8f0fe;
+    --z-top: rgba(185, 28, 28, 0.08); --z-top-b: rgba(185, 28, 28, 0.25); --z-top-t: #991b1b;
+    --z-mid: rgba(124, 58, 237, 0.07); --z-mid-b: rgba(124, 58, 237, 0.24); --z-mid-t: #5b21b6;
+    --z-bot: rgba(15, 118, 110, 0.08); --z-bot-b: rgba(15, 118, 110, 0.25); --z-bot-t: #115e59;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="sauge"] {
+    --bg: #eef3ef; --surface: #fafcfa; --surface-2: #e3ece5; --border: #c9d9cc;
+    --text: #1c2820; --muted: #4f6356; --accent: #2d6a4f; --accent-soft: #dff0e6;
+    --z-top: rgba(180, 60, 75, 0.11); --z-top-b: rgba(160, 50, 65, 0.28); --z-top-t: #881337;
+    --z-mid: rgba(115, 65, 180, 0.10); --z-mid-b: rgba(100, 55, 160, 0.26); --z-mid-t: #581c87;
+    --z-bot: rgba(30, 115, 95, 0.11); --z-bot-b: rgba(25, 100, 80, 0.28); --z-bot-t: #134e4a;
+    --shadow: 0 4px 18px rgba(28, 40, 32, 0.06);
+  }
+  [data-theme="nordique"] {
+    --bg: #edf1f5; --surface: #f8fafc; --surface-2: #e2e8f0; --border: #cbd5e1;
+    --text: #1e293b; --muted: #52637a; --accent: #3b6ea5; --accent-soft: #e0ecf8;
+    --z-top: rgba(185, 50, 70, 0.10); --z-top-b: rgba(170, 45, 65, 0.26); --z-top-t: #881337;
+    --z-mid: rgba(120, 60, 190, 0.09); --z-mid-b: rgba(110, 50, 175, 0.25); --z-mid-t: #5b21b6;
+    --z-bot: rgba(20, 120, 110, 0.10); --z-bot-b: rgba(15, 105, 95, 0.26); --z-bot-t: #115e59;
+    --shadow: 0 4px 18px rgba(30, 41, 59, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 30; }
+  .title-block h1 { margin: 0; font-size: 1.16rem; font-weight: 700; }
+  .title-block p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+  .theme-group { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+  .theme-btn { border: none; background: transparent; color: var(--muted); font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .theme-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .toolbar { max-width: 1440px; margin: 14px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.79rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .pill:hover { border-color: var(--accent); }
+  .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .pill.toggle-on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .pill.quiz-on { background: #b45309; color: #fff; border-color: #b45309; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .main-grid { max-width: 1440px; margin: 14px auto 28px; padding: 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+  @media (max-width: 1080px) { .main-grid { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+  .map-card { padding: 16px 18px 18px; }
+  .map-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .map-header h2 { margin: 0; font-size: 0.98rem; font-weight: 700; }
+  .map-subtitle { font-size: 0.77rem; color: var(--muted); }
+  .svg-wrap { width: 100%; overflow-x: auto; }
+  svg#chart { width: 100%; min-width: 680px; height: auto; display: block; user-select: none; }
+  .legend-bar { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.77rem; color: var(--muted); align-items: center; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .halo-orange { width: 15px; height: 15px; border-radius: 50%; border: 2.5px dashed #c2410c; display: inline-block; }
+  .halo-green { width: 15px; height: 15px; border-radius: 50%; border: 2.5px dotted #15803d; display: inline-block; }
+  .pathways-strip { margin-top: 14px; padding: 13px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
+  .mini-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 0.78rem; }
+  .mini-card strong { display: block; margin-bottom: 2px; font-size: 0.81rem; }
+  .detail-panel { padding: 16px 18px; position: sticky; top: 74px; }
+  .detail-header { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .detail-title { margin: 0; font-size: 1.15rem; font-weight: 800; }
+  .detail-brand { font-size: 0.81rem; color: var(--muted); margin-top: 2px; }
+  .kv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .kv-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+  .kv-box .lbl { font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+  .kv-box .val { font-size: 0.85rem; font-weight: 700; margin-top: 2px; }
+  .section-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 13px 0 6px; }
+  .rec-row { display: grid; grid-template-columns: 122px 1fr 32px; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 0.77rem; }
+  .rec-bar-bg { height: 8.5px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .rec-bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+  .rec-val { text-align: right; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+  .info-box { background: var(--surface-2); border-left: 3.5px solid var(--accent); border-radius: 6px; padding: 9px 11px; font-size: 0.8rem; margin-top: 10px; }
+  .info-box.warn { border-left-color: #b91c1c; background: rgba(185, 28, 28, 0.07); }
+  .info-box.meta { border-left-color: #0f766e; background: rgba(15, 118, 110, 0.07); }
+  .info-box strong { display: block; margin-bottom: 2px; font-size: 0.77rem; }
+  .compare-box { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--border); }
+  .compare-select { width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.81rem; font-weight: 600; }
+  .quiz-banner { display: none; background: #fef3c7; color: #78350f; border: 1px solid #f59e0b; border-radius: 10px; padding: 9px 14px; margin-bottom: 12px; font-size: 0.82rem; font-weight: 600; justify-content: space-between; align-items: center; gap: 10px; }
+  .quiz-banner.show { display: flex; }
+  .drug-node { cursor: pointer; transition: opacity 0.2s; }
+  .drug-node.dimmed { opacity: 0.16; }
+  .drug-node:hover circle.main-dot { stroke-width: 3; }
+  .drug-label { font-size: 12px; font-weight: 700; fill: var(--text); pointer-events: none; }
+  .drug-sub { font-size: 10px; font-weight: 600; fill: var(--muted); pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <h1>Carte Interactive des Antipsychotiques — Pr Hermans (Ch. 5)</h1>
+    <p>Axe vertical : <strong>Blocage D2 &amp; Risque extrapyramidal / Prolactine (dissociation lente ↑ vs rapide ↓)</strong> · Axe horizontal : <strong>Sédation &amp; Prise de poids (H1 / 5-HT2C / M1 ← → Incisif / Neutre)</strong></p>
+  </div>
+  <div class="theme-group">
+    <button class="theme-btn active" data-set-theme="creme">Crème</button>
+    <button class="theme-btn" data-set-theme="blanc">Blanc</button>
+    <button class="theme-btn" data-set-theme="sauge">Sauge</button>
+    <button class="theme-btn" data-set-theme="nordique">Nordique</button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="pill-group" id="familyFilters">
+    <button class="pill active" data-family="ALL">Tous</button>
+    <button class="pill" data-family="TYPIQUE"><span class="dot" style="background:#b91c1c"></span>Typiques (1re gén.)</button>
+    <button class="pill" data-family="ATYPIQUE"><span class="dot" style="background:#0f766e"></span>Atypiques (2e gén.)</button>
+    <button class="pill" data-family="PARTIEL"><span class="dot" style="background:#7c3aed"></span>Agoniste partiel / Spécifique</button>
+  </div>
+  <div class="pill-group">
+    <button class="pill toggle-on" id="btnHalos">◎ Halos Poids/Métabolique &amp; Parkinson OK</button>
+    <button class="pill" id="btnQuiz">🎯 Mode Test (Masquer noms)</button>
+  </div>
+</div>
+
+<div class="main-grid">
+  <div>
+    <div class="card map-card">
+      <div class="quiz-banner" id="quizBanner">
+        <span>🎯 Mode Test : devine chaque antipsychotique d'après son risque moteur D2 (Y) et sa sédation/poids (X), puis clique pour révéler !</span>
+        <button class="pill" id="btnRevealAll" style="padding:4px 10px;font-size:0.75rem;">Tout révéler</button>
+      </div>
+      <div class="map-header">
+        <h2>Risque moteur D2 / Prolactine (Y) × Sédation &amp; Prise de poids H1/5-HT2C (X)</h2>
+        <span class="map-subtitle">Seeman 2002 (diapo 29) : dissociation D2 = <strong>Halopéridol 42 min</strong> vs <strong>Quétiapine 30 sec</strong> vs <strong>Clozapine 20 sec</strong> !</span>
+      </div>
+      <div class="svg-wrap">
+        <svg id="chart" viewBox="0 0 860 590" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="legend-bar">
+        <span class="legend-item"><span class="halo-orange"></span> <strong>Halo orange</strong> = forte prise de poids / risque métabolique (5-HT2C + H1)</span>
+        <span class="legend-item"><span class="halo-green"></span> <strong>Halo vert</strong> = utilisable dans la <strong>psychose du Parkinson</strong> (Clozapine, Quétiapine, Pimavansérine)</span>
+        <span class="legend-item">⚠️ <strong>Syndrome neuroleptique malin</strong> (24–72h) : urgence vitale (hyperthermie, rigidité, ↑ CPK).</span>
+      </div>
+    </div>
+
+    <div class="card pathways-strip">
+      <div class="mini-card">
+        <strong>1. Voie mésolimbique (Hyperactive)</strong>
+        Blocage D2 = <strong>effet antipsychotique</strong> sur les symptômes positifs (délire, hallucinations).
+      </div>
+      <div class="mini-card">
+        <strong>2. Voie mésocorticale (Hypoactive)</strong>
+        Un blocage D2 excessif aggrave les <strong>symptômes négatifs/cognitifs</strong> (→ intérêt 5-HT2A &amp; aripiprazole).
+      </div>
+      <div class="mini-card">
+        <strong>3. Voie nigrostriée</strong>
+        Blocage D2 prolongé → <strong>syndromes extrapyramidaux</strong> (parkinsonisme, dystonie, akathisie, dyskinésie tardive).
+      </div>
+      <div class="mini-card">
+        <strong>4. Voie tubéro-infundibulaire</strong>
+        Blocage D2 lève l'inhibition de la prolactine → <strong>hyperprolactinémie</strong> (galactorrhée, aménorrhée).
+      </div>
+    </div>
+  </div>
+  <aside class="card detail-panel" id="detailPanel"></aside>
+</div>
+
+<script>
+const DRUGS = [
+  // === FORT BLOCAGE D2 / HAUT RISQUE SEP (y: 70 -> 96) ===
+  {
+    id: "haloperidol", name: "Halopéridol", brand: "Haldol® (Butyrophénone '-éridol')", family: "TYPIQUE",
+    familyLabel: "Typique incisif (Butyrophénone)", color: "#b91c1c",
+    yD2: 92, xSed: 82, // xSed: -100 très sédatif/poids -> +100 incisif/neutre
+    d2Text: "Dissociation très lente (42 min !)", sedText: "Peu sédatif (incisif)",
+    metabRisk: false, parkinsonOk: false,
+    receptors: { D2: 98, HT2A: 15, H1: 12, M1: 10, A1: 35, SEP: 96 },
+    extra: "Autres butyrophénones : brompéridol, dropéridol, pipampérone, melpérone, benpéridol.",
+    summary: "Chef de file des neuroleptiques incisifs. Très puissant bloqueur D2 avec peu d'effets anticholinergiques ou sédatifs, mais risque MAXIMAL de syndromes extrapyramidaux et d'hyperprolactinémie.",
+    examTips: "🎯 Chiffre Seeman 2002 (diapo 29) : l'halopéridol met 42 MINUTES à se redissocier du récepteur D2 !"
+  },
+  {
+    id: "zuclopenthixol", name: "Zuclopenthixol / Flupentixol", brand: "Clopixol® / Fluanxol® (Thioxanthènes '-xol')", family: "TYPIQUE",
+    familyLabel: "Typique (Thioxanthène)", color: "#b91c1c",
+    yD2: 78, xSed: 22,
+    d2Text: "Fort blocage D2", sedText: "Modérément sédatif",
+    metabRisk: false, parkinsonOk: false,
+    receptors: { D2: 88, HT2A: 35, H1: 45, M1: 35, A1: 50, SEP: 82 },
+    extra: "Existent en formes dépôt (injectables à longue durée d'action) pour améliorer la compliance.",
+    summary: "Antipsychotiques typiques de puissance intermédiaire à élevée.",
+    examTips: "Terminaison « -xol » = Thioxanthènes."
+  },
+  {
+    id: "chlorpromazine", name: "Chlorpromazine / Lévomépromazine", brand: "Nozinan® (Phénothiazines '-azine')", family: "TYPIQUE",
+    familyLabel: "Typique sédatif (Phénothiazine)", color: "#b91c1c",
+    yD2: 68, xSed: -78,
+    d2Text: "Blocage D2 modéré + multi-cibles", sedText: "Très sédatif (H1, α1, M1)",
+    metabRisk: true, parkinsonOk: false,
+    receptors: { D2: 75, HT2A: 35, H1: 92, M1: 82, A1: 90, SEP: 68 },
+    extra: "Phénothiazines + prothipendyl. Fort blocage M1 (atropinique), H1 (sédation), α1 (hypotension orthostatique).",
+    summary: "Premiers neuroleptiques historiques (1952). Moins incisifs que l'halopéridol mais beaucoup plus sédatifs et hypotenseurs.",
+    examTips: "Retenir la bascule typique : Phénothiazines = très sédatifs / M1 / α1 vs Butyrophénones = incisifs / SEP +++ !"
+  },
+  {
+    id: "sulpiride", name: "Sulpiride / Amisulpride", brand: "Dogmatil® / Solian® (Benzamides '-pride')", family: "TYPIQUE",
+    familyLabel: "Benzamide (sélectif D2/D3)", color: "#b91c1c",
+    yD2: 76, xSed: 66,
+    d2Text: "Sélectif D2/D3 (↑ prolactine +++ !)", sedText: "Peu sédatif (désinhibiteur)",
+    metabRisk: false, parkinsonOk: false,
+    receptors: { D2: 86, HT2A: 5, H1: 5, M1: 5, A1: 5, SEP: 72 },
+    extra: "Aussi Tiapride (traitement des dépendances / agitation). Peu d'effets H1/M1/α1.",
+    summary: "Benzamides très sélectifs des récepteurs D2/D3. Peu sédatifs mais forte élévation de la prolactine.",
+    examTips: "Terminaison « -pride » = Benzamides."
+  },
+  {
+    id: "risperidone", name: "Rispéridone", brand: "Risperdal®", family: "ATYPIQUE",
+    familyLabel: "Atypique (5-HT2A + D2 marqué)", color: "#0f766e",
+    yD2: 66, xSed: 32,
+    d2Text: "Atypique le + proche des typiques sur D2 !", sedText: "Modérément sédatif",
+    metabRisk: false, parkinsonOk: false,
+    receptors: { D2: 85, HT2A: 94, H1: 40, M1: 10, A1: 70, SEP: 65 },
+    extra: "Métabolite actif : palipéridone. Existe en forme dépôt injectable.",
+    summary: "Antipsychotique atypique très efficace, mais qui garde une forte affinité D2 → risque d'hyperprolactinémie et de SEP dès que la dose monte.",
+    examTips: "Piège classique : parmi les atypiques, la rispéridone est celle qui provoque le PLUS d'hyperprolactinémie et de SEP à dose élevée !"
+  },
+  {
+    id: "clotiapine", name: "Clotiapine", brand: "Etumine®", family: "TYPIQUE",
+    familyLabel: "Dérivé dibenzothiazépine (très sédatif)", color: "#b91c1c",
+    yD2: 62, xSed: -64,
+    d2Text: "Blocage D2 + fort H1/M1", sedText: "Très sédatif (souvent utilisé pour dormir)",
+    metabRisk: true, parkinsonOk: false,
+    receptors: { D2: 72, HT2A: 70, H1: 90, M1: 75, A1: 75, SEP: 60 },
+    extra: "Classé parfois entre typique et atypique (fiche CBIP dédiée dans le dossier du cours).",
+    summary: "Très sédatif, souvent détourné en pratique comme somnifère lourd (hors bonne pratique).",
+    examTips: "Attention aux effets anticholinergiques et sédatifs majeurs."
+  },
+
+  // === ZONE INTERMEDIAIRE / MODULATION (y: 35 -> 60) ===
+  {
+    id: "aripiprazole", name: "Aripiprazole", brand: "Abilify® (Agoniste PARTIEL D2)", family: "PARTIEL",
+    familyLabel: "Atypique 3e gén. — Agoniste PARTIEL D2", color: "#7c3aed",
+    yD2: 42, xSed: 76,
+    d2Text: "Stabilisateur DA (Antag. + Ago. partiel)", sedText: "Peu sédatif · Neutre poids",
+    metabRisk: false, parkinsonOk: false,
+    receptors: { D2: 78, HT2A: 65, H1: 15, M1: 5, A1: 20, SEP: 25 },
+    extra: "Aussi indiqué dans les troubles bipolaires. Facilité de posologie (l'excès ne bloque pas totalement D2).",
+    summary: "Double visage : ANTAGONISTE dans la voie mésolimbique hyperactive (symptômes positifs) + AGONISTE dans la voie mésocorticale hypoactive (symptômes négatifs), sans bloquer la voie nigrostriée/prolactine !",
+    examTips: "🎯 Diapo 41 : retenir l'expression « Visage d'antagoniste / Visage d'agoniste » ! Peu de prise de poids, pas d'hyperprolactinémie."
+  },
+  {
+    id: "olanzapine", name: "Olanzapine", brand: "Zyprexa®", family: "ATYPIQUE",
+    familyLabel: "Atypique (le plus puissant)", color: "#0f766e",
+    yD2: 36, xSed: -46,
+    d2Text: "0 dyskinésie tardive / 0 prolactine", sedText: "Sédatif + Prise de poids +++",
+    metabRisk: true, parkinsonOk: false,
+    receptors: { D2: 62, HT2A: 92, H1: 90, M1: 75, A1: 55, SEP: 18 },
+    extra: "Métabolisée par CYP1A2 (attention tabac = inducteur 1A2, fluvoxamine = inhibiteur 1A2 !). Utilisée aussi dans troubles bipolaires.",
+    summary: "L'atypique le plus puissant (proche de la clozapine sans l'agranulocytose). Quasi pas de SEP ni de prolactine, mais syndrome métabolique marqué.",
+    examTips: "Prise de poids majeure (blocage 5-HT2C + H1) + risque diabète / dyslipidémie. CYP1A2 !"
+  },
+
+  // === DISSOCIATION ULTRA-RAPIDE D2 / 0 SEP (y: 8 -> 30) ===
+  {
+    id: "quetiapine", name: "Quétiapine", brand: "Seroquel® (30 sec sur D2 !)", family: "ATYPIQUE",
+    familyLabel: "Atypique à dissociation rapide + Norquétiapine", color: "#0f766e",
+    yD2: 20, xSed: -60,
+    d2Text: "Dissociation 30 sec (0 SEP / 0 prolactine)", sedText: "Assez sédatif (H1) + Prise de poids",
+    metabRisk: true, parkinsonOk: true,
+    receptors: { D2: 35, HT2A: 82, H1: 90, M1: 45, A1: 70, SEP: 8 },
+    extra: "➔ Métabolisée en NORQUÉTIAPINE (Ki = 12 nM sur NET vs 927 nM pour quétiapine) = inhibiteur de la recapture de NA + agoniste partiel 5-HT1A → effet antidépresseur !",
+    summary: "Très faible risque moteur (dissociation en 30 sec). Effet dose-dépendant (faible dose = H1 sédatif ; moyenne = antidépresseur via norquétiapine ; haute = antipsychotique). Améliore l'humeur.",
+    examTips: "🎯 Diapo 38 : la quétiapine est métabolisée en NORQUÉTIAPINE qui bloque le transporteur de la noradrénaline (NET) ! Utilisée aussi chez parkinsoniens (bien que clozapine/pimavansérine soient mieux prouvées)."
+  },
+  {
+    id: "clozapine", name: "Clozapine", brand: "Leponex® (20 sec sur D2 !)", family: "ATYPIQUE",
+    familyLabel: "Atypique de référence (2e choix / résistant)", color: "#0f766e",
+    yD2: 12, xSed: -84,
+    d2Text: "Dissociation 20 sec (0 SEP / 0 prolactine)", sedText: "Très sédatif + Poids +++ (5-HT2C/H1)",
+    metabRisk: true, parkinsonOk: true,
+    receptors: { D2: 30, HT2A: 94, H1: 95, M1: 92, A1: 88, SEP: 5 },
+    extra: "Métabolisée par CYP1A2 (attention fluvoxamine !). Meilleure preuve d'efficacité dans la psychose du Parkinson.",
+    summary: "Le composé le plus complexe et le plus efficace dans les schizophrénies résistantes. Aucun SEP ni hyperprolactinémie.",
+    examTips: "⚠️ 3 effets majeurs obligatoires à l'examen : 1) Risque vital d'AGRANULOCYTOSE (1–2 % → surveillance hématologique stricte !) ; 2) Abaisse le SEUIL ÉPILEPTIQUE à forte dose ; 3) Prise de poids très importante (5-HT2C + H1)."
+  },
+  {
+    id: "pimavanserine", name: "Pimavansérine", brand: "(Psychose du Parkinson · FDA)", family: "PARTIEL",
+    familyLabel: "Agoniste inverse sélectif 5-HT2A (0 D2 !)", color: "#7c3aed",
+    yD2: 8, xSed: 58,
+    d2Text: "AUCUNE affinité D2 (0 blocage moteur !)", sedText: "Peu sédatif",
+    metabRisk: false, parkinsonOk: true,
+    receptors: { D2: 0, HT2A: 98, H1: 5, M1: 5, A1: 5, SEP: 0 },
+    extra: "Présentée diapo 48 pour le dilemme pharmacodynamique de la psychose dans la maladie de Parkinson.",
+    summary: "Bloque uniquement 5-HT2A sans toucher aux récepteurs D2 → traite les hallucinations parkinsoniennes sans aggraver les symptômes moteurs !",
+    examTips: "Diapo 48 : Clozapine (et Pimavansérine) sont les solutions au dilemme Parkinson + Psychose."
+  }
+];
+
+let activeFamily = "ALL", showHalos = true, quizMode = false, revealedIds = new Set(), selectedDrug = DRUGS.find(d => d.id === "clozapine"), compareDrugId = "";
+const W = 860, H = 590, PAD = { top: 44, right: 34, bottom: 56, left: 78 }, PLOT_W = W - PAD.left - PAD.right, PLOT_H = H - PAD.top - PAD.bottom;
+const yToPx = v => PAD.top + ((100 - v) / 100) * PLOT_H;
+const xToPx = s => PAD.left + 36 + ((s + 100) / 200) * (PLOT_W - 72);
+
+function renderChart() {
+  const svg = document.getElementById("chart");
+  const st = getComputedStyle(document.documentElement), g = v => st.getPropertyValue(v).trim();
+  const y100 = yToPx(100), y60 = yToPx(60), y30 = yToPx(30), y0 = yToPx(0);
+
+  let html = `
+  <rect x="${PAD.left}" y="${y100}" width="${PLOT_W}" height="${y60 - y100}" fill="${g('--z-top')}" stroke="${g('--z-top-b')}" stroke-width="1" />
+  <rect x="${PAD.left}" y="${y60}" width="${PLOT_W}" height="${y30 - y60}" fill="${g('--z-mid')}" stroke="${g('--z-mid-b')}" stroke-width="1" />
+  <rect x="${PAD.left}" y="${y30}" width="${PLOT_W}" height="${y0 - y30}" fill="${g('--z-bot')}" stroke="${g('--z-bot-b')}" stroke-width="1" />
+
+  <text x="${PAD.left + 12}" y="${y100 + 21}" text-anchor="start" font-size="12.5" font-weight="800" fill="${g('--z-top-t')}">Blocage D2 fort / lent → Haut risque SEP &amp; Prolactine</text>
+  <text x="${PAD.left + 12}" y="${y100 + 36}" text-anchor="start" font-size="10.8" font-weight="600" fill="${g('--z-top-t')}" opacity="0.85">Typiques + Rispéridone (à forte dose)</text>
+
+  <text x="${PAD.left + 12}" y="${y60 + 21}" text-anchor="start" font-size="12.5" font-weight="800" fill="${g('--z-mid-t')}">Modulation intermédiaire / Agonisme partiel D2</text>
+  <text x="${PAD.left + 12}" y="${y60 + 36}" text-anchor="start" font-size="10.8" font-weight="600" fill="${g('--z-mid-t')}" opacity="0.85">Faible risque SEP · Efficacité symptômes positifs &amp; négatifs</text>
+
+  <text x="${PAD.left + 12}" y="${y30 + 21}" text-anchor="start" font-size="12.5" font-weight="800" fill="${g('--z-bot-t')}">Dissociation D2 ultra-rapide (&lt; 30 sec) ou 0 D2</text>
+  <text x="${PAD.left + 12}" y="${y30 + 36}" text-anchor="start" font-size="10.8" font-weight="600" fill="${g('--z-bot-t')}" opacity="0.85">Quasi 0 SEP / 0 prolactine · Utilisables dans le Parkinson</text>
+
+  <line x1="${xToPx(0)}" y1="${PAD.top}" x2="${xToPx(0)}" y2="${PAD.top + PLOT_H}" stroke="${g('--border')}" stroke-width="1.4" stroke-dasharray="5 5" />
+  <text x="${PAD.left + 10}" y="${PAD.top - 12}" text-anchor="start" font-size="11.5" font-weight="800" fill="#c2410c">← SÉDATIF / POIDS +++ (H1 · 5-HT2C · M1)</text>
+  <text x="${PAD.left + PLOT_W - 10}" y="${PAD.top - 12}" text-anchor="end" font-size="11.5" font-weight="800" fill="#1d4ed8">INCISIF / PEU SÉDATIF / NEUTRE POIDS →</text>
+
+  <text transform="translate(22, ${PAD.top + PLOT_H / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="${g('--text')}">Blocage D2 nigrostrié &amp; tubéro-infundibulaire (SEP / Prolactine)</text>
+  <text x="${PAD.left + PLOT_W / 2}" y="${H - 12}" text-anchor="middle" font-size="12" font-weight="800" fill="${g('--text')}">Profil clinique &amp; métabolique (Sédatif / Prise de poids ↔ Incisif / Neutre)</text>`;
+
+  DRUGS.forEach(d => {
+    const x = xToPx(d.xSed), y = yToPx(d.yD2);
+    const isSel = selectedDrug && selectedDrug.id === d.id, isDim = activeFamily !== "ALL" && d.family !== activeFamily;
+    const hide = quizMode && !revealedIds.has(d.id);
+    let lx = x + 14, ly = y + 4, anchor = "start";
+    if (["haloperidol", "sulpiride", "aripiprazole", "pimavanserine"].includes(d.id)) { lx = x - 14; anchor = "end"; }
+    if (d.id === "clozapine") { lx = x + 15; ly = y - 2; }
+    if (d.id === "quetiapine") { lx = x + 15; ly = y + 4; }
+
+    html += `<g class="drug-node ${isDim ? 'dimmed' : ''}" data-id="${d.id}">`;
+    if (showHalos && d.metabRisk) html += `<circle cx="${x}" cy="${y}" r="15" fill="rgba(194, 65, 12, 0.09)" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="3.5 2.5" />`;
+    if (showHalos && d.parkinsonOk) html += `<circle cx="${x}" cy="${y}" r="19" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="2 2.5" />`;
+    if (isSel) html += `<circle cx="${x}" cy="${y}" r="22" fill="none" stroke="#1d4ed8" stroke-width="2.5" opacity="0.85" />`;
+    html += `<circle class="main-dot" cx="${x}" cy="${y}" r="8.5" fill="${d.color}" stroke="#ffffff" stroke-width="2" />`;
+    html += `<text class="drug-label" x="${lx}" y="${ly}" text-anchor="${anchor}">${hide ? "???" : d.name}</text>`;
+    if (!hide && d.brand && !d.brand.startsWith("(")) html += `<text class="drug-sub" x="${lx}" y="${ly + 12}" text-anchor="${anchor}">${d.brand.split(" (")[0]}</text>`;
+    html += `</g>`;
+  });
+  svg.innerHTML = html;
+  svg.querySelectorAll(".drug-node").forEach(n => n.addEventListener("click", () => {
+    const id = n.getAttribute("data-id"), drug = DRUGS.find(d => d.id === id);
+    if (drug) { if (quizMode) revealedIds.add(id); selectedDrug = drug; renderChart(); renderDetail(); }
+  }));
+}
+
+const rColor = k => ({ D2: "#b91c1c", HT2A: "#0f766e", H1: "#9333ea", M1: "#b45309", A1: "#dc2626", SEP: "#1e293b" }[k] || "#334155");
+const rLabel = k => ({ D2: "Blocage D2", HT2A: "Blocage 5-HT2A", H1: "Histamine H1 (poids)", M1: "Muscarinique M1", A1: "Adrénergique α1", SEP: "Risque SEP / Prolact." }[k] || k);
+
+function renderDetail() {
+  const panel = document.getElementById("detailPanel"), d = selectedDrug;
+  if (!d) return;
+  const comp = DRUGS.find(x => x.id === compareDrugId);
+  const bars = ["D2", "HT2A", "H1", "M1", "A1", "SEP"].map(k => {
+    const v = d.receptors[k] || 0;
+    const cHtml = comp ? `<div class="rec-bar-bg" style="height:6px;margin-top:2px;opacity:0.8;"><div class="rec-bar-fill" style="width:${comp.receptors[k] || 0}%;background:#64748b;"></div></div>` : "";
+    return `<div class="rec-row"><span>${rLabel(k)}</span><div><div class="rec-bar-bg"><div class="rec-bar-fill" style="width:${v}%;background:${rColor(k)};"></div></div>${cHtml}</div><span class="rec-val">${v >= 75 ? "+++" : v >= 45 ? "++" : v >= 15 ? "+" : "0"}</span></div>`;
+  }).join("");
+
+  panel.innerHTML = `<div class="detail-header"><h3 class="detail-title">${d.name}</h3><div class="detail-brand">${d.brand || ""} · ${d.familyLabel}</div></div>
+    <div class="kv-row">
+      <div class="kv-box"><div class="lbl">Profil D2</div><div class="val">${d.d2Text}</div></div>
+      <div class="kv-box"><div class="lbl">Sédation / Poids</div><div class="val">${d.sedText}</div></div>
+    </div>
+    <div class="section-lbl">Empreinte récepteurs &amp; tolérance</div>
+    ${bars}
+    ${comp ? `<div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">Barre grise fine = <strong>${comp.name}</strong></div>` : ""}
+    <div class="info-box"><strong>Mécanisme &amp; profil</strong>${d.summary}</div>
+    ${d.extra ? `<div class="info-box meta"><strong>➔ Détails / Métabolisme</strong>${d.extra}</div>` : ""}
+    <div class="info-box warn"><strong>🎯 Points clés examen Pr Hermans</strong>${d.examTips}</div>
+    <div class="compare-box">
+      <div class="section-lbl" style="margin-top:0;">Comparer avec un autre antipsychotique</div>
+      <select class="compare-select" id="compareSelect">
+        <option value="">— Aucune comparaison —</option>
+        ${DRUGS.filter(x => x.id !== d.id).map(x => `<option value="${x.id}" ${x.id === compareDrugId ? "selected" : ""}>${x.name}</option>`).join("")}
+      </select>
+    </div>`;
+  document.getElementById("compareSelect").addEventListener("change", e => { compareDrugId = e.target.value; renderDetail(); });
+}
+
+document.querySelectorAll(".theme-btn").forEach(btn => btn.addEventListener("click", () => {
+  const t = btn.getAttribute("data-set-theme");
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("hermans_ad_theme", t);
+  document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b === btn));
+  renderChart();
+}));
+const savedTheme = localStorage.getItem("hermans_ad_theme");
+if (savedTheme) {
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-set-theme") === savedTheme));
+}
+document.querySelectorAll("#familyFilters .pill").forEach(btn => btn.addEventListener("click", () => {
+  activeFamily = btn.getAttribute("data-family");
+  document.querySelectorAll("#familyFilters .pill").forEach(b => b.classList.toggle("active", b === btn));
+  renderChart();
+}));
+document.getElementById("btnHalos").addEventListener("click", function() { showHalos = !showHalos; this.classList.toggle("toggle-on", showHalos); renderChart(); });
+document.getElementById("btnQuiz").addEventListener("click", function() { quizMode = !quizMode; revealedIds.clear(); this.classList.toggle("quiz-on", quizMode); document.getElementById("quizBanner").classList.toggle("show", quizMode); renderChart(); });
+document.getElementById("btnRevealAll").addEventListener("click", () => { DRUGS.forEach(d => revealedIds.add(d.id)); renderChart(); });
+
+renderChart(); renderDetail();
+</script>
+</body>
+</html>

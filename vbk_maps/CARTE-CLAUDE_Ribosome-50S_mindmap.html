@@ -1,0 +1,1026 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Carte 50S — Ch. 4 Van Bambeke · WFARM2114</title>
+<style>
+:root{
+  --bg:#0e1117; --grid:#1a1f2b; --ink:#e8ecf4; --muted:#8b97ad;
+  --root:#e2e8f0; --meca:#64748b; --resist:#ef4444;
+  --macro:#f59e0b; --linco:#22c55e; --pheni:#a855f7; --oxaz:#3b82f6; --synth:#06b6d4;
+  --panel:#141a24; --line:#2a3342;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+
+/* ---------- canevas ---------- */
+#viewport{position:fixed;inset:0;cursor:grab;overflow:hidden;
+  background-image:radial-gradient(circle,var(--grid) 1px,transparent 1px);
+  background-size:34px 34px;touch-action:none}
+#viewport.grabbing{cursor:grabbing}
+#stage{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform}
+#edges{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
+
+/* ---------- noeuds ---------- */
+.node{position:absolute;border-radius:11px;padding:9px 13px;background:var(--panel);
+  border:1.5px solid var(--line);cursor:pointer;transition:left .35s cubic-bezier(.4,0,.2,1),
+  top .35s cubic-bezier(.4,0,.2,1),box-shadow .15s,border-color .15s;user-select:none}
+.node:hover{border-color:currentColor;box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+.node .lab{font-weight:650;font-size:14px;line-height:1.25}
+.node .sub{font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:3px}
+.node .badges{margin-top:5px;display:flex;gap:4px;flex-wrap:wrap}
+.bdg{font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:5px;letter-spacing:.3px}
+.bdg.exam{background:#7c2d12;color:#fdba74}
+.bdg.trap{background:#7f1d1d;color:#fca5a5}
+.bdg.info{background:#1e3a5f;color:#93c5fd}
+
+.node[data-kind=root]{padding:18px 26px;border-width:2.5px;border-radius:16px;max-width:430px}
+.node[data-kind=family]{max-width:330px}
+.node[data-kind=section]{max-width:270px}
+.node[data-kind=leaf]{max-width:250px}
+.node[data-kind=root] .lab{font-size:26px;letter-spacing:.5px}
+.node[data-kind=root] .sub{font-size:13px;margin-top:6px}
+.node[data-kind=family]{padding:13px 18px;border-width:2px;border-radius:13px}
+.node[data-kind=family] .lab{font-size:18px;letter-spacing:.3px}
+.node[data-kind=section] .lab{font-size:14.5px}
+.node[data-kind=leaf]{padding:7px 11px;background:#111722}
+.node[data-kind=leaf] .lab{font-size:12.5px;font-weight:600}
+.node[data-kind=leaf] .sub{font-size:11px}
+
+.node.hit{border-color:#facc15!important;box-shadow:0 0 0 4px rgba(250,204,21,.28)}
+.node.dim{opacity:.22}
+.node.open{border-color:currentColor;box-shadow:0 0 0 3px rgba(255,255,255,.1)}
+
+/* pastille repli/déploi */
+.toggle{position:absolute;right:-11px;top:50%;transform:translateY(-50%);width:22px;height:22px;
+  border-radius:50%;background:var(--bg);border:1.5px solid currentColor;color:inherit;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;
+  line-height:1;z-index:3}
+.toggle::after{content:"−"}
+.node.collapsed .toggle::after{content:"+"}
+.node.collapsed .toggle{background:currentColor;color:var(--bg)}
+.count{position:absolute;right:-11px;top:50%;transform:translate(100%,-50%);margin-left:6px;
+  font-size:10px;color:var(--muted);padding-left:16px;white-space:nowrap}
+
+/* ---------- barre d'outils ---------- */
+#bar{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:8px;
+  padding:0 12px;background:rgba(14,17,23,.93);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);z-index:50}
+#bar .ttl{font-weight:750;font-size:13.5px;white-space:nowrap}
+#bar .ttl span{color:var(--muted);font-weight:500}
+#search{flex:1;max-width:290px;background:#0b0f16;border:1.5px solid var(--line);border-radius:8px;
+  padding:8px 11px;color:var(--ink);font-size:13px;outline:none;min-width:100px}
+#search:focus{border-color:#facc15}
+#hits{font-size:11.5px;color:var(--muted);white-space:nowrap;min-width:52px}
+.btn{background:#1b2231;border:1.5px solid var(--line);border-radius:8px;color:var(--ink);
+  padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#475569;background:#232c3d}
+.btn:active{transform:translateY(1px)}
+.spacer{flex:1}
+
+/* ---------- panneau détail ---------- */
+#panel{position:fixed;top:52px;right:0;bottom:0;width:min(440px,92vw);background:var(--panel);
+  border-left:1px solid var(--line);transform:translateX(101%);transition:transform .28s
+  cubic-bezier(.4,0,.2,1);z-index:45;display:flex;flex-direction:column}
+#panel.on{transform:none;box-shadow:-16px 0 48px rgba(0,0,0,.55)}
+#ph{padding:16px 18px 12px;border-bottom:1px solid var(--line);display:flex;
+  justify-content:space-between;align-items:flex-start;gap:10px}
+#ph h2{margin:0;font-size:17px;line-height:1.25}
+#ph .cls{font-size:11px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.6px}
+#close{background:none;border:none;color:var(--muted);font-size:26px;cursor:pointer;line-height:1;padding:0 4px}
+#pb{padding:16px 18px 60px;overflow-y:auto;font-size:13.5px;line-height:1.62}
+#pb h4{margin:20px 0 7px;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+#pb h4:first-child{margin-top:0}
+#pb ul{margin:6px 0;padding-left:19px}#pb li{margin:4px 0}
+#pb table{width:100%;border-collapse:collapse;margin:9px 0;font-size:11.5px}
+#pb th,#pb td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+#pb th{background:#1b2231;font-weight:650}
+#pb code{background:#0b0f16;padding:1.5px 5px;border-radius:4px;font-size:12px;color:#fbbf24}
+#pb .box{border-left:3px solid;padding:9px 13px;margin:11px 0;border-radius:0 7px 7px 0;font-size:12.5px}
+#pb .box.exam{border-color:#f59e0b;background:rgba(245,158,11,.09)}
+#pb .box.trap{border-color:#ef4444;background:rgba(239,68,68,.09)}
+#pb .box.key{border-color:#3b82f6;background:rgba(59,130,246,.09)}
+#pb .box b{display:block;margin-bottom:3px;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase}
+#pb .chain{background:#0b0f16;border:1px solid var(--line);border-radius:8px;padding:11px 13px;
+  margin:10px 0;font-size:12.5px;line-height:1.9}
+#pb .dia{font-size:10.5px;color:#64748b;font-style:italic}
+
+/* ---------- légende ---------- */
+#leg{position:fixed;left:12px;bottom:12px;background:rgba(20,26,36,.94);border:1px solid var(--line);
+  border-radius:10px;padding:10px 13px;font-size:11px;z-index:40;backdrop-filter:blur(8px)}
+#leg .r{display:flex;align-items:center;gap:7px;margin:3.5px 0}
+#leg .d{width:11px;height:11px;border-radius:3px;flex:none}
+#leg .hint{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);
+  font-size:10px;line-height:1.5}
+#zoomlvl{position:fixed;right:12px;bottom:12px;background:rgba(20,26,36,.94);border:1px solid var(--line);
+  border-radius:8px;padding:6px 10px;font-size:11px;color:var(--muted);z-index:40}
+@media(max-width:700px){
+  #bar .ttl{display:none} #leg{display:none} .btn.opt{display:none}
+}
+</style>
+
+<div id="bar">
+  <div class="ttl">Ribosome 50S <span>· Ch. 4 · Van Bambeke · WFARM2114</span></div>
+  <input id="search" placeholder="Rechercher (ex. azithro, MLSb, G6PD…)" autocomplete="off">
+  <div id="hits"></div>
+  <div class="spacer"></div>
+  <button class="btn" id="bFit">Vue d'ensemble</button>
+  <button class="btn opt" id="bAll">Tout déplier</button>
+  <button class="btn opt" id="bFam">Replier</button>
+  <button class="btn" id="bReset">⟲</button>
+</div>
+
+<div id="viewport"><div id="stage"><svg id="edges"></svg></div></div>
+
+<div id="leg">
+  <div class="r"><div class="d" style="background:#f59e0b"></div>Macrolides</div>
+  <div class="r"><div class="d" style="background:#22c55e"></div>Lincosamides</div>
+  <div class="r"><div class="d" style="background:#a855f7"></div>Phénicolés</div>
+  <div class="r"><div class="d" style="background:#3b82f6"></div>Oxazolidinones</div>
+  <div class="r"><div class="d" style="background:#ef4444"></div>Résistance MLSʙ</div>
+  <div class="r"><div class="d" style="background:#64748b"></div>Mécanisme</div>
+  <div class="hint">Glisser = se déplacer · molette / pinch = zoom<br>Clic sur un nœud = fiche détaillée<br>Clic sur ⊖ = replier la branche</div>
+</div>
+<div id="zoomlvl">100 %</div>
+
+<div id="panel">
+  <div id="ph"><div><h2 id="pt"></h2><div class="cls" id="pc"></div></div>
+  <button id="close">×</button></div>
+  <div id="pb"></div>
+</div>
+
+<script>
+/* =======================================================================
+   DONNÉES — Ch. 4 « Antibiotiques actifs sur la synthèse des protéines »
+   F. Van Bambeke, WFARM2114, dias 1 à 36
+   ======================================================================= */
+const T = {
+id:'root', kind:'root', c:'root', lab:'RIBOSOME 50S',
+sub:'Inhibiteurs de la synthèse protéique · 4 familles · 3 étapes bloquées',
+det:`<h4>Le fil conducteur du chapitre</h4>
+<p>Fabriquer une protéine se fait en <b>trois temps</b>, et chaque famille bloque un temps différent.</p>
+<div class="chain">
+① <b>INITIATION</b> — assemblage 30S + 50S + ARNm → bloquée par les <b>oxazolidinones</b><br>
+② <b>LIAISON de l'AA-ARNt</b> au site A → bloquée par les <b>phénicolés</b><br>
+③ <b>ÉLONGATION / transpeptidation</b> → bloquée par <b>macrolides, lincosamides, streptogramines</b>
+</div>
+<div class="box exam"><b>★ Point d'examen</b>Trois des quatre familles — <b>M</b>acrolides, <b>L</b>incosamides,
+<b>S</b>treptogramines — se fixent au <b>même endroit</b> de la 50S. D'où : même mode d'action, et surtout
+une résistance qui les touche <b>toutes les trois d'un coup</b> (MLSʙ). La quatrième, les oxazolidinones,
+vise une <b>étape différente</b> — et c'est précisément pour cela qu'elle échappe à cette résistance.
+Tout le chapitre tient dans ce contraste.</div>
+<h4>Rappel — chapitre 5 (30S)</h4><ul>
+<li><b>Tétracyclines</b> : bloquent aussi la liaison de l'AA-ARNt</li>
+<li><b>Aminoglycosides</b> : provoquent des <i>erreurs de lecture</i></li></ul>
+<p class="dia">dias 2, 3</p>`,
+ch:[
+
+/* ---------------- MÉCANISME TRANSVERSAL ---------------- */
+{id:'meca', kind:'family', c:'meca', lab:'⚙ LES 3 ÉTAPES', sub:'quelle famille bloque quoi',
+det:`<h4>Le cycle de traduction</h4><p>30S + ARNm + facteurs d'initiation + fMet-ARNt →
+<b>complexe d'initiation 70S</b> → élongation → terminaison → libération du peptide,
+et le ribosome repart pour un tour.</p>
+<div class="box key"><b>Clé de lecture</b>Une seule question à se poser devant une molécule :
+<b>où sur le cycle ?</b> L'entrée du cycle (initiation) = linézolide, seul. Tout le reste
+se bouscule sur l'élongation.</div><p class="dia">dias 3, 29</p>`,
+ch:[
+ {id:'m1', kind:'leaf', c:'oxaz', lab:'① Initiation', sub:'oxazolidinones — linézolide',
+  det:`<p>Assemblage du complexe <b>30S + 50S + ARNm + fMet-ARNt</b>.</p>
+  <p>Le linézolide se lie à la 50S et <b>empêche la formation du complexe d'initiation 70S</b> :
+  le ribosome ne démarre jamais.</p>
+  <div class="box exam"><b>★ Conséquence</b>Cible différente de toutes les autres familles
+  → <b>ni antagonisme, ni résistance croisée</b>. C'est la raison d'être du linézolide.</div>
+  <p class="dia">dia 29</p>`},
+ {id:'m2', kind:'leaf', c:'pheni', lab:'② Liaison AA-ARNt', sub:'phénicolés (+ tétracyclines, 30S)',
+  det:`<p>L'acide aminé suivant, porté par son ARN de transfert, vient se poser au <b>site A</b>.</p>
+  <p>Bloquée par les <b>phénicolés</b> — qui bloquent en plus la peptidyltransférase (double blocage).</p>
+  <p>Sur la 30S, les <b>tétracyclines</b> bloquent la même étape (ch. 5).</p><p class="dia">dias 3, 25</p>`},
+ {id:'m3', kind:'leaf', c:'macro', lab:'③ Transpeptidation', sub:'macrolides · lincosamides · streptogramines',
+  det:`<p>Le peptide du <b>site P</b> est transféré sur l'acide aminé du <b>site A</b>.
+  L'élongation s'arrête.</p><p>Bloquée par les trois familles du site commun :
+  <b>macrolides, lincosamides, streptogramines</b> — d'où MLSʙ.</p><p class="dia">dias 3, 8</p>`}
+]},
+
+/* ---------------- RÉSISTANCE MLSb ---------------- */
+{id:'mls', kind:'family', c:'resist', lab:'⚠ RÉSISTANCE MLSʙ', sub:'un seul CH₃ → trois familles à terre',
+det:`<h4>Le mécanisme</h4><div class="chain">
+MACROLIDES ┐<br>LINCOSAMIDES ┤ <b>MÊME SITE</b> sur la 50S<br>STREPTOGRAMINES B ┘<br><br>
+→ une <b>MÉTHYLASE</b> (souvent plasmidique) ajoute un <b>CH₃</b><br>
+→ le site est modifié → les <b>trois</b> familles perdent leur cible d'un coup<br>
+→ <b>résistance croisée MLSʙ, de HAUT NIVEAU</b></div>
+<div class="box exam"><b>★ Point d'examen</b>Le sigle se décode : <b>M</b>acrolides, <b>L</b>incosamides,
+<b>S</b>treptogramines de type <b>B</b>. Sache expliquer <i>pourquoi une seule enzyme suffit à les abattre
+toutes les trois</i> — parce qu'elles partagent le même site — et sache citer la nuance des
+streptogramines.</div>
+<div class="box trap"><b>▲ Piège</b>Conséquence clinique : un patient résistant aux macrolides l'est
+<b>probablement aussi aux lincosamides</b> — ce qui ruine l'idée de les utiliser comme alternative
+chez l'allergique aux β-lactames.</div><p class="dia">dias 9, 19, 22</p>`,
+ch:[
+ {id:'mls1', kind:'leaf', c:'resist', lab:'Méthylase', sub:'souvent plasmidique → transmissible', ex:1,
+  det:`<p>Production de <b>méthylases</b>, souvent codées par des <b>plasmides</b> — donc transmissibles
+  entre bactéries.</p><p>Méthylation du ribosome → le macrolide ne peut plus se lier.</p>
+  <p><b>Résistance totale et croisée</b> avec les lincosamides → <b>HAUT NIVEAU</b>.</p><p class="dia">dia 9</p>`},
+ {id:'mls2', kind:'leaf', c:'resist', lab:'Streptogramines B', sub:'n\'induisent PAS la méthylase', tr:1,
+  det:`<div class="box trap"><b>▲ La nuance à citer</b>Les streptogramines <b>n'induisent pas</b> la
+  méthylase. Elles ne sont donc touchées que si l'enzyme est <b>déjà exprimée de façon constitutive</b>
+  (« phénotype MLSʙ constitutif », dia 22).</div><p class="dia">dia 19</p>`},
+ {id:'mls3', kind:'leaf', c:'pheni', lab:'Chloramphénicol', sub:'site VOISIN — hors sigle MLSʙ',
+  det:`<p>Le chloramphénicol se fixe à un <b>site voisin</b> : même mode d'action global,
+  mais il <b>ne fait pas partie</b> du sigle MLSʙ.</p><p class="dia">dias 19, 25</p>`},
+ {id:'mls4', kind:'leaf', c:'oxaz', lab:'Linézolide', sub:'échappe — cible différente',
+  det:`<p>Vise l'<b>initiation</b>, un site à part → <b>ni antagonisme, ni résistance croisée</b>.
+  Il reste la molécule de réserve.</p><p class="dia">dias 19, 29</p>`}
+]},
+
+/* ================= A · MACROLIDES ================= */
+{id:'MA', kind:'family', c:'macro', lab:'A · MACROLIDES', sub:'érythromycine · clarithro · azithro · roxithro · spiramycine',
+det:`<h4>L'essentiel en quelques mots <span class="dia">(dia 16)</span></h4>
+<table><tr><th>Action</th><td>Inhibiteurs de la synthèse des protéines — liaison au ribosome <b>50S</b></td></tr>
+<tr><th>Spectre</th><td>Principalement les <b>Gram(+)</b>, car mauvaise pénétration dans les Gram(−)</td></tr>
+<tr><th>Indications</th><td>Limitées par la résistance (infections respiratoires !!!) ; infections génitales ;
+ulcères ; infections respiratoires à <b>germes intracellulaires</b></td></tr>
+<tr><th>PK</th><td><b>Accumulation tissulaire importante // taux sériques bas</b> → risque de résistance !
+Élimination hépatique</td></tr>
+<tr><th>PD</th><td>Action <b>SSC-dépendante</b> (surface sous la courbe) → le nombre d'administrations
+par jour dépend de la demi-vie</td></tr>
+<tr><th>Effets ind.</th><td>Gastroprocinétiques ; toxicité hépatique rare ; <b>prolongation du QT</b></td></tr>
+<tr><th>Interactions</th><td>Inhibition du <b>CYP3A4</b> ou de la <b>P-gp</b> — variable selon la molécule</td></tr></table>
+<p class="dia">dias 4 à 16</p>`,
+ch:[
+ {id:'MA1', kind:'section', c:'macro', lab:'Structure', sub:'un grand cycle + deux sucres',
+ det:`<h4>Trois blocs <span class="dia">(dia 5, érythromycine)</span></h4><ul>
+ <li><b>Macrocycle à 14 atomes</b> — un très grand cycle lactone. C'est lui qui donne son nom :
+ <i>macro-lide</i></li>
+ <li><b>Désosamine</b> — sucre <b>aminé</b>, porte l'azote basique en 3'</li>
+ <li><b>Cladinose</b> — sucre <b>neutre</b></li></ul>
+ <div class="box key"><b>À retenir</b>L'azote de la désosamine fait de la molécule une <b>base</b> :
+ c'est ce qui explique l'accumulation cellulaire (voir PK).</div>`,
+ ch:[
+  {id:'MA1a', kind:'leaf', c:'macro', lab:'Macrocycle 14 atomes', sub:'15 pour l\'azithromycine',
+   det:`<p>Cycle <b>lactone</b> à 14 atomes chez l'érythromycine. L'azithromycine, par insertion d'un
+   azote, passe à <b>15 atomes</b> → c'est un <b>azalide</b>.</p><p class="dia">dias 5, 7</p>`},
+  {id:'MA1b', kind:'leaf', c:'macro', lab:'Désosamine', sub:'sucre aminé — N basique en 3′',
+   det:`<p>Sucre <b>aminé</b>. Son azote rend la molécule <b>basique</b> → base faible qui diffuse
+   librement puis se protone dans le lysosome acide → <b>piégeage cellulaire</b>.</p><p class="dia">dia 5</p>`},
+  {id:'MA1c', kind:'leaf', c:'macro', lab:'Cladinose', sub:'sucre neutre',
+   det:`<p>Sucre <b>neutre</b>, sans azote — ne contribue pas au caractère basique.</p><p class="dia">dia 5</p>`},
+  {id:'MA1d', kind:'leaf', c:'macro', lab:'Cétone en 9 + alcool en 6', sub:'les 2 positions clés', ex:1,
+   det:`<div class="box exam"><b>★ Les deux positions à repérer</b>Tout le reste en dépend :
+   la <b>cétone en 9</b> et l'<b>alcool en 6</b>. C'est leur réaction mutuelle qui détruit
+   l'érythromycine en milieu acide — et c'est leur neutralisation qui a donné tous les
+   dérivés modernes.</div><p class="dia">dias 5, 6</p>`}
+ ]},
+
+ {id:'MA2', kind:'section', c:'macro', lab:'Instabilité acide → les dérivés', sub:'le raisonnement pharmacochimique', ex:1,
+ det:`<h4>Le problème <span class="dia">(dia 6)</span></h4>
+ <p>En milieu acide — c'est-à-dire <b>dans l'estomac</b> — la <b>cétone en 9</b> et l'<b>alcool en 6</b>
+ réagissent ensemble :</p>
+ <div class="chain">1 · formation d'un <b>hémicétal</b> (8,9-anhydroérythromycine-6,9 hémicétal)<br>
+ 2 · le cycle se referme une 2ᵉ fois en <b>spirocétal</b> (érythromycine-6,9 ; 9,12 spirocétal)<br>
+ → produit final <b>INACTIF</b></div>
+ <h4>Les quatre solutions</h4>
+ <table><tr><th>Stratégie</th><th>Modification</th><th>Molécule</th></tr>
+ <tr><td>Habiller la molécule</td><td>estérification</td><td><b>érythromycine éthylsuccinate</b></td></tr>
+ <tr><td rowspan="2">Neutraliser la cétone en 9</td><td>→ oxime</td><td><b>roxithromycine</b> (9-N-oxime)</td></tr>
+ <tr><td>→ amine</td><td>érythromycylamine (9-amino)</td></tr>
+ <tr><td>Neutraliser l'alcool en 6</td><td>méthylation</td><td><b>clarithromycine</b> (6-méthoxy)</td></tr>
+ <tr><td>Élargir le cycle</td><td>insertion d'un N → 15 atomes</td><td><b>azithromycine</b> (azalide, <b>dibasique</b>)</td></tr></table>
+ <div class="box exam"><b>★ Point d'examen</b>Le raisonnement pharmacochimique du chapitre, il tombe
+ régulièrement : <i>un problème de stabilité → une modification ciblée → une molécule nouvelle</i>.
+ Sache dire pour chaque macrolide quelle position a été modifiée.</div><p class="dia">dias 6, 7, 11</p>`,
+ ch:[
+  {id:'MA2a', kind:'leaf', c:'macro', lab:'Érythromycine', sub:'chef de file · esters (éthylsuccinate)',
+   det:`<p><b>Chef de file.</b> Instable en milieu acide → administrée sous forme d'<b>esters</b>
+   (éthylsuccinate) qui la protègent le temps de la traversée gastrique.</p>
+   <p>C'est aussi le <b>plus fort inhibiteur du CYP3A4</b> et le plus gastroprocinétique.</p>
+   <p class="dia">dias 5, 11, 14</p>`},
+  {id:'MA2b', kind:'leaf', c:'macro', lab:'Roxithromycine', sub:'9-N-oxime · t½ 8–13 h',
+   det:`<p>Cétone en 9 transformée en <b>oxime</b> → acido-stable.</p>
+   <p>Biodisponibilité 72–85 % (la meilleure), t½ 8–13 h, <b>élimination rénale (65 %)</b> —
+   exception dans la famille.</p><p class="dia">dias 7, 12</p>`},
+  {id:'MA2c', kind:'leaf', c:'macro', lab:'Clarithromycine', sub:'6-méthoxy · t½ 4,4 h',
+   det:`<p>Alcool en 6 <b>méthylé</b> → plus d'alcool libre, plus de réaction possible.</p>
+   <p>t½ 4,4 h · Vd 3–4 L/kg · tissu/sérum 3–8 · élimination hépatique (70 %).</p>
+   <p>2ᵉ inhibiteur du CYP3A4 après l'érythromycine.</p><p class="dia">dias 7, 12, 14</p>`},
+  {id:'MA2d', kind:'leaf', c:'macro', lab:'Azithromycine', sub:'azalide 15 atomes · dibasique · t½ 35–40 h', ex:1,
+   det:`<p><b>Azalide</b> : insertion d'un azote (9-CH₂, 9a-aza) → macrocycle à <b>15 atomes</b>,
+   molécule <b>dibasique</b> (deux azotes).</p>
+   <div class="box exam"><b>★ Le profil PK le plus atypique</b>C max la plus <b>basse</b> (0,4 mg/L),
+   Vd le plus <b>grand</b> (23–31 L/kg), rapport tissu/sérum jusqu'à <b>1150</b>, t½ <b>35–40 h</b>.
+   Autrement dit : <i>elle n'est presque pas dans le sang, elle est dans les cellules</i>.
+   C'est le piégeage lysosomal, chiffré — et le caractère dibasique l'amplifie.</div>
+   <div class="box trap"><b>▲ Le revers</b>Des taux sériques bas sont un <b>facteur de sélection
+   de résistance</b> (« ?? Résistance ?? », dia 12, repris dia 16).</div><p class="dia">dias 7, 11, 12</p>`},
+  {id:'MA2e', kind:'leaf', c:'macro', lab:'Spiramycine', sub:'t½ 8 h · hépatique',
+   det:`<p>C max 3,3 mg/L · T max 2 h · t½ 8 h · liaison protéique faible (10–20 %) ·
+   tissu/sérum 1–30 · élimination hépatique.</p><p class="dia">dia 12</p>`}
+ ]},
+
+ {id:'MA3', kind:'section', c:'macro', lab:'Mécanisme d\'action', sub:'50S → inhibition de la transpeptidation',
+ det:`<p>Liaison à la sous-unité <b>50S</b> → inhibition de l'étape de <b>transpeptidation</b>,
+ c'est-à-dire du transfert du peptide du <b>site P</b> vers l'acide aminé du <b>site A</b>.
+ L'<b>élongation s'arrête</b>.</p><p class="dia">dias 3, 8</p>`},
+
+ {id:'MA4', kind:'section', c:'resist', lab:'Résistance', sub:'2 mécanismes, 2 profils',
+ det:`<div class="box trap"><b>▲ Piège</b>Deux mécanismes, deux profils très différents. La
+ <b>méthylation</b> donne une résistance <b>totale et croisée</b> (MLSʙ). L'<b>efflux</b> ne fait
+ que déplacer la CMI vers le haut — l'antibiotique reste partiellement actif, mais il faut plus de
+ produit.</div><p class="dia">dia 9</p>`,
+ ch:[
+  {id:'MA4a', kind:'leaf', c:'resist', lab:'Méthylation du ribosome', sub:'plasmides · croisée · HAUT NIVEAU',
+   det:`<p>Production de <b>méthylases</b>, souvent <b>plasmidiques</b> donc transmissibles.
+   Empêche la liaison du macrolide.</p><p><b>Résistance croisée avec les lincosamides</b>
+   → résistance de <b>HAUT NIVEAU</b> (MLSʙ).</p><p class="dia">dias 9, 19</p>`},
+  {id:'MA4b', kind:'leaf', c:'resist', lab:'Efflux actif', sub:'S. pneumoniae · S. pyogenes → ↑ CMI',
+   det:`<p>Fréquent chez <b>Streptococcus pneumoniae</b> et <b>S. pyogenes</b>.</p>
+   <p>Conséquence : <b>augmentation progressive des CMI</b> — la résistance monte
+   <b>par paliers</b>, elle ne bascule pas d'un coup.</p><p class="dia">dia 9</p>`}
+ ]},
+
+ {id:'MA5', kind:'section', c:'macro', lab:'Spectre', sub:'Gram(+) + intracellulaires · PAS Haemophilus', tr:1,
+ det:`<h4>Le socle <span class="dia">(dia 10)</span></h4>
+ <p>Principalement les bactéries à <b>Gram positif</b> :</p><ul>
+ <li><b>coques</b> : staphylocoques, streptocoques</li>
+ <li><b>bacilles</b> : corynébactéries, <i>Listeria</i>, <i>Clostridium</i></li></ul>
+ <p><b>Faible activité sur les Gram négatif</b> — la dia donne la raison entre parenthèses :
+ <b>pénétration</b>. La molécule est grosse, elle passe mal la membrane externe.</p>
+ <div class="box trap"><b>▲ À ne pas rater</b><b>Haemophilus influenzae</b> est <b>peu sensible</b> —
+ la dia le met en capitales. C'est précisément le germe que couvrent les lincosamides.</div>`,
+ ch:[
+  {id:'MA5a', kind:'leaf', c:'macro', lab:'Gram(+)', sub:'staph · strepto · coryné · Listeria · Clostridium',
+   det:`<p><b>Coques</b> : staphylocoques, streptocoques.<br><b>Bacilles</b> : corynébactéries,
+   <i>Listeria</i>, <i>Clostridium</i>.</p><p class="dia">dia 10</p>`},
+  {id:'MA5b', kind:'leaf', c:'macro', lab:'Intracellulaires', sub:'Legionella · Chlamydia · Mycoplasma', ex:1,
+   det:`<p>Germes des <b>pneumonies atypiques</b> : <i>Legionella</i>, <i>Chlamydia</i>,
+   <i>Mycoplasma</i>.</p><div class="box exam"><b>★ Le lien PK → clinique</b>C'est l'accumulation
+   lysosomale (voir PK) qui fonde cette indication : l'antibiotique va là où le germe se cache.</div>
+   <p class="dia">dias 10, 11</p>`},
+  {id:'MA5c', kind:'leaf', c:'macro', lab:'Gram(−) sensibles', sub:'Neisseria · Campylobacter · H. pylori',
+   det:`<ul><li><i>Neisseria gonorrhoeae</i> et <i>N. meningitidis</i></li>
+   <li><i>Campylobacter jejuni</i></li>
+   <li><i>Helicobacter pylori</i> — ulcère gastro-duodénal</li></ul><p class="dia">dia 10</p>`},
+  {id:'MA5d', kind:'leaf', c:'macro', lab:'Atypiques', sub:'Rickettsia · Borrelia · mycobactéries',
+   det:`<p><i>Rickettsia</i>, <i>Borrelia</i>, certaines <b>mycobactéries</b> (intracellulaires).</p>
+   <p class="dia">dia 10</p>`},
+  {id:'MA5e', kind:'leaf', c:'resist', lab:'✗ Haemophilus influenzae', sub:'PEU SENSIBLE', tr:1,
+   det:`<div class="box trap"><b>▲ Point d'examen</b><b>Haemophilus influenzae est peu sensible</b>
+   aux macrolides — écrit en capitales sur la dia. C'est une des deux grandes différences de spectre
+   avec les lincosamides, qui eux le couvrent.</div><p class="dia">dias 10, 20</p>`}
+ ]},
+
+ {id:'MA6', kind:'section', c:'macro', lab:'Pharmacocinétique', sub:'accumulation lysosomale · taux sériques bas',
+ det:`<h4>Comparaison des molécules <span class="dia">(dia 12)</span></h4>
+ <table><tr><th>Paramètre</th><th>Érythro</th><th>Roxithro</th><th>Clarithro</th><th>Azithro</th><th>Spira</th></tr>
+ <tr><td>C max (mg/L)</td><td>3</td><td>6,8</td><td>6,8</td><td><b>0,4</b></td><td>3,3</td></tr>
+ <tr><td>T max (h)</td><td>1,9–4,4</td><td>2</td><td>2,7</td><td>2,5</td><td>2</td></tr>
+ <tr><td>t½ (h)</td><td>2</td><td>8–13</td><td>4,4</td><td><b>35–40</b></td><td>8</td></tr>
+ <tr><td>Vd (L/kg)</td><td>0,64</td><td>—</td><td>3–4</td><td><b>23–31</b></td><td>—</td></tr>
+ <tr><td>Biodispo.</td><td>20–60 %</td><td>72–85 %</td><td>55 %</td><td>37 %</td><td>—</td></tr>
+ <tr><td>Liaison prot.</td><td>65–90</td><td>73–96</td><td>40–70</td><td>12–40</td><td>10–20</td></tr>
+ <tr><td>Tissu/sérum</td><td>0,5</td><td>1–2</td><td>3–8</td><td><b>50–1150</b></td><td>1–30</td></tr>
+ <tr><td>Élimination</td><td>Foie</td><td>Rein 65 %</td><td>Foie 70 %</td><td>Foie</td><td>Foie</td></tr></table>
+ <div class="box trap"><b>▲ Avec ou sans repas ?</b>La note de bas de dia est un piège classique :
+ la prise pendant le repas <b>améliore la tolérance gastrique</b> mais <b>réduit la biodisponibilité</b>
+ de l'érythromycine et des suspensions pédiatriques d'azithromycine.</div><p class="dia">dias 11, 12</p>`,
+ ch:[
+  {id:'MA6a', kind:'leaf', c:'macro', lab:'Diffusion-ségrégation', sub:'piégeage lysosomal des bases', ex:1,
+   det:`<h4>Le mécanisme du piégeage</h4><div class="chain">
+   <b>B</b> (base libre) diffuse librement à travers les membranes<br>
+   ↓ entre dans le <b>lysosome</b> (pH acide)<br>
+   <b>B + H⁺ → BH⁺</b> (forme protonée, chargée)<br>
+   ↓ BH⁺ <b>ne diffuse plus</b> → retour quasi nul<br>
+   → <b>ACCUMULATION CELLULAIRE</b></div>
+   <div class="box exam"><b>★ Mono- vs dibasique</b>Les <b>dibasiques</b> (azithromycine, 2 azotes)
+   piègent <b>bien plus</b> que les monobasiques → indication dans les infections
+   <b>intracellulaires</b>.</div><p class="dia">dia 11</p>`},
+  {id:'MA6b', kind:'leaf', c:'macro', lab:'Absorption', sub:'biodispo variable · érythro en esters',
+   det:`<p>Biodisponibilité <b>variable</b> selon la molécule (20–85 %).</p>
+   <p>L'érythromycine est administrée sous forme d'<b>esters</b> (éthylsuccinate) —
+   conséquence directe de l'instabilité acide.</p><p class="dia">dia 11</p>`},
+  {id:'MA6c', kind:'leaf', c:'macro', lab:'Élimination', sub:'hépatique → d\'où le CYP3A4',
+   det:`<p>Élimination <b>hépatique</b> — et c'est de là que viennent les interactions
+   médicamenteuses via le <b>CYP3A4</b>.</p><p>Exception : la roxithromycine, éliminée à
+   65 % par le <b>rein</b>.</p><p class="dia">dias 11, 12</p>`},
+  {id:'MA6d', kind:'leaf', c:'macro', lab:'PD : SSC-dépendante', sub:'AUC/CMI → rythme selon t½',
+   det:`<p>Action <b>SSC-dépendante</b> (surface sous la courbe = AUC) → le nombre
+   d'administrations par jour dépend de la <b>demi-vie</b>, pas du pic.</p><p class="dia">dia 16</p>`}
+ ]},
+
+ {id:'MA7', kind:'section', c:'macro', lab:'Indications', sub:'1ᵉʳ choix vs alternative',
+ det:`<h4>Premier choix <span class="dia">(dia 13)</span></h4><ul>
+ <li>Infections <b>respiratoires à germes intracellulaires</b>, ou certaines infections respiratoires
+ pédiatriques : <b>coqueluche</b>, <b>diphtérie</b></li>
+ <li>Infections <b>génitales</b> à germes intracellulaires</li>
+ <li><b>Ulcère gastrique à <i>Helicobacter pylori</i></b></li>
+ <li><b>Diarrhée du voyageur</b></li></ul>
+ <h4>Alternative — avec réserves</h4><ul>
+ <li>Infections respiratoires — mais <b>résistance du pneumocoque</b> et <b>faible activité sur
+ <i>Haemophilus</i></b></li>
+ <li>Infections de la peau (staphylocoques, <b>acné</b>) — « mais résistance… »</li></ul>`},
+
+ {id:'MA8', kind:'section', c:'resist', lab:'Effets indésirables', sub:'motiline · hépatique · QT ↑',
+ det:`<ul><li><b>Intolérance digestive fréquente</b> — mécanisme précis : effet
+ <b>gastroprocinétique par liaison au récepteur à la motiline</b>. Surtout l'<b>érythromycine</b>.</li>
+ <li><b>Toxicité hépatique</b>, rare</li>
+ <li><b>Risque de prolongation de l'intervalle QT</b></li></ul><p class="dia">dia 14</p>`,
+ ch:[
+  {id:'MA8a', kind:'leaf', c:'resist', lab:'Effet motiline', sub:'gastroprocinétique — surtout érythro', ex:1,
+   det:`<div class="box exam"><b>★ Le mécanisme est demandé</b>Les macrolides sont <b>agonistes du
+   récepteur à la motiline</b> → effet <b>gastroprocinétique</b> → crampes, nausées, diarrhée.
+   Ce n'est pas une « intolérance » vague : c'est pharmacologique.</div>
+   <p>Corollaire clinique : l'érythromycine est parfois utilisée <i>pour</i> cet effet
+   (gastroparésie).</p><p class="dia">dia 14</p>`},
+  {id:'MA8b', kind:'leaf', c:'resist', lab:'Prolongation du QT', sub:'+ inhibition CYP3A4 = danger', ex:1,
+   det:`<div class="box exam"><b>★ Le lien entre deux dias</b>Les macrolides allongent
+   <b>eux-mêmes</b> le QT (dia 14) <b>et</b> ils inhibent le <b>CYP3A4</b>, ce qui fait grimper les
+   concentrations de molécules qui l'allongent aussi (cisapride, terfénadine, dia 15).
+   <b>Les deux effets s'additionnent</b> — c'est exactement pour cela que ces deux médicaments
+   ont été retirés du marché.</div>`},
+  {id:'MA8c', kind:'leaf', c:'resist', lab:'Hépatotoxicité', sub:'rare',
+   det:`<p>Toxicité hépatique <b>rare</b>.</p><p class="dia">dias 14, 16</p>`}
+ ]},
+
+ {id:'MA9', kind:'section', c:'resist', lab:'Interactions', sub:'CYP3A4 & P-gp — l\'ordre s\'inverse', ex:1,
+ det:`<h4>Deux hiérarchies à connaître dans l'ordre <span class="dia">(dia 14)</span></h4>
+ <div class="chain"><b>Inhibiteurs de la P-gp</b> : azithromycine &gt; clarithromycine<br>
+ <b>Inhibiteurs puissants du CYP3A4</b> : érythro &gt; claritho &gt; roxithro &gt; azithro</div>
+ <div class="box exam"><b>★ Le détail qui piège</b>L'ordre <b>s'inverse</b> entre les deux :
+ l'azithromycine est la <b>plus forte</b> sur la P-gp et la <b>plus faible</b> sur le CYP3A4.</div>`,
+ ch:[
+  {id:'MA9a', kind:'leaf', c:'resist', lab:'Substrats du CYP3A4', sub:'10 molécules · 2 retraits du marché',
+   det:`<table><tr><th>Médicament</th><th>Classe</th><th>Conséquence</th></tr>
+   <tr><td>Théophylline</td><td>antiasthmatique</td><td></td></tr>
+   <tr><td>Tolbutamide</td><td>hypoglycémiant oral</td><td></td></tr>
+   <tr><td>Carbamazépine, phénytoïne</td><td>antiépileptiques</td><td></td></tr>
+   <tr><td>Bromocriptine</td><td>agoniste dopaminergique</td><td></td></tr>
+   <tr><td>Barbituriques</td><td>hypnotiques, sédatifs, myorelaxants</td><td></td></tr>
+   <tr><td>Ciclosporine</td><td>immunosuppresseur</td><td></td></tr>
+   <tr><td>Ergotamine</td><td>antimigraineux</td><td><b>ergotisme</b></td></tr>
+   <tr><td>Digoxine</td><td>cardiotonique</td><td><b>toxicité cardiaque</b></td></tr>
+   <tr><td>Cisapride</td><td>antinauséeux</td><td><b>torsades de pointe</b></td></tr>
+   <tr><td>Terfénadine</td><td>antihistaminique</td><td><b>torsades de pointe</b></td></tr></table>
+   <p>Les <b>deux dernières</b> molécules ont été <b>retirées du marché</b> à cause de ce risque.</p>
+   <p class="dia">dia 15</p>`},
+  {id:'MA9b', kind:'leaf', c:'resist', lab:'Ordre CYP3A4', sub:'érythro > claritho > roxithro > azithro',
+   det:`<p><b>Érythromycine &gt; clarithromycine &gt; roxithromycine &gt; azithromycine.</b></p>
+   <p>Mnémo : l'ordre suit à peu près l'ancienneté de la molécule.</p><p class="dia">dia 14</p>`},
+  {id:'MA9c', kind:'leaf', c:'resist', lab:'Ordre P-gp', sub:'azithro > claritho',
+   det:`<p><b>Azithromycine &gt; clarithromycine.</b> Ordre <b>inversé</b> par rapport au CYP3A4.</p>
+   <p class="dia">dia 14</p>`}
+ ]}
+]},
+
+/* ================= B · LINCOSAMIDES ================= */
+{id:'LI', kind:'family', c:'linco', lab:'B · LINCOSAMIDES', sub:'clindamycine · lincomycine',
+det:`<h4>L'essentiel en quelques mots <span class="dia">(dia 23)</span></h4>
+<table><tr><th>Action</th><td>Inhibiteurs de la synthèse des protéines — liaison au ribosome <b>50S</b></td></tr>
+<tr><th>Spectre</th><td>Principalement <b>Gram(+)</b> ; quelques Gram(−) ; <b>anaérobies sauf
+<i>Clostridium&nbsp;difficile</i></b></td></tr>
+<tr><th>Indications</th><td>Alternative aux β-lactames chez l'allergique ; infections à Gram(+)
+et <b>anaérobies</b></td></tr>
+<tr><th>PK</th><td><b>Large distribution tissulaire</b></td></tr>
+<tr><th>Effets ind.</th><td><b>Colite pseudo-membraneuse</b> à <i>Clostridium</i></td></tr></table>
+<p class="dia">dias 17 à 23</p>`,
+ch:[
+ {id:'LI1', kind:'section', c:'linco', lab:'Structure', sub:'tout tient à un seul R',
+ det:`<h4>Deux blocs reliés par une fonction amide <span class="dia">(dia 18)</span></h4><ul>
+ <li><b>Acide hygrique</b> — cycle <b>pyrrolidine</b> portant un azote chargé positivement</li>
+ <li><b>6-amino-thio-octopyrannoside</b> — un sucre <b>soufré</b> (noter le SCH₃)</li></ul>
+ <div class="box key"><b>Le repère</b>Toute la différence entre les deux molécules tient à un seul
+ substituant R :<br>R = <b>CHCH₃Cl</b> → <b>clindamycine</b> · R = CHCH₃OH → lincomycine.<br>
+ <i>Le chlore fait la clindamycine</i> — et c'est elle qui a la bonne biodisponibilité orale.</div>`,
+ ch:[
+  {id:'LI1a', kind:'leaf', c:'linco', lab:'Clindamycine', sub:'R = Cl · bonne biodispo orale · LA molécule',
+   det:`<p><b>R = CHCH₃Cl.</b> Bonne <b>biodisponibilité orale</b> — c'est elle qu'on utilise en pratique.</p>
+   <p class="dia">dias 18, 21</p>`},
+  {id:'LI1b', kind:'leaf', c:'linco', lab:'Lincomycine', sub:'R = OH · faible biodispo',
+   det:`<p><b>R = CHCH₃OH.</b> <b>Faible biodisponibilité</b>, encore réduite par la prise de
+   nourriture.</p><p class="dia">dias 18, 21</p>`}
+ ]},
+ {id:'LI2', kind:'section', c:'resist', lab:'Site commun & MLSʙ', sub:'même site que les macrolides', ex:1,
+ det:`<p>Site de liaison <b>similaire</b> sur le ribosome bactérien → <b>même mode d'action</b>
+ → <b>résistance croisée MLSʙ</b>.</p>
+ <div class="box exam"><b>★ Conséquence clinique</b>Utiliser la clindamycine comme alternative chez
+ l'allergique aux β-lactames a une limite : si la souche est résistante aux macrolides par méthylase,
+ elle l'est aussi à la clindamycine (« phénotype MLSʙ constitutif », dia 22).</div><p class="dia">dia 19</p>`},
+ {id:'LI3', kind:'section', c:'linco', lab:'Spectre', sub:'Gram(+) + anaérobies · PAS C. difficile', tr:1,
+ det:`<h4>Le même début que les macrolides, mot pour mot <span class="dia">(dia 20)</span></h4><ul>
+ <li>Principalement les <b>Gram positif</b> — coques (staph, strepto) et bacilles (coryné,
+ <i>Listeria</i>, <i>Clostridium</i>)</li>
+ <li><b>Faible activité sur les Gram négatif</b> (pénétration !)</li></ul>
+ <h4>Puis les exceptions — elles, différentes</h4><ul>
+ <li>les <b>ANAÉROBIES</b> — <i>Bacteroides fragilis</i>, mais <b>PAS <i>Clostridium difficile</i></b></li>
+ <li><i>Neisseria</i> spp.</li>
+ <li><b><i>Haemophilus influenzae</i></b> — celui-là même qui échappait aux macrolides</li></ul>
+ <div class="box trap"><b>▲ Piège</b>Deux différences de spectre avec les macrolides, et les deux
+ comptent : les lincosamides couvrent les <b>anaérobies</b> (d'où les abcès) et l'<b>Haemophilus</b>
+ (que les macrolides ratent). Mais <b>pas <i>C. difficile</i></b> — et cette exception-là n'est pas
+ anodine : <b>elle explique l'effet indésirable majeur de la famille</b>.</div>`,
+ ch:[
+  {id:'LI3a', kind:'leaf', c:'linco', lab:'Anaérobies', sub:'Bacteroides fragilis → abcès',
+   det:`<p>Couverture des <b>anaérobies</b>, notamment <i>Bacteroides fragilis</i>.</p>
+   <p>→ fonde l'indication dans les <b>abcès</b>, y compris <b>dentaires</b>.</p><p class="dia">dias 20, 22</p>`},
+  {id:'LI3b', kind:'leaf', c:'linco', lab:'✓ Haemophilus influenzae', sub:'sensible — contrairement aux macrolides',
+   det:`<p><b>Sensible</b> aux lincosamides. C'est l'inverse des macrolides (peu sensible).</p>
+   <p class="dia">dias 10, 20</p>`},
+  {id:'LI3c', kind:'leaf', c:'resist', lab:'✗ Clostridium difficile', sub:'PAS couvert → colite', tr:1,
+   det:`<div class="box trap"><b>▲ L'exception qui devient une toxicité</b><i>C. difficile</i> est
+   <b>hors spectre</b>. Comme tous ses concurrents anaérobies sont détruits, il prolifère librement.
+   Voir « Colite pseudo-membraneuse ».</div><p class="dia">dias 20, 22</p>`}
+ ]},
+ {id:'LI4', kind:'section', c:'linco', lab:'Pharmacocinétique', sub:'large distribution · pas intracellulaire', tr:1,
+ det:`<ul><li><b>Absorption</b> — lincomycine : faible biodispo, réduite par la nourriture ·
+ clindamycine : <b>bonne biodispo orale</b></li>
+ <li><b>Distribution</b> — large, dans les tissus <b>et</b> dans les cellules
+ → indication : <b>infections profondes et abcès</b></li>
+ <li><b>Élimination</b> — rapide, <b>t½ = 2 à 4 h</b>, principalement <b>hépatique</b></li></ul>
+ <div class="box trap"><b>▲ Piège majeur</b>Ne confonds pas <b>distribution</b> et <b>activité</b>.
+ Les lincosamides <b>entrent</b> dans les cellules — mais ils <b>n'y tuent pas</b> les germes
+ intracellulaires (dia 21). C'est exactement <b>l'inverse des macrolides</b>, dont l'accumulation
+ cellulaire fonde l'indication intracellulaire. Deux familles voisines, conclusion opposée.</div>`},
+ {id:'LI5', kind:'section', c:'linco', lab:'Indications', sub:'allergie β-lactames · os · abcès',
+ det:`<ul><li><b>Alternative aux β-lactames</b> chez les patients allergiques — mais « ne pas perdre
+ de vue la <b>résistance croisée</b> avec les macrolides, phénotype MLSʙ constitutif »</li>
+ <li>Infections de la <b>peau, de l'os et des tissus mous</b></li>
+ <li>Infections impliquant des <b>Gram(+) et des anaérobies</b> — <b>abcès</b>, y compris
+ <b>dentaires</b></li></ul><p class="dia">dia 22</p>`},
+ {id:'LI6', kind:'section', c:'resist', lab:'Colite pseudo-membraneuse', sub:'l\'EI signature — chaîne à réciter', ex:1,
+ det:`<h4>La chaîne de raisonnement <span class="dia">(dias 20, 22)</span></h4>
+ <div class="chain">
+ 1 · L'antibiotique <b>élimine la flore anaérobie normale</b> de l'intestin<br>
+ 2 · <i>Clostridium difficile</i>, lui, <b>résiste</b> → il n'a plus de concurrent<br>
+ 3 · Il <b>prolifère</b> et <b>libère ses toxines</b><br>
+ → <b>COLITE PSEUDO-MEMBRANEUSE</b></div>
+ <div class="box exam"><b>★ Point d'examen</b>C'est <b>la</b> question attendue sur les lincosamides.
+ La chaîne doit être <b>récitable</b> : spectre anti-anaérobie → destruction de la flore →
+ <i>C. difficile</i> épargné parce qu'il n'est pas dans le spectre → prolifération.
+ L'exception « mais PAS <i>Clostridium difficile</i> » de la dia 20 n'est pas un détail de spectre :
+ <b>c'est la cause de la toxicité</b>.</div>`}
+]},
+
+/* ================= C · PHÉNICOLÉS ================= */
+{id:'PH', kind:'family', c:'pheni', lab:'C · PHÉNICOLÉS', sub:'chloramphénicol · thiamphénicol',
+det:`<h4>Vue d'ensemble <span class="dia">(dias 24 à 27)</span></h4>
+<table><tr><th>Action</th><td><b>Double blocage</b> : liaison des ARNt-AA (site A) <b>+</b> peptidyltransférase</td></tr>
+<tr><th>Site</th><td><b>Voisin</b> du site MLSʙ — mais <b>hors</b> du sigle</td></tr>
+<tr><th>Spectre</th><td><b>Large</b> : Gram(+) et Gram(−)</td></tr>
+<tr><th>PK</th><td>Bonne biodisponibilité — sous forme de <b>prodrogues</b></td></tr>
+<tr><th>Toxicité</th><td><b>Médullaire</b> — 3 tableaux distincts</td></tr>
+<tr><th>Belgique</th><td>Seul le <b>thiamphénicol</b> est disponible</td></tr></table>`,
+ch:[
+ {id:'PH1', kind:'section', c:'pheni', lab:'Structure', sub:'un seul groupement les sépare',
+ det:`<h4>Même squelette <span class="dia">(dia 25)</span></h4><ul>
+ <li>un <b>noyau aromatique</b></li><li>un <b>amino-diol</b></li>
+ <li>un <b>dichloroacétamide</b> — le motif –NH–CO–CHCl₂</li></ul>
+ <p>Une <b>seule différence</b> : le groupement porté par le cycle.</p>`,
+ ch:[
+  {id:'PH1a', kind:'leaf', c:'pheni', lab:'Chloramphénicol', sub:'nitro (NO₂) · pas en Belgique',
+   det:`<p>Groupement <b>nitro (NO₂)</b> sur le cycle.</p>
+   <p>Largement abandonné pour l'usage systémique — mais reste recommandé par l'<b>OMS</b>
+   dans certains pays (voir « Ce qui reste »).</p><p class="dia">dias 25, 27</p>`},
+  {id:'PH1b', kind:'leaf', c:'pheni', lab:'Thiamphénicol', sub:'méthylsulfonyle (SO₂CH₃) · seul en BE', ex:1,
+   det:`<p>Groupement <b>méthylsulfonyle (SO₂CH₃)</b> sur le cycle.</p>
+   <div class="box exam"><b>★ Question courte typique</b>« Lequel est disponible en Belgique ? »
+   → <b>le thiamphénicol</b> (dia 27).</div>`}
+ ]},
+ {id:'PH2', kind:'section', c:'pheni', lab:'Mécanisme', sub:'double blocage · site voisin',
+ det:`<p><b>Double blocage</b>, tel que l'énonce la dia :</p><ul>
+ <li>inhibition de la <b>liaison des ARNt–AA</b> (au site A)</li>
+ <li>inhibition de la <b>peptidyltransférase</b></li></ul>
+ <div class="box key"><b>Rappel dia 19</b>Le chloramphénicol se fixe à un <b>site voisin</b> de celui
+ des macrolides et des lincosamides — même mode d'action, mais il <b>n'entre pas</b> dans le
+ sigle MLSʙ.</div><p class="dia">dia 25</p>`},
+ {id:'PH3', kind:'section', c:'pheni', lab:'Spectre & PK', sub:'large · prodrogues',
+ det:`<ul><li><b>Spectre large</b> : Gram(+) <b>et</b> Gram(−)</li>
+ <li><b>Bonne biodisponibilité</b> — sous forme de <b>prodrogues</b></li></ul><p class="dia">dia 27</p>`},
+ {id:'PH4', kind:'section', c:'resist', lab:'Toxicité médullaire', sub:'3 tableaux à distinguer', ex:1,
+ det:`<p>Largement abandonnés pour l'usage systémique à cause de la <b>toxicité médullaire</b>.
+ <b>Trois tableaux à distinguer</b> — et la distinction est exactement ce qui est demandé :</p>
+ <table><tr><th>Tableau</th><th>Dose-dépendant ?</th><th>Terrain</th></tr>
+ <tr><td><b>Myélosuppression réversible</b></td><td><b>OUI</b> — dosage élevé</td><td>tout patient</td></tr>
+ <tr><td><b>Anémie aplastique</b></td><td><b>NON</b> — imprévisible</td><td>prédisposition <b>génétique</b></td></tr>
+ <tr><td><b>Anémie hémolytique</b></td><td>—</td><td>déficit en <b>G6PD</b></td></tr></table>
+ <div class="box exam"><b>★ Le contraste à retenir</b>Myélosuppression = <b>dose-dépendante et
+ réversible</b>. Aplasie médullaire = <b>indépendante de la dose, imprévisible</b>, sur terrain
+ génétiquement prédisposé. Ce sont deux entités distinctes, pas deux degrés du même effet.</div>`,
+ ch:[
+  {id:'PH4a', kind:'leaf', c:'resist', lab:'Myélosuppression', sub:'réversible · dose-dépendante',
+   det:`<p><b>Réversible</b>, survient en cas de <b>dosage élevé</b> → <b>dose-dépendante</b>.</p>
+   <p class="dia">dia 27</p>`},
+  {id:'PH4b', kind:'leaf', c:'resist', lab:'Anémie aplastique', sub:'génétique · imprévisible · hors dose', ex:1,
+   det:`<p>Survient chez des sujets <b>génétiquement prédisposés</b> —
+   <b>imprévisible</b> et <b>indépendante de la dose</b>.</p>
+   <p>C'est cette toxicité, rare mais gravissime, qui a fait abandonner l'usage systémique.</p>
+   <p class="dia">dia 27</p>`},
+  {id:'PH4c', kind:'leaf', c:'resist', lab:'Anémie hémolytique', sub:'déficit G6PD · méditerranéens, africains',
+   det:`<p>En cas de <b>déficience en glucose-6-phosphate déshydrogénase (G6PD)</b>.</p>
+   <p>Populations concernées précisées par la dia : <b>méditerranéennes et africaines</b>.</p>
+   <p class="dia">dia 27</p>`}
+ ]},
+ {id:'PH5', kind:'section', c:'pheni', lab:'Ce qui reste', sub:'topique · recommandations OMS',
+ det:`<h4>Usage topique</h4><p><b>Collyres</b> par exemple : le risque toxique y est <b>faible</b>.</p>
+ <h4>Position de l'OMS</h4><p>Le chloramphénicol reste considéré comme <b>utile dans certains pays</b> :</p>
+ <ul><li>à <b>forte endémie d'infections à Gram(−)</b> — <i>Salmonella</i>, <i>Vibrio cholerae</i></li>
+ <li>pour des pathologies <b>graves</b> : <b>fièvre typhoïde</b>, <b>méningite bactérienne</b>,
+ infections <b>anaérobies</b>, <b>rickettsioses</b>, <b>brucelloses</b></li></ul>
+ <div class="box key"><b>La raison donnée par la dia</b>La <b>résistance accrue aux tétracyclines et
+ aux fluoroquinolones</b> y rend les alternatives inopérantes.</div><p class="dia">dia 27</p>`}
+]},
+
+/* ================= D · OXAZOLIDINONES ================= */
+{id:'OX', kind:'family', c:'oxaz', lab:'D · OXAZOLIDINONES', sub:'linézolide — la molécule de réserve',
+det:`<h4>L'essentiel en quelques mots <span class="dia">(dia 36)</span></h4>
+<table><tr><th>Action</th><td>Inhibiteurs de la synthèse des protéines — étape d'<b>INITIATION</b></td></tr>
+<tr><th>Spectre</th><td><b>Uniquement les Gram(+)</b></td></tr>
+<tr><th>Indications</th><td>Germes <b>MDR</b> (multirésistants) ; infections de la peau et pneumonie</td></tr>
+<tr><th>PK</th><td><b>Excellente biodisponibilité orale</b> ; large distribution tissulaire</td></tr>
+<tr><th>Effets ind.</th><td>Rares mais <b>sévères</b>, favorisés par les traitements prolongés :
+thrombocytopénie, anémie ; neuropathies</td></tr>
+<tr><th>Interactions</th><td>Inhibiteur de la <b>MAO</b> → syndrome sérotoninergique</td></tr></table>
+<p class="dia">dias 28 à 36</p>`,
+ch:[
+ {id:'OX1', kind:'section', c:'oxaz', lab:'Structure', sub:'entièrement synthétique',
+ det:`<ul><li>le <b>cycle oxazolidinone</b> donne son nom à la famille</li>
+ <li>autour : une <b>morpholine</b>, un <b>fluor</b> sur le noyau aromatique, un <b>acétamide</b></li></ul>
+ <div class="box key"><b>Point clé</b>Molécule <b>entièrement synthétique</b> — <b>aucun rapport
+ structural</b> avec les trois autres familles du chapitre. C'est cohérent avec sa cible différente.</div>
+ <p class="dia">dia 29</p>`},
+ {id:'OX2', kind:'section', c:'oxaz', lab:'Mécanisme — l\'initiation', sub:'le ribosome ne démarre jamais', ex:1,
+ det:`<h4>Lecture du schéma <span class="dia">(dia 29)</span></h4>
+ <p>Le schéma est un cycle : 30S + ARNm + facteurs d'initiation + fMet-ARNt →
+ <b>complexe d'initiation 70S</b> → élongation → terminaison → libération du peptide.</p>
+ <p>Le <b>gros X rouge</b> est placé à l'<b>entrée</b> du cycle : les oxazolidinones se lient à la 50S
+ et <b>empêchent la formation du complexe d'initiation</b>. <b>Le ribosome ne démarre jamais.</b></p>
+ <p>Le X gris, lui, est sur l'<b>élongation</b> : c'est là qu'agissent <i>tous</i> les autres —
+ macrolides, lincosamides, tétracyclines, chloramphénicol, aminoglycosides.</p>
+ <div class="box exam"><b>★ L'encadré rouge de la dia</b><b>Cible différente → pas d'antagonisme
+ et pas de résistance croisée.</b> C'est la raison d'être du linézolide.</div>`},
+ {id:'OX3', kind:'section', c:'oxaz', lab:'Spectre & indications', sub:'Gram(+) strict · usage encadré',
+ det:`<h4>Spectre</h4><p><b>Strictement</b> les bactéries à <b>Gram positif</b>
+ → molécule <b>« de réserve »</b> pour les infections <b>multirésistantes</b>.</p>
+ <h4>Indications — la dia encadre très strictement l'usage <span class="dia">(dia 30)</span></h4>
+ <p>En <b>monothérapie uniquement si l'infection est à Gram(+)</b>, et essentiellement en
+ <b>milieu hospitalier</b> :</p><ul>
+ <li><b>Infections de la peau et des tissus mous</b> — si l'on a démontré que l'infection est due à un
+ Gram(+) sensible au linézolide, <b>en l'absence d'autre alternative</b>, et en combinaison avec un
+ anti-Gram(−) si une infection mixte est suspectée</li>
+ <li><b>Pneumonie nosocomiale ou communautaire</b> — si un Gram(+) sensible est suspecté,
+ et là aussi en combinaison si l'infection peut être mixte</li></ul>`},
+ {id:'OX4', kind:'section', c:'oxaz', lab:'Pharmacocinétique', sub:'PO = IV · t½ 5 h', ex:1,
+ det:`<ul><li><b>Biodisponibilité orale excellente : la voie orale équivaut à la voie intraveineuse</b>
+ — un atout majeur pour un antibiotique de réserve (relais PO possible d'emblée)</li>
+ <li><b>Bonne diffusibilité tissulaire</b></li>
+ <li><b>Élimination rapide (t½ = 5 h)</b>, par voie <b>urinaire</b> et par <b>métabolisation
+ hépatique</b></li></ul>
+ <div class="box exam"><b>★ Question courte</b>« Quelle particularité de sa biodisponibilité ? »
+ → <b>voie orale ≈ voie intraveineuse</b> (dia 31).</div>`},
+ {id:'OX5', kind:'section', c:'resist', lab:'Effets indésirables', sub:'liés à la DURÉE', ex:1,
+ det:`<p>La dia les qualifie de <b>sévères</b>, et les lie tous deux à la <b>durée</b> :</p>
+ <table><tr><th>Effet</th><th>Seuil</th></tr>
+ <tr><td><b>Thrombocytopénie</b> et <b>anémie</b></td><td>traitement &gt; <b>2 semaines</b></td></tr>
+ <tr><td><b>Neuropathies</b></td><td>traitement &gt; <b>28 jours</b></td></tr></table>
+ <div class="box exam"><b>★ La formule à retenir</b>Ce n'est pas une molécule qu'on <b>prolonge</b>.
+ La surveillance hématologique se raisonne <b>en semaines</b>. Les deux seuils
+ (2 semaines / 28 jours) sont demandés tels quels.</div><p class="dia">dia 31</p>`},
+ {id:'OX6', kind:'section', c:'resist', lab:'Interaction MAO', sub:'l\'interaction qui définit la molécule', ex:1,
+ det:`<h4>Le mécanisme <span class="dia">(dias 32, 34)</span></h4>
+ <p>Le linézolide est un <b>inhibiteur de la mono-amine oxydase (MAO), types A et B</b> —
+ l'enzyme qui dégrade les mono-amines. <b>Deux conséquences distinctes</b>, qu'il faut savoir séparer :</p>
+ <div class="chain"><b>LINÉZOLIDE</b> — inhibiteur MAO A &amp; B<br><br>
+ ① <b>Voie neurotransmetteurs</b> — sérotonine, dopamine, noradrénaline ne sont plus dégradées
+ → accumulation → <b>SYNDROME SÉROTONINERGIQUE</b> : hypertension, tachycardie,
+ (hémorragie cérébrale), (céphalées)<br><br>
+ ② <b>Voie tyramine alimentaire</b> — la tyramine des aliments n'est plus détruite → passe dans
+ la circulation → <b>hypertension, tachycardie</b>, (hémorragie cérébrale), (céphalées)</div>
+ <div class="box exam"><b>★ Point d'examen</b>Le linézolide est le <b>seul antibiotique du cours</b>
+ dont l'interaction majeure soit <b>alimentaire et psychotrope, pas enzymatique</b>. Sache faire
+ <b>les deux branches à partir d'une seule cause</b>. Les deux tableaux cliniques se ressemblent :
+ hypertension et tachycardie.</div>`,
+ ch:[
+  {id:'OX6a', kind:'leaf', c:'resist', lab:'Médicaments à éviter', sub:'10 classes — la règle générale',
+   det:`<div class="box key"><b>La règle générale (dia 32)</b>Sont en cause tous les médicaments qui
+   <b>augmentent la synthèse</b>, <b>augmentent la libération</b>, <b>diminuent le métabolisme</b> ou
+   <b>diminuent la recapture</b> des neurotransmetteurs, ainsi que ceux qui en sont <b>agonistes
+   des récepteurs</b>.</div>
+   <table><tr><th>Classe</th><th>Molécules citées</th></tr>
+   <tr><td>Antidépresseurs</td><td>tricycliques · IMAO · ISRS</td></tr>
+   <tr><td>Antiparkinsoniens</td><td>L-Dopa · bromocriptine · sélégiline</td></tr>
+   <tr><td>Antipsychotiques</td><td>clozapine · olanzapine · rispéridone · lithium</td></tr>
+   <tr><td>Antimigraineux</td><td>triptans · dihydroergotamine</td></tr>
+   <tr><td>Analgésiques</td><td>dextropropoxyphène · fentanyl · <b>tramadol</b></td></tr>
+   <tr><td>Antitussifs</td><td>dextrométhorphane · codéine</td></tr>
+   <tr><td>Antiémétiques</td><td>sétrons · métoclopramide</td></tr>
+   <tr><td>Anxiolytiques</td><td>buspirone</td></tr>
+   <tr><td>Vasopresseurs</td><td>(nor)adrénaline</td></tr>
+   <tr><td>Sympathomimétiques</td><td>bronchodilatateurs · pseudoéphédrine</td></tr></table>
+   <p class="dia">dias 32, 33</p>`},
+  {id:'OX6b', kind:'leaf', c:'resist', lab:'Aliments à éviter', sub:'< 100 mg tyramine / repas',
+   det:`<p>Consigne de la dia 35 : <b>moins de 100 mg de tyramine par repas</b>.</p>
+   <table><tr><th>Aliment</th><th>Teneur en tyramine</th></tr>
+   <tr><td><b>Fromages vieux</b></td><td><b>50 mg / 100 g</b></td></tr>
+   <tr><td><b>Bière pression</b></td><td><b>42 mg / 33 cl</b></td></tr>
+   <tr><td><b>Viandes fumées ou séchées</b></td><td><b>28 mg / 100 g</b></td></tr>
+   <tr><td>Vin rouge</td><td>6 mg / 20 cl</td></tr>
+   <tr><td>Sauce soja</td><td>5 mg / c. à café</td></tr></table>
+   <p>Cités sans chiffrage : <b>raisin, choucroute, chocolat, bananes</b>.</p>
+   <p class="dia">dias 34, 35</p>`}
+ ]}
+]},
+
+/* ================= E · SYNTHÈSE ================= */
+{id:'SY', kind:'family', c:'synth', lab:'E · SYNTHÈSE', sub:'à réviser en dernier, la veille', ex:1,
+det:`<h4>Les quatre familles en un tableau</h4>
+<p class="dia">C'est le tableau à savoir reconstituer de mémoire.</p>
+<table>
+<tr><th></th><th>Macrolides</th><th>Lincosamides</th><th>Phénicolés</th><th>Oxazolidinones</th></tr>
+<tr><th>Chef de file</th><td><b>Érythromycine</b><br>clarithro · azithro · roxithro</td>
+<td><b>Clindamycine</b><br>lincomycine</td><td><b>Chloramphénicol</b><br>thiamphénicol (BE)</td>
+<td><b>Linézolide</b></td></tr>
+<tr><th>Étape bloquée</th><td>Transpeptidation</td><td>Transpeptidation</td>
+<td>Liaison AA-ARNt + peptidyltransférase</td><td><b>INITIATION</b></td></tr>
+<tr><th>Site sur la 50S</th><td>Site commun <b>MLSʙ</b></td><td>Site commun <b>MLSʙ</b></td>
+<td>Site <b>voisin</b></td><td>Site <b>différent</b></td></tr>
+<tr><th>Spectre</th><td>Gram(+)<br>+ intracellulaires<br><b>pas Haemophilus</b></td>
+<td>Gram(+)<br>+ anaérobies<br><b>pas C. difficile</b> ; Haemophilus oui</td>
+<td><b>Large</b><br>Gram(+) et (−)</td><td><b>Gram(+) strict</b></td></tr>
+<tr><th>PK à retenir</th><td>Accumulation cellulaire (lysosomes)<br>taux sériques bas</td>
+<td>Large distribution<br>mais pas actifs sur les intracellulaires</td>
+<td>Bonne biodispo.<br>prodrogues</td><td><b>Orale = IV</b><br>t½ 5 h</td></tr>
+<tr><th>Toxicité signature</th><td>Digestive (motiline)<br>QT ↑</td>
+<td><b>Colite pseudo-membraneuse</b><br>C. difficile</td>
+<td><b>Toxicité médullaire</b><br>aplasie · hémolyse (G6PD)</td>
+<td>Thrombopénie · anémie<br>neuropathie</td></tr>
+<tr><th>Interaction signature</th><td><b>CYP3A4</b> et <b>P-gp</b></td><td>—</td><td>—</td>
+<td><b>MAO</b><br>tyramine · sérotonine</td></tr></table>
+<div class="box exam"><b>★ Point d'examen</b>La ligne à ne rater sous aucun prétexte est celle du
+<b>site sur la 50S</b>. Elle explique tout le reste : macrolides et lincosamides partagent leur site
+→ résistance croisée MLSʙ → un patient résistant aux macrolides l'est probablement aussi aux
+lincosamides, ce qui <b>ruine l'idée de les utiliser comme alternative</b>. Le linézolide vise
+l'initiation, un site à part → ni antagonisme, ni résistance croisée → il reste la molécule
+de réserve.</div>`,
+ch:[
+ {id:'SY1', kind:'section', c:'synth', lab:'Macrolides vs Lincosamides', sub:'le face-à-face', ex:1,
+ det:`<p class="dia">Les deux familles qui se ressemblent le plus, et qu'il faut pourtant distinguer.</p>
+ <table><tr><th>Macrolides</th><th></th><th>Lincosamides</th></tr>
+ <tr><td>Site commun — MLSʙ</td><th>SITE 50S</th><td>Site commun — MLSʙ</td></tr>
+ <tr><td>Coques et bacilles</td><th>GRAM(+)</th><td>Coques et bacilles — <i>identique</i></td></tr>
+ <tr><td>Non revendiqués</td><th>ANAÉROBIES</th><td><b>OUI</b> — <i>Bacteroides fragilis</i><br>
+ mais <b>PAS C. difficile</b></td></tr>
+ <tr><td><b>Peu sensible</b></td><th>HAEMOPHILUS</th><td><b>Sensible</b></td></tr>
+ <tr><td><b>Indication majeure</b><br>accumulation lysosomale</td><th>INTRACELLULAIRES</th>
+ <td>Distribution cellulaire large<br><b>mais PAS actifs dessus</b></td></tr>
+ <tr><td>Pneumonies atypiques · H. pylori · coqueluche</td><th>INDICATION PHARE</th>
+ <td>Abcès (y compris dentaires) · os et tissus mous</td></tr>
+ <tr><td>Digestive (motiline) · QT ↑</td><th>TOXICITÉ</th><td>Colite pseudo-membraneuse</td></tr>
+ <tr><td>CYP3A4, P-gp</td><th>INTERACTIONS</th><td>Non détaillées dans le cours</td></tr></table>`},
+ {id:'SY2', kind:'section', c:'synth', lab:'Questions flash', sub:'26 questions — réponses cachées',
+ det:`<p class="dia">Clique sur une question pour révéler la réponse.</p><div id="flash"></div>`},
+ {id:'SY3', kind:'section', c:'synth', lab:'Mnémoniques', sub:'les 6 crochets du chapitre',
+ det:`<h4>À accrocher</h4>
+ <div class="chain"><b>MLSʙ</b> = <b>M</b>acrolides · <b>L</b>incosamides · <b>S</b>treptogramines <b>B</b>
+ → un seul CH₃ les abat toutes les trois</div>
+ <div class="chain"><b>« 9 et 6 »</b> — cétone en <b>9</b>, alcool en <b>6</b> : les deux positions
+ qui détruisent l'érythromycine et qui ont créé tous ses dérivés<br>
+ <b>rOxi</b>thromycine = <b>O</b>xime (9) · <b>clari</b>thromycine = méthyle (6) ·
+ <b>az</b>ithromycine = <b>az</b>ote inséré (15 atomes)</div>
+ <div class="chain"><b>« L'azithro n'est pas dans le sang »</b> — C max la plus basse,
+ Vd le plus grand, tissu/sérum 1150, t½ 35–40 h</div>
+ <div class="chain"><b>CYP3A4 : É-C-R-A</b> (Érythro &gt; Claritho &gt; Roxithro &gt; Azithro)<br>
+ <b>P-gp : A-C</b> (Azithro &gt; Claritho) — <b>l'ordre s'inverse</b></div>
+ <div class="chain"><b>« Le chlore fait la clindamycine »</b> — R = Cl → clindamycine
+ (bonne biodispo orale) ; R = OH → lincomycine</div>
+ <div class="chain"><b>Clinda : tue tout SAUF C. difficile</b> → C. difficile prolifère
+ → colite pseudo-membraneuse</div>
+ <div class="chain"><b>Linézolide = 2-2-28</b> : <b>2</b> voies MAO (sérotonine / tyramine) ·
+ thrombopénie &gt; <b>2</b> semaines · neuropathie &gt; <b>28</b> jours</div>`}
+]}
+]};
+
+/* --------- questions flash --------- */
+const FLASH=[
+["Combien d'atomes dans le macrocycle de l'érythromycine ?","14 ; l'azithromycine en a 15 (dias 5, 7)."],
+["Quels sont les deux sucres de l'érythromycine ?","La désosamine (sucre aminé) et le cladinose (sucre neutre) (dia 5)."],
+["Quelles positions réagissent en milieu acide ?","La cétone en 9 et l'alcool en 6 → hémicétal puis spirocétal inactif (dia 6)."],
+["Quelle modification pour la clarithromycine ? la roxithromycine ? l'azithromycine ?","6-méthoxy · 9-N-oxime · 9-CH₂, 9a-aza (cycle à 15) (dia 7)."],
+["Sous quelle forme donne-t-on l'érythromycine, et pourquoi ?","Sous forme d'esters (éthylsuccinate) — à cause de l'instabilité acide (dia 11)."],
+["Pourquoi les macrolides s'accumulent-ils dans les cellules ?","Diffusion-ségrégation : base libre qui entre, protonée et piégée dans le lysosome acide ; les dibasiques plus que les monobasiques (dia 11)."],
+["Quel macrolide a la plus longue demi-vie, et combien ?","L'azithromycine, 35–40 h ; rapport tissu/sérum jusqu'à 1150 (dia 12)."],
+["Quel germe respiratoire échappe aux macrolides ?","Haemophilus influenzae — peu sensible (dia 10)."],
+["Par quel mécanisme les macrolides donnent-ils une intolérance digestive ?","Effet gastroprocinétique par liaison au récepteur à la motiline, surtout l'érythromycine (dia 14)."],
+["Classe les macrolides comme inhibiteurs du CYP3A4.","Érythro > claritho > roxithro > azithro (dia 14)."],
+["Et comme inhibiteurs de la P-gp ?","Azithro > claritho — l'ordre s'inverse (dia 14)."],
+["Que veut dire MLSʙ, et quelle enzyme est en cause ?","Macrolides, Lincosamides, Streptogramines B ; une méthylase souvent plasmidique (dias 9, 19)."],
+["Pourquoi les streptogramines sont-elles moins souvent touchées ?","Elles n'induisent pas la méthylase : résistance seulement si l'expression est constitutive (dia 19)."],
+["Les deux mécanismes de résistance aux macrolides et leur profil ?","Méthylation → résistance totale et croisée (haut niveau) · efflux → ↑ progressive des CMI (dia 9)."],
+["Quelle est la différence R entre clindamycine et lincomycine ?","Cl pour la clindamycine, OH pour la lincomycine (dia 18)."],
+["Deux différences de spectre entre lincosamides et macrolides ?","Les lincosamides couvrent les anaérobies et Haemophilus influenzae (dias 10, 20)."],
+["Pourquoi la clindamycine donne-t-elle une colite pseudo-membraneuse ?","Elle détruit la flore anaérobie mais pas C. difficile, qui prolifère et libère ses toxines (dias 20, 22)."],
+["Les lincosamides sont-ils actifs sur les germes intracellulaires ?","NON — ils s'y distribuent largement mais n'y sont pas actifs. Inverse des macrolides (dia 21)."],
+["Quelle est la différence chimique entre chloramphénicol et thiamphénicol ?","Un nitro (NO₂) contre un méthylsulfonyle (SO₂CH₃) sur le cycle (dia 25)."],
+["Lequel est disponible en Belgique ?","Le thiamphénicol (dia 27)."],
+["Que bloquent les phénicolés ?","La liaison des ARNt-AA et la peptidyltransférase (dia 25)."],
+["Les trois toxicités hématologiques des phénicolés ?","Myélosuppression réversible (dose-dépendante) · anémie aplastique (prédisposition génétique) · anémie hémolytique si déficit en G6PD (dia 27)."],
+["Quel usage des phénicolés reste sans risque notable ?","L'usage topique — collyres (dia 27)."],
+["Quelle étape le linézolide bloque-t-il ?","L'initiation : il empêche la formation du complexe d'initiation (dia 29)."],
+["Pourquoi n'a-t-il ni antagonisme ni résistance croisée ?","Parce que sa cible est différente de celle de tous les autres (dia 29)."],
+["Quel est son spectre ?","Strictement les Gram(+) — molécule de réserve (dia 30)."],
+["Quelle particularité de sa biodisponibilité ?","Voie orale ≈ voie intraveineuse (dia 31)."],
+["Ses deux effets indésirables, et à partir de quand ?","Thrombocytopénie et anémie si > 2 semaines ; neuropathies si > 28 jours (dia 31)."],
+["Quelle enzyme le linézolide inhibe-t-il, et avec quelles deux conséquences ?","La MAO A et B → syndrome sérotoninergique (médicaments) et crise hypertensive à la tyramine (aliments) (dias 32, 34)."],
+["Quels aliments sont les plus riches en tyramine ?","Fromages vieux (50 mg/100 g), bière pression (42 mg/33 cl), viandes fumées ou séchées (28 mg/100 g) ; limite < 100 mg/repas (dia 35)."]
+];
+
+/* =======================================================================
+   MOTEUR — layout, rendu, pan/zoom, recherche
+   ======================================================================= */
+const COL={root:'#e2e8f0',meca:'#64748b',resist:'#ef4444',macro:'#f59e0b',
+  linco:'#22c55e',pheni:'#a855f7',oxaz:'#3b82f6',synth:'#06b6d4'};
+const GAPX=[0,80,68,58], GAPY=16;
+const stage=document.getElementById('stage'), vp=document.getElementById('viewport'),
+      svg=document.getElementById('edges');
+let nodes=[], byId={}, tx=0, ty=0, sc=1;
+
+/* --- construction du DOM --- */
+function build(n,depth,parent){
+  n.depth=depth; n.parent=parent; n.collapsed=false;
+  byId[n.id]=n; nodes.push(n);
+  const el=document.createElement('div');
+  el.className='node'; el.dataset.kind=n.kind; el.dataset.id=n.id;
+  el.style.color=COL[n.c];
+  el.style.borderColor=COL[n.c]+ (n.kind==='leaf'?'55':'88');
+  let b='';
+  if(n.ex) b+='<span class="bdg exam">★ EXAMEN</span>';
+  if(n.tr) b+='<span class="bdg trap">▲ PIÈGE</span>';
+  el.innerHTML='<div class="lab">'+n.lab+'</div>'+
+    (n.sub?'<div class="sub">'+n.sub+'</div>':'')+
+    (b?'<div class="badges">'+b+'</div>':'');
+  if(n.ch&&n.ch.length){
+    const t=document.createElement('div'); t.className='toggle';
+    t.onclick=e=>{e.stopPropagation();n.collapsed=!n.collapsed;el.classList.toggle('collapsed');layout();};
+    el.appendChild(t);
+  }
+  el.onclick=()=>openPanel(n);
+  stage.appendChild(el); n.el=el;
+  (n.ch||[]).forEach(c=>build(c,depth+1,n));
+}
+build(T,0,null);
+nodes.forEach(n=>{n.w=n.el.offsetWidth; n.h=n.el.offsetHeight;});
+
+/* --- layout : arbre horizontal « tidy » --- */
+function colX(){
+  const maxW={};
+  nodes.forEach(n=>{if(visible(n))maxW[n.depth]=Math.max(maxW[n.depth]||0,n.w)});
+  const x={}; let cur=0;
+  for(let d=0;d<8;d++){x[d]=cur; cur+= (maxW[d]||0)+(GAPX[Math.min(d+1,3)]||58);}
+  return x;
+}
+function visible(n){ let p=n.parent; while(p){ if(p.collapsed) return false; p=p.parent;} return true; }
+function kids(n){ return (n.collapsed||!n.ch)?[]:n.ch; }
+
+function measure(n){
+  const k=kids(n);
+  if(!k.length){ n.sub_h=n.h; return n.sub_h; }
+  let s=0; k.forEach((c,i)=>{ s+=measure(c); if(i<k.length-1)s+=GAPY; });
+  n.sub_h=Math.max(n.h,s); return n.sub_h;
+}
+function place(n,top,X){
+  const k=kids(n);
+  n.x=X[n.depth];
+  if(!k.length){ n.y=top+(n.sub_h-n.h)/2; return; }
+  let c=top;
+  k.forEach((ch,i)=>{ place(ch,c,X); c+=ch.sub_h+(i<k.length-1?GAPY:0); });
+  const f=k[0], l=k[k.length-1];
+  n.y=(f.y+f.h/2 + l.y+l.h/2)/2 - n.h/2;
+}
+function layout(){
+  const X=colX(); measure(T); place(T,0,X);
+  let e='';
+  nodes.forEach(n=>{
+    const v=visible(n);
+    n.el.style.display=v?'block':'none';
+    if(!v)return;
+    n.el.style.left=n.x+'px'; n.el.style.top=n.y+'px';
+    kids(n).forEach(c=>{
+      const x1=n.x+n.w, y1=n.y+n.h/2, x2=c.x, y2=c.y+c.h/2, m=(x1+x2)/2;
+      e+='<path d="M'+x1+' '+y1+' C'+m+' '+y1+','+m+' '+y2+','+x2+' '+y2+
+         '" fill="none" stroke="'+COL[c.c]+'" stroke-width="1.8" opacity=".5"/>';
+    });
+  });
+  svg.innerHTML=e;
+  const mx=Math.max(...nodes.filter(visible).map(n=>n.x+n.w));
+  const my=Math.max(...nodes.filter(visible).map(n=>n.y+n.h));
+  svg.setAttribute('width',mx+60); svg.setAttribute('height',my+60);
+}
+function apply(){ stage.style.transform='translate('+tx+'px,'+ty+'px) scale('+sc+')';
+  document.getElementById('zoomlvl').textContent=Math.round(sc*100)+' %'; }
+
+/* --- pan & zoom --- */
+let drag=false,px,py,ptrs=new Map(),pd=0,ps=1;
+vp.addEventListener('pointerdown',e=>{
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2){const p=[...ptrs.values()];pd=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);ps=sc;drag=false;return;}
+  if(e.target.closest('.node'))return;
+  drag=true;px=e.clientX-tx;py=e.clientY-ty;vp.classList.add('grabbing');vp.setPointerCapture(e.pointerId);
+});
+vp.addEventListener('pointermove',e=>{
+  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2){
+    const p=[...ptrs.values()], d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+    if(pd){const ns=Math.min(2.6,Math.max(.08,ps*d/pd)),cx=(p[0].x+p[1].x)/2,cy=(p[0].y+p[1].y)/2;
+      tx=cx-(cx-tx)*ns/sc; ty=cy-(cy-ty)*ns/sc; sc=ns; apply();}
+    return;
+  }
+  if(!drag)return; tx=e.clientX-px; ty=e.clientY-py; apply();
+});
+['pointerup','pointercancel','pointerleave'].forEach(t=>vp.addEventListener(t,e=>{
+  ptrs.delete(e.pointerId); if(ptrs.size<2)pd=0; drag=false; vp.classList.remove('grabbing');}));
+vp.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const f=e.ctrlKey?.012:.0016, ns=Math.min(2.6,Math.max(.08,sc*Math.exp(-e.deltaY*f)));
+  tx=e.clientX-(e.clientX-tx)*ns/sc; ty=e.clientY-(e.clientY-ty)*ns/sc; sc=ns; apply();
+},{passive:false});
+
+/* --- cadrage --- */
+function fit(pad){
+  pad=pad||70;
+  const vis=nodes.filter(visible);
+  const w=Math.max(...vis.map(n=>n.x+n.w)), h=Math.max(...vis.map(n=>n.y+n.h));
+  const W=innerWidth-(panel.classList.contains('on')?Math.min(440,innerWidth*.92):0),
+        H=innerHeight-52;
+  sc=Math.min((W-pad*2)/w,(H-pad*2)/h,1.15);
+  tx=(W-w*sc)/2; ty=52+(H-h*sc)/2; apply();
+}
+function home(){ sc=.85; tx=90; ty=52+(innerHeight-52)/2-(T.y+T.h/2)*sc; apply(); }
+function center(n,z){
+  const t=z||Math.max(sc,.72);
+  const W=innerWidth-(panel.classList.contains('on')?Math.min(440,innerWidth*.92):0);
+  sc=t; tx=W/2-(n.x+n.w/2)*sc; ty=52+(innerHeight-52)/2-(n.y+n.h/2)*sc; apply();
+}
+
+/* --- panneau --- */
+const panel=document.getElementById('panel');
+function openPanel(n){
+  document.querySelectorAll('.node.open').forEach(e=>e.classList.remove('open'));
+  n.el.classList.add('open');
+  document.getElementById('pt').innerHTML=n.lab;
+  document.getElementById('pc').textContent=n.sub||'';
+  document.getElementById('pb').innerHTML=n.det||'<p class="dia">Pas de fiche détaillée.</p>';
+  document.getElementById('pb').scrollTop=0;
+  panel.classList.add('on');
+  if(n.id==='SY2')renderFlash();
+}
+document.getElementById('close').onclick=()=>{panel.classList.remove('on');
+  document.querySelectorAll('.node.open').forEach(e=>e.classList.remove('open'));};
+function renderFlash(){
+  const d=document.getElementById('flash'); if(!d)return; d.innerHTML='';
+  FLASH.forEach(q=>{
+    const w=document.createElement('div');
+    w.style.cssText='border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:7px 0;cursor:pointer;font-size:12.5px';
+    w.innerHTML='<b>'+q[0]+'</b><div style="display:none;margin-top:7px;color:#86efac;line-height:1.5">'+q[1]+'</div>';
+    w.onclick=()=>{const a=w.querySelector('div');a.style.display=a.style.display==='none'?'block':'none';};
+    d.appendChild(w);
+  });
+}
+
+/* --- recherche --- */
+const inp=document.getElementById('search'), hits=document.getElementById('hits');
+let found=[], fi=0;
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+inp.oninput=()=>{
+  const q=norm(inp.value.trim());
+  nodes.forEach(n=>{n.el.classList.remove('hit','dim')});
+  if(q.length<2){hits.textContent='';found=[];return;}
+  found=nodes.filter(n=>norm(n.lab+' '+(n.sub||'')+' '+(n.det||'').replace(/<[^>]+>/g,' ')).includes(q));
+  found.forEach(n=>{let p=n.parent;while(p){if(p.collapsed){p.collapsed=false;p.el.classList.remove('collapsed');}p=p.parent;}});
+  layout();
+  nodes.forEach(n=>{if(!found.includes(n))n.el.classList.add('dim')});
+  found.forEach(n=>n.el.classList.add('hit'));
+  hits.textContent=found.length?('1/'+found.length):'0';
+  fi=0; if(found.length)center(found[0],Math.max(sc,.85));
+};
+inp.onkeydown=e=>{
+  if(e.key==='Enter'&&found.length){e.preventDefault();
+    fi=(fi+(e.shiftKey?-1:1)+found.length)%found.length;
+    hits.textContent=(fi+1)+'/'+found.length; center(found[fi],Math.max(sc,.85));}
+  if(e.key==='Escape'){inp.value='';inp.oninput();inp.blur();}
+};
+
+/* --- boutons --- */
+document.getElementById('bFit').onclick=()=>{
+  nodes.forEach(n=>{if(n.depth>=1&&n.ch){n.collapsed=true;n.el.classList.add('collapsed');}});
+  layout();fit();};
+document.getElementById('bAll').onclick=()=>{
+  nodes.forEach(n=>{n.collapsed=false;n.el.classList.remove('collapsed');});layout();fit();};
+document.getElementById('bFam').onclick=()=>{
+  nodes.forEach(n=>{if(n.depth>=2&&n.ch){n.collapsed=true;n.el.classList.add('collapsed');}});
+  layout();fit();};
+document.getElementById('bReset').onclick=()=>{
+  inp.value='';inp.oninput();
+  nodes.forEach(n=>{n.collapsed=false;n.el.classList.remove('collapsed');});layout();home();};
+addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus();}
+  if(e.key==='Escape')panel.classList.remove('on');});
+addEventListener('resize',()=>{});
+
+/* --- go : carte entièrement dépliée, cadrée sur la racine, lisible --- */
+layout(); home();
+</script>

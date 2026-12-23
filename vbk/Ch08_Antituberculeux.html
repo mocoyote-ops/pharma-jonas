@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 08 — Antituberculeux : Cibles Spécifiques, Schéma DOTS &amp; Tuberculose MDR (BPaL) (Version Cours Intégral) | Van Bambeke</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine.js"></script>
+  <script>
+    window.CHAPTER_DATA = {
+      id: "ch08",
+      num: "08",
+      dias: "Dias 1–27 · Version Cours Intégral (2024–2025)",
+      title: "Antituberculeux : Cibles Spécifiques, Schéma DOTS & Tuberculose MDR (BPaL)",
+      subtitle: "Cours intégral diapo par diapo : Mycobacterium tuberculosis (acides mycoliques), les 5 antituberculeux disponibles en Belgique (Rifampicine/Rifabutine, Isoniazide KatG/InhA + Vit B6, Pyrazinamide pH acide/goutte, Éthambutol névrite optique, Bédaquiline ATP-synthase/QT/t½ 4 mois), épidémiologie, DOTS 2+4 mois, SIDA/TB et MDR-TB (BPaL).",
+      prev: "Ch07_Voies_Metaboliques.html",
+      next: "Ch09_Antifongiques.html",
+      mnemo: "<strong>« INH = ac. mycoliques + Vit B6 (foie) · Pyrazinamide = pH acide + GOUTTE (foie) · Éthambutol = arabinogalactane + ŒIL (rouge-vert) · Bédaquiline = ATP-synthase, t½ 4 mois, QT (ECG !) · SIDA/TB = Rifabutine · MDR = BPaL ! »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Classe",
+            "Cible / Mécanisme",
+            "Spectre",
+            "Effets indésirables",
+            "Pièges & CI"
+      ],
+      "rows": [
+            [
+                  "<b>Rifampicine / Rifabutine</b>",
+                  "Ansamycines",
+                  "ARN polymérase bactérienne (cible intracellulaire) · Bactéricide",
+                  "Mycobactéries (M. tuberculosis) + bactéries classiques",
+                  "Hépatotoxicité, coloration orangée des sécrétions",
+                  "Inducteur CYP majeur → en co-infection SIDA/TB, préférer la RIFABUTINE (moins d'interactions avec les antirétroviraux !)"
+            ],
+            [
+                  "<b>Isoniazide (INH)</b>",
+                  "Antituberculeux spécifique (paroi)",
+                  "Prodrogue activée par KatG → adduit INH-NAD inhibant InhA (énoyl-ACP réductase FAS-II → acides mycoliques) · Bactéricide",
+                  "Mycobacterium tuberculosis (phase intensive + continuation)",
+                  "Troubles hépatiques (CI insuffisance hépatique) + neurotoxicité / neuropathie périphérique (supplémentation Vitamine B6 !)",
+                  "Insuffisance hépatique · Aliments gras/glucides ↓ absorption · Inhibiteur CYP2C19 (antiépileptiques)"
+            ],
+            [
+                  "<b>Pyrazinamide</b>",
+                  "Antituberculeux spécifique (membrane)",
+                  "Prodrogue activée en acide pyrazinoïque (FAS-I / membrane) · Bactériostatique · pH acide nécessaire !",
+                  "M. tuberculosis en milieu acide (phase intensive 2 mois)",
+                  "Troubles hépatiques (CI insuffisance hépatique) + hyperuricémie (CI goutte !)",
+                  "Insuffisance hépatique, goutte · Pas d'interaction médicamenteuse majeure"
+            ],
+            [
+                  "<b>Éthambutol</b>",
+                  "Antituberculeux spécifique (paroi)",
+                  "Inhibition des arabinosyl-transférases (biosynthèse arabinogalactane AG et lipoarabinomannane LAM) · Bactériostatique",
+                  "M. tuberculosis (phase intensive 2 mois)",
+                  "Toxicité oculaire : perte perception rouge-vert, diminution acuité visuelle (CI névrite optique !)",
+                  "Névrite optique · Élimination rénale (t½ ~10 h) · Antiacide Al(OH)₃ ↓ absorption"
+            ],
+            [
+                  "<b>Bédaquiline (2013)</b>",
+                  "Diarylquinoline (métabolisme énergétique)",
+                  "Inhibition de la sous-unité c de l'ATP-synthase mycobactérienne · Bactéricide",
+                  "Tuberculose multirésistante (MDR-TB, régime BPaL)",
+                  "Troubles hépatiques + ALLONGEMENT QT (arythmie & mort subite → surveillance ECG !)",
+                  "Substrat CYP3A4 (attention SIDA !) · Nourriture ↑ biodisponibilité · t½ record = 4 mois !"
+            ]
+      ]
+},
+      card7: [
+      [
+            "⚙️ Mécanisme",
+            "Paroi mycobactérienne riche en acides mycoliques. 5 cibles en Belgique : Rifampicine/Rifabutine (ARN pol.), Isoniazide (KatG→InhA, ac. mycoliques), Pyrazinamide (FAS-I/membranes à pH acide), Éthambutol (arabinogalactane), Bédaquiline (sous-unité c ATP-synthase)."
+      ],
+      [
+            "🛡️ Résistance",
+            "Sélection très rapide en monothérapie (INH seul → mutants résistants en 6–9 semaines !) → polythérapie obligatoire. MDR-TB ≈ 4 % des cas mondiaux (500 000 cas/an)."
+      ],
+      [
+            "💊 PK / Voies",
+            "INH : absorption ↓ par repas gras/glucides, foie. Pyrazinamide : foie. Éthambutol : élimination rénale (t½ ~10 h), absorption ↓ par Al(OH)₃. Bédaquiline : absorption ↑ par nourriture, distribution énorme (t½ = 4 mois !), foie (CYP3A4)."
+      ],
+      [
+            "🎯 Spectre",
+            "Mycobacterium tuberculosis (bacille de Koch, acido-résistant, multiplication lente dans cavernes pulmonaires ou formes extra-pulmonaires : méningite, mal de Pott)."
+      ],
+      [
+            "🏥 Indications",
+            "DOTS 6 mois (TB sensible) : 2 mois intensifs quotidiens (Rifa + INH + Pyrazinamide + Éthambutol) + 4 mois continuation 3×/sem. (Rifa + INH). MDR-TB : régime BPaL (Bédaquiline + Prétomanide + Linézolide) ou AG/FQ (1–2 ans)."
+      ],
+      [
+            "⚠️ Effets indésirables",
+            "Hépatotoxicité fréquente (Rifa, INH, Pyrazinamide, Bédaquiline) + 4 signatures : INH = neuropathie (Vit B6), Pyrazinamide = goutte, Éthambutol = œil (rouge-vert), Bédaquiline = QT/mort subite (ECG !)."
+      ],
+      [
+            "🚨 Pièges examen",
+            "Co-infection SIDA/TB → RIFABUTINE >>> rifampicine (interactions ARV) ! INH inhibe CYP2C19. Al(OH)₃ bloque l'éthambutol. Bédaquiline = substrat CYP3A4 + t½ 4 mois + ECG obligatoire !"
+      ]
+],
+      quiz: [
+      {
+            "q": "Comment l'isoniazide (INH) exerce-t-il son action bactéricide sur Mycobacterium tuberculosis ?",
+            "opts": [
+                  "Il bloque directement la sous-unité c de l'ATP-synthase",
+                  "Prodrogue activée par KatG formant un adduit INH-NAD qui inhibe InhA (synthèse des acides mycoliques)",
+                  "Il inhibe les arabinosyl-transférases de l'arabinogalactane",
+                  "Il bloque la dihydrofolate réductase"
+            ],
+            "ans": 1,
+            "exp": "L'isoniazide est activé par la catalase-peroxydase KatG, réagit avec le NAD⁺ et forme l'adduit INH-NAD qui bloque InhA (FAS-II, synthèse des acides mycoliques)."
+      },
+      {
+            "q": "Quelle association « antituberculeux → toxicité signature / prévention » est entièrement exacte ?",
+            "opts": [
+                  "Isoniazide → goutte ; Pyrazinamide → névrite optique ; Éthambutol → Vitamine B6",
+                  "Isoniazide → neuropathie (+ Vit B6) ; Pyrazinamide → hyperuricémie (CI goutte) ; Éthambutol → perte rouge-vert (CI névrite optique)",
+                  "Pyrazinamide → allongement QT ; Bédaquiline → perte rouge-vert",
+                  "Éthambutol → hépatotoxicité isolée ; Bédaquiline → t½ de 4 heures"
+            ],
+            "ans": 1,
+            "exp": "INH = neuropathie (Vit B6), Pyrazinamide = goutte, Éthambutol = œil (rouge-vert), Bédaquiline = QT (ECG) avec t½ de 4 mois !"
+      },
+      {
+            "q": "Chez un patient co-infecté VIH / tuberculose, quel ajustement est recommandé dans le schéma DOTS ?",
+            "opts": [
+                  "Supprimer l'isoniazide",
+                  "Remplacer la rifampicine par la rifabutine pour limiter les interactions avec les antirétroviraux",
+                  "Doubler la dose d'éthambutol",
+                  "Traiter uniquement 2 semaines"
+            ],
+            "ans": 1,
+            "exp": "La rifampicine est un inducteur CYP majeur incompatible avec de nombreux antirétroviraux : on la remplace par la rifabutine (dia 24)."
+      },
+      {
+            "q": "De quelles trois molécules est composé le régime « BPaL » contre la tuberculose multirésistante (MDR-TB) ?",
+            "opts": [
+                  "Bédaquiline + Pyrazinamide + Lévofloxacine",
+                  "Bédaquiline + Prétomanide + Linézolide",
+                  "Bêta-lactame + PAS + Linézolide",
+                  "Bédaquiline + Pénicilline + Amikacine"
+            ],
+            "ans": 1,
+            "exp": "Le régime BPaL (dia 26) associe Bédaquiline (2013) + Prétomanide (2019) + Linézolide (2019)."
+      }
+],
+      scenes: [
+        {
+          id: "sc_tb_paroi1",
+          tabTitle: "1. M. tuberculosis, INH & Pyrazinamide",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Mycobacterium tuberculosis : Paroi Mycolique, Isoniazide &amp; Pyrazinamide (Dias 1–10)</text>
+  <g id="c8-intro" opacity="0.25">
+    <rect x="36" y="54" width="768" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="420" y="79" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">M. tuberculosis (Bacille de Koch, Nobel 1905) : 1,6 million de morts en 2022</text>
+    <text x="420" y="104" text-anchor="middle" fill="#cbd5e1" font-size="12">Transmission aérienne · Cavernes pulmonaires · Bactéries acido-résistantes à paroi riche en ACIDES MYCOLIQUES</text>
+  </g>
+  <g id="c8-list" opacity="0.25">
+    <rect x="36" y="142" width="768" height="58" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+    <text x="420" y="167" text-anchor="middle" fill="#c7d2fe" font-size="12.5" font-weight="700">5 Antituberculeux disponibles en Belgique (*) :</text>
+    <text x="420" y="188" text-anchor="middle" fill="#e0e7ff" font-size="12">Rifampicine/Rifabutine (intracell. ARN pol.)  |  Paroi/Énergie : 1. Isoniazide · 2. Pyrazinamide · 3. Éthambutol · 4. Bédaquiline</text>
+  </g>
+  <g id="c8-inh" opacity="0.25">
+    <rect x="36" y="218" width="374" height="174" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="223" y="242" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="700">1. ISONIAZIDE (INH) — Bactéricide (Dias 7–8)</text>
+    <text x="52" y="268" fill="#d1fae5" font-size="11.5">• Prodrogue activée par KatG → adduit INH-NAD</text>
+    <text x="52" y="288" fill="#6ee7b7" font-size="11.5" font-weight="700">• Inhibe InhA (FAS-II) → bloque acides mycoliques</text>
+    <text x="52" y="312" fill="#cbd5e1" font-size="11">• PK : p.o. (gras/glucides ↓ abs.), foie</text>
+    <text x="52" y="336" fill="#fca5a5" font-size="11.5" font-weight="700">• EI : Foie (CI IH) + Neuropathie → + VITAMINE B6 !</text>
+    <text x="52" y="362" fill="#fde68a" font-size="11">• Interaction : inhibiteur CYP2C19 (antiépileptiques)</text>
+  </g>
+  <g id="c8-pza" opacity="0.25">
+    <rect x="430" y="218" width="374" height="174" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="617" y="242" text-anchor="middle" fill="#fde68a" font-size="13.5" font-weight="700">2. PYRAZINAMIDE — Bactériostatique (Dias 9–10)</text>
+    <text x="446" y="268" fill="#fef3c7" font-size="11.5">• Prodrogue activée en acide pyrazinoïque</text>
+    <text x="446" y="288" fill="#fde68a" font-size="11.5" font-weight="700">• Interfère avec FAS-I / membranes · pH ACIDE requis !</text>
+    <text x="446" y="312" fill="#cbd5e1" font-size="11">• PK : p.o., distribution moyenne, métabolisme foie</text>
+    <text x="446" y="336" fill="#fca5a5" font-size="11.5" font-weight="700">• EI : Foie (CI IH) + ↑ URICÉMIE → CI GOUTTE !</text>
+    <text x="446" y="362" fill="#a7f3d0" font-size="11">• Interactions : pas d'interaction majeure</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#c8-intro,#c8-list,#c8-inh,#c8-pza').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "Dias 1–4 · Le Bacille de Koch",
+              color: "blue",
+              fx: [420, 90],
+              title: "1. La tuberculose et la paroi acido-résistante de Mycobacterium tuberculosis",
+              text: "Contrairement aux idées reçues, la tuberculose (autrefois appelée « la peste blanche ») n'est pas éliminée : elle a encore causé <b>1,6 million de décès en 2022</b>. Elle est due à <b><i>Mycobacterium tuberculosis</i></b> (le bacille de Koch, Prix Nobel de médecine 1905), qui touche surtout les <b>poumons (cavernes)</b> et se transmet par <b>voie aérienne</b>. Sa grande particularité biologique (dia 4) est d'être une bactérie <b>acido-résistante</b> grâce à une <b>paroi cellulaire très épaisse et hydrophobe riche en acides mycoliques</b>, qui rend inefficaces la plupart des antibiotiques usuels.",
+              why: "C'est cette paroi unique en acides mycoliques et arabinogalactane qui explique pourquoi il faut des antituberculeux dédiés !",
+              slideImg: "assets/ch08_figs/ch08_paroi_tb.png",
+              slideDia: "Dias 4 & 6 — Paroi particulière de Mycobacterium tuberculosis",
+              slideCaption: "Structure pariétale complexe à acides mycoliques expliquant la résistance naturelle aux antibiotiques classiques.",
+              examNote: "M. tuberculosis = bacille de Koch, transmission aérienne, cavernes pulmonaires, paroi acido-résistante riche en acides mycoliques (1,6 M morts/an).",
+              apply(svg) { svg.querySelector('#c8-intro').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 5–6 · Arsenal & Cibles",
+              color: "purple",
+              fx: [420, 171],
+              title: "2. Panorama des antituberculeux disponibles en Belgique et leurs cibles",
+              text: "Madame Van Bambeke classe les molécules en deux groupes (dias 5–6). D'abord les <b>antibiotiques à spectre incluant les mycobactéries</b> (cibles intracellulaires) : les <b>ansamycines</b> (<b>rifampicine et rifabutine*</b>, sur l'ARN polymérase), les fluoroquinolones et les aminoglycosides. Ensuite, les <b>antituberculeux spécifiques</b> ciblant la paroi ou l'énergie mycobactérienne, dont <b>quatre sont disponibles en Belgique (*)</b> : <b>1) Isoniazide*</b>, <b>2) Pyrazinamide*</b>, <b>3) Éthambutol*</b>, et <b>4) Bédaquiline*</b> (d'autres comme éthionamide, clofazimine, D-cyclosérine et PAS existent hors Belgique).",
+              why: "À l'examen, retenez bien la liste exacte des 5 familles disponibles en Belgique (Rifampicine/Rifabutine + les 4 spécifiques de la paroi/énergie) !",
+              slideImg: "assets/ch08_figs/ch08_paroi_tb.png",
+              slideDia: "Dia 6 — Cibles pharmacologiques des antituberculeux",
+              slideCaption: "Distinction entre les 4 antituberculeux spécifiques (paroi/ATP-synthase) et les cibles intracellulaires (rifampicine).",
+              examNote: "5 antituberculeux disponibles en Belgique : Rifampicine/Rifabutine (ARN pol.), Isoniazide, Pyrazinamide, Éthambutol, Bédaquiline.",
+              apply(svg) { svg.querySelector('#c8-intro').setAttribute('opacity','1'); svg.querySelector('#c8-list').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 7–8 · Isoniazide (INH)",
+              color: "green",
+              fx: [223, 305],
+              title: "3. Isoniazide (INH) : prodrogue KatG → InhA, foie, neuropathie (Vit B6) & CYP2C19",
+              text: "L'<b>isoniazide (INH)</b> est une <b>prodrogue</b> activée par la <b>catalase-peroxydase KatG</b> bactérienne. La forme active réagit avec le <b>NAD⁺</b> pour former l'<b>adduit INH-NAD</b>, qui inhibe <b>InhA</b> (une énoyl-ACP réductase NADH-dépendante du système FAS-II), bloquant la synthèse des acides gras à longue chaîne et des <b>acides mycoliques</b> → lyse bactérienne (<b>bactéricide</b>). PK : absorption orale <b>réduite par les aliments riches en graisses ou en glucides</b>, large distribution, métabolisme hépatique. EI : <b>hépatotoxicité</b> (CI : insuffisance hépatique) et <b>neuropathie périphérique</b> → <b>supplémentation en vitamine B6</b> ! Interaction : <b>inhibiteur du CYP2C19</b> (ex. antiépileptiques).",
+              why: "Retenez la cascade exacte de la dia 7 : INH → KatG → adduit INH-NAD → bloque InhA (FAS-II, acides mycoliques) → bactéricide.",
+              slideImg: "assets/ch08_figs/ch08_inh_katg.png",
+              slideDia: "Dia 7 — Activation de l'isoniazide par KatG et inhibition d'InhA",
+              slideCaption: "Formation de l'adduit INH-NAD bloquant la synthèse des acides mycoliques (action bactéricide).",
+              examNote: "INH : KatG → INH-NAD → InhA (acides mycoliques, bactéricide). Prendre à jeun (gras/glucides ↓ abs.). Foie (CI IH) + Neuropathie (+ Vit B6) + Inhibiteur CYP2C19.",
+              apply(svg) { svg.querySelector('#c8-intro').setAttribute('opacity','1'); svg.querySelector('#c8-list').setAttribute('opacity','1'); svg.querySelector('#c8-inh').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 9–10 · Pyrazinamide",
+              color: "amber",
+              fx: [617, 305],
+              title: "4. Pyrazinamide : prodrogue active à pH acide, foie & contre-indication goutte",
+              text: "Le <b>pyrazinamide</b> est une <b>prodrogue</b> activée dans les bacilles en <b>acide pyrazinoïque</b>, qui interfère avec la synthèse des acides gras (<b>FAS-I</b>) et la membrane cellulaire. Il bloque l'activité bactérienne sans lyse directe (<b>bactériostatique</b>) ; bien que son mécanisme exact reste partiellement élucidé, un point est fondamental : un <b>pH acide est nécessaire pour son activité</b> (idéal dans les macrophages et lésions inflammatoires acides). PK : absorption orale, distribution moyenne, métabolisme hépatique. EI : <b>hépatotoxicité</b> (CI : insuffisance hépatique) et <b>élévation de l'uricémie → contre-indication en cas de goutte</b> ! Pas d'interaction médicamenteuse majeure.",
+              why: "Deux mots-clés réflexes sur le pyrazinamide à l'examen : pH ACIDE (efficacité) et GOUTTE (hyperuricémie = contre-indication) !",
+              slideImg: "assets/ch08_figs/ch08_pyrazinamide.png",
+              slideDia: "Dia 9 — Pyrazinamide : activation en acide pyrazinoïque à pH acide",
+              slideCaption: "Prodrogue active à pH acide interférant avec FAS-I et les membranes mycobactériennes.",
+              examNote: "Pyrazinamide = prodrogue → acide pyrazinoïque (FAS-I, bactériostatique, pH acide requis). EI : foie (CI IH) + hyperuricémie (CI goutte). Zéro interaction majeure.",
+              apply(svg) { svg.querySelectorAll('#c8-intro,#c8-list,#c8-inh,#c8-pza').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_tb_paroi2",
+          tabTitle: "2. Éthambutol, Bédaquiline & Synthèse",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Éthambutol, Bédaquiline &amp; Synthèse des 5 Antituberculeux en Belgique (Dias 11–15)</text>
+  <g id="c8-eth" opacity="0.25">
+    <rect x="36" y="56" width="374" height="190" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="223" y="82" text-anchor="middle" fill="#7dd3fc" font-size="13.5" font-weight="700">3. ÉTHAMBUTOL — Bactériostatique (Dias 11–12)</text>
+    <text x="52" y="108" fill="#e2e8f0" font-size="11.5">• Inhibe les arabinosyl-transférases membranaires</text>
+    <text x="52" y="128" fill="#7dd3fc" font-size="11.5" font-weight="700">  → bloque synthèse arabinogalactane (AG) &amp; LAM</text>
+    <text x="52" y="154" fill="#cbd5e1" font-size="11">• PK : p.o., très large distribution, t½ ~10 h, REIN !</text>
+    <text x="52" y="180" fill="#fca5a5" font-size="11.5" font-weight="700">• EI : TOXICITÉ OCULAIRE (perte rouge-vert, acuité)</text>
+    <text x="52" y="200" fill="#f87171" font-size="11" font-weight="700">  → Contre-indication : NÉVRITE OPTIQUE !</text>
+    <text x="52" y="226" fill="#fde68a" font-size="11">• Interaction : antiacide Al(OH)₃ ↓ absorption</text>
+  </g>
+  <g id="c8-bed" opacity="0.25">
+    <rect x="430" y="56" width="374" height="190" rx="12" fill="#1e293b" stroke="#a855f7" stroke-width="2.5"/>
+    <text x="617" y="82" text-anchor="middle" fill="#e9d5ff" font-size="13.5" font-weight="700">4. BÉDAQUILINE (2013, MDR) — Bactéricide (Dias 13–14)</text>
+    <text x="446" y="108" fill="#f3e8ff" font-size="11.5" font-weight="700">• Inhibe la sous-unité c de l'ATP-SYNTHASE</text>
+    <text x="446" y="128" fill="#d8b4fe" font-size="11">  → bloque génération d'énergie → mort bactérienne</text>
+    <text x="446" y="154" fill="#fde68a" font-size="11.5" font-weight="700">• PK : nourriture ↑ abs. · t½ RECORD = 4 MOIS ! · Foie</text>
+    <text x="446" y="180" fill="#fca5a5" font-size="11.5" font-weight="700">• EI : Foie + ALLONGEMENT QT (arythmie/mort subite)</text>
+    <text x="446" y="200" fill="#f87171" font-size="11" font-weight="700">  → SURVEILLANCE ÉLECTROCARDIOGRAMME (ECG) !</text>
+    <text x="446" y="226" fill="#7dd3fc" font-size="11">• Interaction : substrat CYP3A4 (attention SIDA !)</text>
+  </g>
+  <g id="c8-recap" opacity="0.25">
+    <rect x="36" y="264" width="768" height="128" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="420" y="290" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="700">RÉSUMÉ DES 5 ANTITUBERCULEUX EN BELGIQUE (Dia 15)</text>
+    <text x="56" y="318" fill="#e2e8f0" font-size="11.5">• Rifampicine/Rifabutine (ARN pol.) · Isoniazide (ac. mycoliques) · Pyrazinamide (membranes) · Éthambutol (AG) · Bédaquiline (ATP)</text>
+    <text x="56" y="344" fill="#fca5a5" font-size="12" font-weight="700">• Toxicités signatures : FOIE (fréquent !) + INH (nerfs/B6) + PZA (goutte) + Éthambutol (œil) + Bédaquiline (QT/ECG)</text>
+    <text x="56" y="370" fill="#fde68a" font-size="11.5">• Risque élevé d'interactions médicamenteuses (CYP3A4, CYP2C19, induction rifampicine, Al(OH)₃)</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#c8-eth,#c8-bed,#c8-recap').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "Dias 11–12 · Éthambutol",
+              color: "blue",
+              fx: [223, 150],
+              title: "5. Éthambutol : arabinogalactane, rein, toxicité oculaire rouge-vert & Al(OH)₃",
+              text: "L'<b>éthambutol</b> inhibe les <b>arabinosyl-transférases</b> de la membrane mycobactérienne, bloquant la biosynthèse des arabinanes (<b>arabinogalactane [AG]</b> et <b>lipoarabinomannane [LAM]</b>) : action <b>bactériostatique</b>. PK : absorption orale, très large distribution, demi-vie longue (~<b>10 heures</b>), et contrairement aux autres, <b>élimination rénale</b>. Effet secondaire signature : <b>toxicité oculaire</b> se traduisant par une <b>perte de la perception du rouge et du vert</b> et une diminution de l'acuité visuelle → <b>contre-indication en cas de névrite optique</b>. Interaction clé : l'antiacide <b>hydroxyde d'aluminium Al(OH)₃</b> diminue son absorption.",
+              why: "L'éthambutol est le seul des 4 antituberculeux de première ligne à élimination principalement RÉNALE et sans hépatotoxicité majeure — sa cible toxique, c'est le nerf optique !",
+              slideImg: "assets/ch08_figs/ch08_ethambutol.png",
+              slideDia: "Dia 11 — Éthambutol : inhibition de la synthèse d'arabinogalactane",
+              slideCaption: "Blocage des arabinosyl-transférases empêchant l'assemblage de l'arabinogalactane et du LAM.",
+              examNote: "Éthambutol = arabinosyl-transférases (AG/LAM, bactériostatique). Élimination rénale (t½ 10 h). EI : perte rouge-vert / acuité visuelle (CI névrite optique). Al(OH)₃ ↓ abs.",
+              apply(svg) { svg.querySelector('#c8-eth').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 13–14 · Bédaquiline",
+              color: "purple",
+              fx: [617, 150],
+              title: "6. Bédaquiline (MDR-TB) : ATP-synthase, demi-vie 4 mois, QT/ECG & CYP3A4",
+              text: "Approuvée en <b>2013 pour la tuberculose multirésistante</b>, la <b>bédaquiline</b> inaugure un nouveau mécanisme : elle inhibe l'<b>ATP-synthase mycobactérienne</b> en se liant à sa <b>sous-unité c</b>, coupant la production d'énergie et entraînant directement la mort des bactéries (<b>bactéricide</b>). PK remarquable : absorption orale <b>augmentée par la nourriture</b>, distribution extrêmement large donnant une <b>demi-vie record de 4 mois</b>, et métabolisme hépatique. EI : hépatotoxicité et surtout <b>allongement de l'intervalle QT</b> avec risque d'<b>arythmie et de mort subite → surveillance ECG indispensable</b> ! Interaction : <b>substrat du CYP3A4</b> (attention chez les patients SIDA sous antirétroviraux !).",
+              why: "Demi-vie de 4 mois = la bédaquiline reste présente très longtemps dans l'organisme après l'arrêt du traitement, ce qui prolonge aussi la vigilance cardiaque et les interactions CYP3A4 !",
+              slideImg: "assets/ch08_figs/ch08_bedaquiline.png",
+              slideDia: "Dia 13 — Bédaquiline : inhibition de la sous-unité c de l'ATP-synthase",
+              slideCaption: "Nouveau mécanisme bactéricide ciblant le métabolisme énergétique mycobactérien (approuvé 2013).",
+              examNote: "Bédaquiline (2013, MDR-TB) = sous-unité c ATP-synthase (bactéricide). Nourriture ↑ abs., t½ = 4 MOIS ! EI : foie + allongement QT (ECG !). Substrat CYP3A4 (SIDA).",
+              apply(svg) { svg.querySelector('#c8-eth').setAttribute('opacity','1'); svg.querySelector('#c8-bed').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dia 15 · Synthèse 5 Cibles",
+              color: "green",
+              fx: [420, 328],
+              title: "7. Synthèse comparée des 5 antituberculeux disponibles en Belgique",
+              text: "La dia 15 récapitule les <b>5 armes disponibles en Belgique</b> et leurs cibles respectives : <b>Rifampicine/rifabutine</b> (ARN polymérase), <b>Isoniazide</b> (synthèse des acides mycoliques), <b>Pyrazinamide</b> (synthèse des membranes cellulaires, à pH acide), <b>Éthambutol</b> (synthèse d'arabinogalactane), et <b>Bédaquiline</b> (métabolisme énergétique / ATP-synthase). Retenez les deux alertes transversales de la dia 15 : les <b>effets secondaires sont fréquents, notamment hépatiques</b> (cumulables en polythérapie !), et le <b>risque d'interactions médicamenteuses est très élevé</b>.",
+              why: "Ce récapitulatif de la dia 15 est la grille parfaite pour répondre rapidement à une question de comparaison ou de cas clinique en polythérapie antituberculeuse.",
+              slideImg: "assets/ch08_figs/ch08_paroi_tb.png",
+              slideDia: "Dia 15 — Résumé des antituberculeux disponibles en Belgique et leurs cibles",
+              slideCaption: "Vue d'ensemble des 5 cibles, de l'hépatotoxicité commune et du haut potentiel d'interactions.",
+              examNote: "5 cibles BE : Rifa (ARN pol.), INH (ac. mycoliques), PZA (membranes), Éthambutol (AG), Bédaquiline (ATP-synthase). Cumul d'hépatotoxicité + nombreuses interactions.",
+              apply(svg) { svg.querySelectorAll('#c8-eth,#c8-bed,#c8-recap').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_tb_dots",
+          tabTitle: "3. Clinique, DOTS (2+4 mois) & MDR (BPaL)",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Pharmacothérapie de la Tuberculose : Clinique, DOTS &amp; MDR-TB (Dias 16–27)</text>
+  <g id="c8-epi" opacity="0.25">
+    <rect x="36" y="54" width="374" height="148" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="223" y="78" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">Épidémiologie &amp; Clinique (Dias 16–20)</text>
+    <text x="52" y="102" fill="#e2e8f0" font-size="11">• 2021 : 10,6 M cas (+4,5 %), 1,6 M décès (+14 %)</text>
+    <text x="52" y="122" fill="#fde68a" font-size="11">  (diagnostics &amp; traitements interrompus pendant COVID)</text>
+    <text x="52" y="146" fill="#e2e8f0" font-size="11">• Pulmonaire : toux chronique sanglante, fièvre,</text>
+    <text x="52" y="164" fill="#e2e8f0" font-size="11">  perte de poids, frissons</text>
+    <text x="52" y="186" fill="#fca5a5" font-size="11">• Extra-pulm. : méningite TB, mal de Pott (vertèbres)</text>
+  </g>
+  <g id="c8-dots" opacity="0.25">
+    <rect x="430" y="54" width="374" height="148" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="617" y="78" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">Stratégie DOTS : 6 Mois (Dias 21–24)</text>
+    <text x="446" y="102" fill="#fca5a5" font-size="11" font-weight="700">• Monothérapie INH → résistance dès 6–9 semaines !</text>
+    <text x="446" y="124" fill="#d1fae5" font-size="11" font-weight="700">• Phase intensive (2 mois, 1×/j) : R + H + Z + E</text>
+    <text x="446" y="144" fill="#7dd3fc" font-size="11" font-weight="700">• Continuation (4 mois, 3×/sem.) : R + H</text>
+    <text x="446" y="166" fill="#fde68a" font-size="11">• DOTS (~85 % succès) → STOP TB → END TB</text>
+    <text x="446" y="186" fill="#fca5a5" font-size="11" font-weight="700">• SIDA/TB : RIFABUTINE &gt;&gt;&gt; Rifampicine !</text>
+  </g>
+  <g id="c8-mdr" opacity="0.25">
+    <rect x="36" y="222" width="768" height="170" rx="12" fill="#3b0764" stroke="#c084fc" stroke-width="2.5"/>
+    <text x="420" y="250" text-anchor="middle" fill="#e9d5ff" font-size="14" font-weight="700">TUBERCULOSE MULTIRÉSISTANTE (MDR-TB) &amp; RÉGIME « BPaL » (Dias 25–27)</text>
+    <text x="56" y="280" fill="#f3e8ff" font-size="12">• MDR-TB ≈ 4 % des cas = 500 000 cas/an dans le monde (8 cas confirmés en Belgique en 2021)</text>
+    <text x="56" y="310" fill="#fde68a" font-size="12" font-weight="700">• Traitement standard MDR (1–2 ans) : 2–4 médicaments oraux + injectables (Aminoglycosides IV, Fluoroquinolones)</text>
+    <text x="56" y="344" fill="#6ee7b7" font-size="13" font-weight="700">• ★ NOUVEAU RÉGIME ORAL « BPaL » : Bédaquiline (2013) + Prétomanide (2019) + Linézolide (2019)</text>
+    <text x="56" y="372" fill="#cbd5e1" font-size="11.5">• Objectif R&amp;D : polythérapies innovantes pour raccourcir la durée de traitement et vaincre les souches résistantes</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#c8-epi,#c8-dots,#c8-mdr').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "Dias 16–20 · Épidémiologie & Clinique",
+              color: "blue",
+              fx: [223, 128],
+              title: "8. Histoire, épidémiologie (impact COVID) et formes cliniques de la TB",
+              text: "Avant l'ère antibiotique (dia 17), la prise en charge reposait sur les sanatoriums, le repos et la chirurgie, et la prophylaxie (dia 18) reste basée sur la maîtrise de la transmission aérienne. Sur le plan épidémiologique (dia 19, chiffres 2021), on compte <b>10,6 millions de nouveaux cas (+4,5 % vs 2020)</b> et <b>1,6 million de décès (+14 % vs 2020)</b>, hausse directement liée à l'<b>interruption des diagnostics et traitements pendant les confinements</b>. Cliniquement (dia 20), la <b>tuberculose pulmonaire</b> associe <b>toux chronique sanglante, fièvre, perte de poids et frissons</b> ; les formes <b>extra-pulmonaires</b> incluent la <b>méningite tuberculeuse</b> et le <b>mal de Pott</b> (atteinte vertébrale).",
+              why: "Bien retenir l'impact concret des confinements sur la résurgence de la TB (+14 % de décès) et les deux formes extra-pulmonaires citées : méningite TB et mal de Pott.",
+              slideImg: "assets/ch08_figs/ch08_clinique.png",
+              slideDia: "Dia 20 — Manifestations cliniques de la tuberculose pulmonaire et extra-pulmonaire",
+              slideCaption: "Symptômes pulmonaires classiques vs atteintes extra-pulmonaires (méningite tuberculeuse, mal de Pott).",
+              examNote: "10,6 M cas / 1,6 M décès (+14 % post-confinements). Pulmonaire : toux sanglante, fièvre, perte de poids, frissons. Extra-pulm. : méningite TB, mal de Pott.",
+              apply(svg) { svg.querySelector('#c8-epi').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 21–24 · Polythérapie & DOTS",
+              color: "green",
+              fx: [617, 128],
+              title: "9. Pourquoi une polythérapie longue (DOTS 2 + 4 mois) et cas SIDA/TB",
+              text: "Traiter la tuberculose est un défi (dia 21) : les bactéries ont un métabolisme particulier et une <b>multiplication lente</b>, les médicaments pénètrent difficilement dans les <b>lésions pulmonaires</b> et cellules infectées, et le cumul toxicité + durée (&gt; 6 mois) compromet la <b>compliance</b> → sélection de résistance. La courbe de la dia 22 montre qu'en <b>monothérapie par isoniazide</b>, les bactéries sensibles chutent puis les <b>mutants résistants explosent dès 6–9 semaines</b> ! D'où la stratégie <b>DOTS</b> (<i>Directly Observed Treatment, Short-course</i> : ~<b>85 % de succès</b>, programmes DOTS → STOP TB → END TB) sur <b>6 mois</b> (dia 24) : <b>phase intensive de 2 mois tous les jours</b> (<b>rifampicine* + isoniazide + pyrazinamide + éthambutol</b>) suivie d'une <b>phase de continuation de 4 mois, 3×/semaine</b> (<b>rifampicine* + isoniazide</b>). En co-infection <b>SIDA/TB</b>, remplacer la rifampicine par la <b>rifabutine</b> !",
+              why: "La courbe de monothérapie INH (dia 22) et le schéma 2 mois (4 molécules/j) + 4 mois (2 molécules 3×/sem.) sont des incontournables absolus de l'examen !",
+              slideImg: "assets/ch08_figs/ch08_dots_mono.png",
+              slideDia: "Dia 22 — Risque de résistance rapide en monothérapie d'isoniazide",
+              slideCaption: "Sélection de la sous-population INH-résistante dès les premières semaines sans polythérapie.",
+              examNote: "DOTS (85 % succès) = 2 mois intensifs (R+H+Z+E chaque jour) + 4 mois continuation (R+H 3×/sem.). SIDA/TB → RIFABUTINE >>> rifampicine.",
+              apply(svg) { svg.querySelector('#c8-epi').setAttribute('opacity','1'); svg.querySelector('#c8-dots').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 25–27 · MDR-TB & BPaL",
+              color: "purple",
+              fx: [420, 306],
+              title: "10. Tuberculose multirésistante (MDR-TB) : traitement standard vs régime BPaL",
+              text: "La <b>tuberculose multirésistante (MDR-TB)</b> représente environ <b>4 % de tous les cas</b>, soit <b>500 000 cas par an dans le monde</b> (et <b>8 cas confirmés en Belgique en 2021</b>, dia 25). Face aux souches résistantes, on choisit 4 médicaments selon l'antibiogramme : le traitement classique combine <b>2 à 4 médicaments oraux + injectables</b> (<b>aminoglycosides IV</b>, <b>fluoroquinolones</b>) pendant <b>1 à 2 ans</b>. L'avancée majeure (dia 26) est le <b>régime oral « BPaL »</b>, qui associe trois molécules récentes : <b>Bédaquiline (2013) + Prétomanide (2019) + Linézolide (2019)</b>, permettant de raccourcir la durée et de vaincre les souches MDR.",
+              why: "Connaître les 3 lettres de BPaL (Bédaquiline + Prétomanide + Linézolide) et contraster 6 mois oral (TB sensible) vs 1–2 ans avec injectables (TB MDR classique) fait toute la différence à l'examen !",
+              slideImg: "assets/ch08_figs/ch08_bpal.png",
+              slideDia: "Dia 26 — Antibiotiques actifs sur les souches MDR : standard vs régime BPaL",
+              slideCaption: "Évolution du traitement MDR vers le régime BPaL (Bédaquiline + Prétomanide + Linézolide).",
+              examNote: "MDR-TB = ~4 % (500 000 cas/an, 8 en BE en 2021). Standard : 1–2 ans (AG IV + FQ). Régime BPaL = Bédaquiline + Prétomanide + Linézolide.",
+              apply(svg) { svg.querySelectorAll('#c8-epi,#c8-dots,#c8-mdr').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initChapter(window.CHAPTER_DATA);
+  </script>
+</body>
+</html>

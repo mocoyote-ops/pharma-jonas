@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 10 — Antiparasitaires &amp; Malaria : Helminthes, Gale, Prophylaxie/Traitement Paludisme &amp; Protozoaires (Version Cours Intégral) | Van Bambeke</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine.js"></script>
+  <script>
+    window.CHAPTER_DATA = {
+      id: "ch10",
+      num: "10",
+      dias: "Dias 1–17 · Version Cours Intégral (2025–2026)",
+      title: "Antiparasitaires & Malaria : Helminthes, Gale, Prophylaxie/Traitement Paludisme & Protozoaires",
+      subtitle: "Cours intégral diapo par diapo : protistes vs métazoaires, mébendazole (microtubules, CI grossesse), niclosamide (ténias, pas d'alcool), ivermectine (gale), malaria (quinine, quinolines/hémozoïne, méfloquine 3 sem. avant, Malarone bc1+DHFR, prévention OMS, artéméther+luméfantrine QTc/pamplemousse) et nitro-imidazoles.",
+      prev: "Ch09_Antifongiques.html",
+      next: "Ch11_Antiviraux_Herpes.html",
+      mnemo: "<strong>« Mébendazole = microtubules (CI grossesse) · Niclosamide = ténias (0 alcool) · Ivermectine = canaux Cl⁻ (gale, dose unique) · Quinolines = hémozoïne (Méfloquine = 3 sem. avant, CI psy/épilepsie/QT) · Malarone = cyt bc1 + DHFR (CYP2C19) · Artéméther+Luméfantrine = radicaux libres + QTc + 0 pamplemousse · Imidazoles = disulfiram ! »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Classe",
+            "Cible / Mécanisme",
+            "Spectre",
+            "Effets indésirables",
+            "Pièges & CI"
+      ],
+      "rows": [
+            [
+                  "<b>Mébendazole</b>",
+                  "Benzimidazole (Anthelminthique)",
+                  "Inhibition de la synthèse des microtubules intestinaux du ver → bloque la capture de glucose",
+                  "Nématodes (vers ronds : ascaris) et oxyures",
+                  "Troubles gastro-intestinaux légers",
+                  "CONTRE-INDIQUÉ chez la femme enceinte (embryotoxique et tératogène) !"
+            ],
+            [
+                  "<b>Niclosamide</b>",
+                  "Anthelminthique",
+                  "Inhibition de la capture de glucose par les ténias",
+                  "Helminthes / vers plats (ténias)",
+                  "Non résorbé → sans danger",
+                  "ÉVITER L'ALCOOL, qui permettrait son absorption digestive !"
+            ],
+            [
+                  "<b>Ivermectine</b>",
+                  "Antiparasitaire (Avermectine)",
+                  "Liaison aux canaux chlorure glutamate-dépendants des parasites → paralysie neuromusculaire des invertébrés",
+                  "Gale (Sarcoptes scabiei, en alternative) et autres parasitoses",
+                  "Exacerbation temporaire du prurit en cas de gale",
+                  "En général administrée en DOSE UNIQUE"
+            ],
+            [
+                  "<b>Chloroquine (hors BE)</b>",
+                  "Quinoline (Prophylaxie malaria)",
+                  "Vacuole digestive acide : empêche la conversion de l'hème toxique en hémozoïne (0 action sur hypnozoïtes)",
+                  "Plasmodium sensibles (en combinaison dans les zones à forte résistance ; plus disponible en Belgique)",
+                  "Troubles GI, céphalées, insomnies, troubles passagers de l'accommodation, prolongation QTc, prurit, urticaire, anaphylaxie",
+                  "Médicaments prolongeant l'intervalle QT"
+            ],
+            [
+                  "<b>Méfloquine</b>",
+                  "Quinoline (Prophylaxie malaria)",
+                  "Bloque la conversion de l'hème en hémozoïne (active sur souches résistantes à la chloroquine)",
+                  "Prophylaxie du paludisme en zones résistantes à la chloroquine",
+                  "Troubles GI, palpitations/QTc, céphalées, vertiges, acouphènes, troubles psychiques (insomnie, cauchemars, anxiété, confusion, hallucinations)",
+                  "ÉPILEPSIE, troubles psychiques, troubles du rythme cardiaque · Commencer 3 SEMAINES avant le départ !"
+            ],
+            [
+                  "<b>Atovaquone + Proguanil (Malarone®)</b>",
+                  "Naphtoquinone + Biguanide (Prophylaxie malaria)",
+                  "Atovaquone : complexe cytochrome bc1 mitochondrial (collapsus potentiel membranaire, ↓ ATP/pyrimidines) + Proguanil : inhibiteur DHFR",
+                  "Prophylaxie du paludisme (et zones résistantes OMS)",
+                  "Troubles gastro-intestinaux (plus rarement : éruptions cutanées, perte de cheveux, aphtes buccaux)",
+                  "Proguanil = substrat du CYP2C19"
+            ],
+            [
+                  "<b>Artéméther + Luméfantrine</b>",
+                  "ACT (Traitement curatif malaria)",
+                  "Molécules très hydrophobes → liaison membranaire + production de radicaux libres + interférence conversion hème → hémozoïne",
+                  "Traitement curatif du paludisme (pipéraquine + arténimol non disponible en Belgique)",
+                  "Troubles digestifs et neurologiques, anémie, AUGMENTATION de l'intervalle QT (torsades de pointes)",
+                  "Substrats du CYP3A4 · Médicaments prolongeant le QT · JUS DE PAMPLEMOUSSE augmente l'exposition !"
+            ],
+            [
+                  "<b>Métronidazole / Ornidazole / Tinidazole</b>",
+                  "Dérivés de l'imidazole (Antiprotozoaires)",
+                  "Activation en milieu anaérobie → radicaux libres toxiques",
+                  "Trichomonas vaginalis, Entamoeba histolytica (amibes), Giardia intestinalis, Gardnerella vaginalis (métro/tini) + anaérobes (B. fragilis, C. diff., H. pylori)",
+                  "Nausées, céphalées, vertiges, GOÛT MÉTALLIQUE, neuropathie périphérique rare si longue durée",
+                  "Effet de type DISULFIRAME avec l'alcool · Renforcement de l'effet des antagonistes de la vitamine K (AVK)"
+            ]
+      ]
+},
+      card7: [
+      [
+            "⚙️ Mécanisme",
+            "Intestinaux : Mébendazole (microtubules → 0 glucose), Niclosamide (0 glucose ténias), Ivermectine (canaux Cl⁻ glutamate-dép. → paralysie). Malaria : Quinolines bloquent l'hémozoïne ; Malarone bloque cyt bc1 + DHFR ; Artéméther+Luméfantrine produisent des radicaux libres. Protozoaires : imidazoles."
+      ],
+      [
+            "🛡️ Résistance",
+            "Résistance fréquente à la chloroquine → méfloquine ou atovaquone+proguanil selon les zones OMS ; en traitement curatif, toujours en combinaison (artéméther + luméfantrine)."
+      ],
+      [
+            "💊 PK / Voies",
+            "Niclosamide non résorbé (sauf si alcool !). Ivermectine : dose unique. Quinolines concentrées dans les vacuoles acides ; méfloquine débutée 3 semaines avant départ. Proguanil = substrat CYP2C19. Artéméther+Luméfantrine = substrats CYP3A4."
+      ],
+      [
+            "🎯 Spectre",
+            "Protistes (protozoaires : amibes, Giardia, Trichomonas, Plasmodium, Toxoplasma, Trypanosoma) vs Métazoaires (helminthes/ténias, nématodes/ascaris/oxyures) + gale (ivermectine)."
+      ],
+      [
+            "🏥 Indications",
+            "Oxyures/ascaris : mébendazole. Ténias : niclosamide. Gale : ivermectine. Prophylaxie malaria : mesures anti-moustiques + chloroquine/méfloquine/Malarone selon zones OMS. Traitement malaria : artéméther + luméfantrine. Protozoaires : métronidazole/ornidazole/tinidazole."
+      ],
+      [
+            "⚠️ Effets indésirables",
+            "Mébendazole : CI grossesse. Ivermectine : exacerbation transitoire du prurit (gale). Méfloquine : troubles psychiques + QTc. Artéméther+Luméfantrine : GI, neuro, anémie, QTc/torsades. Imidazoles : goût métallique, neuropathie prolongée."
+      ],
+      [
+            "🚨 Pièges examen",
+            "Quinolines n'agissent PAS sur les hypnozoïtes (formes hépatiques dormantes) ! Prévention malaria < 100 % → moustiquaire + répulsifs ! Méfloquine = 3 sem. avant + CI épilepsie/psy/rythme ! Artéméther+Luméfantrine = PAS de jus de pamplemousse ! Niclosamide et imidazoles = PAS d'alcool !"
+      ]
+],
+      quiz: [
+      {
+            "q": "Quelle précaution alimentaire absolue accompagne la prise de niclosamide contre le ténia ?",
+            "opts": [
+                  "Prendre avec du jus de pamplemousse",
+                  "Éviter l'alcool, car il permettrait l'absorption digestive du niclosamide normalement non résorbé",
+                  "Prendre avec un antiacide à l'aluminium",
+                  "Prendre 3 semaines avant le repas"
+            ],
+            "ans": 1,
+            "exp": "Le niclosamide agit localement dans l'intestin et est sans danger car non résorbé, mais l'alcool favorise son absorption systémique (dia 4)."
+      },
+      {
+            "q": "Pourquoi faut-il débuter la méfloquine 3 semaines avant le départ en zone impaludée ?",
+            "opts": [
+                  "Parce qu'elle agit sur les hypnozoïtes hépatiques",
+                  "Pour dépister d'éventuels effets indésirables psychiques (insomnie, cauchemars, anxiété, confusion, hallucinations) avant le voyage",
+                  "Parce qu'elle n'est absorbée qu'après 21 jours",
+                  "Pour éviter une interaction avec le CYP2C19"
+            ],
+            "ans": 1,
+            "exp": "La méfloquine expose à des troubles psychiques graves et est contre-indiquée en cas d'épilepsie, de troubles psychiques ou de troubles du rythme cardiaque (dia 9)."
+      },
+      {
+            "q": "Quel mécanisme explique l'action synergique de l'association Atovaquone + Proguanil (Malarone®) ?",
+            "opts": [
+                  "Blocage des microtubules + ouverture des canaux chlorure",
+                  "Inhibition du complexe cytochrome bc1 mitochondrial (collapsus du potentiel de membrane, ↓ ATP/pyrimidines) renforcée par l'inhibition de la DHFR par le proguanil",
+                  "Conversion de l'hémozoïne en hème libre",
+                  "Inhibition de la squalène époxydase"
+            ],
+            "ans": 1,
+            "exp": "L'atovaquone bloque le complexe cytochrome bc1 mitochondrial et le proguanil (substrat CYP2C19) inhibe la dihydrofolate réductase (dia 10)."
+      },
+      {
+            "q": "Quelles sont les trois alertes d'interactions de l'association Artéméther + Luméfantrine dans le traitement curatif du paludisme ?",
+            "opts": [
+                  "CYP2D6, alcool et antiacides",
+                  "Substrats du CYP3A4, médicaments prolongeant l'intervalle QT (torsades de pointes) et jus de pamplemousse (augmente l'exposition)",
+                  "CYP2C9, vitamine B6 et laitages",
+                  "Aucune interaction médicamenteuse"
+            ],
+            "ans": 1,
+            "exp": "Artéméther + Luméfantrine sont substrats du CYP3A4, allongent l'intervalle QT et voient leur exposition augmenter dangereusement avec le jus de pamplemousse (dias 15–16)."
+      }
+],
+      scenes: [
+        {
+          id: "sc_para_intest",
+          tabTitle: "1. Parasites, Helminthes & Gale",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Classification des Parasites, Helminthes Intestinaux &amp; Gale (Dias 1–5)</text>
+  <g id="c10-def" opacity="0.25">
+    <rect x="36" y="54" width="768" height="96" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="420" y="78" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">DÉFINITION : Se nourrit aux dépens d'un hôte sans sa destruction inéluctable (Dias 2–3)</text>
+    <text x="54" y="104" fill="#e2e8f0" font-size="11.5">• PROTISTES (protozoaires, unicellulaires) : Entamoeba, Giardia (intestin) · Plasmodium, Trypanosoma (sang) · Toxoplasma</text>
+    <text x="54" y="128" fill="#fde68a" font-size="11.5">• MÉTAZOAIRES (pluricellulaires) : Helminthes / vers plats (ténias) &amp; Nématodes / vers ronds (ascaris, oxyures)</text>
+  </g>
+  <g id="c10-meb" opacity="0.25">
+    <rect x="36" y="168" width="374" height="222" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="223" y="194" text-anchor="middle" fill="#fde68a" font-size="13.5" font-weight="700">MÉBENDAZOLE &amp; NICLOSAMIDE (Dia 4)</text>
+    <text x="52" y="220" fill="#7dd3fc" font-size="12" font-weight="700">1. Mébendazole (benzimidazole — vers ronds)</text>
+    <text x="52" y="240" fill="#e2e8f0" font-size="11">• Inhibe synthèse microtubules (intestin nématodes/oxyures)</text>
+    <text x="52" y="258" fill="#e2e8f0" font-size="11">  → bloque capture de glucose · Troubles GI légers</text>
+    <text x="52" y="278" fill="#fca5a5" font-size="11.5" font-weight="700">• CI : FEMME ENCEINTE (embryotoxique &amp; tératogène) !</text>
+    <text x="52" y="314" fill="#6ee7b7" font-size="12" font-weight="700">2. Niclosamide (vers plats : ténias)</text>
+    <text x="52" y="334" fill="#e2e8f0" font-size="11">• Inhibe la capture de glucose par les ténias</text>
+    <text x="52" y="356" fill="#fca5a5" font-size="11.5" font-weight="700">• Non résorbé MAIS ÉVITER L'ALCOOL (→ absorption) !</text>
+  </g>
+  <g id="c10-iver" opacity="0.25">
+    <rect x="430" y="168" width="374" height="222" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+    <text x="617" y="194" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="700">IVERMECTINE : Canaux Cl⁻ &amp; Gale (Dia 5)</text>
+    <text x="446" y="228" fill="#d1fae5" font-size="12" font-weight="700">• Liaison aux canaux chlorure</text>
+    <text x="446" y="248" fill="#d1fae5" font-size="12" font-weight="700">  glutamate-dépendants des parasites</text>
+    <text x="446" y="276" fill="#6ee7b7" font-size="12" font-weight="700">→ Paralysie neuromusculaire des invertébrés !</text>
+    <rect x="446" y="296" width="342" height="76" rx="8" fill="#064e3b"/>
+    <text x="617" y="320" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="700">Gale (en alternative) · En général DOSE UNIQUE</text>
+    <text x="617" y="346" text-anchor="middle" fill="#fef08a" font-size="11.5" font-weight="700">⚠ Prévenir : exacerbation temporaire du prurit !</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#c10-def,#c10-meb,#c10-iver').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "Dias 1–3 · Protistes vs Métazoaires",
+              color: "blue",
+              fx: [420, 102],
+              title: "1. Définition des parasites : Protistes (protozoaires) vs Métazoaires (helminthes)",
+              text: "Un <b>parasite</b> (dias 2–3) est un être vivant qui, de façon permanente ou temporaire, doit obligatoirement se nourrir aux dépens d'un autre organisme vivant (son hôte), sans que sa présence entraîne la destruction inéluctable de cet hôte. On distingue deux grands groupes. Premièrement, les <b>protistes (protozoaires)</b> : organismes unicellulaires, hétérotrophes, le plus souvent mobiles, responsables d'<b>infections intestinales</b> (<i>Entamoeba histolytica</i>, <i>Giardia lamblia</i>), <b>sanguines</b> (<i>Trypanosoma brucei</i> pour la maladie du sommeil, <i>Plasmodium falciparum</i> pour la malaria) et <b>systémiques</b> (<i>Toxoplasma gondii</i>). Deuxièmement, les <b>métazoaires (pluricellulaires)</b> : les <b>helminthes / vers plats</b> sans appendices locomoteurs (ténias) et les <b>nématodes / vers ronds</b> pourvus d'un tube digestif complet (ascaris, oxyures), responsables d'oxyuroses, téniasis et ascaridioses.",
+              why: "Bien distinguer protozoaires unicellulaires vs vers plats (ténias) vs vers ronds (oxyures, ascaris) : chaque groupe possède ses médicaments spécifiques !",
+              slideImg: "assets/ch10_figs/ch10_intestinaux.png",
+              slideDia: "Dias 2–4 — Des protozoaires et métazoaires aux médicaments intestinaux",
+              slideCaption: "Classification des parasites humains (protistes vs métazoaires) guidant le choix thérapeutique.",
+              examNote: "Protistes = protozoaires unicellulaires (amibes, Giardia, Plasmodium, Trypanosoma, Toxoplasma). Métazoaires = vers plats (ténias) et vers ronds (ascaris, oxyures).",
+              apply(svg) { svg.querySelector('#c10-def').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dia 4 · Mébendazole & Niclosamide",
+              color: "amber",
+              fx: [223, 278],
+              title: "2. Parasites intestinaux : Mébendazole (CI grossesse) & Niclosamide (zéro alcool)",
+              text: "La dia 4 présente les deux anthelminthiques intestinaux classiques. Le <b>mébendazole</b> (famille des benzimidazoles) inhibe la <b>synthèse des microtubules</b> dans les cellules intestinales des <b>nématodes et oxyures</b>, ce qui <b>bloque leur capture de glucose</b> et affame le ver. Bien qu'il ne donne que des troubles gastro-intestinaux légers, il est <b>strictement contre-indiqué chez la femme enceinte</b> car il est <b>embryotoxique et tératogène</b>. Le <b>niclosamide</b> cible quant à lui les <b>ténias</b> (vers plats) en inhibant leur capture de glucose. Il est <b>non résorbé</b> par le tube digestif, donc sans danger, à une condition impérative : <b>éviter l'alcool</b>, qui permettrait son absorption dans la circulation sanguine !",
+              why: "Deux pièges d'officine classiques à ne jamais manquer sur la dia 4 : Mébendazole = CI grossesse (tératogène) ; Niclosamide = pas d'alcool (risque de résorption) !",
+              slideImg: "assets/ch10_figs/ch10_intestinaux.png",
+              slideDia: "Dia 4 — Médicaments actifs sur les parasites intestinaux : Mébendazole et Niclosamide",
+              slideCaption: "Blocage de la capture de glucose chez les nématodes/oxyures (mébendazole) et chez les ténias (niclosamide).",
+              examNote: "Mébendazole : microtubules (nématodes/oxyures) → 0 glucose, CI grossesse (embryotoxique/tératogène). Niclosamide : ténias, non résorbé mais ÉVITER L'ALCOOL !",
+              apply(svg) { svg.querySelector('#c10-def').setAttribute('opacity','1'); svg.querySelector('#c10-meb').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dia 5 · Ivermectine (Gale)",
+              color: "green",
+              fx: [617, 278],
+              title: "3. Ivermectine : canaux chlorure glutamate-dépendants, dose unique & prurit de la gale",
+              text: "L'<b>ivermectine</b> (dia 5) agit par un mécanisme neuro-musculaire ultra-sélectif : elle se lie aux <b>canaux chlorure glutamate-dépendants</b> propres aux parasites invertébrés, provoquant une hyperpolarisation et une <b>paralysie neuromusculaire</b> fatale pour le parasite. En clinique, elle est notamment utilisée dans la <b>gale</b> (en alternative aux traitements topiques), généralement en <b>dose unique</b>. Conseil officinal indispensable : prévenir le patient d'une <b>exacerbation temporaire du prurit</b> après la prise en cas de gale (réaction inflammatoire passagère aux sarcoptes détruits, qui ne signifie pas un échec du traitement !).",
+              why: "L'exacerbation transitoire du prurit après ivermectine dans la gale est un grand classique de conseil au comptoir : si le patient n'est pas prévenu, il croit que le médicament ne marche pas !",
+              slideImg: "assets/ch10_figs/ch10_ivermectine.png",
+              slideDia: "Dia 5 — Ivermectine : mécanisme sur les canaux Cl⁻ et traitement de la gale",
+              slideCaption: "Paralysie neuromusculaire des invertébrés via les canaux chlorure glutamate-dépendants, administrée en dose unique.",
+              examNote: "Ivermectine : canaux Cl⁻ glutamate-dépendants → paralysie neuromusculaire des invertébrés. Gale (en alternative), dose unique, exacerbation temporaire du prurit.",
+              apply(svg) { svg.querySelectorAll('#c10-def,#c10-meb,#c10-iver').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_para_malaria_proph",
+          tabTitle: "2. Malaria : Quinolines & Malarone",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Paludisme (Malaria) : Quinine, Quinolines, Malarone® &amp; Prévention (Dias 6–13)</text>
+  <g id="c10-heme" opacity="0.25">
+    <rect x="36" y="54" width="374" height="156" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="223" y="78" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">Quinine &amp; Quinolines : Hémozoïne (Dias 6–8)</text>
+    <text x="52" y="102" fill="#e2e8f0" font-size="11">• Quinine (Quinquina, 350 ans) → Chloroquine &amp; Méfloquine</text>
+    <text x="52" y="124" fill="#7dd3fc" font-size="11.5" font-weight="700">• Vacuole digestive acide : Hb → Hème toxique</text>
+    <text x="52" y="144" fill="#fde68a" font-size="11.5" font-weight="700">  Quinolines bloquent Hème → Hémozoïne → mort !</text>
+    <text x="52" y="170" fill="#fca5a5" font-size="11">• Empêchent la multiplication (pas la contamination)</text>
+    <text x="52" y="190" fill="#fca5a5" font-size="11" font-weight="700">• INACTIVES sur les hypnozoïtes (foie dormant) !</text>
+  </g>
+  <g id="c10-meflo" opacity="0.25">
+    <rect x="430" y="54" width="374" height="156" rx="12" fill="#450a0a" stroke="#f87171" stroke-width="2"/>
+    <text x="617" y="78" text-anchor="middle" fill="#fecaca" font-size="13" font-weight="700">Chloroquine vs Méfloquine (Dia 9)</text>
+    <text x="446" y="102" fill="#e2e8f0" font-size="11">• Chloroquine (hors BE) : GI, accommodation, QTc, prurit</text>
+    <text x="446" y="126" fill="#fde68a" font-size="11.5" font-weight="700">• Méfloquine (souches CQ-résistantes) :</text>
+    <text x="446" y="146" fill="#fecaca" font-size="11">  EI : GI, palpitations/QTc, vertiges, acouphènes, PSY</text>
+    <text x="446" y="168" fill="#fef08a" font-size="11.5" font-weight="700">  ★ Commencer 3 SEMAINES avant le départ !</text>
+    <text x="446" y="190" fill="#fca5a5" font-size="11" font-weight="700">  CI : Épilepsie, troubles psy, troubles du rythme !</text>
+  </g>
+  <g id="c10-mala" opacity="0.25">
+    <rect x="36" y="226" width="768" height="164" rx="12" fill="#1e293b" stroke="#818cf8" stroke-width="2.5"/>
+    <text x="420" y="252" text-anchor="middle" fill="#c7d2fe" font-size="13.5" font-weight="700">ATOVAQUONE + PROGUANIL (Malarone®) &amp; PROPHYLAXIE OMS (Dias 10–13)</text>
+    <text x="54" y="280" fill="#e0e7ff" font-size="12" font-weight="700">• Atovaquone : bloque complexe cytochrome bc1 mitochondrial → collapsus potentiel de membrane (↓ ATP &amp; pyrimidines)</text>
+    <text x="54" y="304" fill="#a5b4fc" font-size="12" font-weight="700">• Proguanil : inhibiteur DHFR (synergie) · Substrat CYP2C19 · EI : GI (rarement rash, alopécie, aphtes)</text>
+    <rect x="54" y="320" width="732" height="54" rx="8" fill="#312e81"/>
+    <text x="420" y="342" text-anchor="middle" fill="#fef08a" font-size="12" font-weight="700">PROPHYLAXIE (efficacité médicaments &lt; 100 % !) : Moustiquaire + Répulsifs après le coucher du soleil</text>
+    <text x="420" y="362" text-anchor="middle" fill="#c7d2fe" font-size="11.5">Choix adapté aux zones OMS de résistance (Chloroquine / Méfloquine / Atovaquone + Proguanil)</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#c10-heme,#c10-meflo,#c10-mala').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "Dias 6–8 · Quinine & Quinolines",
+              color: "blue",
+              fx: [223, 132],
+              title: "4. Malaria : cycle, Quinine historique et mécanisme des Quinolines (hémozoïne)",
+              text: "Les dias 6 à 8 introduisent les antipaludiques en distinguant bien les médicaments de <b>prévention</b> et de <b>traitement</b>. Historiquement, le premier antimalarique fut la <b>quinine</b>, extraite du <b>Quinquina</b> et utilisée pendant 350 ans contre la fièvre et les frissons (dia 7). Ses dérivés synthétiques, les <b>quinolines</b> (<b>chloroquine et méfloquine</b>, dia 8), se concentrent dans la <b>vacuole digestive acide</b> du parasite où l'hémoglobine humaine est digérée. L'hème libéré est hautement toxique pour le parasite (dommages oxydatifs aux membranes) et est normalement polymérisé en <b>hémozoïne</b> inoffensive : les quinolines bloquent cette conversion et tuent <i>Plasmodium</i>. Deux limites majeures : elles <b>n'empêchent pas la contamination</b> mais la multiplication du parasite, et elles <b>n'agissent pas sur les hypnozoïtes</b> (formes hépatiques dormantes).",
+              why: "Retenez le mécanisme exact de la dia 8 : les quinolines bloquent la détoxification de l'hème en hémozoïne dans la vacuole digestive, mais épargnent les hypnozoïtes hépatiques !",
+              slideImg: "assets/ch10_figs/ch10_quinolines.png",
+              slideDia: "Dia 8 — Mécanisme d'action des quinolines (chloroquine et méfloquine)",
+              slideCaption: "Blocage de la conversion de l'hème toxique en hémozoïne dans la vacuole digestive du Plasmodium.",
+              examNote: "Quinine = Quinquina (350 ans). Quinolines (CQ, méfloquine) : bloquent hème → hémozoïne. N'empêchent pas la contamination ; inactives sur hypnozoïtes.",
+              apply(svg) { svg.querySelector('#c10-heme').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dia 9 · Chloroquine vs Méfloquine",
+              color: "red",
+              fx: [617, 132],
+              title: "5. Chloroquine vs Méfloquine : QTc, toxicité psychiatrique & règle des 3 semaines",
+              text: "La dia 9 compare les profils de sécurité des deux quinolines. La <b>chloroquine</b> (qui n'est <b>plus disponible en Belgique</b> et devait être associée en zones résistantes) expose à des troubles digestifs, céphalées, insomnies, troubles passagers de l'accommodation, <b>prolongation du QTc</b>, prurit, urticaire et anaphylaxie. La <b>méfloquine</b> reste active sur les souches résistantes à la chloroquine, mais son profil d'effets indésirables impose une grande vigilance : troubles digestifs, <b>palpitations / prolongation QTc</b>, céphalées, vertiges, acouphènes, et surtout <b>troubles psychiques</b> (insomnie, cauchemars, anxiété, confusion, hallucinations). Règle pratique incontournable : <b>commencer la prise 3 semaines avant le départ</b> pour évaluer la tolérance ! Contre-indications absolues : <b>épilepsie, troubles psychiques et troubles du rythme cardiaque</b>.",
+              why: "Pourquoi commencer la méfloquine 3 semaines avant de partir ? Pour détecter avant le voyage les effets psychiatriques (cauchemars, hallucinations, anxiété) et changer de molécule si besoin !",
+              slideImg: "assets/ch10_figs/ch10_quinolines.png",
+              slideDia: "Dia 9 — Chloroquine et Méfloquine : effets indésirables et contre-indications",
+              slideCaption: "Profil neuropsychiatrique et cardiaque (QTc) de la méfloquine imposant un début 3 semaines avant le départ.",
+              examNote: "Méfloquine : active sur CQ-résistantes ; EI psychiques + QTc → débuter 3 SEMAINES avant départ ! CI : épilepsie, troubles psychiques, troubles du rythme cardiaque.",
+              apply(svg) { svg.querySelector('#c10-heme').setAttribute('opacity','1'); svg.querySelector('#c10-meflo').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 10–13 · Malarone® & Zones OMS",
+              color: "purple",
+              fx: [420, 308],
+              title: "6. Atovaquone + Proguanil (Malarone®), mesures anti-moustiques & zones OMS",
+              text: "L'association <b>Atovaquone + Proguanil (Malarone®)</b> (dia 10) repose sur une synergie originale : l'<b>atovaquone</b> interfère avec la fonction mitochondriale (synthèse d'<b>ATP</b> et de <b>pyrimidines</b>) en se liant au <b>complexe cytochrome bc1</b>, provoquant le <b>collapsus du potentiel de membrane</b> ; cet effet est amplifié par le <b>proguanil</b>, inhibiteur de la <b>dihydrofolate réductase (DHFR)</b>. Les effets indésirables sont surtout gastro-intestinaux (plus rarement éruptions cutanées, perte de cheveux, aphtes buccaux) ; côté interaction, le proguanil est <b>substrat du CYP2C19</b>. Les dias 11 à 13 rappellent enfin la règle d'or de la prophylaxie : <b>l'efficacité des médicaments est toujours inférieure à 100 %</b> → il faut impérativement éviter le contact avec les anophèles (<b>moustiquaire</b> et <b>répulsifs après le coucher du soleil</b>) et adapter le choix (chloroquine, méfloquine ou Malarone®) aux <b>zones OMS de résistance</b>.",
+              why: "Ne jamais oublier les mesures physiques (moustiquaire + répulsifs dès le coucher du soleil) : aucun antipaludique ne protège à 100 % !",
+              slideImg: "assets/ch10_figs/ch10_malarone.png",
+              slideDia: "Dia 10 — Atovaquone + Proguanil (Malarone®) : mécanisme mitochondrial et DHFR",
+              slideCaption: "Double blocage synergique cytochrome bc1 mitochondrial + DHFR (proguanil = substrat CYP2C19).",
+              examNote: "Malarone® = Atovaquone (cyt bc1 mitochondrial → ↓ ATP/pyrimidines) + Proguanil (DHFR, substrat CYP2C19). Prophylaxie < 100 % → moustiquaire + répulsifs après coucher du soleil !",
+              apply(svg) { svg.querySelectorAll('#c10-heme,#c10-meflo,#c10-mala').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_para_act_proto",
+          tabTitle: "3. Traitement ACT & Protozoaires",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Traitement Curatif Malaria (ACT) &amp; Autres Antiprotozoaires (Dias 14–17)</text>
+  <g id="c10-act" opacity="0.25">
+    <rect x="36" y="56" width="374" height="332" rx="12" fill="#1e293b" stroke="#ef4444" stroke-width="2.5"/>
+    <text x="223" y="82" text-anchor="middle" fill="#fca5a5" font-size="13.5" font-weight="700">TRAITEMENT MALARIA : ACT (Dias 14–16)</text>
+    <text x="52" y="108" fill="#fef08a" font-size="12" font-weight="700">Artéméther + Luméfantrine (BE)</text>
+    <text x="52" y="128" fill="#94a3b8" font-size="10.5">(Pipéraquine + arténimol / dihydroartémisinine : pas en BE)</text>
+    <text x="52" y="156" fill="#e2e8f0" font-size="11.5">• Molécules très hydrophobes → liaison membranaire</text>
+    <text x="52" y="176" fill="#fca5a5" font-size="11.5" font-weight="700">  → PRODUCTION DE RADICAUX LIBRES !</text>
+    <text x="52" y="196" fill="#cbd5e1" font-size="11">• + interférence métabolisation hème → hémozoïne</text>
+    <text x="52" y="226" fill="#fecaca" font-size="11.5">• EI : troubles digestifs &amp; neurologiques, ANÉMIE,</text>
+    <text x="52" y="246" fill="#f87171" font-size="11.5" font-weight="700">  ↑ intervalle QT (risque de torsades de pointes !)</text>
+    <rect x="52" y="266" width="342" height="104" rx="8" fill="#450a0a"/>
+    <text x="223" y="290" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700">⚠ 3 INTERACTIONS CLÉS (Dias 15–16) :</text>
+    <text x="66" y="314" fill="#fde68a" font-size="11.5" font-weight="700">1. Substrats du CYP3A4</text>
+    <text x="66" y="336" fill="#fde68a" font-size="11.5" font-weight="700">2. Médicaments allongeant l'intervalle QT</text>
+    <text x="66" y="358" fill="#fef08a" font-size="11.5" font-weight="700">3. JUS DE PAMPLEMOUSSE ↑ exposition !</text>
+  </g>
+  <g id="c10-proto" opacity="0.25">
+    <rect x="430" y="56" width="374" height="332" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+    <text x="617" y="82" text-anchor="middle" fill="#fde68a" font-size="13.5" font-weight="700">AUTRES ANTIPROTOZOAIRES (Dia 17)</text>
+    <text x="446" y="108" fill="#fef3c7" font-size="12" font-weight="700">Métronidazole · Ornidazole · Tinidazole</text>
+    <text x="446" y="136" fill="#6ee7b7" font-size="11.5" font-weight="700">• Protozoaires : Trichomonas vaginalis,</text>
+    <text x="446" y="156" fill="#d1fae5" font-size="11">  Entamoeba histolytica (amibes), Giardia intestinalis</text>
+    <text x="446" y="178" fill="#7dd3fc" font-size="11">• Gardnerella vaginalis (métronidazole &amp; tinidazole)</text>
+    <text x="446" y="200" fill="#cbd5e1" font-size="11">• Anaérobes : B. fragilis (tous), C. diff. &amp; H. pylori (métro)</text>
+    <text x="446" y="232" fill="#fde68a" font-size="11.5" font-weight="700">• EI : nausées, céphalées, vertiges, GOÛT MÉTALLIQUE,</text>
+    <text x="446" y="252" fill="#fecaca" font-size="11">  neuropathie périphérique (traitement longue durée, rare)</text>
+    <rect x="446" y="274" width="342" height="96" rx="8" fill="#78350f"/>
+    <text x="617" y="300" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">⚠ 2 INTERACTIONS MAJEURES :</text>
+    <text x="462" y="326" fill="#fef08a" font-size="11.5" font-weight="700">1. Effet de type DISULFIRAME avec l'ALCOOL !</text>
+    <text x="462" y="352" fill="#fecaca" font-size="11.5" font-weight="700">2. Renforcement de l'effet des AVK !</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#c10-act,#c10-proto').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "Dias 14–16 · Traitement ACT",
+              color: "red",
+              fx: [223, 222],
+              title: "7. Traitement curatif de la malaria : Artéméther + Luméfantrine, QTc & pamplemousse",
+              text: "Lorsque le paludisme est déclaré, le traitement curatif repose sur des combinaisons à base d'artémisinine (dia 14) : en Belgique, l'association <b>artéméther + luméfantrine</b> (la combinaison pipéraquine + arténimol/dihydroartémisinine n'étant pas commercialisée en Belgique). Leur mécanisme d'action (dia 15) combine deux effets : étant très hydrophobes, ces molécules se lient aux membranes parasitaires et <b>produisent des radicaux libres</b> destructeurs, tout en interférant avec la conversion de l'hème en hémozoïne. Effets indésirables : <b>troubles digestifs et neurologiques</b>, <b>anémie</b>, et surtout <b>allongement de l'intervalle QT avec risque de torsades de pointes</b>. Trois interactions clés (dias 15–16) : <b>substrats du CYP3A4</b>, association dangereuse avec d'autres <b>médicaments allongeant le QT</b>, et <b>jus de pamplemousse</b> qui augmente dangereusement leur exposition !",
+              why: "Le tableau de la dia 16 synthétise toute la malaria : Prophylaxie = Quinolines (Hb/hémozoïne) ou Malarone (ATP/mitochondries, CYP2C19) ; Traitement = Artéméther+Luméfantrine (radicaux libres, CYP3A4, QT, pamplemousse) !",
+              slideImg: "assets/ch10_figs/ch10_act.png",
+              slideDia: "Dia 15 — Traitement curatif de la malaria : mécanisme, EI et interactions",
+              slideCaption: "Production de radicaux libres, allongement du QT, métabolisme CYP3A4 et interaction avec le jus de pamplemousse.",
+              examNote: "Artéméther + Luméfantrine : radicaux libres + hème→hémozoïne. EI : GI, neuro, anémie, QTc (torsades). Interactions : CYP3A4, médicaments QT, jus de pamplemousse ↑ exposition !",
+              apply(svg) { svg.querySelector('#c10-act').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dia 17 · Nitro-imidazoles",
+              color: "amber",
+              fx: [617, 222],
+              title: "8. Autres antiprotozoaires : métronidazole, ornidazole et tinidazole",
+              text: "La dernière diapositive (dia 17) boucle la boucle avec le chapitre 7 en rappelant le rôle majeur des <b>dérivés de l'imidazole</b> — <b>métronidazole, ornidazole et tinidazole</b> — comme <b>antiprotozoaires</b>. Ils couvrent <i><b>Trichomonas vaginalis</b></i>, <i><b>Entamoeba histolytica</b></i> (dysenterie amibienne) et <i><b>Giardia intestinalis (lamblia)</b></i>, ainsi que <i><b>Gardnerella vaginalis</b></i> (métronidazole et tinidazole). S'y ajoute leur spectre antibactérien anaérobie : <i>Bacteroides fragilis</i> (les trois), la colite pseudomembraneuse à <i>Clostridium difficile</i> et l'ulcère gastrique à <i>Helicobacter pylori</i> (métronidazole). Effets indésirables : nausées, céphalées, vertiges, <b>goût métallique</b> très typique, et rare neuropathie périphérique en cas de traitement prolongé. Deux interactions clés à retenir : <b>effet de type disulfirame avec l'alcool</b> et <b>renforcement de l'effet des antagonistes de la vitamine K (AVK)</b>.",
+              why: "Retenez le symptôme signature « goût métallique » et le duo d'interactions « alcool (disulfirame) + AVK (hémorragie) », communs aux chapitres 7 et 10 !",
+              slideImg: "assets/ch10_figs/ch10_protozoaires.png",
+              slideDia: "Dia 17 — Autres antiprotozoaires : dérivés de l'imidazole",
+              slideCaption: "Spectre antiprotozoaire et anti-anaérobie, goût métallique, effet disulfirame et interaction AVK.",
+              examNote: "Métronidazole/ornidazole/tinidazole : Trichomonas, Entamoeba (amibes), Giardia (+ Gardnerella, B. fragilis, C. diff., H. pylori). Goût métallique, alcool = disulfirame, ↑ effet AVK.",
+              apply(svg) { svg.querySelectorAll('#c10-act,#c10-proto').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initChapter(window.CHAPTER_DATA);
+  </script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 04 — Ribosome 50S : Macrolides, Lincosamides, Phénicolés &amp; Oxazolidinones (Version Cours Intégral) | Van Bambeke</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine.js"></script>
+  <script>
+    window.CHAPTER_DATA = {
+      id: "ch04",
+      num: "04",
+      dias: "Dias 1–35 · Version Cours Intégral (2024–2025)",
+      title: "Ribosome 50S : Macrolides, Lincosamides, Phénicolés & Oxazolidinones",
+      subtitle: "Cours intégral diapo par diapo : architecture du ribosome 70S, macrolides (érythromycine instable acide → clarithromycine, roxithromycine, azithromycine dibasique/lysosomes, méthylases MLSB, motiline, CYP3A4/P-gp/QT), lincosamides (clindamycine : anaérobes sauf C. difficile, abcès, colite pseudomembraneuse), phénicolés (toxicité médullaire/G6PD) et oxazolidinones (linézolide : complexe d'initiation 50S, Gram+ MDR, p.o. ≈ IV, IMAO A&B + tyramine).",
+      prev: "Ch03_Membrane_Colistine.html",
+      next: "Ch05_Ribosome_30S.html",
+      mnemo: "<strong>« Azithro = dibasique (lysosomes 50–1150×, t½ 40 h, P-gp) · Érythro = motiline + CYP3A4+++ · Clindamycine = anaérobes SAUF C. diff. (colite !) · Phénicolés = moelle + G6PD · Linézolide = initiation 50S, 100 % p.o., IMAO A&amp;B + tyramine (&lt; 100 mg) ! »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule / Classe",
+            "Cible 50S & Résistance",
+            "Spectre clé",
+            "PK & Prise",
+            "EI & Interactions majeures"
+      ],
+      "rows": [
+            [
+                  "<strong>Érythromycine</strong>",
+                  "50S (transpeptidation) · Méthylase MLSB (haut niveau) / Efflux",
+                  "Gram (+), intracell. (<em>Legionella, Chlamydia, Mycoplasma</em>), <em>H. pylori</em>, <em>Campylobacter</em> · <em>H. influenzae</em> peu sensible",
+                  "Instable acide → esters (éthylsuccinate) · t½ 2 h · Repas ↓ biodisp.",
+                  "<strong>Motiline (GI+++)</strong>, hépatite rare, QT, <strong>inhibiteur CYP3A4+++</strong> (ergotamine → ergotisme, digoxine, cisapride/terfénadine retirés)"
+            ],
+            [
+                  "<strong>Clarithromycine / Roxithromycine</strong>",
+                  "50S (acido-stables : 6-OMe / 9-N-oxime)",
+                  "Idem + <em>H. pylori</em> (clarithromycine) · <em>H. influenzae</em> peu sensible",
+                  "Clarithro t½ 4,4 h (foie 70 %) · Roxithro t½ 8–13 h (rein 65 %, Cmax 6,8 mg/L)",
+                  "Inhibiteur CYP3A4 (clarithro &gt; roxithro) &amp; P-gp (clarithro) · QT"
+            ],
+            [
+                  "<strong>Azithromycine</strong>",
+                  "50S (azalide 15 atomes 9a-aza, <strong>dibasique</strong>)",
+                  "Intracellulaires respiratoires/génitales (<em>Chlamydia</em>), coqueluche, diarrhée voyageur",
+                  "<strong>t½ 35–40 h</strong> · Vd 23–31 L/kg · <strong>Conc. tissulaire/sérique = 50–1150×</strong> (lysosomes !) · Repas ↓ susp. péd.",
+                  "Taux sériques bas (Cmax 0,4 mg/L) → <strong>risque résistance !</strong> · <strong>Inhib. P-gp+++</strong> (faible CYP3A4) · QT"
+            ],
+            [
+                  "<strong>Clindamycine</strong> (Lincosamide)",
+                  "50S (même site → <strong>résist. croisée MLSB constitutive</strong> ; n'induit pas la méthylase)",
+                  "Gram (+) + <strong>anaérobes (<em>B. fragilis</em>) SAUF <em>C. difficile</em></strong> ! Quelques G− (<em>Neisseria, H. influenzae</em>)",
+                  "Bonne biodisp. p.o. (≠ lincomycine) · Large diff. os/abcès · t½ 2–4 h (foie) · Pas intracell.",
+                  "⚠ <strong>Colite pseudomembraneuse à <em>C. difficile</em></strong> (destruction flore anaérobie) !"
+            ],
+            [
+                  "<strong>Chloramphénicol / Thiamphénicol</strong>",
+                  "50S (liaison AA-tRNA + peptidyltransférase)",
+                  "Large spectre G+ / G− (OMS : typhoïde, méningite, <em>Salmonella, V. cholerae</em>)",
+                  "Bonne biodisp. (prodrogues) · Topique (collyres) · Thiamphénicol seul en BE",
+                  "<strong>Toxicité médullaire</strong> (myélosuppression réversible, anémie aplastique génétique) + <strong>hémolyse G6PD</strong> !"
+            ],
+            [
+                  "<strong>Linézolide</strong> (Oxazolidinone)",
+                  "50S (<strong>complexe d'INITIATION 70S</strong> → 0 résist. croisée, 0 antagonisme !)",
+                  "<strong>STRICTEMENT Gram (+) MDR</strong> (MRSA, VRE) — molécule de réserve hospitalière !",
+                  "<strong>Biodisp. orale ~100 % (p.o. ≈ IV !)</strong> · Large diff. · t½ 5 h (rein + foie)",
+                  "<strong>Thrombocytopénie/anémie (&gt; 2 sem.)</strong>, <strong>neuropathies (&gt; 28 j)</strong> · <strong>IMAO A&amp;B → syndrome sérotoninergique + tyramine (&lt; 100 mg/repas) !</strong>"
+            ]
+      ]
+},
+      card7: [
+      [
+            "Macrolides : Chimie & Spectre",
+            "50S (transpeptidation) · Érythromycine (14 at., instable acide → esters) → dérivés acido-stables (clarithro 6-OMe, roxithro 9-oxime, azithro 9a-aza) · Résistance : <strong>méthylases MLSB</strong> (haut niveau) &amp; efflux (<em>S. pneumoniae/pyogenes</em>) · Spectre : Gram (+), intracellulaires, <em>H. pylori</em>, MAIS <strong><em>H. influenzae</em> peu sensible</strong>."
+      ],
+      [
+            "Macrolides : Lysosomes & Sécurité",
+            "<strong>Azithromycine dibasique</strong> piégée dans les lysosomes (<strong>50–1150×</strong> tissus, t½ 35–40 h, 1×/j), mais Cmax bas (0,4 mg/L) → sélection résistance · Action <strong>SSC-dépendante</strong> · EI : <strong>motiline</strong> (GI), hépatite rare, <strong>QT</strong> · Interactions : <strong>CYP3A4</strong> (érythro &gt; clarithro) &amp; <strong>P-gp</strong> (azithro &gt; clarithro)."
+      ],
+      [
+            "Lincosamides (Clindamycine)",
+            "50S (résistance croisée <strong>MLSB</strong> uniquement si constitutive) · Bonne biodisp. p.o. (≠ lincomycine), excellente diffusion <strong>os &amp; abcès</strong> (dont dentaires) · Couvre Gram (+) + <strong>anaérobes SAUF <em>C. difficile</em> → colite pseudomembraneuse</strong> !"
+      ],
+      [
+            "Phénicolés",
+            "Chloramphénicol (–NO2) / Thiamphénicol (–SO2CH3) : bloquent AA-tRNA et peptidyltransférase · Abandonnés en systémique (thiamphénicol seul en BE) pour <strong>myélosuppression, anémie aplastique et hémolyse G6PD</strong> · Usage topique (collyres) ou réserve OMS (typhoïde, méningite)."
+      ],
+      [
+            "Linézolide (★ Examen)",
+            "Bloque l'<strong>initiation 70S</strong> sur 50S (0 résistance croisée) · <strong>Gram (+) MDR seul</strong> · <strong>p.o. ≈ IV</strong> · EI durée-dép. : <strong>thrombocytopénie/anémie (&gt; 2 sem.)</strong>, <strong>neuropathies (&gt; 28 j)</strong> · <strong>IMAO A&amp;B → syndrome sérotoninergique (ISRS, tramadol, triptans, L-Dopa…) + aliments riches en TYRAMINE (&lt; 100 mg/repas) !</strong>"
+      ]
+],
+      quiz: [
+      {
+            "q": "Pourquoi l'azithromycine atteint-elle des concentrations tissulaires 50 à 1150× supérieures aux taux sériques ?",
+            "opts": [
+                  "Parce qu'elle est liée à 99 % à l'albumine",
+                  "Parce qu'elle est dibasique et subit une diffusion-ségrégation dans les lysosomes acides",
+                  "Parce qu'elle est éliminée uniquement par le rein"
+            ],
+            "ok": 1,
+            "exp": "Étant dibasique, l'azithromycine est piégée sous forme doublement protonée dans les lysosomes acides → idéale contre les germes intracellulaires, mais ses taux sériques très bas (0,4 mg/L) favorisent la sélection de résistance !"
+      },
+      {
+            "q": "Quel couple profil d'interaction enzymatique / transporteur distingue l'érythromycine de l'azithromycine ?",
+            "opts": [
+                  "Érythromycine = fort CYP3A4 ; Azithromycine = fort P-gp et faible CYP3A4",
+                  "Érythromycine = aucun CYP ; Azithromycine = fort CYP3A4",
+                  "Les deux sont de puissants inducteurs du CYP3A4"
+            ],
+            "ok": 0,
+            "exp": "Hiérarchie CYP3A4 : érythromycine > clarithromycine > roxithromycine > azithromycine. Hiérarchie P-gp : azithromycine > clarithromycine !"
+      },
+      {
+            "q": "Pourquoi la clindamycine provoque-t-elle typiquement des colites pseudomembraneuses ?",
+            "opts": [
+                  "Parce qu'elle est toxique directement sur les entérocytes",
+                  "Parce qu'elle détruit la flore anaérobie (B. fragilis) MAIS est inactive sur Clostridium difficile",
+                  "Parce qu'elle bloque le récepteur à la motiline"
+            ],
+            "ok": 1,
+            "exp": "La clindamycine élimine les anaérobes commensaux protecteurs tout en épargnant Clostridium difficile, qui peut alors proliférer librement dans le côlon."
+      },
+      {
+            "q": "Quelle interaction grave caractérise le linézolide vis-à-vis des antidépresseurs (ISRS) et des fromages vieux / bière pression ?",
+            "opts": [
+                  "Inhibition du CYP2C9",
+                  "Inhibition de la MAO A et B → syndrome sérotoninergique et crise hypertensive à la tyramine",
+                  "Chélation par le calcium"
+            ],
+            "ok": 1,
+            "exp": "Le linézolide est un inhibiteur de la MAO A & B → risque de syndrome sérotoninergique (ISRS, tramadol, triptans, L-Dopa…) et poussée hypertensive / hémorragie cérébrale si > 100 mg de tyramine par repas !"
+      }
+],
+      scenes: [
+        {
+          id: "s0",
+          tabTitle: "1. Ribosome 50S & Macrolides : Chimie & Spectre",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Ribosome 50S &amp; Macrolides : Structure, Acido-Stabilité, Résistance &amp; Spectre (Dias 1–10)</text>
+  <g id="v4s0Ribo" opacity="0">
+    <rect x="40" y="58" width="760" height="84" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="420" y="79" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Cibles sur la Sous-Unité 50S (Dias 2–3)</text>
+    <text x="58" y="101" font-size="10.5" fill="#1e3a8a">• <tspan font-weight="800">Initiation</tspan> : Oxazolidinones (linézolide)  |  • <tspan font-weight="800">Élongation / Transpeptidation</tspan> : Macrolides, Lincosamides, Streptogramines</text>
+    <text x="58" y="122" font-size="10.5" fill="#1e3a8a">• <tspan font-weight="800">Liaison AA-tRNA &amp; Peptidyltransférase</tspan> : Phénicolés  (vs 30S : Tétracyclines &amp; Aminoglycosides au Chapitre 05)</text>
+  </g>
+  <g id="v4s0Chem" opacity="0">
+    <rect x="40" y="156" width="372" height="232" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="226" y="178" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Chimie &amp; Acido-Stabilité (Dias 5–7)</text>
+    <text x="54" y="202" font-size="10.5" font-weight="700" fill="#14532d">• Chef de file : Érythromycine (macrocycle 14 atomes,</text>
+    <text x="54" y="219" font-size="10.5" fill="#14532d">  sucre aminé désosamine + sucre neutre cladinose)</text>
+    <text x="54" y="242" font-size="10.5" font-weight="800" fill="#dc2626">• Problème : instable en milieu acide → dérivé inactif !</text>
+    <text x="54" y="266" font-size="10.5" font-weight="700" fill="#166534">• Nouvelles molécules acido-stables (bloque cyclisation) :</text>
+    <text x="54" y="286" font-size="10.5" fill="#14532d">  - Clarithromycine : groupement 6-méthoxy</text>
+    <text x="54" y="305" font-size="10.5" fill="#14532d">  - Roxithromycine : groupement 9-N-oxime</text>
+    <text x="54" y="324" font-size="10.5" font-weight="800" fill="#1d4ed8">  - Azithromycine : cycle 15 at. (9a-aza) → DIBASIQUE !</text>
+    <text x="54" y="346" font-size="10" fill="#166534">  - Dirithromycine (9-amino) · Spiramycine (16 atomes)</text>
+  </g>
+  <g id="v4s0Spec" opacity="0">
+    <rect x="428" y="156" width="372" height="232" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="614" y="178" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">Action, Résistances &amp; Spectre (Dias 8–10)</text>
+    <text x="442" y="202" font-size="10.5" font-weight="700" fill="#7f1d1d">• Bloque la TRANSPEPTIDATION sur la sous-unité 50S</text>
+    <text x="442" y="224" font-size="10.5" font-weight="800" fill="#dc2626">• Résist. 1 : Méthylases plasmidiques → MLSB (haut niveau)</text>
+    <text x="442" y="244" font-size="10.5" font-weight="700" fill="#b45309">• Résist. 2 : Efflux actif (S. pneumoniae, S. pyogenes → ↑ CMI)</text>
+    <text x="442" y="268" font-size="10.5" font-weight="700" fill="#166534">• Spectre : surtout Gram (+) (staph, strepto, Listeria…)</text>
+    <text x="442" y="288" font-size="10.5" fill="#1e3a8a">• Mauvaise pénétration Gram (−), SAUF exceptions clés :</text>
+    <text x="442" y="307" font-size="10" fill="#1e3a8a">  - Intracellulaires : Legionella, Chlamydia, Mycoplasma</text>
+    <text x="442" y="325" font-size="10" fill="#1e3a8a">  - Atypiques : Rickettsia, Borrelia, mycobactéries</text>
+    <text x="442" y="343" font-size="10" fill="#1e3a8a">  - Neisseria, Campylobacter jejuni, Helicobacter pylori</text>
+    <text x="442" y="365" font-size="10.5" font-weight="800" fill="#dc2626">⚠ MAIS Haemophilus influenzae est PEU SENSIBLE !</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, '#v4s0Ribo, #v4s0Chem, #v4s0Spec', { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Ribosome 70S & 50S (Dias 1–3)",
+              color: "blue",
+              fx: [420, 100],
+              title: "1. Le ribosome bactérien 70S comme cible : zoom sur la sous-unité 50S",
+              text: "Le ribosome bactérien (<strong>70S</strong> = sous-unités <strong>50S + 30S</strong>) assure la traduction de l'ARNm grâce aux sites <strong>A</strong> (arrivée de l'aminoacyl-ARNt) et <strong>P</strong> (chaîne peptidique). Quatre grandes familles ciblent spécifiquement la <strong>sous-unité 50S</strong> : les <strong>oxazolidinones</strong> (initiation), les <strong>macrolides, lincosamides et streptogramines</strong> (élongation/transpeptidation) et les <strong>phénicolés</strong> (liaison AA-tRNA / peptidyltransférase). Les tétracyclines et aminoglycosides ciblent quant à eux la sous-unité 30S (Chapitre 05).",
+              why: "Savoir exactement quelle étape de la synthèse protéique chaque famille bloque explique immédiatement pourquoi il existe des résistances croisées (MLSB) ou au contraire aucune résistance croisée (linézolide).",
+              slideImg: "assets/ch04_figs/ch04_ribo_50s.png",
+              slideDia: "Dia 3 — Antibiotiques actifs sur la sous-unité 50S du ribosome bactérien",
+              slideCaption: "Cartographie des trois grandes cibles fonctionnelles sur 50S : initiation, élongation et liaison AA-tRNA.",
+              examNote: "50S : Initiation = Oxazolidinones · Élongation = Macrolides / Lincosamides / Streptogramines · Liaison AA-tRNA = Phénicolés.",
+              apply(svg) { svgSet(svg, '#v4s0Ribo', { opacity: 1 }); svgSet(svg, '#v4s0Chem, #v4s0Spec', { opacity: 0.15 }); }
+            },
+            {
+              badge: "Chimie des Macrolides (Dias 4–7)",
+              color: "green",
+              fx: [226, 270],
+              title: "2. Macrolides : structure de l'érythromycine, instabilité acide et dérivés acido-stables",
+              text: "Le chef de file est l'<strong>érythromycine</strong> : un <strong>macrocycle lactonique à 14 atomes</strong> portant deux sucres essentiels à l'activité — un sucre aminé (<strong>désosamine</strong>, conférant le caractère basique) et un sucre neutre (<strong>cladinose</strong>). Son problème majeur (Dia 6) est son <strong>instabilité en milieu acide gastrique</strong> : une cyclisation intramoléculaire entre le C6-OH et la cétone en C9 la transforme en dérivé spirocétal <strong>inactif</strong> (et irritant gastrique). Pour bloquer cette réaction (Dia 7), on a synthétisé des dérivés <strong>acido-stables</strong> : <strong>clarithromycine</strong> (6-méthoxy), <strong>roxithromycine</strong> (9-N-oxime), dirithromycine (9-amino) et <strong>azithromycine</strong> (cycle élargi à 15 atomes par insertion d'un azote 9a-aza → molécule <strong>dibasique</strong> !).",
+              why: "La modification chimique en position 6 ou 9 n'est pas un détail organique gratuit : elle supprime la dégradation gastrique et, pour l'azithromycine, ajoute une seconde fonction amine qui révolutionne sa pharmacocinétique lysosomale.",
+              slideImg: "assets/ch04_figs/ch04_macro_acid.png",
+              slideDia: "Dia 7 — Modifications chimiques rendant les nouveaux macrolides acido-stables",
+              slideCaption: "Protection du C6-OH (clarithromycine), de la cétone en C9 (roxithromycine) ou insertion d'un azote 9a-aza (azithromycine).",
+              examNote: "Érythromycine instable en milieu acide → dérivés stables : clarithromycine (6-méthoxy), roxithromycine (9-N-oxime), azithromycine (9a-aza, 15 atomes, dibasique).",
+              apply(svg) { svgSet(svg, '#v4s0Ribo, #v4s0Chem', { opacity: 1 }); svgSet(svg, '#v4s0Spec', { opacity: 0.15 }); }
+            },
+            {
+              badge: "Action, Résistance & Spectre (Dias 8–10)",
+              color: "red",
+              fx: [614, 270],
+              title: "3. Mode d'action 50S, résistances (méthylases MLSB vs efflux) et spectre des macrolides",
+              text: "Les macrolides se lient à la sous-unité 50S et <strong>inhibent l'étape de transpeptidation</strong> (Dia 8). Deux mécanismes de résistance dominent (Dia 9) : 1) la <strong>méthylation du ribosome</strong> par des méthylases souvent plasmidiques, qui bloque la liaison et donne une <strong>résistance de haut niveau croisée aux lincosamides (phénotype MLSB)</strong> ; 2) l'<strong>efflux actif</strong>, fréquent chez <em>Streptococcus pneumoniae</em> et <em>S. pyogenes</em>, qui augmente progressivement les CMI. Côté spectre (Dia 10), ils ciblent surtout les <strong>Gram (+)</strong> (staphylocoques, streptocoques, corynébactéries, <em>Listeria, Clostridium</em>) et pénètrent mal les Gram (−), avec des <strong>exceptions capitales</strong> : germes <strong>intracellulaires</strong> (<em>Legionella, Chlamydia, Mycoplasma</em>), atypiques (<em>Rickettsia, Borrelia</em>, certaines mycobactéries), <em>Neisseria</em>, <em>Campylobacter jejuni</em> et <em>Helicobacter pylori</em>. Attention : <strong><em>Haemophilus influenzae</em> est peu sensible</strong> !",
+              why: "C'est cette faible sensibilité d'Haemophilus influenzae combinée à la résistance croissante du pneumocoque qui empêche d'utiliser les macrolides en premier choix dans les infections respiratoires banales !",
+              examNote: "Méthylase = résistance haut niveau croisée MLSB · Efflux = S. pneumoniae/pyogenes (↑ CMI) · Spectre : Gram+ + intracellulaires + H. pylori, MAIS H. influenzae peu sensible !",
+              apply(svg) { svgSet(svg, '#v4s0Ribo, #v4s0Chem, #v4s0Spec', { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "s1",
+          tabTitle: "2. Macrolides : PK, Lysosomes, EI & CYP3A4",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Macrolides : Piégeage Lysosomal, Tableau PK, Indications, EI &amp; Interactions (Dias 11–16)</text>
+  <g id="v4s1Pk" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Piégeage Lysosomal &amp; PK Comparée (Dias 11–12)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="800" fill="#166534">• Base faible B → BH+ piégée dans lysosomes acides !</text>
+    <text x="54" y="121" font-size="10.5" font-weight="800" fill="#1d4ed8">• AZITHRO (dibasique) : t½ 35–40 h, Vd 23–31 L/kg,</text>
+    <text x="54" y="138" font-size="10" fill="#14532d">  tissu/sérum = 50–1150× ! Cmax = 0,4 mg/L (⚠ résistance !)</text>
+    <text x="54" y="158" font-size="10" fill="#14532d">• Érythro : esters (éthylsuccinate), t½ 2 h, foie</text>
+    <text x="54" y="175" font-size="10" fill="#14532d">• Clarithro t½ 4,4 h (foie) · Roxithro t½ 8–13 h (rein 65 %)</text>
+    <text x="54" y="194" font-size="10" font-weight="700" fill="#b45309">• Repas : ↑ tolérance, mais ↓ abs. érythro &amp; susp. péd. azithro</text>
+  </g>
+  <g id="v4s1Ind" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Indications (CBIP) &amp; Effets Secondaires (Dias 13–14)</text>
+    <text x="442" y="102" font-size="10.5" font-weight="700" fill="#166534">• 1er choix : pneumonies intracell., coqueluche/diphtérie,</text>
+    <text x="442" y="118" font-size="10.5" fill="#1e3a8a">  MST intracell., ulcère H. pylori, diarrhée du voyageur</text>
+    <text x="442" y="138" font-size="10" fill="#475569">• Alternative : respiratoire / peau (mais résistances ++)</text>
+    <text x="442" y="160" font-size="10.5" font-weight="800" fill="#dc2626">• EI 1 : Intolérance GI = récepteur MOTILINE (érythro+++)</text>
+    <text x="442" y="180" font-size="10.5" font-weight="700" fill="#991b1b">• EI 2 : Toxicité hépatique rare · EI 3 : Allongement QT</text>
+    <text x="442" y="199" font-size="10" font-weight="700" fill="#1d4ed8">• PD : SSC-dépendant → rythme de prise selon t½</text>
+  </g>
+  <g id="v4s1Int" opacity="0">
+    <rect x="40" y="236" width="760" height="152" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="420" y="260" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">Interactions Médicamenteuses : CYP3A4 &amp; P-gp (Dias 14–16)</text>
+    <text x="58" y="286" font-size="10.5" font-weight="800" fill="#dc2626">• Inhibiteurs CYP3A4 : Érythromycine &gt; Clarithromycine &gt; Roxithromycine &gt; Azithromycine</text>
+    <text x="58" y="308" font-size="10.5" font-weight="800" fill="#5b21b6">• Inhibiteurs P-gp : Azithromycine &gt; Clarithromycine</text>
+    <text x="58" y="332" font-size="10.5" fill="#7f1d1d">• Substrats critiques : théophylline, tolbutamide, carbamazépine, bromocriptine, barbituriques, phénytoïnes, ciclosporine</text>
+    <text x="58" y="354" font-size="10.5" font-weight="800" fill="#991b1b">• Exemples graves : ergotamine → ergotisme · digoxine → toxicité cardiaque · cisapride &amp; terfénadine → torsades (retirés !)</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, '#v4s1Pk, #v4s1Ind, #v4s1Int', { opacity: 0 }); },
+          steps: [
+            {
+              badge: "PK & Piégeage Lysosomal (Dias 11–12)",
+              color: "green",
+              fx: [226, 140],
+              title: "4. Pharmacocinétique des macrolides : diffusion-ségrégation lysosomale et comparaison",
+              text: "L'érythromycine s'administre sous forme d'<strong>esters</strong> (ex. éthylsuccinate) pour pallier son instabilité acide (t½ 2 h, élimination hépatique). En distribution, les macrolides sont des bases faibles qui traversent les membranes sous forme neutre (B) et restent <strong>piégées sous forme protonée (BH+) dans les lysosomes acides</strong> (diffusion-ségrégation, Dia 11). L'<strong>azithromycine dibasique</strong> s'accumule massivement : <strong>rapport tissu/sérum de 50 à 1150×</strong>, Vd 23–31 L/kg, <strong>t½ de 35 à 40 h</strong> (1 prise/jour), mais un <strong>Cmax sérique très bas (0,4 mg/L)</strong> qui favorise la sélection de résistance ! Comparer avec la roxithromycine (Cmax 6,8 mg/L, t½ 8–13 h, rein 65 %) et la clarithromycine (t½ 4,4 h, foie 70 %). Le repas améliore la tolérance gastrique mais <strong>réduit la biodisponibilité de l'érythromycine et des suspensions pédiatriques d'azithromycine</strong>.",
+              why: "Ce tableau de la dia 12 explique tout : l'azithromycine est redoutable contre les germes intracellulaires grâce aux lysosomes, mais dangereuse pour la résistance des bactéries extracellulaires circulantes !",
+              slideImg: "assets/ch04_figs/ch04_macro_lyso.png",
+              slideDia: "Dia 11 — Diffusion-ségrégation des macrolides dans les lysosomes acides",
+              slideCaption: "Passage passif de la forme neutre B puis piégeage ionique en BH+ au pH acide des lysosomes (azithromycine dibasique >> monobasiques).",
+              examNote: "Azithromycine dibasique : 50–1150× dans les tissus, Vd 23–31 L/kg, t½ 35–40 h, Cmax 0,4 mg/L (risque résistance !) · Repas ↓ érythro et susp. péd. azithro.",
+              apply(svg) { svgSet(svg, '#v4s1Pk', { opacity: 1 }); svgSet(svg, '#v4s1Ind, #v4s1Int', { opacity: 0.15 }); }
+            },
+            {
+              badge: "Indications & Effets Secondaires (Dias 13–14)",
+              color: "blue",
+              fx: [614, 140],
+              title: "5. Indications CBIP et effets indésirables : motiline, foie et intervalle QT",
+              text: "Selon le <strong>CBIP</strong> (Dia 13), les macrolides sont un <strong>premier choix</strong> dans quatre situations : 1) infections respiratoires à germes intracellulaires ou pédiatriques spécifiques (<strong>coqueluche, diphtérie</strong>) ; 2) infections génitales à germes intracellulaires (<em>Chlamydia</em>) ; 3) ulcère gastrique à <strong><em>Helicobacter pylori</em></strong> ; 4) <strong>diarrhée du voyageur</strong>. Ils ne sont qu'une alternative dans les infections respiratoires banales (résistance du pneumocoque et faible activité sur <em>Haemophilus</em>) et cutanées (staphylocoques, acné). Côté effets secondaires (Dia 14), trois points clés : <strong>intolérance digestive fréquente</strong> due à un effet <strong>gastroprocinétique par liaison au récepteur à la motiline</strong> (surtout l'érythromycine), <strong>toxicité hépatique rare</strong>, et <strong>risque d'allongement de l'intervalle QT</strong>.",
+              why: "L'effet agoniste sur le récepteur à la motiline est si puissant avec l'érythromycine qu'il explique ses crampes abdominales et diarrhées fréquentes.",
+              slideImg: "assets/ch04_figs/ch04_macro_pk_table.png",
+              slideDia: "Dia 12 — Comparaison pharmacocinétique des cinq macrolides",
+              slideCaption: "Tableau comparatif complet des Cmax, Tmax, t½, Vd, liaison protéique, rapport tissu/sérum et voie d'élimination.",
+              examNote: "1er choix : intracellulaires (resp./génitales), coqueluche/diphtérie, H. pylori, diarrhée voyageur · EI : motiline (GI, érythro+++), foie rare, QT.",
+              apply(svg) { svgSet(svg, '#v4s1Pk, #v4s1Ind', { opacity: 1 }); svgSet(svg, '#v4s1Int', { opacity: 0.15 }); }
+            },
+            {
+              badge: "Interactions CYP3A4 / P-gp & Synthèse (Dias 14–16)",
+              color: "red",
+              fx: [420, 310],
+              title: "6. Interactions médicamenteuses (CYP3A4 vs P-gp) et synthèse des macrolides",
+              text: "Les macrolides induisent des interactions majeures via deux mécanismes distincts (Dias 14–15) : 1) <strong>Inhibition puissante du CYP3A4</strong>, selon l'ordre <strong>érythromycine &gt; clarithromycine &gt; roxithromycine &gt; azithromycine</strong> ; 2) <strong>Inhibition de la P-gp</strong>, selon l'ordre <strong>azithromycine &gt; clarithromycine</strong>. Les substrats à risque sont nombreux : théophylline, tolbutamide, carbamazépine, bromocriptine, barbituriques, phénytoïnes, ciclosporine, et surtout <strong>ergotamine (→ ergotisme)</strong>, <strong>digoxine (→ toxicité cardiaque)</strong>, ainsi que <strong>cisapride et terfénadine (→ torsades de pointes, retirés du marché !)</strong>. En synthèse (Dia 16) : action <strong>SSC-dépendante</strong> (nombre de prises dicté par la demi-vie), forte accumulation tissulaire mais taux sériques bas = risque de résistance.",
+              why: "Bien différencier CYP3A4 (érythro/clarithro) et P-gp (azithro/clarithro) : prescrire de l'azithromycine évite le CYP3A4 mais n'annule pas le risque avec la digoxine (substrat P-gp) ni l'allongement du QT !",
+              examNote: "CYP3A4 : Érythro > Clarithro > Roxithro > Azithro · P-gp : Azithro > Clarithro · Ergotamine (ergotisme), digoxine, cisapride/terfénadine (torsades, retirés) · PD : SSC-dépendant.",
+              apply(svg) { svgSet(svg, '#v4s1Pk, #v4s1Ind, #v4s1Int', { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "s2",
+          tabTitle: "3. Lincosamides & Phénicolés",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Lincosamides (Clindamycine) &amp; Phénicolés (Chloramphénicol / Thiamphénicol) (Dias 17–26)</text>
+  <g id="v4s2Lin" opacity="0">
+    <rect x="40" y="58" width="372" height="328" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">LINCOSAMIDES : Clindamycine (Dias 17–23)</text>
+    <text x="54" y="106" font-size="10.5" fill="#1e3a8a">• Acide hygrique + 6-amino-thio-octopyrannoside :</text>
+    <text x="54" y="122" font-size="10" fill="#1e40af">  Lincomycine (–OH, faible biodisp.) vs Clindamycine (–Cl, bonne biodisp.)</text>
+    <text x="54" y="144" font-size="10.5" font-weight="700" fill="#5b21b6">• Même site 50S → résistance croisée MLSB si constitutive</text>
+    <text x="54" y="160" font-size="10" fill="#4c1d95">  (les lincosamides n'induisent PAS la méthylase !)</text>
+    <text x="54" y="182" font-size="10.5" font-weight="700" fill="#166534">• Spectre : Gram (+) + ANAÉROBES (B. fragilis)</text>
+    <text x="54" y="199" font-size="10.5" font-weight="800" fill="#dc2626">  MAIS PAS Clostridium difficile ! (+ Neisseria, H. influenzae)</text>
+    <text x="54" y="222" font-size="10.5" fill="#1e3a8a">• PK : large diffusion OS &amp; ABCÈS · t½ 2–4 h (foie)</text>
+    <text x="54" y="238" font-size="10" fill="#475569">  [Pas actifs sur les germes intracellulaires]</text>
+    <text x="54" y="262" font-size="10.5" font-weight="700" fill="#1d4ed8">• Ind. : allergie β-lactames, peau/os/tissus mous, abcès dentaires</text>
+    <text x="54" y="294" font-size="11" font-weight="800" fill="#dc2626">⚠ EI SIGNATURE : COLITE PSEUDOMEMBRANEUSE</text>
+    <text x="54" y="312" font-size="10" fill="#7f1d1d">  Destruction des anaérobes → prolifération de C. difficile !</text>
+  </g>
+  <g id="v4s2Phe" opacity="0">
+    <rect x="428" y="58" width="372" height="328" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="614" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">PHÉNICOLÉS (Dias 24–26)</text>
+    <text x="442" y="106" font-size="10.5" fill="#78350f">• Chloramphénicol (–NO2) &amp; Thiamphénicol (–SO2CH3)</text>
+    <text x="442" y="126" font-size="10.5" font-weight="700" fill="#78350f">• Inhibent liaison AA-tRNA + peptidyltransférase (50S)</text>
+    <text x="442" y="148" font-size="10.5" font-weight="700" fill="#166534">• Spectre large (G+ / G−) · Bonne biodisp. (prodrogues)</text>
+    <text x="442" y="170" font-size="10.5" fill="#78350f">• Usage topique (collyres : risque toxique faible)</text>
+    <text x="442" y="190" font-size="10" fill="#78350f">• OMS pays endémie : typhoïde, méningite, anaérobes,</text>
+    <text x="442" y="206" font-size="10" fill="#78350f">  rickettsioses, brucelloses (Salmonella, V. cholerae)</text>
+    <text x="442" y="238" font-size="11" font-weight="800" fill="#dc2626">⚠ Abandonnés en systémique (thiamphénicol seul BE) :</text>
+    <text x="442" y="262" font-size="10.5" fill="#7f1d1d">  1. Myélosuppression réversible (forte dose)</text>
+    <text x="442" y="286" font-size="10.5" font-weight="800" fill="#dc2626">  2. Anémie APLASTIQUE (prédisposition génétique)</text>
+    <text x="442" y="310" font-size="10.5" font-weight="800" fill="#dc2626">  3. Anémie HÉMOLYTIQUE si déficit en G6PD</text>
+    <text x="442" y="328" font-size="10" fill="#7f1d1d">     (populations méditerranéennes et africaines)</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, '#v4s2Lin, #v4s2Phe', { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Lincosamides : Clindamycine (Dias 17–23)",
+              color: "blue",
+              fx: [226, 220],
+              title: "7. Lincosamides : clindamycine, résistance MLSB constitutive, abcès et colite à C. difficile",
+              text: "Chimiquement (Dia 18), les lincosamides associent un acide hygrique et un 6-amino-thio-octopyrannoside : le remplacement d'un OH (lincomycine) par un chlore donne la <strong>clindamycine</strong>, nettement mieux absorbée par voie orale. Partageant le même site 50S que les macrolides (Dia 19), elle présente une <strong>résistance croisée MLSB</strong>, mais subtilité importante : <strong>les lincosamides n'induisent pas la méthylase</strong> (la résistance ne s'exprime donc que si la méthylase est constitutive). Spectre (Dia 20) : <strong>Gram (+)</strong>, quelques Gram (−) (<em>Neisseria, H. influenzae</em>) et surtout les <strong>anaérobes comme <em>Bacteroides fragilis</em>, MAIS PAS <em>Clostridium difficile</em></strong> ! Excellente diffusion tissulaire (<strong>os et abcès, y compris dentaires</strong> ; t½ 2–4 h, foie ; pas d'activité sur les germes intracellulaires). EI signature (Dia 22) : <strong>colite pseudomembraneuse</strong> par destruction de la flore anaérobie protectrice.",
+              why: "Deux points font souvent la différence à l'examen : 1) la clindamycine n'induit pas la méthylase (résistance seulement si constitutive) ; 2) elle tue B. fragilis mais épargne C. difficile, déclenchant la colite !",
+              slideImg: "assets/ch04_figs/ch04_mlsb_site.png",
+              slideDia: "Dia 19 — Site de liaison 50S partagé (Macrolides, Lincosamides, Streptogramines B)",
+              slideCaption: "Chevauchement des sites sur 50S expliquant le phénotype MLSB (résistance aux lincosamides uniquement si expression constitutive).",
+              examNote: "Clindamycine : bonne biodisp. p.o. (≠ lincomycine) · MLSB constitutive · Os/abcès/anaérobes SAUF C. diff. → colite pseudomembraneuse !",
+              apply(svg) { svgSet(svg, '#v4s2Lin', { opacity: 1 }); svgSet(svg, '#v4s2Phe', { opacity: 0.15 }); }
+            },
+            {
+              badge: "Phénicolés (Dias 24–26)",
+              color: "amber",
+              fx: [614, 220],
+              title: "8. Phénicolés : spectre large, abandon systémique, toxicité médullaire et déficit en G6PD",
+              text: "Les phénicolés regroupent le <strong>chloramphénicol</strong> (groupement nitro –NO2) et le <strong>thiamphénicol</strong> (groupement –SO2CH3). Ils bloquent la <strong>liaison des ARNt-AA et la peptidyltransférase</strong> sur 50S (Dia 25), avec un <strong>spectre très large (Gram + et Gram −)</strong> et une bonne biodisponibilité sous forme de prodrogues (Dia 26). Ils sont toutefois <strong>largement abandonnés par voie systémique</strong> en Europe (seul le thiamphénicol subsiste en Belgique) à cause de trois toxicités hématologiques graves : 1) <strong>myélosuppression réversible</strong> à forte dose ; 2) <strong>anémie aplastique</strong> chez les sujets génétiquement prédisposés ; 3) <strong>anémie hémolytique en cas de déficit en G6PD</strong> (fréquent dans les populations méditerranéennes et africaines). Ils gardent un usage <strong>topique (collyres)</strong> où le risque toxique est faible, et le chloramphénicol reste jugé utile par l'<strong>OMS</strong> dans les pays à forte endémie (fièvre typhoïde, méningite bactérienne, <em>Salmonella, V. cholerae</em>, rickettsioses, brucelloses).",
+              why: "Retenir les trois formes distinctes de toxicité hématologique des phénicolés (dose-dépendante réversible vs aplasie idiosyncrasique génétique vs hémolyse G6PD).",
+              slideImg: "assets/ch04_figs/ch04_phenicoles.png",
+              slideDia: "Dia 25 — Structure chimique et mécanisme d'action des phénicolés",
+              slideCaption: "Chloramphénicol (–NO2) et thiamphénicol (–SO2CH3) bloquant la liaison AA-tRNA et la peptidyltransférase sur 50S.",
+              examNote: "Phénicolés : myélosuppression réversible + anémie aplastique (génétique) + hémolyse G6PD · Collyres OK · OMS (typhoïde, méningite).",
+              apply(svg) { svgSet(svg, '#v4s2Lin, #v4s2Phe', { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "s3",
+          tabTitle: "4. Oxazolidinones : Linézolide & IMAO",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Oxazolidinones (LINÉZOLIDE) : Initiation 50S, Toxicités &amp; IMAO / Tyramine (Dias 27–35)</text>
+  <g id="v4s3Init" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Initiation 70S &amp; Spectre Réserve (Dias 27–29)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="800" fill="#166534">• Liaison 50S → bloque COMPLEXE D'INITIATION 70S</text>
+    <text x="54" y="120" font-size="10.5" font-weight="700" fill="#14532d">  → Cible unique : 0 antagonisme, 0 cross-résistance !</text>
+    <text x="54" y="142" font-size="10.5" font-weight="800" fill="#1d4ed8">• Spectre : STRICTEMENT Gram (+) (réserve MDR)</text>
+    <text x="54" y="162" font-size="10" fill="#14532d">• Hôpital : peau/tissus mous &amp; pneumonies nosoc./comm.</text>
+    <text x="54" y="180" font-size="10" fill="#14532d">  (+ anti-Gram− obligatoire si infection mixte suspectée !)</text>
+  </g>
+  <g id="v4s3Pk" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">PK, Toxicités Durée-Dép. &amp; IMAO Médic. (Dias 30–32)</text>
+    <text x="442" y="102" font-size="10.5" font-weight="800" fill="#166534">• Biodisp. orale ~100 % (voie p.o. ≈ voie IV !) · t½ 5 h</text>
+    <text x="442" y="122" font-size="10.5" font-weight="800" fill="#dc2626">• &gt; 2 semaines : THROMBOCYTOPÉNIE &amp; ANÉMIE !</text>
+    <text x="442" y="142" font-size="10.5" font-weight="800" fill="#dc2626">• &gt; 28 jours : NEUROPATHIES (périphériques/optiques) !</text>
+    <text x="442" y="164" font-size="10.5" font-weight="800" fill="#5b21b6">• Inhibiteur MAO A &amp; B → SYNDROME SÉROTONINERGIQUE :</text>
+    <text x="442" y="182" font-size="9.8" fill="#4c1d95">  ISRS, tricycliques, tramadol, fentanyl, triptans, L-Dopa, sétrons…</text>
+  </g>
+  <g id="v4s3Tyr" opacity="0">
+    <rect x="40" y="236" width="760" height="152" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.5"/>
+    <text x="420" y="260" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">★ ALIMENTS RICHES EN TYRAMINE (&lt; 100 mg / repas !) (Dias 33–35)</text>
+    <text x="58" y="286" font-size="10.5" font-weight="800" fill="#dc2626">• Risque : poussée hypertensive sévère, tachycardie, céphalées, hémorragie cérébrale !</text>
+    <text x="58" y="312" font-size="10.5" font-weight="700" fill="#4c1d95">• Fromages vieux : 50 mg / 100 g  |  Bière pression : 42 mg / 33 cl  |  Viandes fumées ou séchées : 28 mg / 100 g</text>
+    <text x="58" y="336" font-size="10.5" fill="#4c1d95">• Vin rouge : 6 mg / 20 cl  |  Sauce soja : 5 mg / c. à café  |  Également : choucroute, chocolat, bananes, raisin</text>
+    <text x="58" y="362" font-size="10" font-weight="700" fill="#166534">• Synthèse : 50S initiation · Gram (+) MDR seul · p.o. ≈ IV · Surveillance hémato/neuro + régime tyramine + bilan IMAO !</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, '#v4s3Init, #v4s3Pk, #v4s3Tyr', { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Linézolide : Initiation & Spectre (Dias 27–29)",
+              color: "green",
+              fx: [226, 140],
+              title: "9. Oxazolidinones (linézolide) : blocage du complexe d'initiation 70S et réserve Gram (+)",
+              text: "Les <strong>oxazolidinones</strong> (chef de file : <strong>linézolide</strong>) possèdent un mécanisme original (Dia 28) : elles se lient à la sous-unité 50S et <strong>empêchent la formation du complexe d'initiation 70S</strong> (assemblage 30S + ARNm + fMet-tRNA + 50S). Comme cette cible est différente de tous les autres inhibiteurs protéiques, il n'y a <strong>ni antagonisme ni résistance croisée</strong> ! Son spectre est <strong>strictement limité aux bactéries à Gram (+)</strong> (Dia 29). C'est une <strong>molécule de réserve hospitalière</strong> pour les infections multirésistantes (MRSA, VRE) : infections de la peau et des tissus mous, et pneumonies nosocomiales ou communautaires à Gram (+) documenté/suspecté — toujours <strong>en combinaison avec un anti-Gram (−) si une infection mixte est suspectée</strong>.",
+              why: "Ne jamais utiliser le linézolide seul si un Gram négatif peut être impliqué : son spectre est 100 % Gram positif !",
+              slideImg: "assets/ch04_figs/ch04_linezolid_meca.png",
+              slideDia: "Dia 28 — Blocage du complexe d'initiation 70S par le linézolide",
+              slideCaption: "Le linézolide bloque en amont de l'élongation → aucune résistance croisée avec macrolides, lincosamides, phénicolés, tétracyclines ou aminosides.",
+              examNote: "Linézolide = bloque complexe d'initiation 70S (0 résistance croisée) · STRICTEMENT Gram (+) · Réserve hospitalière (peau, pneumonie).",
+              apply(svg) { svgSet(svg, '#v4s3Init', { opacity: 1 }); svgSet(svg, '#v4s3Pk, #v4s3Tyr', { opacity: 0.15 }); }
+            },
+            {
+              badge: "PK, Toxicités & IMAO Médicaments (Dias 30–32)",
+              color: "red",
+              fx: [614, 140],
+              title: "10. Linézolide : voie orale ≈ IV, toxicités prolongées et inhibition de la MAO A & B",
+              text: "Pharmacocinétique remarquable (Dia 30) : <strong>biodisponibilité orale quasi totale (~100 %, voie p.o. équivalente à la voie IV)</strong>, bonne diffusion tissulaire et élimination rapide (t½ 5 h, urinaire + hépatique). Deux toxicités sévères limitent la durée de traitement : <strong>thrombocytopénie et anémie au-delà de 2 semaines</strong>, et <strong>neuropathies (périphériques et optiques) au-delà de 28 jours</strong>. Point majeur d'examen (Dias 31–32) : le linézolide est un <strong>inhibiteur de la Monoamine Oxydase (MAO) A &amp; B</strong>, bloquant la dégradation de la dopamine, noradrénaline et sérotonine → risque de <strong>syndrome sérotoninergique</strong>, hypertension, tachycardie et hémorragie cérébrale avec tout médicament augmentant ces neurotransmetteurs : <strong>antidépresseurs (ISRS, tricycliques, IMAO), analgésiques (tramadol, fentanyl, dextropropoxyphène), anti-parkinsoniens (L-Dopa, sélégiline, bromocriptine), antimigraineux (triptans, dihydroergotamine), antipsychotiques (clozapine, olanzapine, rispéridone, lithium), anti-émétiques (sétrons, métoclopramide), buspirone, antitussifs (dextrométhorphane, codéine), vasopresseurs et sympathomimétiques (pseudoéphédrine, bronchodilatateurs)</strong>.",
+              why: "À l'hôpital, le relais précoce en comprimés (p.o. ≈ IV) expose le patient rentré chez lui à prendre un simple antitussif (dextrométhorphane) ou décongestionnant (pseudoéphédrine) et à déclencher une urgence sérotoninergique !",
+              slideImg: "assets/ch04_figs/ch04_linezolid_imao.png",
+              slideDia: "Dia 31 — Linézolide inhibiteur MAO A & B et risque de syndrome sérotoninergique",
+              slideCaption: "L'inhibition de la MAO A & B empêche le catabolisme de la dopamine, de la noradrénaline et de la sérotonine.",
+              examNote: "Linézolide : p.o. ≈ IV · > 2 sem. thrombocytopénie/anémie · > 28 j neuropathies · IMAO A&B → syndrome sérotoninergique (ISRS, tramadol, triptans, L-Dopa, dextrométhorphane, pseudoéphédrine…).",
+              apply(svg) { svgSet(svg, '#v4s3Init, #v4s3Pk', { opacity: 1 }); svgSet(svg, '#v4s3Tyr', { opacity: 0.15 }); }
+            },
+            {
+              badge: "Tyramine & Synthèse 50S (Dias 33–35)",
+              color: "purple",
+              fx: [420, 310],
+              title: "11. Interactions alimentaires (tyramine < 100 mg/repas) et synthèse des oxazolidinones",
+              text: "L'effet <strong>IMAO A &amp; B</strong> du linézolide bloque aussi la dégradation digestive de la <strong>tyramine</strong> (Dias 33–34), exposant à des poussées hypertensives, céphalées, tachycardie et hémorragies cérébrales. Il faut donc limiter l'apport à <strong>moins de 100 mg de tyramine par repas</strong> en évitant les aliments fermentés ou affinés : <strong>fromages vieux (50 mg / 100 g)</strong>, <strong>bière pression (42 mg / 33 cl)</strong>, <strong>viandes fumées ou séchées (28 mg / 100 g)</strong>, <strong>vin rouge (6 mg / 20 cl)</strong>, <strong>sauce soja (5 mg / cuillère à café)</strong>, ainsi que raisin, choucroute, chocolat et bananes. La Dia 35 résume les oxazolidinones : initiation 50S, Gram (+) MDR uniquement, excellente biodisponibilité orale, toxicités hématologiques et neurologiques durée-dépendantes, et vigilance absolue sur les interactions IMAO.",
+              why: "Deux tranches de fromage vieux plus une bière pression dépassent déjà la limite de 100 mg de tyramine : l'éducation diététique du patient sous linézolide oral est vitale !",
+              slideImg: "assets/ch04_figs/ch04_linezolid_tyramine.png",
+              slideDia: "Dia 34 — Aliments riches en tyramine à limiter (< 100 mg/repas) sous linézolide",
+              slideCaption: "Teneurs en tyramine des aliments fermentés/affinés (fromages vieux, bière pression, viandes fumées, vin rouge, sauce soja…).",
+              examNote: "Tyramine < 100 mg/repas : fromages vieux (50 mg/100 g), bière pression (42 mg/33 cl), viandes fumées (28 mg/100 g), vin rouge, sauce soja, choucroute, chocolat, bananes.",
+              apply(svg) { svgSet(svg, '#v4s3Init, #v4s3Pk, #v4s3Tyr', { opacity: 1 }); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initChapter(window.CHAPTER_DATA);
+  </script>
+</body>
+</html>

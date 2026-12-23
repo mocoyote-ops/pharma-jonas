@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 04 — Inflammation, Prostaglandines &amp; Leucotriènes | Pr J.-C. Jonas</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine_jonas_hub.js"></script>
+  <script>
+    window.JONAS_CHAPTER_DATA = {
+      id: "j04",
+      num: "04",
+      mp3File: "Ch04_Inflammation_Prostaglandines_Leucotrienes_Voix_Alex.mp3",
+      dias: "Dias 1–7 (4 pages) · Version Cours Intégral (2025–2026)",
+      title: "Inflammation, Prostaglandines & Leucotriènes",
+      subtitle: "Cours complet : réaction locale vs fièvre centrale, cascade PLA2 / COX-1 vs COX-2 / 5-LOX, récepteurs EP/FP/IP/TP, balance PGI2 vs TXA2, les 6 indications des prostanoïdes, montélukast (CysLT1) et reconnaissance des structures.",
+      prev: "Ch03_Prolactine_GH_Somatostatine_Jonas.html",
+      next: "Ch05_Gluco_Mineralocorticoides_Jonas.html",
+      mnemo: "<strong>« PGI2 (IP, Gs) = Antithrombotique ↔ TXA2 (TP, Gq) = Prothrombotique · Misoprostol = EP3 (CI grossesse) · Montélukast = ANTAGONISTE CysLT1 ! »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Cible / Récepteur",
+            "Action & PK clé",
+            "Indication clinique / Piège",
+            "Dia"
+      ],
+      "rows": [
+            [
+                  "Misoprostol (Cytotec®)",
+                  "Agoniste EP3 (analogue PGE1)",
+                  "↓ Acide gastrique (Gi ↓AMPc), ↑ mucus ; contracte utérus gravide",
+                  "Prévention ulcères sous AINS (p.o., T½ 30 min) · ⚠ CI GROSSESSE !",
+                  "Dia 4, 6"
+            ],
+            [
+                  "Dinoprostone (Propess®)",
+                  "Agoniste EP (PGE2 naturelle)",
+                  "Maturation cervicale (col) + contractions myomètre",
+                  "Déclenchement du travail obstétrical (gel / dispositif vaginal)",
+                  "Dia 5"
+            ],
+            [
+                  "Carboprost",
+                  "Agoniste FP (analogue PGF2α)",
+                  "Puissante contraction utérine (Gq ↑Ca²⁺) — ocytocique !",
+                  "Hémorragie de la délivrance par atonie utérine · IMG (≠ tocolytique)",
+                  "Dia 5"
+            ],
+            [
+                  "Latanoprost / Travoprost / Bimatoprost",
+                  "Agonistes FP (muscle ciliaire)",
+                  "↑ Écoulement humeur aqueuse par voie uvéosclérale → ↓ PIO",
+                  "Glaucome à angle ouvert (collyre) · 2e choix après timolol",
+                  "Dia 6"
+            ],
+            [
+                  "Alprostadil (Prostin VR®)",
+                  "Agoniste EP (PGE1 naturelle)",
+                  "Relaxation muscle lisse du canal artériel fœtal",
+                  "Maintien pré-opératoire du canal artériel (nouveau-né, IV)",
+                  "Dia 6"
+            ],
+            [
+                  "Alprostadil (Caverject®)",
+                  "Agoniste EP (PGE1 naturelle)",
+                  "Relaxation artérioles péniennes et corps caverneux (↑AMPc)",
+                  "Dysfonction érectile sévère (injection intracaverneuse)",
+                  "Dia 5"
+            ],
+            [
+                  "Époprosténol (Flolan®)",
+                  "Agoniste IP (PGI2 naturelle)",
+                  "Vasodilatation pulmonaire + inhibition agrégation plaquettaire (Gs)",
+                  "HTAP sévère (IV continu) · Antithrombotique hémodialyse si héparine CI",
+                  "Dia 5–6"
+            ],
+            [
+                  "Montélukast / Zafirlukast",
+                  "ANTAGONISTES sélectifs CysLT1",
+                  "Bloquent bronchoconstriction et inflammation des LTC4/D4/E4",
+                  "Traitement de fond asthme (effort, aspirine) + rhinite allergique (p.o.)",
+                  "Dia 7"
+            ],
+            [
+                  "Zileuton",
+                  "Inhibiteur de la 5-lipoxygénase",
+                  "Bloque la synthèse de tous les leucotriènes (LTB4 et CysLT)",
+                  "Asthme (schéma Rang des cibles anti-inflammatoires)",
+                  "Dia 7"
+            ],
+            [
+                  "Glucocorticoïdes (rappel)",
+                  "PLA2 (via lipocortine) + gène COX-2",
+                  "Bloquent libération arachidonate ET répression transcription COX-2",
+                  "Action anti-inflammatoire la plus en amont (détail au Ch. 05)",
+                  "Dia 7"
+            ]
+      ]
+},
+      cardSummary: [
+      [
+            "1. Origine",
+            "Phospholipides → PLA2 (limitante) → Acide arachidonique (C20:4) → COX-1/2 (prostanoïdes) ou 5-LOX (leucotriènes)."
+      ],
+      [
+            "2. Balance",
+            "PGI2 (endothélium, IP, Gs) = antithrombotique & vasodilatatrice ↔ TXA2 (plaquettes, TP, Gq) = prothrombotique & vasoconstricteur."
+      ],
+      [
+            "3. Prostanoïdes",
+            "Misoprostol (EP3, ulcère, CI grossesse), Dinoprostone/Carboprost (utérus), Latanoprost (glaucome), Alprostadil (canal artériel / érection), Époprosténol (HTAP / dialyse)."
+      ],
+      [
+            "4. Leucotriènes",
+            "Montélukast / Zafirlukast = ANTAGONISTES CysLT1 par voie orale (fond asthme + rhinite). Piège Widal : AINS → shunt vers 5-LOX."
+      ]
+],
+      openQuestions: [
+      {
+            "q": "Le montélukast est-il un agoniste ou un antagoniste des récepteurs aux leucotriènes ? Précisez sa cible exacte, sa voie et ses indications.",
+            "a": "C'est un <strong>antagoniste compétitif sélectif</strong> (jamais agoniste !) des <strong>récepteurs CysLT1</strong> aux cystéinyl-leucotriènes (LTC4, LTD4, LTE4). Voie <strong>orale</strong> en traitement préventif de fond de l'asthme persistant (asthme d'effort, asthme à l'aspirine) et de la rhinite allergique."
+      },
+      {
+            "q": "Pourquoi le misoprostol (Cytotec®) est-il formellement contre-indiqué chez la femme enceinte, mais autorisé sous contraception efficace ?",
+            "a": "Le misoprostol est un agoniste sélectif des <strong>récepteurs EP3</strong>. Dans l'estomac il protège la muqueuse (↓ acide, ↑ mucus), mais sur l'utérus gravide il active aussi les récepteurs EP3 et provoque de puissantes <strong>contractions utérines (risque d'avortement)</strong>. Sous contraception efficace, ce risque n'existe pas."
+      },
+      {
+            "q": "« Le carboprost est un tocolytique » et « La dinoprostone est un antagoniste de la progestérone » : corrigez ces deux affirmations d'annales.",
+            "a": "Toutes deux sont <strong>fausses</strong> : le <strong>carboprost</strong> (analogue PGF2α sur FP) est un puissant <strong>ocytocique</strong> (hémorragie de la délivrance), jamais un tocolytique. La <strong>dinoprostone</strong> est la <strong>PGE2 naturelle</strong> (maturation du col / déclenchement) ; l'antagoniste de la progestérone est la <strong>mifépristone</strong>."
+      },
+      {
+            "q": "Citez les deux indications thérapeutiques majeures de l'alprostadil (PGE1) et leurs voies d'administration distinctes.",
+            "a": "1) <strong>Cardiologie néonatale</strong> : maintien pré-opératoire de la perméabilité du <strong>canal artériel</strong> (cardiopathies congénitales ducto-dépendantes) en <strong>perfusion IV</strong> (Prostin VR®). 2) <strong>Urologie</strong> : dysfonction érectile sévère en <strong>injection intracaverneuse</strong> directe (Caverject®)."
+      },
+      {
+            "q": "Comment agissent les collyres au latanoprost dans le glaucome et pourquoi un AINS peut-il déclencher une crise d'asthme (syndrome de Widal) ?",
+            "a": "Le <strong>latanoprost</strong> (analogue PGF2α sur FP) augmente l'écoulement de l'humeur aqueuse par la <strong>voie uvéosclérale</strong> (2e choix après timolol, 1er choix si β-bloquant CI). Un AINS bloque la COX et <strong>dévie tout l'acide arachidonique vers la 5-LOX</strong>, causant une surproduction de cystéinyl-leucotriènes bronchoconstricteurs."
+      }
+],
+      scenes: [
+        {
+          id: "s0",
+          tabTitle: "1. Inflammation & Cascade PLA2/COX",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Inflammation &amp; Cascade des Éicosanoïdes (PLA2, COX-1 vs COX-2, 5-LOX)</text>
+
+  <g id="j4s0Inf" opacity="0">
+    <rect x="40" y="58" width="372" height="156" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">Réaction Inflammatoire : Locale vs Systémique (Dia 1)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="700" fill="#9a3412">• Immunité naturelle (sans mémoire) : macrophages, PMN, NK</text>
+    <text x="54" y="120" font-size="10.5" font-weight="700" fill="#9a3412">• Immunité acquise (mémoire) : lymphocytes T / B &amp; Ig</text>
+    <text x="54" y="142" font-size="10.5" font-weight="800" fill="#dc2626">• 5 signes locaux (Celse) : Calor, Rubor, Tumor, Dolor, Functio laesa</text>
+    <text x="54" y="162" font-size="10.5" fill="#7c2d12">  → Périphérie : PGE2/PGI2 vasodilatent + sensibilisent douleur</text>
+    <text x="54" y="182" font-size="10.5" font-weight="800" fill="#1d4ed8">• Systémique : FIÈVRE (PGE2 centrale EP3), CRP, leucocytose</text>
+  </g>
+
+  <g id="j4s0Pla" opacity="0">
+    <rect x="428" y="58" width="372" height="156" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Phospholipase A2 : Étape Limitante (Dia 2)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#1e3a8a">Phospholipides membranaires → Acide Arachidonique (C20:4)</text>
+    <text x="444" y="122" font-size="10.5" fill="#1e40af">• Stimuli : Thrombine (plaquettes), C5a (PMN),</text>
+    <text x="444" y="139" font-size="10.5" fill="#1e40af">  Bradykinine (fibroblastes), Ag-Ac (mastocytes), agression</text>
+    <text x="444" y="160" font-size="10.5" font-weight="700" fill="#5b21b6">• Voie alternative : PLC → DAG → DAG lipase</text>
+    <text x="444" y="182" font-size="10.5" font-weight="800" fill="#166534">• Bloquée par GLUCOCORTICOÏDES (induisent lipocortine) !</text>
+  </g>
+
+  <g id="j4s0Cox" opacity="0">
+    <rect x="40" y="230" width="760" height="156" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="252" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Les 2 Branches à partir de l'Arachidonate : COX-1/COX-2 vs 5-Lipoxygénase</text>
+    <rect x="58" y="266" width="348" height="106" rx="8" fill="#ffffff" stroke="#86efac"/>
+    <text x="232" y="286" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">Cyclo-oxygénases (COX) → PGH2 → Prostanoïdes</text>
+    <text x="72" y="306" font-size="10.5" fill="#14532d">• COX-1 (ubiquitaire) : estomac, rein, plaquettes (homéostasie)</text>
+    <text x="72" y="324" font-size="10.5" font-weight="700" fill="#dc2626">• COX-2 (inductible) : inflammation, fièvre, douleur (IL-1/TNF)</text>
+    <text x="72" y="344" font-size="10.5" fill="#1e3a8a">• Inhibées par AINS · Glucocorticoïdes répriment COX-2</text>
+    <text x="72" y="361" font-size="10" font-weight="700" fill="#64748b">→ Donne PGI2, TXA2, PGE2, PGF2α, PGD2</text>
+
+    <rect x="428" y="266" width="354" height="106" rx="8" fill="#faf5ff" stroke="#c084fc"/>
+    <text x="605" y="286" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6b21a8">5-Lipoxygénase (5-LOX) → Leucotriènes</text>
+    <text x="442" y="306" font-size="10.5" fill="#581c87">• LTB4 : chimiotactisme puissant des neutrophiles</text>
+    <text x="442" y="324" font-size="10.5" font-weight="700" fill="#9d174d">• LTC4, LTD4, LTE4 (cystéinyl-LT) : bronchoconstriction !</text>
+    <text x="442" y="344" font-size="10.5" font-weight="800" fill="#dc2626">⚠ Piège Widal : AINS bloquent COX → déviation vers 5-LOX</text>
+    <text x="442" y="361" font-size="10" font-weight="700" fill="#7f1d1d">  → surproduction de leucotriènes → crise d'asthme !</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j4s0Inf','j4s0Pla','j4s0Cox'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "1. Inflammation & Cascade PLA2/COX",
+              color: "#2563eb",
+              fx: [420, 210],
+              title: "1. Réaction inflammatoire locale (5 signes de Celse) vs systémique (fièvre PGE2 centrale).",
+              text: "Le Pr Jonas distingue toujours l'action périphérique des prostaglandines (vasodilatation, rougeur, chaleur et sensibilisation à la douleur) de leur action centrale hypothalamique (fièvre via les récepteurs EP3).",
+              why: "Le Pr Jonas distingue toujours l'action périphérique des prostaglandines (vasodilatation, rougeur, chaleur et sensibilisation à la douleur) de leur action centrale hypothalamique (fièvre via les récepteurs EP3).",
+              slideImg: "assets/figs/ch04/ch04_inflam_celse.png",
+              slideDia: "Dia 1 — Cours officiel Pr Jonas",
+              slideCaption: "Réponse immunitaire (naturelle vs acquise), réaction systémique (fièvre, CRP, leucocytose) et les 5 signes cardinaux de l'inflammation locale.",
+              examNote: "Action périphérique (Calor, Rubor, Dolor) vs action centrale (Fièvre via PGE2 hypothalamique sur EP3).",
+              apply(svg) { svg.getElementById('j4s0Inf').style.opacity=1; }
+            },
+            {
+              badge: "1. Inflammation & Cascade PLA2/COX",
+              color: "#2563eb",
+              fx: [420, 210],
+              title: "2. Phospholipase A2 : étape limitante libérant l'acide arachidonique (C20:4) des membranes.",
+              text: "Sans activation de la PLA2 (par thrombine, C5a, bradykinine, complexes Ag-Ac ou destruction cellulaire), aucun éicosanoïde ne peut être synthétisé. Les glucocorticoïdes bloquent tout en haut via la lipocortine.",
+              why: "Sans activation de la PLA2 (par thrombine, C5a, bradykinine, complexes Ag-Ac ou destruction cellulaire), aucun éicosanoïde ne peut être synthétisé. Les glucocorticoïdes bloquent tout en haut via la lipocortine.",
+              slideImg: "assets/figs/ch04/ch04_cascade_eico.png",
+              slideDia: "Dia 2 — Berg & Stryer Fig. 22.30 (Cours Jonas)",
+              slideCaption: "Libération de l'acide arachidonique par la PLA2 et séparation en deux voies : Lipoxygénases (Leucotriènes) et COX-1/COX-2 (PGH2 → Prostanoïdes).",
+              examNote: "PLA2 = étape limitante. Stimuli à connaître : thrombine (plaquettes), C5a (PMN), bradykinine (fibroblastes), Ag-Ac (mastocytes).",
+              apply(svg) { ['j4s0Inf','j4s0Pla'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            },
+            {
+              badge: "1. Inflammation & Cascade PLA2/COX",
+              color: "#2563eb",
+              fx: [420, 210],
+              title: "3. COX-1 (ubiquitaire) vs COX-2 (inductible) et déviation vers la 5-LOX (asthme de Widal).",
+              text: "Bloquer la COX par un AINS chez un patient sensible dévie l'acide arachidonique vers la 5-lipoxygénase, provoquant une surproduction de cystéinyl-leucotriènes bronchoconstricteurs.",
+              why: "Bloquer la COX par un AINS chez un patient sensible dévie l'acide arachidonique vers la 5-lipoxygénase, provoquant une surproduction de cystéinyl-leucotriènes bronchoconstricteurs.",
+              examNote: "Tuyau examen : Syndrome de Widal (asthme à l'aspirine/AINS) = blocage COX → shunt de l'arachidonate vers la 5-LOX → leucotriènes !",
+              apply(svg) { ['j4s0Inf','j4s0Pla','j4s0Cox'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s1",
+          tabTitle: "2. Récepteurs PG & Balance PGI2/TXA2",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Récepteurs aux Prostanoïdes &amp; Balance Vasculaire PGI2 vs TXA2 (Dias 3–5)</text>
+
+  <g id="j4s1Ep" opacity="0">
+    <rect x="40" y="58" width="760" height="148" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="420" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Famille PGE2 (EP1–EP4) &amp; PGF2α (FP) : Seconds Messagers &amp; Effets</text>
+    <rect x="58" y="94" width="234" height="98" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="175" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">EP2 / EP4 (Gs → ↑ AMPc)</text>
+    <text x="70" y="134" font-size="10" fill="#1e3a8a">• Relaxation muscle lisse</text>
+    <text x="70" y="150" font-size="10" fill="#1e3a8a">  bronchique, vasculaire, GI</text>
+    <text x="70" y="168" font-size="10" font-weight="700" fill="#dc2626">• Vasodilatation → Tumor &amp; Rubor</text>
+
+    <rect x="304" y="94" width="244" height="98" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="426" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">EP3 (Gi → ↓ AMPc) ★ CIBLE CLÉ</text>
+    <text x="316" y="133" font-size="10" font-weight="700" fill="#78350f">• ↓ Sécrétion acide + ↑ mucus gastrique</text>
+    <text x="316" y="149" font-size="10" font-weight="800" fill="#dc2626">• Contraction UTÉRUS gravide (avortement!)</text>
+    <text x="316" y="165" font-size="10" fill="#78350f">• Fièvre (récepteurs EP3 cérébraux)</text>
+    <text x="316" y="181" font-size="10" font-weight="700" fill="#166534">→ Misoprostol = agoniste EP3 !</text>
+
+    <rect x="560" y="94" width="224" height="98" rx="8" fill="#fdf2f8" stroke="#db2777"/>
+    <text x="672" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#be185d">FP (PGF2α · Gq → IP3/Ca²⁺)</text>
+    <text x="572" y="134" font-size="10" font-weight="700" fill="#831843">• Contraction puissante UTÉRUS</text>
+    <text x="572" y="150" font-size="10" fill="#831843">  (règles, accouchement, carboprost)</text>
+    <text x="572" y="166" font-size="10" fill="#831843">• Vasoconstriction → hypertension</text>
+    <text x="572" y="181" font-size="10" font-weight="700" fill="#1d4ed8">• Muscle ciliaire → glaucome</text>
+  </g>
+
+  <g id="j4s1Bal" opacity="0">
+    <rect x="40" y="224" width="366" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="223" y="248" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">PGI2 (Prostacycline) · Récepteur IP</text>
+    <text x="56" y="272" font-size="10.5" font-weight="700" fill="#14532d">• Produite par l'ENDOTHÉLIUM vasculaire</text>
+    <text x="56" y="292" font-size="10.5" fill="#14532d">• Couplée Gs → ↑ AMPc</text>
+    <text x="56" y="314" font-size="11" font-weight="800" fill="#15803d">✓ VASODILATATION puissante</text>
+    <text x="56" y="334" font-size="11" font-weight="800" fill="#15803d">✓ INHIBITION agrégation plaquettaire</text>
+    <text x="56" y="362" font-size="11" font-weight="800" fill="#166534">⟹ Profil ANTITHROMBOTIQUE (Époprosténol)</text>
+
+    <rect x="434" y="224" width="366" height="162" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="617" y="248" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">TXA2 (Thromboxane A2) · Récepteur TP</text>
+    <text x="450" y="272" font-size="10.5" font-weight="700" fill="#7f1d1d">• Produit par les PLAQUETTES sanguines</text>
+    <text x="450" y="292" font-size="10.5" fill="#7f1d1d">• Couplé Gq → ↑ IP3 / DAG / Ca²⁺</text>
+    <text x="450" y="314" font-size="11" font-weight="800" fill="#dc2626">✗ VASOCONSTRICTION puissante</text>
+    <text x="450" y="334" font-size="11" font-weight="800" fill="#dc2626">✗ AGRÉGATION plaquettaire forte</text>
+    <text x="450" y="362" font-size="11" font-weight="800" fill="#991b1b">⟹ Profil PROTHROMBOTIQUE (bloqué par aspirine)</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j4s1Ep','j4s1Bal'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "2. Récepteurs PG & Balance PGI2/TXA2",
+              color: "#16a34a",
+              fx: [420, 210],
+              title: "1. Récepteurs EP2/EP4 (Gs), EP3 (Gi : estomac, utérus, fièvre) et FP (Gq : utérus, œil).",
+              text: "Savoir que EP3 est couplé à Gi (↓ AMPc → protection gastrique + contraction utérine) et FP à Gq (↑ Ca²⁺ → contraction utérine + voie uvéosclérale) explique toutes les indications cliniques.",
+              why: "Savoir que EP3 est couplé à Gi (↓ AMPc → protection gastrique + contraction utérine) et FP à Gq (↑ Ca²⁺ → contraction utérine + voie uvéosclérale) explique toutes les indications cliniques.",
+              slideImg: "assets/figs/ch04/ch04_recepteurs_pg.png",
+              slideDia: "Dia 3 — Tableau officiel des récepteurs aux prostanoïdes",
+              slideCaption: "Tableau des sous-types de récepteurs DP, EP1–EP4, FP, IP et TP : agrégation plaquettaire, tonus musculaire lisse, agoniste naturel, protéine G et second messager.",
+              examNote: "EP2/EP4 (Gs ↑AMPc → vasodilatation) · EP3 (Gi ↓AMPc → gastroprotection + contraction utérus + fièvre) · FP (Gq ↑Ca²⁺ → contraction utérus + glaucome).",
+              apply(svg) { svg.getElementById('j4s1Ep').style.opacity=1; }
+            },
+            {
+              badge: "2. Récepteurs PG & Balance PGI2/TXA2",
+              color: "#16a34a",
+              fx: [420, 210],
+              title: "2. Balance vasculaire : PGI2 endothéliale (antithrombotique) vs TXA2 plaquettaire (prothrombotique).",
+              text: "Couple antagoniste physiologique central du cours : PGI2 (IP, Gs → vasodilate + antiagrégant) s'oppose point par point au TXA2 (TP, Gq → vasoconstricteur + proagrégant).",
+              why: "Couple antagoniste physiologique central du cours : PGI2 (IP, Gs → vasodilate + antiagrégant) s'oppose point par point au TXA2 (TP, Gq → vasoconstricteur + proagrégant).",
+              slideImg: "assets/figs/ch04/ch04_pgi2_txa2.png",
+              slideDia: "Dia 5 — Pharmacodynamie PGI2, TXA2 et PGD2",
+              slideCaption: "Comparaison directe PGI2 (antithrombotique sur récepteurs IP), TXA2 (prothrombotique sur récepteurs TP) et PGD2 (mastocytes, récepteurs DP).",
+              examNote: "PGI2 (endothélium → IP, Gs → vasodilatation + antiagrégant = ANTITHROMBOTIQUE) vs TXA2 (plaquettes → TP, Gq → vasoconstriction + agrégant = PROTHROMBOTIQUE).",
+              apply(svg) { ['j4s1Ep','j4s1Bal'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s2",
+          tabTitle: "3. Usages Thérapeutiques des Prostanoïdes",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Les 6 Indications Thérapeutiques des Prostanoïdes (Dias 5–6)</text>
+
+  <g id="j4s2Gyn" opacity="0">
+    <rect x="40" y="58" width="372" height="154" rx="12" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#be185d">1. Gynéco-Obstétrique &amp; 2. Gastroprotection</text>
+    <text x="54" y="102" font-size="10.5" font-weight="700" fill="#831843">• DINOPROSTONE (PGE2) : maturation col + travail</text>
+    <text x="54" y="120" font-size="10.5" font-weight="700" fill="#831843">• CARBOPROST (PGF2α · FP) : ocytocique (hémorragie)</text>
+    <text x="54" y="142" font-size="10.5" font-weight="800" fill="#b45309">• MISOPROSTOL (Cytotec®, 15-méthyl-PGE1, EP3) :</text>
+    <text x="54" y="160" font-size="10" fill="#78350f">  - Ulcères sous AINS chroniques (p.o., T½ ~30 min)</text>
+    <text x="54" y="176" font-size="10" font-weight="800" fill="#dc2626">  - ⚠ CI ABSOLUE GROSSESSE (contractions / avortement)</text>
+    <text x="54" y="193" font-size="10" fill="#78350f">  - EI digestifs marqués (diarrhées, crampes)</text>
+  </g>
+
+  <g id="j4s2Oph" opacity="0">
+    <rect x="428" y="58" width="372" height="154" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">3. Ophtalmologie (Glaucome) &amp; 4. Urologie</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#1e3a8a">• LATANOPROST / TRAVOPROST / BIMATOPROST :</text>
+    <text x="444" y="120" font-size="10" fill="#1e40af">  - Analogues PGF2α (FP) en collyre · glaucome angle ouvert</text>
+    <text x="444" y="137" font-size="10" font-weight="700" fill="#166534">  - ↑ Écoulement humeur aqueuse par VOIE UVÉOSCLÉRALE</text>
+    <text x="444" y="154" font-size="10" fill="#1e40af">  - 2e choix après β-bloquants (timolol) ou si CI (asthme)</text>
+    <text x="444" y="178" font-size="10.5" font-weight="800" fill="#5b21b6">• ALPROSTADIL (Caverject®, PGE1) : injection</text>
+    <text x="444" y="195" font-size="10" fill="#4c1d95">  intracaverneuse → impuissance (vasodilatation corps cav.)</text>
+  </g>
+
+  <g id="j4s2Card" opacity="0">
+    <rect x="40" y="230" width="760" height="156" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="254" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">5. Pédiatrie Cardiaque &amp; 6. Hypertension Pulmonaire / Hémodialyse</text>
+    <rect x="58" y="268" width="348" height="102" rx="8" fill="#ffffff" stroke="#86efac"/>
+    <text x="232" y="289" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">ALPROSTADIL (Prostin VR pédiatrique®)</text>
+    <text x="72" y="310" font-size="10.5" fill="#14532d">• PGE1 naturelle en perfusion IV continue</text>
+    <text x="72" y="328" font-size="10.5" font-weight="800" fill="#15803d">• Maintien PRÉ-OPÉRATOIRE du CANAL ARTÉRIEL</text>
+    <text x="72" y="346" font-size="10" fill="#14532d">  chez le nouveau-né avec malformation cardiaque</text>
+    <text x="72" y="361" font-size="10" fill="#14532d">  congénitale ducto-dépendante</text>
+
+    <rect x="428" y="268" width="354" height="102" rx="8" fill="#ffffff" stroke="#86efac"/>
+    <text x="605" y="289" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">ÉPOPROSTÉNOL (Flolan® = PGI2)</text>
+    <text x="442" y="310" font-size="10.5" fill="#1e3a8a">• Agoniste IP en perfusion IV continue (T½ très courte)</text>
+    <text x="442" y="328" font-size="10.5" font-weight="800" fill="#1d4ed8">• 1) Hypertension artérielle pulmonaire (HTAP)</text>
+    <text x="442" y="346" font-size="10.5" font-weight="800" fill="#1d4ed8">• 2) Antithrombotique en hémodialyse</text>
+    <text x="442" y="361" font-size="10" fill="#1e40af">  si l'héparine est contre-indiquée !</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j4s2Gyn','j4s2Oph','j4s2Card'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "3. Usages Thérapeutiques des Prostanoïdes",
+              color: "#7c3aed",
+              fx: [420, 210],
+              title: "1. Gynéco-obstétrique (dinoprostone, carboprost) & Gastroprotection (misoprostol, CI grossesse).",
+              text: "Questions classiques de Jonas : le carboprost est un ocytocique (pas un tocolytique !), la dinoprostone est la PGE2 naturelle (pas la mifépristone !), et le misoprostol est contre-indiqué chez la femme enceinte.",
+              why: "Questions classiques de Jonas : le carboprost est un ocytocique (pas un tocolytique !), la dinoprostone est la PGE2 naturelle (pas la mifépristone !), et le misoprostol est contre-indiqué chez la femme enceinte.",
+              examNote: "Pièges annales : Dinoprostone = PGE2 (≠ mifépristone) · Carboprost = ocytocique (≠ tocolytique) · Misoprostol = EP3, CI grossesse (OK sous contraception).",
+              apply(svg) { svg.getElementById('j4s2Gyn').style.opacity=1; }
+            },
+            {
+              badge: "3. Usages Thérapeutiques des Prostanoïdes",
+              color: "#7c3aed",
+              fx: [420, 210],
+              title: "2. Glaucome (latanoprost, travoprost, bimatoprost : voie uvéosclérale) & Urologie (alprostadil).",
+              text: "Les collyres analogues de PGF2α sont un 2e choix après le timolol (ou 1er choix si β-bloquant contre-indiqué comme dans l'asthme) ; l'alprostadil Caverject® s'injecte directement dans les corps caverneux.",
+              why: "Les collyres analogues de PGF2α sont un 2e choix après le timolol (ou 1er choix si β-bloquant contre-indiqué comme dans l'asthme) ; l'alprostadil Caverject® s'injecte directement dans les corps caverneux.",
+              examNote: "Latanoprost / Travoprost / Bimatoprost (FP) → ↑ écoulement humeur aqueuse par voie UVÉOSCLÉRALE (2e choix après timolol). Alprostadil Caverject® = intracaverneux.",
+              apply(svg) { ['j4s2Gyn','j4s2Oph'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            },
+            {
+              badge: "3. Usages Thérapeutiques des Prostanoïdes",
+              color: "#7c3aed",
+              fx: [420, 210],
+              title: "3. Canal artériel néonatal (alprostadil Prostin VR®) & HTAP / Hémodialyse (époprosténol Flolan®).",
+              text: "Bien retenir les deux indications très différentes de l'alprostadil (pédiatrie IV vs urologie intracaverneuse) et les deux usages de l'époprosténol (HTAP et hémodialyse si héparine CI).",
+              why: "Bien retenir les deux indications très différentes de l'alprostadil (pédiatrie IV vs urologie intracaverneuse) et les deux usages de l'époprosténol (HTAP et hémodialyse si héparine CI).",
+              examNote: "Alprostadil (PGE1) = 2 indications : 1) maintien canal artériel (Prostin VR® IV) ; 2) impuissance (Caverject® intracaverneux). Époprosténol (PGI2, Flolan®) = HTAP + hémodialyse si héparine CI.",
+              apply(svg) { ['j4s2Gyn','j4s2Oph','j4s2Card'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s3",
+          tabTitle: "4. Leucotriènes, Cibles & Structures",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Leucotriènes, Antileucotriènes &amp; Carte des Cibles Anti-Inflammatoires (Dia 7)</text>
+
+  <g id="j4s3Lt" opacity="0">
+    <rect x="40" y="58" width="372" height="156" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">Voie 5-LOX &amp; Antagonistes CysLT1</text>
+    <text x="54" y="102" font-size="10.5" fill="#4c1d95">• Arachidonate → 5-LOX → LTA4 :</text>
+    <text x="54" y="120" font-size="10.5" fill="#4c1d95">  - LTB4 : chimiotactisme neutrophiles (inflammation)</text>
+    <text x="54" y="138" font-size="10.5" font-weight="700" fill="#9d174d">  - LTC4 / LTD4 / LTE4 : bronchoconstriction durable</text>
+    <text x="54" y="162" font-size="10.5" font-weight="800" fill="#166534">• MONTÉLUKAST (Singulair®) · ZAFIRLUKAST :</text>
+    <text x="54" y="180" font-size="10.5" font-weight="800" fill="#dc2626">  ANTAGONISTES sélectifs CysLT1 (voies orales) !</text>
+    <text x="54" y="198" font-size="10" fill="#14532d">  → Traitement de FOND asthme + rhinite allergique</text>
+  </g>
+
+  <g id="j4s3Map" opacity="0">
+    <rect x="428" y="58" width="372" height="156" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Où agissent les médicaments sur la cascade ?</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#166534">1. GLUCOCORTICOÏDES (tout en haut) :</text>
+    <text x="444" y="119" font-size="10" fill="#14532d">   Inhibent PLA2 (via lipocortine) + bloquent induction COX-2</text>
+    <text x="444" y="139" font-size="10.5" font-weight="800" fill="#dc2626">2. AINS / Aspirine : bloquent COX-1 / COX-2</text>
+    <text x="444" y="156" font-size="10" fill="#7f1d1d">   (ne bloquent PAS 5-LOX → risque asthme de Widal !)</text>
+    <text x="444" y="176" font-size="10.5" font-weight="800" fill="#5b21b6">3. ZILEUTON : inhibiteur 5-LOX</text>
+    <text x="444" y="195" font-size="10.5" font-weight="800" fill="#1d4ed8">4. MONTÉLUKAST / ZAFIRLUKAST : bloquent CysLT1</text>
+  </g>
+
+  <g id="j4s3Str" opacity="0">
+    <rect x="40" y="230" width="760" height="156" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="420" y="254" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">Astuce Examen : Reconnaître les 6 Structures en 3 Secondes</text>
+    <text x="58" y="278" font-size="10.5" font-weight="700" fill="#78350f">• PGE2 : cycle à 5 carbones (cyclopentane) + 1 CÉTONE en C9 (E = én-one) + 1 OH en C11</text>
+    <text x="58" y="298" font-size="10.5" font-weight="700" fill="#78350f">• PGF2α : cycle à 5 carbones + 2 ALCOOLS (-OH en C9 et C11, aucune cétone !)</text>
+    <text x="58" y="318" font-size="10.5" font-weight="700" fill="#166534">• PGI2 (Prostacycline) : DOUBLE CYCLE (cyclopentane + pont oxygène formant un 2e anneau à 5)</text>
+    <text x="58" y="338" font-size="10.5" font-weight="700" fill="#dc2626">• TXA2 (Thromboxane) : CYCLE À 6 SOMMETS avec oxygène (oxane, PAS de cyclopentane !)</text>
+    <text x="58" y="358" font-size="10.5" font-weight="700" fill="#5b21b6">• LTB4 : CHAÎNE OUVERTE (aucun cycle) + 2 -OH · LTC4 : chaîne ouverte + SOUFRE (-S-) glutathion</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j4s3Lt','j4s3Map','j4s3Str'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "4. Leucotriènes, Cibles & Structures",
+              color: "#d97706",
+              fx: [420, 210],
+              title: "1. Antileucotriènes (montélukast, zafirlukast : antagonistes CysLT1) & carte des cibles (Rang Fig. 15.5).",
+              text: "Question d'examen récurrente : le montélukast est un ANTAGONISTE (jamais agoniste !) des récepteurs CysLT1, donné par voie orale en traitement de fond de l'asthme et de la rhinite allergique.",
+              why: "Question d'examen récurrente : le montélukast est un ANTAGONISTE (jamais agoniste !) des récepteurs CysLT1, donné par voie orale en traitement de fond de l'asthme et de la rhinite allergique.",
+              slideImg: "assets/figs/ch04/ch04_autocoides_rang.png",
+              slideDia: "Dia 7 — Résumé des Autacoïdes (Rang Fig. 15.5)",
+              slideCaption: "Carte complète des sites d'action : Glucocorticoïdes (PLA2 via lipocortine + induction COX-2), AINS (COX), Zileuton (5-LOX) et Montélukast / Zafirlukast (récepteurs aux leucotriènes).",
+              examNote: "Montélukast / Zafirlukast = ANTAGONISTES CysLT1 (p.o., fond asthme + rhinite). Structures : PGE2 (1 cétone), PGF2α (2 OH), PGI2 (double cycle O), TXA2 (cycle 6 O), LT (chaîne ouverte).",
+              apply(svg) { ['j4s3Lt','j4s3Map','j4s3Str'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initJonasChapter(window.JONAS_CHAPTER_DATA);
+  </script>
+</body>
+</html>

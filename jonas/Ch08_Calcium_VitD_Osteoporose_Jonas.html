@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 08 — Calcium, Vitamine D &amp; Ostéoporose | Pr J.-C. Jonas</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine_jonas_hub.js"></script>
+  <script>
+    window.JONAS_CHAPTER_DATA = {
+      id: "j08",
+      num: "08",
+      mp3File: "Ch08_Calcium_VitD_Osteoporose_Voix_Alex.mp3",
+      dias: "Dias 1–29 · Version Cours Intégral (2026–2027)",
+      title: "Calcium, Vitamine D & Ostéoporose",
+      subtitle: "Cours complet : remodelage & axe RANK/RANKL/OPG, hyper/hypocalcémie, les 4 formes de vitamine D (foie vs rein), calcitonine (abandonnée ostéoporose), tériparatide intermittent & cinacalcet, bisphosphonates (3 générations, prise orale, ONM) et dénosumab.",
+      prev: "Ch07_Thyroxine_Iode_Antithyroidiens_Jonas.html",
+      next: "Ch09_Insuline_Antidiabetiques_Jonas.html",
+      mnemo: "<strong>« Foie → Calcifédiol · Rein → Alfacalcidol/Calcitriol · Alendronate = à jeun, eau plate, debout 1h · Dénosumab = IgG2 anti-RANKL (⚠ hypoCa IRC) · Tériparatide = max 18 mois ! »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Cible / Récepteur",
+            "Action & PK clé",
+            "Indication clinique / Piège",
+            "Dia"
+      ],
+      "rows": [
+            [
+                  "Colécalciférol (Vit D3)",
+                  "Précurseur → calcitriol (récepteur VDR)",
+                  "Stocké graisse, activé par foie puis rein (1000 UI = 25 µg)",
+                  "Composé de choix standard (400 UI prév., 800 UI + Ca ostéoporose, 4000 UI curatif)",
+                  "Dia 12–14"
+            ],
+            [
+                  "Calcifédiol (25-OH Vit D3)",
+                  "Précurseur rénal → calcitriol",
+                  "Court-circuite la 25-hydroxylation hépatique (T½ ~2 sem., DBP)",
+                  "Composé de choix en cas d'INSUFFISANCE HÉPATIQUE",
+                  "Dia 12"
+            ],
+            [
+                  "Alfacalcidol (1-OH Vit D3)",
+                  "Précurseur hépatique → calcitriol",
+                  "Court-circuite la 1α-hydroxylase rénale (~1 µg/j)",
+                  "Insuffisance rénale (hyperPTH secondaire), hypoparathyroïdie (contrôler Ca²⁺ !)",
+                  "Dia 12, 14"
+            ],
+            [
+                  "Calcitriol (1,25-diOH Vit D3)",
+                  "Agoniste direct récepteur nucléaire VDR",
+                  "↑ Calbindine intestinale, ↑ Ca²⁺ & PO4 (~0,25 µg/j, T½ 3–5 j)",
+                  "Insuffisance rénale, hypoparathyroïdie · ⚠ Contrôler calcémie (hypercalcémie !)",
+                  "Dia 12–14"
+            ],
+            [
+                  "Salcatonine (Calcitonine saumon)",
+                  "Agoniste GPCR Gs sur ostéoclastes",
+                  "20× plus puissante que humaine, inhibe ostéoclastes → ↓ Ca²⁺ & PO4",
+                  "HyperCa²⁺ tumorale aiguë, immobilisation (2–4 sem), Paget (3 mois) · ❌ PLUS ostéoporose !",
+                  "Dia 16–17"
+            ],
+            [
+                  "Tériparatide (PTH 1–34)",
+                  "Agoniste GPCR Gs ostéoblastes (intermittent)",
+                  "Administration intermittente (20 µg/j SC) → STIMULE synthèse osseuse !",
+                  "Ostéoporose post-ménopausique SÉVÈRE · Max 18 mois (ostéosarcome rat)",
+                  "Dia 18–19"
+            ],
+            [
+                  "Cinacalcet",
+                  "Calcimimétique : agoniste du CaSR parathyroïdien",
+                  "Inhibe la sécrétion de PTH par les glandes parathyroïdes",
+                  "Hyperparathyroïdie primaire et secondaire (insuffisance rénale)",
+                  "Dia 19"
+            ],
+            [
+                  "Alendronate (2e gén.)",
+                  "Ostéoclastes (inhibe prénylation Ras)",
+                  "Analogue P-C-P (×10–100), inhibe résorption osseuse, ↑ DMO",
+                  "Ostéoporose, prévention GC &gt; 3 mois (p.o. 1×/sem à jeun, eau plate, debout 1h !)",
+                  "Dia 20–24"
+            ],
+            [
+                  "Risédronate / Zolédronate (3e gén.)",
+                  "Ostéoclastes (cycle azoté, ×10 000 !)",
+                  "Inhibition très puissante de la résorption osseuse",
+                  "Ostéoporose (zolédronate 4 mg IV 1×/an), hyperCa²⁺ tumorale, Paget · EI : ONM",
+                  "Dia 20–24"
+            ],
+            [
+                  "Dénosumab",
+                  "Ac monoclonal IgG2 anti-RANKL (analogue OPG)",
+                  "Bloque RANK-RANKL → inhibe recrutement/activité ostéoclastes",
+                  "Ostéoporose haut risque, castration ♂, métastases (60 mg SC 2×/an + Ca/Vit D · ⚠ hypoCa IRC)",
+                  "Dia 26–27"
+            ],
+            [
+                  "Raloxifène (SERM, rappel)",
+                  "Modulateur sélectif récepteur œstrogènes",
+                  "Agoniste osseux (↑ OPG / ↓ résorption) · gain DMO modéré",
+                  "Ostéoporose post-ménopausique (moins puissant qu'alendronate/tériparatide)",
+                  "Dia 28–29"
+            ],
+            [
+                  "Gluconate Ca IV / Carbonate Ca p.o.",
+                  "Apport calcique direct (+ Al(OH)3 chélateur PO4)",
+                  "Corrige hypocalcémie aiguë (IV) ou chronique (1–1,5 g/j + Vit D)",
+                  "Hypocalcémie (&lt; 2 mmol/L), socle du traitement de l'ostéoporose",
+                  "Dia 8, 14"
+            ]
+      ]
+},
+      cardSummary: [
+      [
+            "1. Vitamine D",
+            "Standard = Colécalciférol (D3) · Foie malade = Calcifédiol (25-OH) · Rein malade = Alfacalcidol (1-OH) ou Calcitriol (1,25-diOH) + contrôle calcémie !"
+      ],
+      [
+            "2. PTH / Calcitonine",
+            "Tériparatide intermittent (20 µg/j, max 18 mois) = ostéoformateur · Cinacalcet (CaSR) = ↓ PTH · Calcitonine = PLUS indiquée en ostéoporose (cancer)."
+      ],
+      [
+            "3. Bisphosphonates",
+            "P-C-P : Alendronate (2e) & Risédronate/Zolédronate (3e, ×10 000) bloquent Ras. Prise orale (~1 %) : à jeun, eau plate, 30 min avant repas/Ca, debout 1 h ! EI : ONM."
+      ],
+      [
+            "4. Dénosumab",
+            "IgG2 anti-RANKL (= OPG) : 60 mg SC 2×/an + Ca/Vit D. ⚠ Risque d'hypocalcémie majeure chez l'insuffisant rénal !"
+      ]
+],
+      openQuestions: [
+      {
+            "q": "Quelle forme de vitamine D choisissez-vous chez un patient sain, un insuffisant hépatique et un insuffisant rénal ? Quelle précaution s'impose avec les formes hydroxylées ?",
+            "a": "• Patient standard : <strong>colécalciférol (Vit D3)</strong>.<br>• Insuffisance hépatique : <strong>calcifédiol (25-OH Vit D3)</strong> (court-circuite le foie).<br>• Insuffisance rénale ou hypoparathyroïdie : <strong>alfacalcidol (1-OH)</strong> ou <strong>calcitriol (1,25-diOH)</strong> (court-circuitent la 1α-hydroxylase rénale).<br>• Précaution : <strong>contrôler régulièrement la calcémie</strong> (risque d'hypercalcémie !)."
+      },
+      {
+            "q": "Expliquez le mécanisme d'action du dénosumab, sa posologie et son risque majeur chez l'insuffisant rénal.",
+            "a": "Le <strong>dénosumab</strong> est un <strong>anticorps monoclonal humain IgG2 anti-RANKL</strong> (analogue de l'ostéoprotégérine OPG) : il empêche l'interaction RANK-RANKL et bloque le recrutement et l'activité des ostéoclastes. Posologie : <strong>60 mg SC 2×/an</strong>, toujours associé à <strong>Ca²⁺ + Vit D</strong>. Risque majeur en insuffisance rénale : <strong>hypocalcémie sévère</strong> (ainsi que rares ONM et fractures atypiques)."
+      },
+      {
+            "q": "Quels conseils précis donnez-vous au comptoir pour la prise d'alendronate oral, et pourquoi ?",
+            "a": "À cause de sa <strong>biodisponibilité très faible (~1 %)</strong> et du risque d'<strong>ulcère œsophagien</strong> : prendre <strong>à jeun le matin</strong> avec un <strong>grand verre d'eau plate</strong>, attendre <strong>30 min</strong> avant de manger et à distance du calcium/Vit D, et <strong>rester debout ou assis 1 heure</strong> sans se coucher. Préférer la prise hebdomadaire (ou zolédronate 4 mg IV 1×/an) pour la compliance."
+      },
+      {
+            "q": "Expliquez le paradoxe du tériparatide (PTH 1–34) dans l'ostéoporose et pourquoi sa durée est limitée. Quelle est la cible du cinacalcet ?",
+            "a": "Alors qu'une exposition continue à la PTH résorbe l'os, l'administration <strong>intermittente</strong> de <strong>tériparatide</strong> (20 µg SC 1×/j) <strong>stimule la formation osseuse</strong> (ostéoporose sévère). Durée limitée à <strong>18 mois max</strong> à cause du risque d'<strong>ostéosarcome chez le rat</strong>. Le <strong>cinacalcet</strong> est un <strong>calcimimétique (agoniste du CaSR)</strong> qui inhibe la sécrétion de PTH (hyperparathyroïdie primaire/secondaire)."
+      },
+      {
+            "q": "Pourquoi la calcitonine de saumon (salcatonine) n'est-elle plus utilisée dans le traitement de l'ostéoporose ?",
+            "a": "Parce que son usage prolongé (surtout par voie nasale) est associé à une <strong>augmentation du risque de cancer (+0,7 à 2,4 %)</strong> et à l'apparition d'<strong>anticorps anti-calcitonine de saumon</strong> (résistance). Elle reste réservée à des cures courtes : hypercalcémie tumorale aiguë, immobilisation soudaine (2–4 sem.) et maladie de Paget en 2e choix (max 3 mois)."
+      }
+],
+      scenes: [
+        {
+          id: "s0",
+          tabTitle: "1. Remodelage, RANKL/OPG & Calcémie",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Homéostasie Phosphocalcique, Remodelage Osseux (RANK/RANKL/OPG) &amp; Dysnatrémies Ca²⁺</text>
+
+  <g id="j8s0Rem" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Remodelage &amp; Axe RANK / RANKL / OPG (Dias 3–5)</text>
+    <text x="54" y="102" font-size="10.5" fill="#1e3a8a">• Ostéoblastes : synthétisent l'os (ostéoïde) ET recrutent OC</text>
+    <text x="54" y="121" font-size="10.5" fill="#1e3a8a">• Ostéoclastes : résorbent la matrice osseuse</text>
+    <text x="54" y="142" font-size="10.5" font-weight="800" fill="#dc2626">• RANKL (sur ostéoblaste, ↑ par PTH &amp; Calcitriol) →</text>
+    <text x="54" y="159" font-size="10" fill="#7f1d1d">  active RANK sur précurseur → maturation OSTÉOCLASTE !</text>
+    <text x="54" y="180" font-size="10.5" font-weight="800" fill="#166534">• OPG (ostéoprotégérine, ↑ par ŒSTRADIOL) : piège RANKL !</text>
+    <text x="54" y="198" font-size="10" fill="#14532d">  → Le DÉNOSUMAB est un anticorps analogue d'OPG !</text>
+  </g>
+
+  <g id="j8s0Hor" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Bilan des 3 Hormones Majeures (Dia 6)</text>
+    <text x="444" y="104" font-size="10.5" font-weight="800" fill="#1d4ed8">• PTH : ↑ Calcémie, ↓ Phosphatémie (↑ os, ↓ excr. Ca, ↑ calcitriol)</text>
+    <text x="444" y="126" font-size="10.5" font-weight="800" fill="#166534">• Calcitriol (Vit D) : ↑ Calcémie ET ↑ Phosphorémie</text>
+    <text x="444" y="144" font-size="10" fill="#14532d">  (↑ absorption intestinale Ca/P → ↑ stock Ca total)</text>
+    <text x="444" y="166" font-size="10.5" font-weight="800" fill="#dc2626">• Calcitonine : ↓ Calcémie &amp; ↓ Phosphorémie (inhibe OC)</text>
+    <text x="444" y="188" font-size="10" fill="#64748b">Œstrogènes : ↓ résorption (prévient ostéoporose) · GC : ↑ perte</text>
+  </g>
+
+  <g id="j8s0Dis" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">Urgences Calciques : Hypercalcémie vs Hypocalcémie (Dias 7–8)</text>
+    <rect x="58" y="274" width="348" height="98" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="232" y="294" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">Hypercalcémie (&gt; 3 mmol/L)</text>
+    <text x="72" y="314" font-size="10" fill="#7f1d1d">• Dépression SNC, faiblesse (&gt; 4 : calcifications tissulaires)</text>
+    <text x="72" y="332" font-size="10" fill="#7f1d1d">• Causes : hyperPTH, cancer/métastases, excès Vit D, sarcoïdose</text>
+    <text x="72" y="352" font-size="10.5" font-weight="800" fill="#166534">• Ttt : Réhydratation + GC + Zolédronate IV (ou Calcitonine)</text>
+
+    <rect x="428" y="274" width="354" height="98" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="605" y="294" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Hypocalcémie (&lt; 2 mmol/L)</text>
+    <text x="442" y="314" font-size="10" fill="#1e3a8a">• Hyperexcitabilité, signe Trousseau, tétanie (&lt; 1,5), décès (&lt; 1)</text>
+    <text x="442" y="332" font-size="10" fill="#1e3a8a">• Causes : hyperventilation (↑ pH !), hypoPTH, carence Vit D, IRC</text>
+    <text x="442" y="352" font-size="10.5" font-weight="800" fill="#166534">• Ttt : Gluconate Ca IV / Carbonate Ca p.o. + Vit D + Al(OH)3</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j8s0Rem','j8s0Hor','j8s0Dis'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "1. Remodelage, RANKL/OPG & Calcémie",
+              color: "#2563eb",
+              fx: [420, 210],
+              title: "1. Remodelage osseux : ostéoblastes, ostéoclastes et système RANK / RANKL / OPG.",
+              text: "Comprendre que les ostéoblastes recrutent les ostéoclastes via RANKL (stimulé par PTH/calcitriol) et les freinent via OPG (stimulée par œstradiol) explique le mécanisme du dénosumab.",
+              why: "Comprendre que les ostéoblastes recrutent les ostéoclastes via RANKL (stimulé par PTH/calcitriol) et les freinent via OPG (stimulée par œstradiol) explique le mécanisme du dénosumab.",
+              slideImg: "assets/figs/ch08/ch08_rankl_opg.png",
+              slideDia: "Dia 5 — Recrutement des ostéoclastes : RANK, RANKL et OPG",
+              slideCaption: "L'ostéoblaste exprime RANKL (stimulé par PTH et calcitriol) qui active RANK sur le précurseur d'ostéoclaste ; l'ostéoprotégérine OPG (stimulée par l'œstradiol) piège RANKL.",
+              examNote: "RANKL (↑ PTH, calcitriol) active RANK → ostéoclaste. OPG (↑ œstradiol) piège RANKL. Dénosumab = analogue anticorps d'OPG !",
+              apply(svg) { svg.getElementById('j8s0Rem').style.opacity=1; }
+            },
+            {
+              badge: "1. Remodelage, RANKL/OPG & Calcémie",
+              color: "#2563eb",
+              fx: [420, 210],
+              title: "2. Tableau des 3 hormones (PTH, Calcitriol, Calcitonine) & urgences hyper/hypocalcémie.",
+              text: "Bien différencier hypercalcémie (> 3 mmol/L → réhydratation + GC + zolédronate IV) et hypocalcémie (< 2 mmol/L → signe de Trousseau, tétanie → gluconate Ca IV + Vit D).",
+              why: "Bien différencier hypercalcémie (> 3 mmol/L → réhydratation + GC + zolédronate IV) et hypocalcémie (< 2 mmol/L → signe de Trousseau, tétanie → gluconate Ca IV + Vit D).",
+              slideImg: "assets/figs/ch08/ch08_table_hormones.png",
+              slideDia: "Dia 6 — Bilan hormonal sur la calcémie et le calcium total",
+              slideCaption: "Comparaison des effets de la calcitonine, du calcitriol, de la PTH, de la thyroxine, des glucocorticoïdes, des œstrogènes et de la GH.",
+              examNote: "PTH : ↑Ca / ↓PO4 · Calcitriol : ↑Ca / ↑PO4 · Calcitonine : ↓Ca / ↓PO4. Hypercalcémie → réhydratation + GC + zolédronate IV.",
+              apply(svg) { ['j8s0Rem','j8s0Hor','j8s0Dis'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s1",
+          tabTitle: "2. Vitamine D & Choix Foie / Rein",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Vitamine D : Les 4 Formes Disponibles &amp; Choix selon Foie / Rein (Dias 11–15)</text>
+
+  <g id="j8s1Met" opacity="0">
+    <rect x="40" y="58" width="760" height="148" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="420" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Cascade d'Activation (Peau → Foie → Rein) &amp; Choix Clinique (Dia 12)</text>
+    <rect x="56" y="94" width="174" height="98" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="143" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">1. Colécalciférol (D3)</text>
+    <text x="66" y="134" font-size="10" fill="#1e3a8a">• ~100 µg/j · stock graisse</text>
+    <text x="66" y="152" font-size="10" font-weight="800" fill="#166534">• COMPOSÉ DE CHOIX</text>
+    <text x="66" y="170" font-size="10" fill="#1e3a8a">  standard (prévention / ostéo)</text>
+
+    <rect x="242" y="94" width="174" height="98" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="329" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">2. Calcifédiol (25-OH)</text>
+    <text x="252" y="134" font-size="10" fill="#78350f">• ~10 µg/j · T½ ~2 sem.</text>
+    <text x="252" y="152" font-size="10" font-weight="800" fill="#dc2626">• Choix si INSUFFISANCE</text>
+    <text x="252" y="168" font-size="10" font-weight="800" fill="#dc2626">  HÉPATIQUE !</text>
+
+    <rect x="428" y="94" width="174" height="98" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="515" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">3. Alfacalcidol (1-OH)</text>
+    <text x="438" y="134" font-size="10" fill="#14532d">• ~1 µg/j · court-circuite</text>
+    <text x="438" y="150" font-size="10" fill="#14532d">  la 1α-hydroxylase rénale</text>
+    <text x="438" y="170" font-size="10" font-weight="800" fill="#166534">• Choix si INSUFF. RÉNALE</text>
+
+    <rect x="614" y="94" width="172" height="98" rx="8" fill="#faf5ff" stroke="#7c3aed"/>
+    <text x="700" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">4. Calcitriol (1,25-diOH)</text>
+    <text x="624" y="134" font-size="10" fill="#4c1d95">• ~0,25 µg/j · T½ 3–5 j</text>
+    <text x="624" y="152" font-size="10" font-weight="800" fill="#5b21b6">• Forme ACTIVE directe</text>
+    <text x="624" y="170" font-size="10" font-weight="700" fill="#dc2626">• IRC / HypoPTH (ctrl Ca²⁺!)</text>
+  </g>
+
+  <g id="j8s1Ind" opacity="0">
+    <rect x="40" y="224" width="760" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="248" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Mode d'Action, Doses (1000 UI = 25 µg) &amp; Précautions (Dias 13–14)</text>
+    <text x="58" y="274" font-size="10.5" font-weight="700" fill="#14532d">• Récepteur nucléaire → ↑ CALBINDINE intestinale (absorption Ca²⁺ &amp; PO4) + ↑ ostéocalcine → globalement pro-minéralisation</text>
+    <text x="58" y="298" font-size="10.5" font-weight="700" fill="#1d4ed8">• Rachitisme / Ostéomalacie : prévention 400 UI/j · curatif 4000 UI/j · Taux idéal calcifédiol : 15–50 ng/mL</text>
+    <text x="58" y="322" font-size="10.5" font-weight="700" fill="#166534">• Ostéoporose post-ménopausique : 800 UI/j Vit D + 1–1,5 g/j carbonate de calcium (base de tout traitement !)</text>
+    <text x="58" y="346" font-size="10.5" font-weight="800" fill="#dc2626">⚠ EI : Hypercalcémie, troubles GI, stupeur → CONTRÔLER LA CALCÉMIE sous formes hydroxylées (alfacalcidol, calcitriol) !</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j8s1Met','j8s1Ind'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "2. Vitamine D & Choix Foie / Rein",
+              color: "#16a34a",
+              fx: [420, 210],
+              title: "1. Les 4 formes de Vitamine D : colécalciférol (standard), calcifédiol (foie), alfacalcidol / calcitriol (rein).",
+              text: "Question classique de Jonas : quelle forme de vitamine D choisir chez un insuffisant hépatique (calcifédiol 25-OH) ou chez un insuffisant rénal (alfacalcidol 1-OH ou calcitriol 1,25-diOH) ?",
+              why: "Question classique de Jonas : quelle forme de vitamine D choisir chez un insuffisant hépatique (calcifédiol 25-OH) ou chez un insuffisant rénal (alfacalcidol 1-OH ou calcitriol 1,25-diOH) ?",
+              slideImg: "assets/figs/ch08/ch08_vitd_metab.png",
+              slideDia: "Dia 11 — Synthèse et double hydroxylation (foie puis rein) de la Vitamine D",
+              slideCaption: "7-déhydrocholestérol (UV) → Vit D3 → 25-hydroxylation hépatique (calcifédiol) → 1α-hydroxylation rénale stimulée par PTH (calcitriol).",
+              examNote: "Standard → Colécalciférol (D3) · Insuff. HÉPATIQUE → Calcifédiol (25-OH) · Insuff. RÉNALE / HypoPTH → Alfacalcidol (1-OH) ou Calcitriol (1,25-diOH) + contrôle calcémie !",
+              apply(svg) { svg.getElementById('j8s1Met').style.opacity=1; }
+            },
+            {
+              badge: "2. Vitamine D & Choix Foie / Rein",
+              color: "#16a34a",
+              fx: [420, 210],
+              title: "2. Calbindine intestinale, rachitisme/ostéomalacie (400 vs 4000 UI/j) et ostéoporose (800 UI + Ca).",
+              text: "Bien retenir la conversion 1000 UI = 25 µg et les posologies clés : 400 UI/j (prévention), 4000 UI/j (curatif rachitisme/ostéomalacie), 800 UI/j + 1–1,5 g Ca (ostéoporose).",
+              why: "Bien retenir la conversion 1000 UI = 25 µg et les posologies clés : 400 UI/j (prévention), 4000 UI/j (curatif rachitisme/ostéomalacie), 800 UI/j + 1–1,5 g Ca (ostéoporose).",
+              examNote: "1000 UI = 25 µg · Calbindine intestinale · Prévention 400 UI/j, curatif 4000 UI/j, ostéoporose 800 UI/j + 1–1,5 g/j CaCO3.",
+              apply(svg) { ['j8s1Met','j8s1Ind'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s2",
+          tabTitle: "3. Calcitonine, PTH (Tériparatide) & Cinacalcet",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Calcitonine (Salcatonine), PTH (Tériparatide) &amp; Cinacalcet (Dias 16–19)</text>
+
+  <g id="j8s2Cal" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">Calcitonine / Salcatonine (32 AA · Dias 16–17)</text>
+    <text x="54" y="102" font-size="10.5" fill="#7f1d1d">• Salcatonine (saumon) : 20× plus puissante (IM/IV/SC, T½ 30–60m)</text>
+    <text x="54" y="121" font-size="10.5" font-weight="700" fill="#991b1b">• GPCR Gs → inhibe ostéoclastes → ↓ calcémie &amp; ↓ phosphorémie</text>
+    <text x="54" y="142" font-size="10.5" font-weight="800" fill="#dc2626">⚠ N'EST PLUS UN TRAITEMENT DE L'OSTÉOPOROSE !</text>
+    <text x="54" y="160" font-size="10" fill="#7f1d1d">  (risque accru de cancer +0,7 à 2,4 % si usage prolongé/nasal !)</text>
+    <text x="54" y="180" font-size="10" font-weight="700" fill="#1e3a8a">• Reste : hypercalcémie tumorale aiguë, immobilisation (2–4 sem),</text>
+    <text x="54" y="196" font-size="10" fill="#1e3a8a">  Paget (max 3 mois, 2e choix) · Ac anti-saumon → résistance</text>
+  </g>
+
+  <g id="j8s2Pth" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">PTH (84 AA) &amp; Tériparatide (PTH 1–34 · Dias 18–19)</text>
+    <text x="444" y="102" font-size="10.5" fill="#14532d">• PTH continue (hyperPTH) → ↑ ostéoclastes (résorption osseuse !)</text>
+    <text x="444" y="122" font-size="10.5" font-weight="800" fill="#166534">• TÉRIPARATIDE (PTH 1–34) en injection INTERMITTENTE</text>
+    <text x="444" y="139" font-size="10" font-weight="700" fill="#14532d">  (20 µg SC 1×/j, MAX 18 MOIS) → STIMULE LA FORMATION OSSEUSE !</text>
+    <text x="444" y="160" font-size="10.5" fill="#14532d">• Indication : ostéoporose post-ménopausique SÉVÈRE (top DMO !)</text>
+    <text x="444" y="180" font-size="10.5" font-weight="800" fill="#dc2626">• EI / limite : risque d'OSTÉOSARCOME chez le rat (max 18 mois !)</text>
+  </g>
+
+  <g id="j8s2Cin" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Calcimimétique : CINACALCET (Agoniste du Ca-Sensing Receptor · Dia 19)</text>
+    <text x="58" y="290" font-size="11" font-weight="800" fill="#1e3a8a">• Cible : agoniste allostérique du Récepteur Sensible au Calcium (CaSR) sur les glandes parathyroïdes</text>
+    <text x="58" y="316" font-size="11" font-weight="700" fill="#166534">• Effet : « trompe » la parathyroïde en lui faisant croire que la calcémie est haute → ↓ sécrétion de PTH !</text>
+    <text x="58" y="344" font-size="11" font-weight="700" fill="#5b21b6">• Indications : Hyperparathyroïdie PRIMAIRE et hyperparathyroïdie SECONDAIRE (insuffisance rénale chronique)</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j8s2Cal','j8s2Pth','j8s2Cin'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "3. Calcitonine, PTH (Tériparatide) & Cinacalcet",
+              color: "#7c3aed",
+              fx: [420, 210],
+              title: "1. Calcitonine de saumon (20× plus puissante) : PLUS d'indication ostéoporose (risque cancer !).",
+              text: "Piège exam : la calcitonine N'EST PLUS utilisée dans l'ostéoporose à cause d'un risque accru de cancer (+0,7 à 2,4 %) lors d'usage prolongé, surtout par voie nasale.",
+              why: "Piège exam : la calcitonine N'EST PLUS utilisée dans l'ostéoporose à cause d'un risque accru de cancer (+0,7 à 2,4 %) lors d'usage prolongé, surtout par voie nasale.",
+              examNote: "Salcatonine (saumon, ×20) : N'EST PLUS indiquée dans l'ostéoporose (risque cancer si usage prolongé) ! Uniquement cures courtes (hyperCa²⁺ aiguë, immobilisation, Paget).",
+              apply(svg) { svg.getElementById('j8s2Cal').style.opacity=1; }
+            },
+            {
+              badge: "3. Calcitonine, PTH (Tériparatide) & Cinacalcet",
+              color: "#7c3aed",
+              fx: [420, 210],
+              title: "2. Paradoxe de la PTH : continue = résorption ↔ Tériparatide intermittent (20 µg/j max 18 mois) = FORMATION !",
+              text: "Le fragment 1-34 recombinant (tériparatide) en 1 injection SC/j stimule la synthèse osseuse (plus fort gain de DMO !), mais est limité à 18 mois pour risque d'ostéosarcome chez le rat.",
+              why: "Le fragment 1-34 recombinant (tériparatide) en 1 injection SC/j stimule la synthèse osseuse (plus fort gain de DMO !), mais est limité à 18 mois pour risque d'ostéosarcome chez le rat.",
+              examNote: "Tériparatide (PTH 1–34 intermittent, 20 µg/j SC, MAX 18 mois) = ostéoformateur (ostéoporose sévère ; risque ostéosarcome rat). Cinacalcet = agoniste CaSR (↓ PTH).",
+              apply(svg) { ['j8s2Cal','j8s2Pth','j8s2Cin'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s3",
+          tabTitle: "4. Bisphosphonates : Générations & Comptoir",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Bisphosphonates (3 Générations, Prise au Comptoir &amp; Ostéonécrose) (Dias 20–25)</text>
+
+  <g id="j8s3Gen" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Analogues P-C-P Non Hydrolysables (Dias 20–21)</text>
+    <text x="54" y="102" font-size="10.5" fill="#1e3a8a">• P-C-P lie Ca²⁺ osseux → absorbés par les ostéoclastes actifs</text>
+    <text x="54" y="122" font-size="10.5" fill="#1e3a8a">• 1re gén. (non azotée, clodronate) : apoptose ostéoclastes</text>
+    <text x="54" y="141" font-size="10.5" font-weight="700" fill="#1d4ed8">• 2e gén. (amine : ALENDRONATE, pamidronate, ×10–100) :</text>
+    <text x="54" y="157" font-size="10" fill="#1e40af">  inhibent la PRÉNYLATION des protéines G (Ras)</text>
+    <text x="54" y="176" font-size="10.5" font-weight="800" fill="#166534">• 3e gén. (cycle azoté : RISÉDRONATE, ZOLÉDRONATE, ×10 000 !)</text>
+    <text x="54" y="195" font-size="10" fill="#14532d">• Ind. : Ostéoporose, GC &gt; 3 mois, Paget, hyperCa²⁺ tumorale (IV)</text>
+  </g>
+
+  <g id="j8s3Pk" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">★ RÈGLES DE PRISE AU COMPTOIR (Dia 24)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#dc2626">• Biodisponibilité orale TRÈS FAIBLE (~1 % !)</text>
+    <text x="444" y="122" font-size="10.5" font-weight="700" fill="#78350f">1. À JEUN le matin avec un GRAND verre d'EAU PLATE</text>
+    <text x="444" y="140" font-size="10.5" font-weight="700" fill="#78350f">2. Attendre 30 min avant de manger (à distance Ca²⁺/Vit D !)</text>
+    <text x="444" y="158" font-size="10.5" font-weight="800" fill="#dc2626">3. Rester DEBOUT / ASSIS 1 heure (prévenir ULCÈRE ŒSOPHAGE)</text>
+    <text x="444" y="180" font-size="10.5" font-weight="700" fill="#166534">• Compliance : Alendronate 1×/semaine ou Zolédronate 4 mg IV 1×/an</text>
+  </g>
+
+  <g id="j8s3Onm" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">Effets Indésirables Graves : Œsophage &amp; Ostéonécrose de la Mâchoire (Dias 24–25)</text>
+    <text x="58" y="288" font-size="10.5" font-weight="700" fill="#7f1d1d">• Alendronate p.o. : diarrhée, œsophagite / ulcère œsophagien (surveiller risque cancer si œsophage de Barrett)</text>
+    <text x="58" y="314" font-size="11" font-weight="800" fill="#dc2626">• OSTÉONÉCROSE DE LA MÂCHOIRE (et du conduit auditif externe) : surtout sous IV forte dose en oncologie !</text>
+    <text x="58" y="340" font-size="10.5" font-weight="700" fill="#166534">• Persistance osseuse très longue : l'effet sur la DMO persiste plusieurs années après l'arrêt (étude Bone NEJM 2004)</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j8s3Gen','j8s3Pk','j8s3Onm'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "4. Bisphosphonates : Générations & Comptoir",
+              color: "#d97706",
+              fx: [420, 210],
+              title: "1. Les 3 générations (P-C-P) : clodronate (1re) → alendronate (2e, prénylation Ras) → zolédronate (3e, ×10 000).",
+              text: "Bien connaître le mécanisme des 2e/3e générations (inhibition de la prénylation des protéines G / Ras dans les ostéoclastes) et la hiérarchie de puissance.",
+              why: "Bien connaître le mécanisme des 2e/3e générations (inhibition de la prénylation des protéines G / Ras dans les ostéoclastes) et la hiérarchie de puissance.",
+              slideImg: "assets/figs/ch08/ch08_bisphosphonates_struct.png",
+              slideDia: "Dia 20 — Chimie des Bisphosphonates (1re, 2e et 3e générations)",
+              slideCaption: "Analogues P-C-P non hydrolysables du pyrophosphate : 1re gén. non azotée (clodronate), 2e gén. amine (alendronate, ×10–100), 3e gén. cycle azoté (risédronate, zolédronate, ×10 000).",
+              examNote: "Bisphosphonates P-C-P : 2e gén. (alendronate, ×10–100) et 3e gén. (risédronate, zolédronate, ×10 000) inhibent la prénylation des protéines G (Ras) dans l'ostéoclaste.",
+              apply(svg) { svg.getElementById('j8s3Gen').style.opacity=1; }
+            },
+            {
+              badge: "4. Bisphosphonates : Générations & Comptoir",
+              color: "#d97706",
+              fx: [420, 210],
+              title: "2. Conseils vitaux au comptoir (~1 % absorbé, à jeun, eau plate, debout 1h) & ostéonécrose de la mâchoire.",
+              text: "Le mode de prise oral de l'alendronate est un incontournable du pharmacien : biodisponibilité 1 % → à jeun, grand verre d'eau plate, 30 min avant repas/Ca²⁺, rester debout 1 heure (ulcère œsophage !).",
+              why: "Le mode de prise oral de l'alendronate est un incontournable du pharmacien : biodisponibilité 1 % → à jeun, grand verre d'eau plate, 30 min avant repas/Ca²⁺, rester debout 1 heure (ulcère œsophage !).",
+              examNote: "Biodisponibilité ~1 % → à jeun + grand verre d'EAU PLATE + attendre 30 min (loin du Ca²⁺) + rester DEBOUT 1 h (ulcère œsophage). Zolédronate = 4 mg IV 1×/an. EI grave : ONM.",
+              apply(svg) { ['j8s3Gen','j8s3Pk','j8s3Onm'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s4",
+          tabTitle: "5. Dénosumab & Comparaison Ostéoporose",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Dénosumab (Anti-RANKL) &amp; Stratégie Globale de l'Ostéoporose (Dias 26–29)</text>
+
+  <g id="j8s4Den" opacity="0">
+    <rect x="40" y="58" width="372" height="164" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">DÉNOSUMAB (Ac Monoclonal IgG2 · Dias 26–27)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="800" fill="#5b21b6">• Anticorps humain anti-RANKL (analogue d'OPG !)</text>
+    <text x="54" y="120" font-size="10.5" fill="#4c1d95">• Empêche interaction RANK-RANKL → bloque ostéoclastes</text>
+    <text x="54" y="140" font-size="10.5" font-weight="700" fill="#166534">• Posologie : 60 mg SC 2× / AN (+ tjs associer Ca²⁺ + Vit D)</text>
+    <text x="54" y="159" font-size="10" fill="#4c1d95">• Ind. : ostéoporose post-ménopause, castration chimique (♂),</text>
+    <text x="54" y="175" font-size="10" fill="#4c1d95">  métastases osseuses, corticothérapie prolongée</text>
+    <text x="54" y="195" font-size="10" font-weight="800" fill="#dc2626">• EI : douleurs MS, infections, ONM, HYPOCALCÉMIE (IRC !)</text>
+  </g>
+
+  <g id="j8s4Str" opacity="0">
+    <rect x="428" y="58" width="372" height="164" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Hiérarchie d'Efficacité DMO &amp; Classes (Dias 28–29)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#166534">1. OSTÉOFORMATEUR : Tériparatide (PTH 1–34 intermittent)</text>
+    <text x="444" y="119" font-size="10" fill="#14532d">   → +14 % DMO lombaire (meilleure courbe, max 18 mois !)</text>
+    <text x="444" y="140" font-size="10.5" font-weight="800" fill="#1d4ed8">2. ANTIRÉSORBEURS MAJEURS :</text>
+    <text x="444" y="157" font-size="10" fill="#1e3a8a">   • Bisphosphonates (Alendronate, Risédronate, Zolédronate)</text>
+    <text x="444" y="173" font-size="10" fill="#1e3a8a">   • Dénosumab (anti-RANKL, 60 mg SC 2×/an)</text>
+    <text x="444" y="193" font-size="10" fill="#5b21b6">3. Modérés : Œstrogènes / Raloxifène (SERM) · Socle : Ca + Vit D</text>
+  </g>
+
+  <g id="j8s4Rec" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Pièges Classiques d'Examen sur l'Ostéoporose</text>
+    <text x="58" y="288" font-size="10.5" font-weight="700" fill="#dc2626">• Ostéoporose = ↓ masse osseuse (résorption &gt;&gt; formation) SANS trouble de la minéralisation (≠ ostéomalacie !)</text>
+    <text x="58" y="312" font-size="10.5" font-weight="700" fill="#1e3a8a">• Calcitonine : N'EST PLUS indiquée dans l'ostéoporose (risque cancer si usage prolongé) !</text>
+    <text x="58" y="336" font-size="10.5" font-weight="700" fill="#166534">• Insuffisance hépatique → Calcifédiol (25-OH) · Insuffisance rénale → Alfacalcidol (1-OH) ou Calcitriol (1,25-diOH)</text>
+    <text x="58" y="360" font-size="10.5" font-weight="800" fill="#5b21b6">• Tériparatide intermittent = ANABOLIQUE osseux ↔ PTH continue = CATABOLIQUE osseux !</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j8s4Den','j8s4Str','j8s4Rec'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "5. Dénosumab & Comparaison Ostéoporose",
+              color: "#dc2626",
+              fx: [420, 210],
+              title: "1. Dénosumab (IgG2 anti-RANKL, 60 mg SC 2×/an) : indications et risque d'hypocalcémie majeure (IRC).",
+              text: "Le dénosumab reproduit l'action de l'OPG en bloquant RANKL ; 60 mg SC tous les 6 mois (+ toujours Ca²⁺/Vit D) ; attention à l'hypocalcémie majeure chez l'insuffisant rénal !",
+              why: "Le dénosumab reproduit l'action de l'OPG en bloquant RANKL ; 60 mg SC tous les 6 mois (+ toujours Ca²⁺/Vit D) ; attention à l'hypocalcémie majeure chez l'insuffisant rénal !",
+              slideImg: "assets/figs/ch08/ch08_denosumab_meca.png",
+              slideDia: "Dia 26 — Mécanisme du Dénosumab (analogue anticorps de l'OPG)",
+              slideCaption: "Le dénosumab (IgG2 humaine) se lie à RANKL et bloque l'activation des ostéoclastes par les ostéoblastes.",
+              examNote: "Dénosumab = IgG2 anti-RANKL (60 mg SC 2×/an + Ca/Vit D). ⚠ Risque d'HYPOCALCÉMIE majeure chez les insuffisants rénaux + ONM + fractures atypiques.",
+              apply(svg) { svg.getElementById('j8s4Den').style.opacity=1; }
+            },
+            {
+              badge: "5. Dénosumab & Comparaison Ostéoporose",
+              color: "#dc2626",
+              fx: [420, 210],
+              title: "2. Vue globale de tous les traitements de l'ostéoporose & courbes comparatives de DMO.",
+              text: "Visualiser sur les deux dernières diapos officielles (Rang + Goodman & Gilman) l'ensemble des leviers sur l'os et la supériorité du tériparatide et des bisphosphonates sur le raloxifène et la calcitonine.",
+              why: "Visualiser sur les deux dernières diapos officielles (Rang + Goodman & Gilman) l'ensemble des leviers sur l'os et la supériorité du tériparatide et des bisphosphonates sur le raloxifène et la calcitonine.",
+              slideImg: "assets/figs/ch08/ch08_osteo_rang.png",
+              slideDia: "Dia 28 — Vue globale des traitements de l'ostéoporose (Rang + Dénosumab)",
+              slideCaption: "Sites d'action comparés : Bisphosphonates, Dénosumab, Œstrogènes / Raloxifène, PTH recombinante (tériparatide) et effet délétère des Glucocorticoïdes.",
+              examNote: "Courbes DMO : Tériparatide > Alendronate > Œstradiol > Raloxifène > Calcitonine (abandonnée !). Ostéoporose = ↓ masse osseuse SANS trouble de minéralisation.",
+              apply(svg) { ['j8s4Den','j8s4Str','j8s4Rec'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initJonasChapter(window.JONAS_CHAPTER_DATA);
+  </script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 14 — Antiviraux des Hépatites (HBV / HCV) (Version Cours Intégral) | Van Bambeke</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine.js"></script>
+  <script>
+    window.CHAPTER_DATA = {
+      id: "ch14",
+      num: "14",
+      dias: "18 dias • Cours Intégral",
+      title: "Antiviraux des Hépatites (HBV / HCV)",
+      subtitle: "Hépatites A–E, PEG-Interféron α, Analogues HBV (Lamivudine, Ténofovir, Entécavir) & Antiviraux Directs HCV (-buvir, -prévir, -asvir)",
+      prev: "Ch13_Antiviraux_Respiratoires.html",
+      next: null,
+      mnemo: "🫀 « HCV guéri en 3 mois PO : -buvir (NS5B, Sofosbuvir + Amiodarone = BRADYCARDIE !), -prévir (NS3/4A sérine-protéase, CYP3A4, rash), -asvir (NS5A, P-gp/antiacides) — vérifier hep-druginteractions.org ! »",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Classe",
+            "Cible / Mécanisme",
+            "Spectre",
+            "Effets indésirables",
+            "Pièges & CI"
+      ],
+      "rows": [
+            [
+                  "<b>PEG-Interféron α (2a / 2b)</b>",
+                  "Cytokine pégylée (SC 1×/sem.)",
+                  "Stimule fortement le système endogène de défense antivirale",
+                  "HBV (historiquement HCV)",
+                  "Concentrations supra-physiologiques : syndrome grippal (> 50 %), troubles psy, cytopénies, auto-immunité",
+                  "Grossesse / contraception inadéquate, diabète mal contrôlé, maladies auto-immunes, maladies psychiatriques, thrombopénie/leucopénie"
+            ],
+            [
+                  "<b>Lamivudine</b>",
+                  "Analogue nucléosidique (cytidine)",
+                  "Reverse transcriptase / ADN polymérase (terminateur de chaîne)",
+                  "HBV, HIV-1/2, virus Herpès 1–5",
+                  "Surtout à dose élevée (HIV) : pancréatite (enfant HIV+), acidose lactique, hépatomégalie",
+                  "En combinaison dans HBV/SIDA (résistances rapides en monothérapie)"
+            ],
+            [
+                  "<b>Ténofovir</b>",
+                  "Analogue nucléotidique",
+                  "Reverse transcriptase / ADN polymérase (terminateur de chaîne)",
+                  "HBV, HIV-1/2, autres virus",
+                  "Néphrotoxicité, acidose lactique rare",
+                  "Substrat P-gp ; utilisé à la même dose pour HBV et SIDA (en combinaison)"
+            ],
+            [
+                  "<b>Entécavir</b>",
+                  "Analogue nucléosidique (guanosine)",
+                  "Reverse transcriptase / ADN polymérase HBV (terminateur de chaîne)",
+                  "HBV (et HIV-1/2 in vitro)",
+                  "Insomnie, acidose lactique rare",
+                  "Indiqué UNIQUEMENT dans l'hépatite B (PAS indiqué dans le HIV !)"
+            ],
+            [
+                  "<b>Sofosbuvir (-buvir)</b>",
+                  "DAA HCV — Inhibiteur ARN polymérase NS5B",
+                  "ARN polymérase NS5B du HCV",
+                  "HCV (traitement oral ≥ 3 mois en combinaison)",
+                  "BRADYCARDIE SÉVÈRE en association avec l'AMIODARONE !",
+                  "Substrat P-gp → résorption intestinale réduite par rifampicine ou millepertuis"
+            ],
+            [
+                  "<b>Inhibiteurs de protéase (-prévir : bocéprévir, etc.)</b>",
+                  "DAA HCV — Inhibiteurs sérine-protéase NS3/4A",
+                  "Sérine-protéase NS3/4A du HCV",
+                  "HCV (en combinaison orale)",
+                  "Rash cutané sévère ; bocéprévir : risque CV et thromboembolique",
+                  "Substrats/inhibiteurs CYP3A4 → vérifier hep-druginteractions.org !"
+            ],
+            [
+                  "<b>Daclatasvir, Lédipasvir (-asvir)</b>",
+                  "DAA HCV — Inhibiteurs de NS5A",
+                  "Protéine multifonctionnelle NS5A (réplication ARN + assemblage virions)",
+                  "HCV (en combinaison orale)",
+                  "Bonne tolérance globale",
+                  "Daclatasvir = CYP3A4 (pas avec inducteurs) ; Lédipasvir = éviter inducteurs P-gp (millepertuis) et à distance d'antiacides (↓ absorption)"
+            ]
+      ]
+},
+      card7: [
+      [
+            "⚙️ Mécanisme",
+            "PEG-IFN α : stimule le système endogène de défense antivirale. HBV : analogues nucléos(t)idiques (lamivudine, ténofovir, entécavir) terminateurs de chaîne sur la RT/ADN pol. HCV : DAA oraux (-buvir = NS5B, -prévir = sérine-protéase NS3/4A, -asvir = NS5A)."
+      ],
+      [
+            "🛡️ Résistance",
+            "HBV : combinaisons ou haute barrière de résistance (ténofovir, entécavir). HCV : combinaisons d'au moins 2 classes de DAA pendant au moins 3 mois."
+      ],
+      [
+            "💊 PK / Voies",
+            "Pégylation de l'IFN-α : t½ passe de 8 h à 54 h (2b) ou 70–90 h (2a) → 1 injection SC/semaine. DAA HCV : voie orale 1–2 co/jour ≥ 3 mois, interactions P-gp (sofosbuvir, lédipasvir), CYP3A4 (-prévir, daclatasvir) et antiacides (lédipasvir)."
+      ],
+      [
+            "🎯 Spectre",
+            "HAV/HEV = hépatites aiguës ; HBV (> 50 % des cancers hépatiques), HCV (60–80 % portage chronique), HDV (surinfection HBV = 80 % chronique, 40 % cirrhose)."
+      ],
+      [
+            "🏥 Indications",
+            "HBV chronique = Ténofovir, Entécavir (pas indiqué dans le VIH !), Lamivudine ou PEG-IFN α. HCV = antiviraux directs oraux (3 mois) permettant la guérison."
+      ],
+      [
+            "⚠️ Effets indésirables",
+            "PEG-IFN = syndrome grippal (> 50 %) + 5 CI majeures ; Ténofovir = néphrotoxicité ; Lamivudine = pancréatite/acidose lactique ; Sofosbuvir + Amiodarone = bradycardie ; -prévir = rash sévère (+ CV bocéprévir)."
+      ],
+      [
+            "🚨 Pièges examen",
+            "SOFOSBUVIR + AMIODARONE = BRADYCARDIE ! Entécavir = NON indiqué dans le VIH ! Lédipasvir à distance des antiacides et sans millepertuis ! Réflexe : hep-druginteractions.org."
+      ]
+],
+      quiz: [
+      {
+            "q": "Comment la pégylation modifie-t-elle la demi-vie de l'interféron α (t½ initiale = 8 h) ?",
+            "opts": [
+                  "Elle la réduit à 2 h",
+                  "Elle la prolonge à 54 h (PEG-IFN-α-2b) ou 70–90 h (PEG-IFN-α-2a), permettant 1 injection SC/semaine",
+                  "Elle permet une prise orale",
+                  "Elle supprime le syndrome grippal"
+            ],
+            "ans": 1,
+            "exp": "La pégylation porte la t½ de 8 h à 54–90 h (et le Tmax jusqu'à 72–96 h pour le 2a), autorisant une administration hebdomadaire SC."
+      },
+      {
+            "q": "Parmi les inhibiteurs de la RT/ADN polymérase utilisés dans le HBV, lequel n'est PAS indiqué dans le traitement du VIH ?",
+            "opts": [
+                  "Lamivudine",
+                  "Ténofovir",
+                  "Entécavir",
+                  "Aucun des trois"
+            ],
+            "ans": 2,
+            "exp": "Bien qu'actif sur HBV et HIV in vitro, l'entécavir (analogue de guanosine) est indiqué uniquement dans l'hépatite B, contrairement à la lamivudine et au ténofovir."
+      },
+      {
+            "q": "Quelles sont les deux interactions majeures à retenir pour le sofosbuvir (inhibiteur NS5B du HCV) ?",
+            "opts": [
+                  "Allongement QT avec la caféine",
+                  "Bradycardie sévère avec l'amiodarone + baisse d'absorption avec les inducteurs P-gp (rifampicine, millepertuis)",
+                  "Pancréatite avec les IPP",
+                  "Syndrome de lipodystrophie avec les statines"
+            ],
+            "ans": 1,
+            "exp": "Le sofosbuvir est substrat de la P-gp (rifampicine et millepertuis réduisent sa résorption intestinale) et expose à une bradycardie sévère avec l'amiodarone."
+      },
+      {
+            "q": "Quelles précautions d'interaction distinguent le daclatasvir et le lédipasvir (inhibiteurs NS5A du HCV) ?",
+            "opts": [
+                  "Ils sont tous deux éliminés par le poumon",
+                  "Daclatasvir = substrat CYP3A4 (pas avec inducteurs) ; Lédipasvir = éviter inducteurs P-gp (millepertuis) et espacer les antiacides (↓ absorption)",
+                  "Ils augmentent le temps de prothrombine",
+                  "Ils nécessitent du ritonavir"
+            ],
+            "ans": 1,
+            "exp": "Les inhibiteurs de NS5A bloquent la réplication de l'ARN et l'assemblage des virions ; il faut vérifier CYP3A4, P-gp et antiacides sur hep-druginteractions.org."
+      }
+],
+      scenes: [
+        {
+          id: "sc_hep_ifn",
+          tabTitle: "1. Hépatites A–E & PEG-Interféron α",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">Hépatites Virales (A–E) &amp; PEG-Interféron α (PK, EI, Contre-indications)</text>
+  <g id="grp-hep5" opacity="0.25">
+    <rect x="35" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="159" y="96" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">PATHOLOGIE LOURDE</text>
+    <text x="159" y="126" text-anchor="middle" fill="#cbd5e1" font-size="11">HAV / HEV : aiguës (mortalité ~1%)</text>
+    <rect x="52" y="142" width="214" height="62" rx="8" fill="#0c4a6e"/>
+    <text x="159" y="164" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="700">HBV (10 % chronique)</text>
+    <text x="159" y="184" text-anchor="middle" fill="#fde68a" font-size="11">&gt; 50 % des cancers du foie !</text>
+    <rect x="52" y="216" width="214" height="62" rx="8" fill="#064e3b"/>
+    <text x="159" y="238" text-anchor="middle" fill="#d1fae5" font-size="12" font-weight="700">HCV (60–80 % portage)</text>
+    <text x="159" y="258" text-anchor="middle" fill="#6ee7b7" font-size="11">Cirrhose 5–20 % • Cancer 1–5 %</text>
+    <rect x="52" y="290" width="214" height="64" rx="8" fill="#7f1d1d"/>
+    <text x="159" y="312" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700">HDV sur porteur HBV :</text>
+    <text x="159" y="334" text-anchor="middle" fill="#fee2e2" font-size="11">80 % chronique • ~40 % cirrhose !</text>
+  </g>
+  <g id="grp-pegpk" opacity="0.25">
+    <rect x="296" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+    <text x="420" y="96" text-anchor="middle" fill="#d8b4fe" font-size="15" font-weight="700">IFN-α → PEG-IFN-α</text>
+    <text x="420" y="124" text-anchor="middle" fill="#cbd5e1" font-size="11">1957 : découverte • 1980 : recomb.</text>
+    <text x="420" y="144" text-anchor="middle" fill="#a7f3d0" font-size="11">↑↑ Défenses antivirales endogènes</text>
+    <rect x="313" y="164" width="214" height="54" rx="8" fill="#1e1b4b"/>
+    <text x="420" y="186" text-anchor="middle" fill="#cbd5e1" font-size="11">IFN-α seul : t½ = 8 h</text>
+    <text x="420" y="204" text-anchor="middle" fill="#94a3b8" font-size="10">Tmax = 3–12 h</text>
+    <rect x="313" y="232" width="214" height="118" rx="8" fill="#3b0764"/>
+    <text x="420" y="256" text-anchor="middle" fill="#f3e8ff" font-size="12" font-weight="700">Formes PEGylées (SC 1×/sem.)</text>
+    <text x="420" y="280" text-anchor="middle" fill="#fde68a" font-size="11">PEG-IFN-α-2a : t½ 70–90 h</text>
+    <text x="420" y="298" text-anchor="middle" fill="#d8b4fe" font-size="10">(Tmax 72–96 h)</text>
+    <text x="420" y="320" text-anchor="middle" fill="#fde68a" font-size="11">PEG-IFN-α-2b : t½ 54 h</text>
+    <text x="420" y="338" text-anchor="middle" fill="#d8b4fe" font-size="10">(Tmax 15–44 h)</text>
+  </g>
+  <g id="grp-ifnci" opacity="0.25">
+    <rect x="557" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+    <text x="681" y="96" text-anchor="middle" fill="#fda4af" font-size="15" font-weight="700">EI &amp; 5 CI DE L'IFN-α</text>
+    <rect x="574" y="116" width="214" height="58" rx="8" fill="#7f1d1d"/>
+    <text x="681" y="140" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700">Syndrome grippal (&gt; 50 %)</text>
+    <text x="681" y="160" text-anchor="middle" fill="#fee2e2" font-size="10">Concentrations supra-physiologiques</text>
+    <text x="681" y="204" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">CONTRE-INDICATIONS :</text>
+    <text x="681" y="232" text-anchor="middle" fill="#e2e8f0" font-size="11">1. Grossesse / contracep. inadéquate</text>
+    <text x="681" y="256" text-anchor="middle" fill="#e2e8f0" font-size="11">2. Diabète mal contrôlé</text>
+    <text x="681" y="280" text-anchor="middle" fill="#e2e8f0" font-size="11">3. Maladies auto-immunes</text>
+    <text x="681" y="304" text-anchor="middle" fill="#e2e8f0" font-size="11">4. Maladies psychiatriques</text>
+    <text x="681" y="328" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">5. Thrombopénie, leucopénie</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#grp-hep5,#grp-pegpk,#grp-ifnci').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "1. Hépatites A–E",
+              color: "blue",
+              fx: [159, 210],
+              title: "Dias 1–3 : Une pathologie lourde (HAV à HEV) & historique des antiviraux",
+              text: "La diapositive 2 compare les 5 virus des hépatites (<b>HAV, HBV, HCV, HDV, HEV</b>). Tandis que HAV et HEV donnent surtout des hépatites aiguës, <b>HBV, HCV et HDV</b> font la gravité chronique : le <b>HBV</b> évolue en hépatite chronique dans 10 % des cas, mais il est à lui seul <b>responsable de plus de 50 % des cancers hépatiques</b> ! Le <b>HCV</b> entraîne un <b>portage chronique dans 60 à 80 % des cas</b>, 10 à 70 % d'hépatites chroniques et 5 à 20 % de cirrhoses. Quant au <b>HDV</b>, une surinfection chez un porteur chronique de HBV mène à <b>80 % d'hépatite chronique</b> et environ <b>40 % de cirrhose</b>. Sur la dia 3, la frise historique montre l'essor depuis 1992 (interféron-α-2b) vers les analogues du HBV (lamivudine, ténofovir, entécavir) puis la révolution de 2011–2014 pour le HCV (inhibiteurs de protéase, d'ARN polymérase et de NS5A).",
+              why: "Ces chiffres expliquent l'enjeu majeur de santé publique : traiter HBV et HCV, c'est prévenir directement la cirrhose et le carcinome hépatocellulaire.",
+              slideImg: "assets/ch14_figs/fig_hep_tableau.png",
+              slideDia: "Dia 2 • Hépatites virales : une pathologie lourde",
+              slideCaption: "Comparaison de l'évolution aiguë, chronique, cirrhotique et cancéreuse des virus HAV à HEV.",
+              examNote: "HBV = > 50 % des cancers hépatiques. HCV = 60–80 % portage chronique, 5–20 % cirrhose. Surinfection HDV sur HBV = 80 % chronique, 40 % cirrhose.",
+              apply(svg) { svg.querySelector('#grp-hep5').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "2. PEG-Interféron α",
+              color: "purple",
+              fx: [420, 210],
+              title: "Dias 4–6 : Histoire, mode d'action & pégylation de l'interféron α",
+              text: "Découvert en <b>1957</b> comme substance produite par les cellules immunitaires « interférant » avec la multiplication du virus Influenza, produit par <b>recombinaison génétique en 1980</b> et introduit en clinique vers <b>1990</b> (dia 4), l'<b>interféron α</b> stimule massivement notre <b>système endogène de défense antivirale</b> (dia 5) en induisant des protéines antivirales intracellulaires qui freinent la réplication virale. Son défaut initial (dia 6) était sa <b>demi-vie courte de 8 heures</b> (Tmax 3–12 h), obligeant des injections répétées. La <b>pégylation</b> (greffage de polyéthylène glycol) a transformé sa pharmacocinétique : le <b>PEG-IFN-α-2a</b> atteint une <b>t½ de 70 à 90 h</b> (Tmax 72–96 h) et le <b>PEG-IFN-α-2b</b> une <b>t½ de 54 h</b> (Tmax 15–44 h), permettant une seule <b>injection sous-cutanée par semaine</b> !",
+              why: "La pégylation est un exemple classique de galénique/pharmacocinétique moléculaire : on ralentit l'élimination d'une protéine thérapeutique pour passer de 3 injections à 1 seule injection hebdomadaire.",
+              slideImg: "assets/ch14_figs/fig_peg_ifn.png",
+              slideDia: "Dia 6 • De l'interféron vers le PEG-interféron",
+              slideCaption: "Allongement spectaculaire du Tmax et de la demi-vie (8 h → 54–90 h) permettant une injection SC par semaine.",
+              examNote: "IFN-α (t½ 8 h) → PEG-IFN-α-2a (t½ 70–90 h) & PEG-IFN-α-2b (t½ 54 h) = 1 injection SC/semaine.",
+              apply(svg) { svg.querySelector('#grp-hep5').setAttribute('opacity','1'); svg.querySelector('#grp-pegpk').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "3. EI & CI de l'IFN-α",
+              color: "red",
+              fx: [681, 210],
+              title: "Dia 7 : Effets secondaires supra-physiologiques & 5 contre-indications de l'interféron",
+              text: "Si l'interféron α est aujourd'hui largement supplanté par les traitements oraux bien tolérés, c'est en raison de ses <b>nombreux effets indésirables liés aux concentrations supra-physiologiques</b> de cette cytokine (dia 7) : un <b>syndrome grippal quasi systématique</b> (chez <b>plus de 50 % des patients</b>), ainsi que des troubles hématologiques, métaboliques, auto-immuns et psychiatriques. Madame Van Bambek liste <b>5 contre-indications formelles</b> à connaître par cœur : 1) <b>grossesse ou contraception inadéquate</b> ; 2) <b>diabète mal contrôlé</b> ; 3) <b>maladies auto-immunes</b> ; 4) <b>maladies psychiatriques</b> ; et 5) <b>thrombopénie ou leucopénie</b>.",
+              why: "Comprendre que l'interféron est une cytokine inflammatoire administrée à doses supra-physiologiques rend ses 5 contre-indications totalement intuitives (auto-immunité, dépression, moelle osseuse, diabète, grossesse).",
+              slideImg: "assets/ch14_figs/fig_ifn_ei.png",
+              slideDia: "Dia 7 • Effets secondaires et contre-indications de l'interféron",
+              slideCaption: "Fréquence des effets indésirables (> 50 %, > 10 %, > 1 %) et liste des 5 contre-indications absolues.",
+              examNote: "PEG-IFN α : syndrome grippal > 50 %. 5 CI : grossesse, diabète mal contrôlé, maladies auto-immunes, maladies psychiatriques, thrombopénie/leucopénie.",
+              apply(svg) { svg.querySelectorAll('#grp-hep5,#grp-pegpk,#grp-ifnci').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_hbv",
+          tabTitle: "2. Hépatite B (RT / ADN Polymérase)",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">Hépatite B (HBV) : Terminateurs de Chaîne sur la RT / ADN Polymérase</text>
+  <g id="grp-hbv-mech" opacity="0.25">
+    <rect x="40" y="70" width="365" height="300" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="222" y="104" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">CIBLE HBV : RT / ADN POLYMÉRASE</text>
+    <text x="222" y="136" text-anchor="middle" fill="#cbd5e1" font-size="12">HBV = virus ADN passant par un</text>
+    <text x="222" y="158" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">ARN prégénomique + Reverse Transcriptase</text>
+    <rect x="62" y="182" width="321" height="84" rx="8" fill="#0c4a6e"/>
+    <text x="222" y="206" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="700">Analogues nucléos(t)idiques :</text>
+    <text x="222" y="228" text-anchor="middle" fill="#bae6fd" font-size="11">Lamivudine (cytidine) • Entécavir (guanosine)</text>
+    <text x="222" y="248" text-anchor="middle" fill="#bae6fd" font-size="11">Ténofovir (nucléotidique)</text>
+    <rect x="62" y="284" width="321" height="62" rx="8" fill="#14532d"/>
+    <text x="222" y="310" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="700">Mode d'action : TERMINAISON DE CHAÎNE</text>
+    <text x="222" y="330" text-anchor="middle" fill="#86efac" font-size="11">(Absence d'OH en 3' pour le nucléotide suivant)</text>
+  </g>
+  <g id="grp-hbv-comp" opacity="0.25">
+    <rect x="435" y="70" width="365" height="300" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+    <text x="617" y="104" text-anchor="middle" fill="#fde68a" font-size="15" font-weight="700">COMPARATIF DES 3 MOLÉCULES</text>
+    <rect x="455" y="122" width="325" height="72" rx="8" fill="#451a03"/>
+    <text x="617" y="144" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">Lamivudine (HBV + HIV + Herpès 1–5)</text>
+    <text x="617" y="164" text-anchor="middle" fill="#fde68a" font-size="10">HBV/SIDA en combinaison (résistance!)</text>
+    <text x="617" y="182" text-anchor="middle" fill="#fca5a5" font-size="10">Haute dose HIV : pancréatite, acidose lactique</text>
+    <rect x="455" y="206" width="325" height="70" rx="8" fill="#312e81"/>
+    <text x="617" y="228" text-anchor="middle" fill="#e0e7ff" font-size="12" font-weight="700">Ténofovir (HBV + HIV — même dose)</text>
+    <text x="617" y="248" text-anchor="middle" fill="#fca5a5" font-size="10">EI : Néphrotoxicité • Acidose lactique rare</text>
+    <text x="617" y="266" text-anchor="middle" fill="#c7d2fe" font-size="10">Interaction : substrat P-gp</text>
+    <rect x="455" y="288" width="325" height="66" rx="8" fill="#064e3b"/>
+    <text x="617" y="310" text-anchor="middle" fill="#d1fae5" font-size="12" font-weight="700">Entécavir (HBV UNIQUEMENT !)</text>
+    <text x="617" y="330" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="700">⚠️ PAS indiqué dans le HIV !</text>
+    <text x="617" y="346" text-anchor="middle" fill="#a7f3d0" font-size="10">EI : insomnie, acidose lactique rare</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#grp-hbv-mech,#grp-hbv-comp').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "4. HBV : Mécanisme",
+              color: "blue",
+              fx: [222, 220],
+              title: "Dias 8–10 : Cycle du HBV et analogues nucléos(t)idiques terminateurs de chaîne",
+              text: "Passons au traitement oral de l'<b>hépatite B (HBV)</b> sur les diapositives 8 à 10. Bien que le HBV soit un virus à ADN partiellement double brin, son cycle réplicatif présente une particularité fascinante (dia 8) : dans le noyau, il forme un ADN circulaire (cccDNA) qui est transcrit en <b>ARN prégénomique encapsidé</b>, lequel est ensuite recopié en ADN viral par une <b>transcriptase inverse – ADN polymérase</b> virale ! C'est exactement pourquoi certains inhibiteurs de la RT du VIH sont aussi actifs sur le HBV. Sur les dias 9–10, les trois molécules clés sont la <b>lamivudine</b> (analogue de la cytidine), l'<b>entécavir</b> (analogue de la guanosine) et le <b>ténofovir</b> (analogue nucléotidique) : tous agissent par <b>inhibition de la reverse transcriptase par terminaison de chaîne</b>, empêchant la fixation du nucléotide suivant.",
+              why: "Notez la persistance du cccDNA dans le noyau de l'hépatocyte : ces antiviraux bloquent la réplication virale mais n'éradiquent pas facilement le cccDNA, d'où des traitements souvent prolongés.",
+              slideImg: "assets/ch14_figs/fig_hbv_mode.png",
+              slideDia: "Dia 10 • Mode d'action des inhibiteurs de la RT du HBV",
+              slideCaption: "Inhibition de la transcriptase inverse virale par terminaison de chaîne.",
+              examNote: "HBV utilise une RT/ADN polymérase → ciblée par lamivudine (cytidine), entécavir (guanosine) et ténofovir (terminateurs de chaîne).",
+              apply(svg) { svg.querySelector('#grp-hbv-mech').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "5. HBV : Comparatif",
+              color: "amber",
+              fx: [617, 220],
+              title: "Dia 11 : Propriétés comparées — Lamivudine, Ténofovir & Entécavir",
+              text: "Le tableau de la diapositive 11 compare point par point les trois antiviraux du HBV. <b>Spectre :</b> tous trois sont actifs sur <b>HBV et HIV-1/HIV-2</b> (plus les virus Herpès 1–5 pour la lamivudine). <b>Indications :</b> la <b>lamivudine</b> et le <b>ténofovir</b> sont utilisés dans l'<b>hépatite B et le SIDA en combinaison</b> (pour éviter les résistances ; le ténofovir s'utilise à la <b>même dose</b> dans les deux pathologies !). Piège classique : l'<b>entécavir</b> est indiqué <b>uniquement dans l'hépatite B</b> — il n'est <b>pas indiqué dans le HIV</b> ! <b>Effets secondaires & interactions :</b> pour la <b>lamivudine</b>, surtout à dose élevée (HIV) : <b>pancréatite</b> (chez l'enfant HIV+), acidose lactique, hépatomégalie. Pour le <b>ténofovir</b> : <b>néphrotoxicité</b>, acidose lactique rare, et <b>substrat de la P-gp</b>. Pour l'<b>entécavir</b> : <b>insomnie</b> et acidose lactique rare.",
+              why: "Retenez le piège d'examen sur l'entécavir : même s'il a une activité sur le VIH dans la colonne spectre, il n'est PAS indiqué dans le VIH (contrairement à lamivudine et ténofovir) !",
+              slideImg: "assets/ch14_figs/fig_hbv_table.png",
+              slideDia: "Dia 11 • Propriétés pharmacologiques des inhibiteurs RT/ADN pol. du HBV",
+              slideCaption: "Tableau comparatif officiel : spectre, indications, effets secondaires et interactions de lamivudine, ténofovir et entécavir.",
+              examNote: "Lamivudine : pancréatite (enfant HIV+) + acidose lactique à haute dose. Ténofovir : même dose HBV/VIH, néphrotoxicité, P-gp. Entécavir : HBV uniquement (≠ VIH), insomnie.",
+              apply(svg) { svg.querySelector('#grp-hbv-mech').setAttribute('opacity','1'); svg.querySelector('#grp-hbv-comp').setAttribute('opacity','1'); }
+            }
+          ]
+        },
+        {
+          id: "sc_hcv",
+          tabTitle: "3. Hépatite C (DAA) & Bilan Final",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">Hépatite C (HCV) : Les 3 Classes d'Antiviraux Directs Oraux (≥ 3 mois)</text>
+  <g id="grp-buvir" opacity="0.25">
+    <rect x="35" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
+    <text x="159" y="96" text-anchor="middle" fill="#fda4af" font-size="15" font-weight="700">-BUVIR (NS5B)</text>
+    <text x="159" y="124" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Sofosbuvir</text>
+    <text x="159" y="148" text-anchor="middle" fill="#cbd5e1" font-size="11">Inhibiteur ARN polymérase NS5B</text>
+    <rect x="52" y="172" width="214" height="72" rx="8" fill="#451a03"/>
+    <text x="159" y="196" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">Substrat de la P-gp !</text>
+    <text x="159" y="218" text-anchor="middle" fill="#fef3c7" font-size="10">Résorption ↓ par rifampicine</text>
+    <text x="159" y="234" text-anchor="middle" fill="#fef3c7" font-size="10">ou millepertuis</text>
+    <rect x="52" y="262" width="214" height="86" rx="8" fill="#7f1d1d"/>
+    <text x="159" y="288" text-anchor="middle" fill="#fef08a" font-size="12" font-weight="700">⚠️ PIÈGE VITAL :</text>
+    <text x="159" y="312" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700">+ AMIODARONE</text>
+    <text x="159" y="334" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">= BRADYCARDIE !</text>
+  </g>
+  <g id="grp-previr-asvir" opacity="0.25">
+    <rect x="296" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+    <text x="420" y="96" text-anchor="middle" fill="#fde68a" font-size="15" font-weight="700">-PRÉVIR &amp; -ASVIR</text>
+    <rect x="313" y="114" width="214" height="106" rx="8" fill="#78350f"/>
+    <text x="420" y="138" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">-PRÉVIR : Protéase NS3/4A</text>
+    <text x="420" y="158" text-anchor="middle" fill="#fde68a" font-size="10">Sérine-protéase • CYP3A4</text>
+    <text x="420" y="178" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">Risque de RASH cutané sévère</text>
+    <text x="420" y="198" text-anchor="middle" fill="#fed7aa" font-size="10">Bocéprévir : risque CV / thrombo.</text>
+    <rect x="313" y="236" width="214" height="122" rx="8" fill="#064e3b"/>
+    <text x="420" y="260" text-anchor="middle" fill="#d1fae5" font-size="12" font-weight="700">-ASVIR : Protéine NS5A</text>
+    <text x="420" y="280" text-anchor="middle" fill="#a7f3d0" font-size="10">Réplication ARN + assemblage</text>
+    <text x="420" y="302" text-anchor="middle" fill="#fde68a" font-size="10">Daclatasvir : CYP3A4 (0 induct.)</text>
+    <text x="420" y="322" text-anchor="middle" fill="#fde68a" font-size="10">Lédipasvir : 0 millepertuis (P-gp)</text>
+    <text x="420" y="342" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="700">&amp; à distance d'ANTIACIDES !</text>
+  </g>
+  <g id="grp-hcv-bilan" opacity="0.25">
+    <rect x="557" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+    <text x="681" y="96" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">TRAITEMENT &amp; RÉFLEXE</text>
+    <rect x="574" y="122" width="214" height="86" rx="8" fill="#064e3b"/>
+    <text x="681" y="148" text-anchor="middle" fill="#d1fae5" font-size="13" font-weight="700">Traitement ORAL</text>
+    <text x="681" y="170" text-anchor="middle" fill="#6ee7b7" font-size="12">≥ 3 mois • 1 à 2 co/jour</text>
+    <text x="681" y="192" text-anchor="middle" fill="#fde68a" font-size="11">Guérison HCV… mais coût élevé !</text>
+    <rect x="574" y="232" width="214" height="114" rx="8" fill="#0c4a6e"/>
+    <text x="681" y="260" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">VÉRIFIER INTERACTIONS :</text>
+    <text x="681" y="288" text-anchor="middle" fill="#fef08a" font-size="12" font-weight="700">hep-druginteractions.org</text>
+    <text x="681" y="316" text-anchor="middle" fill="#bae6fd" font-size="10">CYP3A4 • P-gp • Antiacides</text>
+    <text x="681" y="334" text-anchor="middle" fill="#fca5a5" font-size="10">Amiodarone !</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#grp-buvir,#grp-previr-asvir,#grp-hcv-bilan').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "6. HCV : -buvir (NS5B)",
+              color: "red",
+              fx: [159, 210],
+              title: "Dias 12–13 : Cibles des DAA du HCV & inhibiteur NS5B (Sofosbuvir)",
+              text: "Les diapositives 12 à 18 présentent l'une des plus grandes victoires de la pharmacologie moderne : les <b>antiviraux à action directe (DAA) contre le virus de l'hépatite C (HCV)</b>, capables de <b>guérir l'infection par voie orale</b>. La dia 12 localise leurs trois cibles virales : l'ARN polymérase <b>NS5B</b>, la sérine-protéase <b>NS3/4A</b> et la protéine de réplication/assemblage <b>NS5A</b>. Sur la dia 13, la première classe regroupe les inhibiteurs de l'<b>ARN polymérase NS5B</b> (suffixe <b>-buvir</b>), avec comme exemple type le <b>sofosbuvir</b>. Deux interactions absolument vitales à connaître par cœur : 1) le sofosbuvir est <b>substrat de la P-glycoprotéine</b>, donc sa <b>résorption intestinale est réduite par la rifampicine ou le millepertuis</b> ; 2) il expose à un <b>risque de bradycardie sévère en association avec l'amiodarone</b> !",
+              why: "L'alerte « Sofosbuvir + Amiodarone = bradycardie sévère » et « substrat P-gp → pas de rifampicine ni de millepertuis » est un grand classique des examens de pharmacologie et de pharmacie clinique.",
+              slideImg: "assets/ch14_figs/fig_hcv_cibles.png",
+              slideDia: "Dia 12 • Cibles des antiviraux directs actifs sur le HCV",
+              slideCaption: "Les trois cibles virales du HCV (NS5B, NS3/4A, NS5A) bloquées en combinaison par les DAA oraux.",
+              examNote: "-buvir (Sofosbuvir) = ARN polymérase NS5B ; substrat P-gp (↓ par rifampicine / millepertuis) ; + AMIODARONE = BRADYCARDIE !",
+              apply(svg) { svg.querySelector('#grp-buvir').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "7. -prévir & -asvir",
+              color: "amber",
+              fx: [420, 210],
+              title: "Dias 14–15 : Inhibiteurs de protéase NS3/4A (-prévir) & inhibiteurs NS5A (-asvir)",
+              text: "Sur la diapositive 14, la deuxième classe cible la <b>sérine-protéase NS3/4A du HCV</b> : ce sont les molécules en <b>-prévir</b>. Retenez trois risques majeurs : 1) <b>risque de rash cutané sévère</b> ; 2) <b>substrats et inhibiteurs du CYP3A4</b> (nombreuses interactions !) ; et 3) pour le <b>bocéprévir</b>, un <b>risque d'effets indésirables cardiovasculaires et thromboemboliques</b>. Sur la diapositive 15, la troisième classe regroupe les <b>inhibiteurs de la protéine NS5A</b> (suffixe <b>-asvir</b>, ex. <b>daclatasvir</b> et <b>lédipasvir</b>) : la NS5A est une protéine multifonctionnelle essentielle du complexe de réplication du HCV, donc son blocage <b>inhibe à la fois la réplication de l'ARN viral et l'assemblage des virions</b>. Côté interactions : le <b>daclatasvir</b> est <b>substrat du CYP3A4</b> (ne pas associer aux inducteurs) ; le <b>lédipasvir</b> n'a pas d'interaction métabolique CYP, mais il faut <b>éviter les inducteurs de P-gp (millepertuis)</b> et le prendre <b>à distance des antiacides</b> qui diminuent son absorption !",
+              why: "Notez la symétrie élégante des deux molécules NS5A de la dia 15 : daclatasvir = CYP3A4, lédipasvir = P-gp (millepertuis) + antiacides (pH gastrique) !",
+              slideImg: "assets/ch14_figs/fig_ns5a.png",
+              slideDia: "Dia 15 • Inhibiteurs de NS5A (Daclatasvir & Lédipasvir)",
+              slideCaption: "Double blocage de la réplication de l'ARN et de l'assemblage des virions, et interactions distinctes CYP3A4 vs P-gp/antiacides.",
+              examNote: "-prévir (NS3/4A) = CYP3A4 + rash sévère (+ CV/thrombo bocéprévir). -asvir (NS5A) = réplication + assemblage ; daclatasvir = CYP3A4 ; lédipasvir = P-gp + à distance d'antiacides.",
+              apply(svg) { svg.querySelector('#grp-buvir').setAttribute('opacity','1'); svg.querySelector('#grp-previr-asvir').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "8. Coût, Bilan & Réflexe",
+              color: "green",
+              fx: [681, 210],
+              title: "Dias 16–18 : Traitement oral de 3 mois, coût & synthèse finale HBV / HCV",
+              text: "La diapositive 16 souligne le paradoxe de cette révolution thérapeutique : un traitement <b>simple par voie orale</b> (<b>1 à 2 comprimés par jour</b> pendant <b>au moins 3 mois</b>) qui guérit l'hépatite C, mais <b>à un prix extrêmement élevé</b> qui pose un vrai défi aux systèmes de santé. Les diapositives 17 et 18 offrent la synthèse complète du chapitre : 1) <b>PEG-Interféron α</b> (SC 1×/sem., t½ prolongée, syndrome grippal quasi systématique) ; 2) <b>HBV</b> = inhibiteurs RT/ADN polymérase (lamivudine, ténofovir, entécavir — entécavir pas indiqué dans le HIV !) ; 3) <b>HCV</b> = combinaisons orales de <b>-buvir</b> (NS5B, P-gp, amiodarone = bradycardie), <b>-prévir</b> (NS3/4A, CYP3A4, rash sévère) et <b>-asvir</b> (NS5A, CYP3A4/P-gp/antiacides). Dernier réflexe d'or : vérifier toute interaction sur <b>hep-druginteractions.org</b> !",
+              why: "Avec hiv-druginteractions.org (Ch. 12) et hep-druginteractions.org (Ch. 14), vous connaissez les deux outils de référence mondiale utilisés chaque jour par les pharmaciens cliniciens.",
+              slideImg: "assets/ch14_figs/fig_hep_essentiel.png",
+              slideDia: "Dia 18 • Médicaments de l'hépatite C : l'essentiel en quelques mots",
+              slideCaption: "Synthèse officielle des trois classes d'antiviraux oraux du HCV et lien hep-druginteractions.org.",
+              examNote: "HCV = traitement oral ≥ 3 mois (1–2 co/j), coût élevé. 3 suffixes : -buvir (NS5B), -prévir (NS3/4A), -asvir (NS5A). Vérifier hep-druginteractions.org !",
+              apply(svg) { svg.querySelectorAll('#grp-buvir,#grp-previr-asvir,#grp-hcv-bilan').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initChapter(window.CHAPTER_DATA);
+  </script>
+</body>
+</html>

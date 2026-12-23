@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 03 — Prolactine, GH &amp; Somatostatine | Pr J.-C. Jonas</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine_jonas_hub.js"></script>
+  <script>
+    window.JONAS_CHAPTER_DATA = {
+      id: "j03",
+      num: "03",
+      mp3File: "Ch03_Prolactine_GH_Somatostatine_Voix_Alex.mp3",
+      dias: "Dias 1–20 · Version Cours Intégral (2026–2027)",
+      title: "Prolactine, Hormone de Croissance (GH) & Somatostatine",
+      subtitle: "Cours complet : frein dopaminergique D2 (cabergoline, bromocriptine, quinagolide non-ergot, piège dompéridone CBIP), GH directe vs IGF-1 (4 indications + mécasermine), acromégalie (pegvisomant vs analogues SST), octréotide, lanréotide et pasiréotide.",
+      prev: "Ch02_Vasopressine_Ocytociques_Tocolytiques_Jonas.html",
+      next: "Ch04_Inflammation_Prostaglandines_Leucotrienes_Jonas.html",
+      mnemo: "<strong>« Cabergoline = 65 h (ergot → fibroses) · Quinagolide = seul NON ergot · Pegvisomant = bloque GH (pas ↓ tumeur, lipohypertrophie) · SST = calculs biliaires ! »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Cible / Récepteur",
+            "Action & PK clé",
+            "Indication clinique",
+            "EI / Pièges examen"
+      ],
+      "rows": [
+            [
+                  "Cabergoline",
+                  "<strong>Agoniste D2</strong> (dérivé ergot)",
+                  "Freine la prolactine · <strong>T½ ~65 h</strong> · Sélectif D2 · 0,5 mg/sem. (prolactinome) ou 1 mg (lactation)",
+                  "1) Prolactinome (hyperPRL) · 2) Prévention / suppression de la lactation",
+                  "Nausées, hypotension, troubles psychiques, <strong>fibroses (péricardite)</strong> si prolongé · <strong>Contraception !</strong>"
+            ],
+            [
+                  "Bromocriptine",
+                  "<strong>Agoniste D2</strong> (dérivé ergot)",
+                  "Freine PRL (et GH à forte dose par désensib.) · <strong>T½ 2–8 h</strong>",
+                  "Surtout Parkinson · Choix si traitement maintenu en <strong>grossesse</strong>",
+                  "Mêmes EI dopaminergiques + fibroses si prolongé."
+            ],
+            [
+                  "Quinagolide",
+                  "<strong>Agoniste D2</strong> (<strong>NON ergot</strong>)",
+                  "Freine la prolactine sans structure ergot",
+                  "Hyperprolactinémie / prolactinome",
+                  "<strong>Seul agoniste D2 non dérivé de l'ergot</strong> (évite fibroses ergot)."
+            ],
+            [
+                  "Dompéridone",
+                  "Antagoniste D2 (périphérique)",
+                  "Lève le frein dopaminergique (↑ PRL)",
+                  "<strong>Usage off-label lactation déconseillé (CBIP)</strong>",
+                  "Efficacité non démontrée + <strong>syndrome de sevrage psychiatrique</strong> !"
+            ],
+            [
+                  "Somatropine (GH)",
+                  "Récepteur GH (type cytokine)",
+                  "191 AA recombinante · SC 1×/j · T½ 20 min (bio 9–17 h) · Effets directs + <strong>IGF-1</strong>",
+                  "1) Déficit GH confirmé · 2) IR enfant · 3) <strong>Turner (XO, +10 cm)</strong> · 4) <strong>Prader-Willi</strong>",
+                  "Œdèmes, arthralgies, <strong>diabète / insulino-résistance</strong>, risque cancer ? <strong>Pas anti-âge</strong>."
+            ],
+            [
+                  "Mécasermine",
+                  "Récepteur IGF-1 (Tyr-K)",
+                  "<strong>IGF-1 recombinant humain</strong>",
+                  "Retard de croissance par <strong>déficit primaire sévère en IGF-1</strong> (GH inefficace)",
+                  "Alternative quand le récepteur GH ne répond pas."
+            ],
+            [
+                  "Pegvisomant",
+                  "<strong>Antagoniste récepteur GH</strong>",
+                  "Bloque les effets périphériques de la GH (↓ IGF-1) · SC 10–20 mg/j",
+                  "<strong>Acromégalie</strong> (excès de GH)",
+                  "<strong>NE réduit PAS le volume tumoral</strong> · <strong>Lipohypertrophie → varier les sites d'injection !</strong>"
+            ],
+            [
+                  "Octréotide",
+                  "<strong>Agoniste SSTR2 / SSTR5</strong> (Gi)",
+                  "↓ AMPc, ouvre K⁺ · SC (~8 h) ou <strong>IM retard (~4 sem., 20–30 mg/mois)</strong>",
+                  "Acromégalie (<strong>↓ volume tumoral ✓</strong>), tumeurs neuroendocrines, varices œsoph., fistules, dumping",
+                  "Diarrhées, nausées, troubles glycémiques, <strong>calculs biliaires</strong>."
+            ],
+            [
+                  "Lanréotide",
+                  "<strong>Agoniste SSTR2 / SSTR5</strong> (Gi)",
+                  "Analogue SST longue durée · SC/IM <strong>~10–14 jours</strong>",
+                  "Acromégalie, tumeurs hormonosécrétantes",
+                  "Mêmes EI (digestifs, glycémie, <strong>calculs biliaires</strong>)."
+            ],
+            [
+                  "Pasiréotide",
+                  "Agoniste SSTR (large)",
+                  "IM longue durée (10–60 mg/mois)",
+                  "<strong>Acromégalie et maladie de Cushing (dernier recours)</strong>",
+                  "Hyperglycémie fréquente, troubles digestifs, calculs biliaires."
+            ]
+      ]
+},
+      cardSummary: [
+      [
+            "Prolactine",
+            "199 AA · Frein permanent par <strong>dopamine (D2)</strong> · Anti-D2 (métoclopramide, neuroleptiques) → hyperPRL · Prolactinome → freine GnRH/LH/FSH."
+      ],
+      [
+            "Agonistes D2",
+            "<strong>Cabergoline</strong> (T½ 65 h, 0,5 mg/sem.), <strong>Bromocriptine</strong> (T½ 2–8 h, grossesse), <strong>Quinagolide</strong> (seul non-ergot) · EI : <strong>fibroses</strong> · Contraception !"
+      ],
+      [
+            "GH Direct vs IGF-1",
+            "<strong>Direct</strong> : lipolyse + <strong>effet diabétogène</strong> · <strong>Indirect (IGF-1 foie)</strong> : croissance os/tissus · Tests : insuline (déficit) vs charge glucose (excès)."
+      ],
+      [
+            "4 Indic. GH",
+            "1) Déficit confirmé (&lt; 5–10 µg/L) · 2) Insuffisance rénale enfant · 3) <strong>Turner (XO, +10 cm)</strong> · 4) <strong>Prader-Willi</strong> · (+ Mécasermine si déficit IGF-1)."
+      ],
+      [
+            "Acromégalie",
+            "1er choix = chirurgie · <strong>Analogues SST</strong> (↓ sécrétion + <strong>↓ volume tumoral</strong>) vs <strong>Pegvisomant</strong> (antag. GH, ↓ IGF-1, <strong>pas ↓ tumeur</strong>, <strong>lipohypertrophie</strong>)."
+      ],
+      [
+            "Analogues SST",
+            "<strong>Octréotide</strong> (8 h SC / 4 sem. IM), <strong>Lanréotide</strong> (10–14 j), <strong>Pasiréotide</strong> (dernier recours, acromégalie + <strong>Cushing</strong>) · EI : <strong>calculs biliaires</strong> + glycémie."
+      ]
+],
+      openQuestions: [
+      {
+            "q": "Compare la cabergoline, la bromocriptine et le quinagolide dans le traitement d'un prolactinome, et cite les précautions particulières et effets secondaires majeurs.",
+            "a": "• Tous sont des <strong>agonistes des récepteurs D2</strong> qui suppriment la sécrétion de PRL.<br>• <strong>Cabergoline</strong> (dérivé ergot) : T½ ~65 h, meilleure sélectivité D2, 0,5 mg/semaine (1er choix).<br>• <strong>Bromocriptine</strong> (dérivé ergot) : T½ courte (2–8 h), privilégiée si un traitement doit être maintenu pendant la grossesse.<br>• <strong>Quinagolide</strong> : seul <strong>non dérivé de l'ergot</strong>.<br>• <strong>Précautions</strong> : prévoir une <strong>contraception</strong> (la baisse de PRL restaure la fertilité) ; arrêter si grossesse. <strong>EI</strong> : nausées, hypotension, hallucinations/délire et <strong>fibroses (péricardite)</strong> si dérivé ergot prolongé."
+      },
+      {
+            "q": "Explique la différence entre les effets directs et indirects de la GH, et indique comment on diagnostique un déficit vs un excès de GH.",
+            "a": "• <strong>Effets directs</strong> : lipolyse, β-oxydation, inhibition de la dégradation protéique et <strong>effet diabétogène</strong> (↓ conso glucose muscles + ↑ production hépatique).<br>• <strong>Effets indirects (via IGF-1 hépatique)</strong> : croissance des os et des tissus mous (synthèse protéines + ADN).<br>• <strong>Déficit confirmé</strong> : pic de GH &lt; 5–10 µg/L lors d'un <strong>test d'hypoglycémie à l'insuline</strong> (ou arginine / GHRH).<br>• <strong>Excès confirmé</strong> : <strong>absence de suppression</strong> de la GH après une <strong>charge orale en glucose</strong>."
+      },
+      {
+            "q": "Compare les analogues de la somatostatine (octréotide/lanréotide) et le pegvisomant dans le traitement pharmacologique de l'acromégalie.",
+            "a": "• <strong>Octréotide / Lanréotide</strong> (agonistes SSTR2/SSTR5) : inhibent la sécrétion de GH ET entraînent une <strong>réduction importante du volume tumoral</strong>. EI : troubles digestifs, troubles glycémiques, <strong>calculs biliaires</strong>.<br>• <strong>Pegvisomant</strong> (SC 10–20 mg/j) : <strong>antagoniste direct du récepteur de la GH</strong> → inhibe la production d'IGF-1, <strong>MAIS ne réduit PAS significativement le volume tumoral</strong>. EI clé : <strong>lipohypertrophie</strong> réduisant l'efficacité → <strong>varier les sites d'injection</strong>."
+      },
+      {
+            "q": "Cite les indications thérapeutiques des analogues de la somatostatine (en précisant la particularité du pasiréotide) et leurs 3 grands effets indésirables.",
+            "a": "• <strong>Indications</strong> : 1) Hémorragies aiguës (varices œsophagiennes), fistules pancréatiques/intestinales, dumping syndrome sévère ; 2) Tumeurs hormonosécrétantes inopérables : acromégalie, glucagonome, insulinome, VIPome, tumeur carcinoïde. Le <strong>pasiréotide</strong> (dernier recours, IM mensuel) est indiqué dans l'<strong>acromégalie et la maladie de Cushing</strong>.<br>• <strong>3 EI</strong> : diarrhées/nausées/douleurs abdo · troubles de l'équilibre glycémique · <strong>calculs biliaires</strong>."
+      }
+],
+      scenes: [
+        {
+          id: "j03_prl",
+          tabTitle: "1. Prolactine & Agonistes Dopaminergiques D2",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Prolactine (199 AA) : Frein Dopaminergique D2, Prolactinome &amp; Agonistes D2</text>
+
+  <g id="j3s0Prl" opacity="0">
+    <rect x="40" y="58" width="372" height="164" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">Physiologie &amp; Hyperprolactinémie (Dias 2–4)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="700" fill="#4c1d95">• Protéine 199 AA (proche GH) · Récept. type « cytokine »</text>
+    <text x="54" y="121" font-size="10.5" font-weight="800" fill="#dc2626">• Contrôle tonique INHIBITEUR par DOPAMINE (D2)</text>
+    <text x="54" y="139" font-size="10" fill="#7f1d1d">  (Antidopaminergiques métoclopramide / neurolept. → ↑ PRL !)</text>
+    <text x="54" y="160" font-size="10.5" fill="#4c1d95">• Excès (prolactinome) → freine GnRH / LH / FSH :</text>
+    <text x="54" y="178" font-size="10.5" fill="#9d174d">  ♀ Galactorrhée + stérilité anovulatoire (allaitement)</text>
+    <text x="54" y="196" font-size="10.5" fill="#1d4ed8">  ♂ Gynécomastie + hypogonadisme / impuissance</text>
+  </g>
+
+  <g id="j3s0D2" opacity="0">
+    <rect x="428" y="58" width="372" height="164" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Agonistes D2 : Cabergoline, Bromocriptine, Quinagolide</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#166534">• CABERGOLINE (ergot) : T½ ~65 h · sélectif D2</text>
+    <text x="444" y="119" font-size="10" fill="#14532d">  - Prév. lactation : 1 mg J1 · Suppr. : 1 mg en 2 j (4×0,25)</text>
+    <text x="444" y="135" font-size="10" fill="#14532d">  - Prolactinome : 0,5 mg / SEMAINE (1–2 prises)</text>
+    <text x="444" y="156" font-size="10.5" font-weight="700" fill="#1e3a8a">• BROMOCRIPTINE (ergot) : T½ 2–8 h (Parkinson / grossesse)</text>
+    <text x="444" y="176" font-size="10.5" font-weight="700" fill="#5b21b6">• QUINAGOLIDE : seul NON dérivé de l'ergot de seigle !</text>
+    <text x="444" y="199" font-size="10" font-weight="700" fill="#dc2626">⚠ Contraception ! (↓ PRL restaure la fertilité !)</text>
+  </g>
+
+  <g id="j3s0Ei" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="420" y="260" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">Effets indésirables des agonistes D2 &amp; Piège Dompéridone (Dias 5–6)</text>
+    <rect x="58" y="274" width="350" height="96" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="233" y="294" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">EI des agonistes D2 (Cabergoline / Bromo)</text>
+    <text x="72" y="314" font-size="10.5" fill="#7f1d1d">• Nausées, vomissements, constipation · Hypotension</text>
+    <text x="72" y="332" font-size="10.5" fill="#7f1d1d">• Troubles psychiques (hallucinations, délire)</text>
+    <text x="72" y="350" font-size="10.5" font-weight="800" fill="#dc2626">• FIBROSES (péricardite...) si dérivé ergot prolongé !</text>
+
+    <rect x="430" y="274" width="352" height="96" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="606" y="294" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">⚠ Piège CBIP : Dompéridone pour la lactation ?</text>
+    <text x="444" y="315" font-size="10.5" fill="#9a3412">• Antagoniste D2 utilisé off-label pour stimuler le lait</text>
+    <text x="444" y="334" font-size="10.5" font-weight="700" fill="#dc2626">• Efficacité NON démontrée !</text>
+    <text x="444" y="352" font-size="10.5" font-weight="800" fill="#991b1b">• Risque de SYNDROME DE SEVRAGE psychiatrique !</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#j3s0Prl, #j3s0D2, #j3s0Ei", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Physiologie & Prolactinome (Dias 1–4)",
+              color: "purple",
+              fx: [226, 140],
+              title: "1. Prolactine (199 AA) : frein tonique D2, causes d'excès et conséquences",
+              text: "Protéine de <strong>199 AA</strong> (gène ancestral commun avec GH, récepteur type cytokine, pas d'usage thérapeutique). Sa sécrétion est sous <strong>contrôle tonique inhibiteur par la dopamine (récepteur D2)</strong> : tout médicament anti-dopaminergique (<strong>métoclopramide, phénothiazines neuroleptiques</strong>) peut déclencher une <strong>hyperprolactinémie</strong>. Un <strong>prolactinome</strong> inhibe GnRH et LH/FSH → <strong>galactorrhée + stérilité anovulatoire</strong> chez la femme (même mécanisme que l'allaitement), <strong>gynécomastie + impuissance</strong> chez l'homme.",
+              why: "Retiens ce lien neuro-endocrinien : quand la prolactine est trop haute, elle coupe les pulses de GnRH → plus d'ovulation chez la femme, baisse de testostérone chez l'homme. Et si on bloque la dopamine (métoclopramide/neuroleptiques), on lève le frein → la prolactine grimpe !",
+              slideImg: "assets/figs/ch03/ch03_antehyp.png",
+              slideDia: "Dia 1",
+              slideCaption: "Dia 1 — Carte des neurohormones hypothalamiques vers l'antéhypophyse (dopamine = frein de la prolactine).",
+              examNote: "Retiens les 2 classes iatrogènes (dia 2) : <strong>métoclopramide</strong> et <strong>phénothiazines neuroleptiques</strong> → hyperprolactinémie !",
+              apply(svg) { svgSet(svg, "#j3s0Prl", { opacity: 1 }); }
+            },
+            {
+              badge: "Agonistes D2 (Dias 4–6)",
+              color: "blue",
+              fx: [614, 140],
+              title: "2. Cabergoline, Bromocriptine et Quinagolide (non-ergot) : posologies et choix",
+              text: "On supprime la prolactine avec des <strong>agonistes des récepteurs D2</strong> (dérivés de l'ergot de seigle, <strong>sauf le quinagolide</strong> !). <strong>Cabergoline</strong> : longue durée d'action (<strong>T½ ~65 h</strong>), meilleure sélectivité D2 → prévention lactation (<strong>1 mg au J1</strong>), suppression (<strong>1 mg en 2 j = 4×0,25 mg</strong>), prolactinome (<strong>0,5 mg/semaine</strong> en 1–2 prises). <strong>Bromocriptine</strong> : courte durée (<strong>T½ 2–8 h</strong>), surtout Parkinson, mais <strong>privilégiée en cas de grossesse</strong> (sinon arrêter).",
+              why: "Regarde bien la précaution de la dia 6 : dès que la cabergoline fait baisser la prolactine, les pulses de GnRH repartent → <strong>la fertilité revient vite</strong> → il faut <strong>prévoir une contraception</strong> si une grossesse n'est pas souhaitée !",
+              slideImg: "assets/figs/ch03/ch03_d2_struct.png",
+              slideDia: "Dia 4",
+              slideCaption: "Dia 4 — Structures chimiques officielles : Dopamine, Quinagolide (seul non-ergot !), Bromocriptine et Cabergoline.",
+              examNote: "★ <strong>3 noms + distinction structurelle :</strong> <strong>Cabergoline</strong> (ergot, T½ 65 h, 0,5 mg/sem.), <strong>Bromocriptine</strong> (ergot, T½ 2–8 h, choix si grossesse), <strong>Quinagolide</strong> (seul <strong>NON ergot</strong> !).",
+              apply(svg) { svgSet(svg, "#j3s0Prl, #j3s0D2", { opacity: 1 }); }
+            },
+            {
+              badge: "EI & Piège Dompéridone (Dias 5–6)",
+              color: "red",
+              fx: [420, 315],
+              title: "3. Effets secondaires (fibroses des dérivés ergot) & piège CBIP de la Dompéridone",
+              text: "<strong>EI des agonistes D2 (dia 6)</strong> : nausées/vomissements/constipation, <strong>hypotension</strong>, troubles psychiques (hallucinations, délire), et <strong>fibroses (péricardite, valvulopathies...)</strong> si traitement prolongé par un <strong>dérivé de l'ergot</strong> ! <strong>Piège CBIP (dia 5)</strong> : stimuler la lactation avec la <strong>dompéridone</strong> (antagoniste D2) est un usage <em>off-label</em> d'<strong>efficacité non démontrée</strong> exposant à un <strong>syndrome de sevrage psychiatrique</strong> (angoisse, agitation, dépression, insomnie).",
+              why: "Le <strong>quinagolide</strong> (non-ergot) évite précisément le risque de fibroses valvulaires/péricardiques des dérivés de l'ergot ! Et pour la dompéridone, le CBIP déconseille formellement cet usage off-label pour l'allaitement.",
+              examNote: "Retiens les <strong>fibroses (péricardite)</strong> liées aux dérivés de l'ergot en traitement prolongé, et le <strong>syndrome de sevrage psychiatrique de la dompéridone</strong> (CBIP, dia 5).",
+              apply(svg) { svgSet(svg, "#j3s0Prl, #j3s0D2, #j3s0Ei", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "j03_gh_physio",
+          tabTitle: "2. GH : Effets Directs vs IGF-1 & Régulation",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Hormone de Croissance (GH 191 AA) : Effets Directs vs IGF-1 &amp; Régulation</text>
+
+  <g id="j3s1Axe" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Effets DIRECTS métaboliques de la GH (Dia 8)</text>
+    <text x="54" y="104" font-size="10.5" fill="#1e3a8a">• ↑ Lipolyse (libération acides gras libres)</text>
+    <text x="54" y="123" font-size="10.5" fill="#1e3a8a">• ↑ β-oxydation des acides gras (énergie)</text>
+    <text x="54" y="142" font-size="10.5" font-weight="800" fill="#dc2626">• ↓ Conso glucose muscles + ↑ Prod. glucose foie</text>
+    <text x="54" y="159" font-size="10.5" font-weight="800" fill="#991b1b">  → EFFET DIABÉTOGÈNE si excès de GH !</text>
+    <text x="54" y="182" font-size="10.5" font-weight="700" fill="#166534">• Inhibe la dégradation protéique</text>
+
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Effets INDIRECTS via IGF-1 hépatique (Dia 8)</text>
+    <text x="444" y="104" font-size="10.5" font-weight="700" fill="#14532d">GH (191 AA) → Foie → IGF-1 (Somatomédine C)</text>
+    <text x="444" y="128" font-size="10.5" fill="#14532d">• Croissance os longs et plats + tissus mous</text>
+    <text x="444" y="148" font-size="10.5" fill="#14532d">• ↑ Synthèse protéique (AA, transcription, traduction)</text>
+    <text x="444" y="168" font-size="10.5" fill="#14532d">• ↑ Synthèse ADN → prolifération &amp; hypertrophie</text>
+    <text x="444" y="196" font-size="10.5" font-weight="700" fill="#5b21b6">Déficit primaire IGF-1 (GH inefficace) → MÉCASERMINE !</text>
+  </g>
+
+  <g id="j3s1Reg" opacity="0">
+    <rect x="40" y="236" width="760" height="150" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="420" y="258" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">Régulation de la GH &amp; Tests Diagnostiques (Dias 9 &amp; 12)</text>
+    <rect x="58" y="272" width="352" height="100" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="234" y="292" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">ACTIVATEURS de la GH (+)</text>
+    <text x="72" y="311" font-size="10.5" fill="#14532d">• Sommeil PROFOND (stades 3–4), exercice, stress</text>
+    <text x="72" y="328" font-size="10.5" font-weight="700" fill="#166534">• HYPOGLYCÉMIE (test insuline), arginine, GHRH</text>
+    <text x="72" y="345" font-size="10.5" fill="#14532d">• Glucagon, œstrogènes, testostérone, dopamine, α2, 5-HT</text>
+
+    <rect x="430" y="272" width="352" height="100" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="606" y="292" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">INHIBITEURS de la GH (−)</text>
+    <text x="444" y="311" font-size="10.5" fill="#7f1d1d">• Sommeil paradoxal (REM), Somatostatine (14 AA)</text>
+    <text x="444" y="328" font-size="10.5" font-weight="700" fill="#dc2626">• HYPERGLYCÉMIE (charge orale en glucose !)</text>
+    <text x="444" y="345" font-size="10.5" fill="#7f1d1d">• Acides gras libres, hypothyroïdie, corticoïdes, obésité</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#j3s1Axe, #j3s1Reg", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Direct vs IGF-1 (Dias 7–8)",
+              color: "blue",
+              fx: [420, 140],
+              title: "1. GH (191 AA) : effets métaboliques directs (diabétogènes) vs croissance via IGF-1",
+              text: "Pilotée par <strong>GHRH (44 AA, somatoréline)</strong> (+) et <strong>somatostatine (14 AA)</strong> (−), la <strong>GH (191 AA, somatropine)</strong> a 2 modes d'action (dia 8) : <strong>1) Effets directs métaboliques</strong> : ↑ lipolyse &amp; β-oxydation, ↓ conso glucose par les muscles + ↑ production hépatique de glucose → <strong>effet diabétogène</strong>, et inhibe la dégradation protéique. <strong>2) Effets indirects via l'IGF-1 (somatomédine C hépatique)</strong> : croissance des os longs/plats et tissus mous (synthèse protéines + ADN → prolifération/hypertrophie).",
+              why: "Cette séparation explique pourquoi un acromégale fait du <strong>diabète</strong> (effet direct hyperglycémiant de la GH) ET grandit des mains/mâchoires (effet indirect anabolisant via l'IGF-1), et pourquoi un défaut du récepteur de la GH empêche la production d'IGF-1 → nanisme harmonieux traité par <strong>mécasermine (IGF-1)</strong> !",
+              slideImg: "assets/figs/ch03/ch03_gh_axe.png",
+              slideDia: "Dia 7",
+              slideCaption: "Dia 7 — Schéma officiel de l'axe GHRH (44 AA) / Somatostatine (14 AA) → GH (191 AA) → Foie (IGF-1) et Métabolisme.",
+              examNote: "Distingue bien : <strong>GH directe = lipolyse + effet diabétogène</strong> · <strong>IGF-1 = croissance os &amp; tissus mous</strong> · <strong>Mécasermine</strong> = IGF-1 recombinant si déficit primaire sévère en IGF-1.",
+              apply(svg) { svgSet(svg, "#j3s1Axe", { opacity: 1 }); }
+            },
+            {
+              badge: "Régulation & Tests (Dias 9–12)",
+              color: "orange",
+              fx: [420, 315],
+              title: "2. Régulation (sommeil profond, glycémie) et tests diagnostiques de la GH",
+              text: "<strong>Activée</strong> par : <strong>sommeil profond (stades 3–4)</strong>, exercice, stress, <strong>hypoglycémie</strong>, glucagon, acides aminés (arginine), œstrogènes/testostérone, dopamine, α2-agonistes, sérotonine. <strong>Inhibée</strong> par : <strong>sommeil paradoxal (REM)</strong>, <strong>hyperglycémie</strong>, acides gras libres, hypothyroïdie, <strong>glucocorticoïdes</strong>, obésité. <strong>Tests (dia 12)</strong> : pour prouver un <strong>déficit</strong> → test de stimulation à l'<strong>insuline</strong> (hypoglycémie), à l'<strong>arginine</strong> ou au <strong>GHRH</strong> ; pour prouver un <strong>excès</strong> → <strong>charge orale en glucose</strong> (normalement supprime la GH !).",
+              why: "Pense aussi aux causes de retard de croissance non-hypophysaires (dias 10–11) : hypothyroïdie, malnutrition, excès de glucocorticoïdes, maladies chroniques et <strong>maltraitance</strong> (croissance de rattrapage spectaculaire dès l'hospitalisation !).",
+              examNote: "★ <strong>Miroir diagnostique :</strong> Déficit = <strong>test à l'insuline</strong> (pic GH &lt; 5–10 µg/L) · Excès (acromégalie) = <strong>absence de suppression après charge orale en glucose</strong> !",
+              apply(svg) { svgSet(svg, "#j3s1Axe, #j3s1Reg", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "j03_gh_clin",
+          tabTitle: "3. Somatropine (Déficit) vs Acromégalie (Pegvisomant)",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">GH en Clinique : 4 Indications Substitutives vs Excès (Acromégalie / Pegvisomant)</text>
+
+  <g id="j3s2Def" opacity="0">
+    <rect x="40" y="58" width="372" height="328" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Somatropine recombinante (SC 1×/j · Dias 12–14)</text>
+    <text x="54" y="102" font-size="10.5" fill="#14532d">T½ plasmatique ~20 min · T½ biologique 9–17 h (effet 36 h)</text>
+    <rect x="54" y="114" width="344" height="156" rx="8" fill="#ffffff" stroke="#86efac"/>
+    <text x="226" y="133" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">4 Indications officielles (Dia 13) :</text>
+    <text x="66" y="153" font-size="10.5" fill="#14532d">1. Déficit GH confirmé (pic &lt; 5–10 µg/L test insuline)</text>
+    <text x="66" y="170" font-size="10" fill="#166534">   Enfant : 20–50 µg/kg/j SC · Adulte : doses plus faibles</text>
+    <text x="66" y="191" font-size="10.5" fill="#14532d">2. Insuffisance rénale avec retard de croissance (enfant)</text>
+    <text x="66" y="212" font-size="10.5" font-weight="700" fill="#1d4ed8">3. Syndrome de Turner (XO, ~148 cm) : 60 µg/kg/j (+10 cm)</text>
+    <text x="66" y="233" font-size="10.5" fill="#14532d">4. Syndrome de Prader-Willi (obésité, hypotonie, petite taille)</text>
+    <text x="66" y="256" font-size="10" font-weight="700" fill="#5b21b6">+ Mécasermine (IGF-1) si déficit primaire sévère en IGF-1</text>
+
+    <rect x="54" y="282" width="344" height="88" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="226" y="301" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">EI de la GH (Dia 14) :</text>
+    <text x="68" y="321" font-size="10.5" fill="#7f1d1d">• Œdèmes périphériques, arthralgies, myalgies, œdème cérébral</text>
+    <text x="68" y="340" font-size="10.5" font-weight="700" fill="#dc2626">• Insulino-résistance / diabète · Risque de cancer ?</text>
+    <text x="68" y="358" font-size="10" fill="#991b1b">• PAS un traitement anti-âge ! (Dia 15)</text>
+  </g>
+
+  <g id="j3s2Exc" opacity="0">
+    <rect x="428" y="58" width="372" height="328" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">Excès de GH : Gigantisme / Acromégalie (Dias 16–17)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#dc2626">Confirmé si PAS de suppression après charge orale glucose !</text>
+    <text x="444" y="121" font-size="10.5" fill="#4c1d95">Avant puberté → Gigantisme · Après → Acromégalie + hyperglyc.</text>
+
+    <rect x="442" y="136" width="344" height="106" rx="8" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="614" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">1. Supprimer la sécrétion (1er choix = chirurgie)</text>
+    <text x="454" y="177" font-size="10.5" fill="#4c1d95">• Agonistes D2 forte dose (Bromocriptine) → désensibilis.</text>
+    <text x="454" y="198" font-size="10.5" font-weight="800" fill="#166534">• Analogues Somatostatine (Octréotide, Lanréotide) :</text>
+    <text x="454" y="216" font-size="10.5" font-weight="700" fill="#15803d">  → RÉDUCTION IMPORTANTE DU VOLUME TUMORAL ✓</text>
+
+    <rect x="442" y="254" width="344" height="116" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+    <text x="614" y="274" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">2. Bloquer le récepteur : PEGVISOMANT (SC 10–20 mg/j)</text>
+    <text x="454" y="295" font-size="10.5" fill="#7c2d12">• Antagoniste direct du récepteur GH → ↓ IGF-1 ✓</text>
+    <text x="454" y="314" font-size="10.5" font-weight="800" fill="#dc2626">• PAS de réduction significative du volume tumoral !</text>
+    <text x="454" y="334" font-size="10.5" font-weight="700" fill="#9a3412">• EI clé : LIPODYSTROPHIE (surtout lipohypertrophie)</text>
+    <text x="454" y="352" font-size="10" font-weight="700" fill="#c2410c">  avec ↓ efficacité → VARIER LES SITES D'INJECTION !</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#j3s2Def, #j3s2Exc", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "4 Indications GH (Dias 12–15)",
+              color: "green",
+              fx: [226, 210],
+              title: "1. Somatropine recombinante : 4 indications officielles, PK et EI",
+              text: "<strong>Somatropine recombinante</strong> (191 AA, IM ou <strong>SC 1×/jour</strong> ; T½ ~20 min mais <strong>demi-vie biologique 9–17 h</strong>, effet 36 h). <strong>4 indications (dia 13)</strong> : 1) <strong>Déficit GH confirmé</strong> (enfant 20–50 µg/kg/j SC ; adulte doses plus faibles) ; 2) <strong>Insuffisance rénale</strong> avec retard de croissance ; 3) <strong>Syndrome de Turner (XO)</strong> (60 µg/kg/j → gain ~10 cm) ; 4) <strong>Syndrome de Prader-Willi</strong>. (+ <strong>Mécasermine</strong> si déficit primaire sévère en IGF-1). <strong>EI</strong> : œdèmes, arthralgies/myalgies, rare œdème cérébral, <strong>insulino-résistance / diabète</strong>, risque de cancer ? <strong>Pas un anti-âge !</strong>",
+              why: "Bien que la T½ plasmatique de la GH soit courte (20 min), elle déclenche la production hépatique d'<strong>IGF-1</strong> qui circule longtemps → une seule injection SC par jour (le soir) suffit !",
+              examNote: "Connais les <strong>4 indications exactes de la GH</strong> (dia 13) : <strong>déficit confirmé · insuffisance rénale enfant · Turner (XO, +10 cm) · Prader-Willi</strong>.",
+              apply(svg) { svgSet(svg, "#j3s2Def", { opacity: 1 }); }
+            },
+            {
+              badge: "Acromégalie & Pegvisomant (Dias 16–17)",
+              color: "purple",
+              fx: [614, 210],
+              title: "2. Traitement de l'excès de GH : Analogues SST vs Pegvisomant (antagoniste)",
+              text: "Excès avant puberté = <strong>gigantisme</strong> ; après puberté = <strong>acromégalie</strong> (os en épaisseur, tissus mous, hyperglycémie). <strong>1er choix = ablation chirurgicale</strong> de la tumeur. Pharmacologie (dia 17) : <strong>1) Supprimer la sécrétion</strong> : <strong>bromocriptine</strong> à forte dose (désensibilisation) ou surtout <strong>analogues de la somatostatine longue durée</strong> (<strong>réduction importante du volume tumoral ✓</strong>). <strong>2) Bloquer l'action</strong> : <strong>Pegvisomant</strong> (SC 10–20 mg/j) = <strong>antagoniste du récepteur de la GH</strong> → inhibe l'IGF-1, <strong>MAIS ne réduit PAS le volume tumoral</strong> ! EI clé : <strong>lipodystrophie (lipohypertrophie)</strong> avec perte d'efficacité → <strong>varier les sites d'injection</strong> !",
+              why: "Compare les deux stratégies d'acromégalie : <strong>Octréotide/Lanréotide</strong> réduisent la tumeur ET la sécrétion de GH ; <strong>Pegvisomant</strong> bloque le récepteur périphérique (normalise l'IGF-1 même si la tumeur résiste à la somatostatine, mais ne rétrécit pas la tumeur).",
+              slideImg: "assets/figs/ch03/ch03_acromeg.png",
+              slideDia: "Dia 16",
+              slideCaption: "Dia 16 — Évolution clinique typique de l'acromégalie (croissance des os en épaisseur et des tissus mous après la puberté).",
+              examNote: "★ <strong>Pegvisomant (SC 10–20 mg/j) :</strong> antagoniste récepteur GH · ↓ IGF-1 · <strong>pas de réduction tumorale</strong> · <strong>lipohypertrophie → varier les sites d'injection</strong> !",
+              apply(svg) { svgSet(svg, "#j3s2Def, #j3s2Exc", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "j03_sst",
+          tabTitle: "4. Somatostatine, Octréotide, Lanréotide & Pasiréotide",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Somatostatine &amp; Analogues : Octréotide, Lanréotide, Pasiréotide (Dias 18–20)</text>
+
+  <g id="j3s3Struct" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">PK &amp; Analogues SSTR2 / SSTR5 (Dias 18–19)</text>
+    <text x="54" y="102" font-size="10.5" fill="#1e3a8a">• Somatostatine (14 ou 28 AA) : T½ minutes (perf. IV)</text>
+    <text x="54" y="122" font-size="10.5" font-weight="700" fill="#166534">• Octréotide : SC (~8 h) · IM longue durée (~4 sem., 20–30 mg)</text>
+    <text x="54" y="142" font-size="10.5" font-weight="700" fill="#1d4ed8">• Lanréotide : SC / IM durée d'action ~10–14 jours</text>
+    <text x="54" y="162" font-size="10.5" font-weight="800" fill="#5b21b6">• Pasiréotide : IM 10–60 mg/mois (DERNIER RECOURS)</text>
+    <text x="54" y="185" font-size="10" fill="#334155">Récepteurs SSTR1–5 (GPCR Gi) : ↓ AMPc, ouvre canal K⁺, PTPase</text>
+    <text x="54" y="202" font-size="10" font-weight="700" fill="#1d4ed8">(Octréotide &amp; Lanréotide ciblent surtout SSTR2 et SSTR5)</text>
+  </g>
+
+  <g id="j3s3Eff" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">Un frein universel sur 3 étages (Dia 19)</text>
+    <text x="444" y="104" font-size="10.5" font-weight="700" fill="#4c1d95">1. Sécrétions ENDOCRINES inhibées :</text>
+    <text x="444" y="121" font-size="10.5" fill="#5b21b6">   • Antéhypophyse : GH, TSH, ACTH</text>
+    <text x="444" y="138" font-size="10.5" fill="#5b21b6">   • Pancréas : Insuline, Glucagon · GI : VIP, 5-HT</text>
+    <text x="444" y="162" font-size="10.5" font-weight="700" fill="#1d4ed8">2. Sécrétions EXOCRINES : gastrique (HCl), pancréatiques</text>
+    <text x="444" y="186" font-size="10.5" font-weight="700" fill="#c2410c">3. Motilité et PERFUSION gastro-intestinales ↓</text>
+    <text x="444" y="203" font-size="10" fill="#9a3412">(→ explique l'usage dans les varices œsophagiennes !)</text>
+  </g>
+
+  <g id="j3s3Clin" opacity="0">
+    <rect x="40" y="236" width="760" height="150" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="258" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Indications Cliniques &amp; Effets Secondaires (Dia 20)</text>
+    <rect x="58" y="272" width="444" height="100" rx="8" fill="#ffffff" stroke="#86efac"/>
+    <text x="280" y="292" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">Indications thérapeutiques :</text>
+    <text x="70" y="311" font-size="10.5" fill="#14532d">1. Hémorragies aiguës (varices œsoph.), fistules pancréas/intestin,</text>
+    <text x="70" y="326" font-size="10.5" fill="#14532d">   dumping syndrome sévère (post-chirurgie gastrique)</text>
+    <text x="70" y="345" font-size="10.5" font-weight="700" fill="#1d4ed8">2. Tumeurs hormonosécrétantes inopérables : Acromégalie,</text>
+    <text x="70" y="360" font-size="10.5" font-weight="700" fill="#5b21b6">   glucagonome, insulinome, VIPome, carcinoïde (+ Pasiréotide : Cushing)</text>
+
+    <rect x="518" y="272" width="264" height="100" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="650" y="292" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">Effets indésirables :</text>
+    <text x="530" y="314" font-size="10.5" fill="#7f1d1d">• Diarrhées, nausées, douleurs abdo</text>
+    <text x="530" y="335" font-size="10.5" font-weight="700" fill="#dc2626">• Troubles glycémiques (surtout SST)</text>
+    <text x="530" y="356" font-size="10.5" font-weight="800" fill="#991b1b">• CALCULS BILIAIRES !</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#j3s3Struct, #j3s3Eff, #j3s3Clin", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Analogues & SSTR (Dias 18–19)",
+              color: "blue",
+              fx: [420, 140],
+              title: "1. Somatostatine (14/28 AA) et analogues SSTR2/SSTR5 : PK et frein sur 3 étages",
+              text: "<strong>Somatostatine</strong> (14 ou 28 AA, T½ quelques minutes, perf. IV). Analogues longue durée agissant surtout sur <strong>SSTR2 et SSTR5</strong> (GPCR Gi → ↓ AMPc, ouverture canal K⁺, activation PTPase) : <strong>Octréotide</strong> (SC ~8 h, ou <strong>IM longue durée ~4 semaines</strong> 20–30 mg/mois), <strong>Lanréotide</strong> (SC/IM ~10–14 jours), <strong>Pasiréotide</strong> (IM 10–60 mg/mois, <strong>dernier recours</strong>). Ils inhibent <strong>1) sécrétions endocrines</strong> (GH, TSH, ACTH · insuline, glucagon · VIP, 5-HT), <strong>2) exocrines digestives</strong> (HCl, pancréas) et <strong>3) motilité &amp; perfusion gastro-intestinales</strong>.",
+              why: "Regarde la structure sur la dia 18 : la somatostatine naturelle a 14 AA et est détruite en quelques minutes ; les analogues (octréotide, lanréotide) ne gardent que le petit anneau actif à 8 AA avec un <strong>D-Trp</strong> qui résiste aux peptidases !",
+              slideImg: "assets/figs/ch03/ch03_sstr_struct.png",
+              slideDia: "Dia 18",
+              slideCaption: "Dia 18 — Structures officielles : Somatostatine-14 vs Octréotide et Lanréotide (pharmacophore actif conservé en rouge + D-Trp résistant).",
+              examNote: "Retiens les durées d'action (dia 19) : <strong>SST = minutes (IV)</strong> · <strong>Octréotide = 8 h SC / 4 sem. IM</strong> · <strong>Lanréotide = 10–14 j</strong> · <strong>Pasiréotide = dernier recours (acromégalie + Cushing)</strong>.",
+              apply(svg) { svgSet(svg, "#j3s3Struct, #j3s3Eff", { opacity: 1 }); }
+            },
+            {
+              badge: "Indications & EI (Dia 20)",
+              color: "green",
+              fx: [420, 315],
+              title: "2. Indications cliniques (hémorragies, tumeurs, Cushing) et effets indésirables",
+              text: "<strong>Indications (dia 20)</strong> : <strong>1) Urgences/digestif</strong> : <strong>hémorragies aiguës (varices œsophagiennes)</strong>, fistules du pancréas et de l'intestin, <strong>dumping syndrome sévère</strong> (post-chirurgie gastrique). <strong>2) Tumeurs hormonosécrétantes inopérables</strong> : <strong>acromégalie, glucagonome, insulinome, VIPome, tumeur carcinoïde</strong> ; et <strong>Pasiréotide</strong> pour <strong>acromégalie et maladie de Cushing</strong>. <strong>EI</strong> : diarrhées, nausées, douleurs abdominales, <strong>troubles glycémiques</strong> (surtout somatostatine) et <strong>calculs biliaires</strong> !",
+              why: "Pourquoi des <strong>calculs biliaires</strong> ? Parce qu'en freinant la motilité digestive et la cholécystokinine, la vésicule biliaire se vide mal → la bile stagne et forme des calculs !",
+              examNote: "★ <strong>Pasiréotide</strong> = seul analogue cité aussi pour la <strong>maladie de Cushing</strong> (en plus de l'acromégalie) · EI signature des analogues SST : <strong>calculs biliaires + troubles glycémiques</strong>.",
+              apply(svg) { svgSet(svg, "#j3s3Struct, #j3s3Eff, #j3s3Clin", { opacity: 1 }); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initJonasChapter(window.JONAS_CHAPTER_DATA);
+  </script>
+</body>
+</html>

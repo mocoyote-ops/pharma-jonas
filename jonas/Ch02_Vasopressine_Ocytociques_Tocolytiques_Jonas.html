@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 02 — Vasopressine, Ocytociques &amp; Tocolytiques | Pr J.-C. Jonas</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine_jonas_hub.js"></script>
+  <script>
+    window.JONAS_CHAPTER_DATA = {
+      id: "j02",
+      num: "02",
+      mp3File: "Ch02_Vasopressine_Ocytociques_Tocolytiques_Voix_Alex.mp3",
+      dias: "Dias 1–13 · Version Cours Intégral (2026–2027)",
+      title: "Vasopressine (ADH), Ocytociques & Tocolytiques",
+      subtitle: "Cours complet : V1/V2/V3 & Aquaporine-2, séquences nonapeptidiques (desmopressine vs terlipressine), vaptans (tolvaptan/conivaptan), cellule myométriale, prostanoïdes, ocytocine/carbétocine/carboprost/dinoprostone (★ méthylergométrine arrêtée mai 2026) et tocolytiques.",
+      prev: "Ch01_Introduction_Jonas.html",
+      next: "Ch03_Prolactine_GH_Somatostatine_Jonas.html",
+      mnemo: "<strong>« Desmo = V2 pur (3000×, PO énurésie) · Terli = V1 (varices, angor) · Tolvaptan = bloque V2 (SIADH &lt;125) · AINS = canal artériel ! »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Cible / Récepteur",
+            "Action & SAR clé",
+            "Indication clinique",
+            "EI / Pièges examen"
+      ],
+      "rows": [
+            [
+                  "Desmopressine",
+                  "<strong>Récepteur V2 pur</strong> (3000× V2/V1)",
+                  "Cys(1) déaminé + <strong>D-Arg(8)</strong> · T½ 75 min (effet 6–20 h) · ↑ AQP2 + fact. coag.",
+                  "1) Diabète insipide central · 2) <strong>Énurésie &gt; 8 ans (PO uniquement !)</strong> · 3) Hémophilie légère / vW type 1",
+                  "<strong>Hyponatrémie sévère / convulsions</strong> (3–4× plus avec spray nasal !)."
+            ],
+            [
+                  "Terlipressine",
+                  "<strong>Récepteur V1</strong> (V2 minimale)",
+                  "Cys(1) N-α-triglycyl + <strong>Lys(8)</strong> · Prodrogue IV · V1 prolongé (~8 h) → vasoconstr. splanchnique",
+                  "<strong>Varices œsophagiennes saignantes</strong> (en attendant sclérothérapie)",
+                  "<strong>Spasme coronarien (angor)</strong>, crampes · ⚠ HTA grave, grossesse, coronaropathie."
+            ],
+            [
+                  "Tolvaptan",
+                  "<strong>Antagoniste V2 spécifique</strong>",
+                  "Structure non peptidique · Bloque translocation AQP2 → élimination eau libre",
+                  "<strong>Hyponatrémie &lt; 125 mmol/L</strong> (SIADH, insuffisance cardiaque, cirrhose)",
+                  "Aquarétique (corrige la natrémie)."
+            ],
+            [
+                  "Conivaptan",
+                  "<strong>Antagoniste V1 + V2</strong>",
+                  "Voie IV · Bloque V1 et V2",
+                  "Hyponatrémie &lt; 125 mmol/L (SIADH, IC, cirrhose)",
+                  "Double blocage V1 + V2 (IV)."
+            ],
+            [
+                  "Ocytocine",
+                  "Récepteur <strong>OXT (IP₃)</strong> (proche V1)",
+                  "Nonapeptide cyclique · T½ = <strong>5 min</strong> · IM ou perf IV 1–20 mU/min",
+                  "Induction / maintien accouchement (<strong>hôpital + monitoring continu</strong>)",
+                  "Souffrance fœtale, rupture utérine, hypotension, <strong>effet V2 (rétention H₂O) à forte dose</strong> ! CI : prééclampsie, césarienne."
+            ],
+            [
+                  "Carbétocine",
+                  "Récepteur <strong>OXT</strong>",
+                  "Analogue de l'ocytocine à <strong>action prolongée</strong>",
+                  "<strong>Hémorragie du post-partum (HPP) / atonie après césarienne</strong>",
+                  "Action prolongée (pas pour l'induction !)."
+            ],
+            [
+                  "Méthylergométrine",
+                  "Alcaloïde ergot de seigle",
+                  "Contraction utérine prolongée (PO/IM/IV)",
+                  "HPP / hypotonie utérine",
+                  "HTA, angor · <strong>★ Commercialisation arrêtée en mai 2026</strong> !"
+            ],
+            [
+                  "Carboprost",
+                  "Récepteur <strong>FP</strong> (15-Me PGF₂α)",
+                  "IM · Contraction utérine + relaxation cervicale",
+                  "<strong>Hémorragie du post-partum / hypotonie utérine</strong>",
+                  "Vasoconstriction / HTA (PGF₂α)."
+            ],
+            [
+                  "Dinoprostone",
+                  "Récepteurs <strong>EP</strong> (PGE₂)",
+                  "Comp. vag. / gel endocervical · Contraction + relaxation cervicale",
+                  "<strong>Induction du travail</strong> à tout moment (+ misoprostol off-label)",
+                  "Douleurs utérines, nausées, vomissements."
+            ],
+            [
+                  "Misoprostol",
+                  "Récepteurs <strong>EP</strong> (analogue PGE₁)",
+                  "Analogue stable de PGE₁ · Protection muqueuse gastrique + contraction utérine",
+                  "Protection gastrique (hors grossesse) / usage obstétrical off-label",
+                  "<strong>⚠ Risque d'avortement !</strong>"
+            ],
+            [
+                  "Alprostadil (Caverject®)",
+                  "Récepteurs <strong>EP</strong> (PGE₁)",
+                  "Injection intracaverneuse → relaxation corps caverneux",
+                  "<strong>Impuissance</strong> (dysfonction érectile)",
+                  "Injection locale intracaverneuse."
+            ],
+            [
+                  "Atosiban",
+                  "<strong>Antagoniste OXT</strong>",
+                  "Bloque le récepteur de l'ocytocine · Perf IV max 48 h (répétable)",
+                  "<strong>Tocolyse</strong> (menace accouchement prématuré 22ᵉ–34ᵉ sem.)",
+                  "Efficacité discutée."
+            ],
+            [
+                  "Fénotérol, Salbutamol / Nifédipine",
+                  "<strong>β₂-mimétiques</strong> / <strong>Canaux Ca²⁺ L</strong>",
+                  "↑ AMPc (PKA ⊣ MLCK) / ↓ entrée Ca²⁺ → relaxation myométriale",
+                  "<strong>Tocolyse</strong> (22ᵉ–34ᵉ sem.)",
+                  "<strong>⚠ AINS interdits</strong> en grossesse (fermeture canal artériel) !"
+            ]
+      ]
+},
+      cardSummary: [
+      [
+            "ADH : V1 vs V2 vs V3",
+            "<strong>V2 (AMPc)</strong> = Aquaporine-2 + facteurs coag. · <strong>V1 (IP₃)</strong> = vasoconstriction + plaquettes + glycogénolyse · <strong>V3</strong> = ACTH · Freinée par <strong>éthanol</strong>."
+      ],
+      [
+            "Desmo vs Terli",
+            "<strong>Desmopressine</strong> (Cys1 déam. + D-Arg, 3000× V2/V1, T½ 75 min) → DI central, énurésie <strong>PO</strong>, vW1 · <strong>Terlipressine</strong> (triglycyl + Lys, V1 ~8 h IV) → varices œsophagiennes."
+      ],
+      [
+            "Interactions V2",
+            "<strong>Amplifient V2</strong> : carbamazépine, chlorpropamide, AINS (indométhacine) · <strong>Inhibent V2</strong> : <strong>Lithium</strong> (+ déméclocycline)."
+      ],
+      [
+            "Vaptans (SIADH)",
+            "<strong>Tolvaptan</strong> (V2 pur non peptidique) et <strong>Conivaptan</strong> (V1+V2 IV) → hyponatrémie <strong>&lt; 125 mmol/L</strong> (SIADH, IC, cirrhose)."
+      ],
+      [
+            "Ocytociques",
+            "<strong>Ocytocine</strong> (T½ 5 min, monitoring, effet V2 forte dose), <strong>Carbétocine</strong> (HPP césarienne), <strong>Carboprost</strong> (PGF2α → HPP), <strong>Dinoprostone</strong> (PGE2 → induction), <em>Méthylergométrine arrêtée mai 2026</em>."
+      ],
+      [
+            "Tocolytiques (22–34 s.)",
+            "<strong>Atosiban</strong> (antag. OXT, 48 h), <strong>β₂-mimétiques</strong> (fénotérol, salbutamol), <strong>Nifédipine</strong> · <strong>AINS interdits</strong> (fermeture du canal artériel) !"
+      ]
+],
+      openQuestions: [
+      {
+            "q": "Compare la desmopressine et la terlipressine (modifications structurales par rapport à l'AVP, sélectivité V1/V2, demi-vie/durée, voie d'administration, indications précises et effet indésirable majeur).",
+            "a": "• <strong>Desmopressine</strong> : Cys(1) déaminé + <strong>D-Arg(8)</strong> → rapport <strong>V2/V1 3000×</strong>, T½ 75 min (effet 6–20 h), nasale/SC/PO → diabète insipide central, énurésie &gt; 8 ans (<strong>PO uniquement</strong>), hémophilie légère / vW type 1. EI : <strong>hyponatrémie sévère / convulsions</strong>.<br>• <strong>Terlipressine</strong> : Cys(1) N-α-triglycyl + <strong>Lys(8)</strong> (prodrogue) → <strong>V1 prolongé (~8 h)</strong>, V2 minimale, perfusion IV → <strong>varices œsophagiennes saignantes</strong> (vasoconstriction splanchnique). EI : <strong>spasme coronarien / angor</strong>."
+      },
+      {
+            "q": "Pourquoi ne faut-il plus utiliser la desmopressine en spray nasal dans l'énurésie nocturne de l'enfant ? Et quels médicaments amplifient ou inhibent l'effet V2 de l'ADH ?",
+            "a": "• Dans l'énurésie nocturne (&gt; 8 ans), le spray nasal entraîne <strong>3 à 4× plus d'hyponatrémies sévères avec convulsions</strong> (intoxication à l'eau) que la forme orale (Folia 2009) → <strong>forme orale uniquement</strong>.<br>• <strong>Amplifient V2</strong> : carbamazépine, chlorpropamide, AINS (indométhacine). <strong>Inhibe V2</strong> : <strong>Lithium</strong> (diabète insipide néphrogénique) + déméclocycline."
+      },
+      {
+            "q": "Explique le mécanisme, l'indication précise et le piège majeur des médicaments tocolytiques (notamment pourquoi les AINS sont contre-indiqués).",
+            "a": "• Indication : menace d'accouchement prématuré entre les <strong>22ᵉ et 34ᵉ semaines</strong>.<br>• Classes : <strong>atosiban</strong> (antagoniste OXT, IV max 48 h), <strong>β2-mimétiques</strong> (fénotérol, salbutamol → ↑ AMPc ⊣ MLCK), <strong>nifédipine</strong> (bloque canaux Ca²⁺ L).<br>• <strong>AINS interdits</strong> pendant la grossesse : en inhibant les prostaglandines (PGE₂), ils provoquent la <strong>fermeture prématurée du canal artériel</strong> fœtal !"
+      },
+      {
+            "q": "Explique pourquoi l'ocytocine à doses élevées peut provoquer une rétention d'eau, et distingue les indications de l'ocytocine, de la carbétocine, du carboprost et de la dinoprostone.",
+            "a": "• L'ocytocine ne diffère de la vasopressine que par 2 acides aminés → à fortes doses, elle active les <strong>récepteurs V2</strong> rénaux → rétention d'eau.<br>• <strong>Ocytocine</strong> (T½ 5 min, IV) = induction/maintien du travail (hôpital + monitoring) · <strong>Carbétocine</strong> (longue durée) = HPP / atonie post-césarienne · <strong>Carboprost</strong> (15-Me PGF₂α, IM) = HPP / hypotonie · <strong>Dinoprostone</strong> (PGE₂, vag.) = induction du travail à tout moment."
+      }
+],
+      scenes: [
+        {
+          id: "j02_adh",
+          tabTitle: "1. Vasopressine (ADH) : Récepteurs & Pathologies",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Vasopressine (ADH) : Régulation, Récepteurs V1 / V2 / V3 &amp; 3 Pathologies</text>
+
+  <g id="j2s0Reg" opacity="0">
+    <rect x="40" y="58" width="230" height="172" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="155" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Stimuli (Noyau supraopt.)</text>
+    <text x="54" y="103" font-size="10.5" font-weight="700" fill="#166534">(+) Hyperosmolarité</text>
+    <text x="54" y="120" font-size="10.5" fill="#1e3a8a">(+) Hypovolémie / Hypotension</text>
+    <text x="54" y="137" font-size="10.5" fill="#1e3a8a">(+) Angiotensine II · Stress</text>
+    <text x="54" y="154" font-size="10.5" fill="#1e3a8a">(+) Nicotine · Morphine</text>
+    <rect x="54" y="170" width="202" height="44" rx="7" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="155" y="189" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">(−) ÉTHANOL (frein !)</text>
+    <text x="155" y="205" text-anchor="middle" font-size="10" fill="#7f1d1d">→ Polyurie après alcool</text>
+  </g>
+
+  <g id="j2s0Rec" opacity="0">
+    <rect x="286" y="58" width="256" height="172" rx="11" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="414" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Récepteurs V2 (AMPc → PKA)</text>
+    <text x="300" y="104" font-size="10.5" font-weight="700" fill="#14532d">• Tubule distal &amp; collecteur :</text>
+    <text x="300" y="121" font-size="10.5" fill="#14532d">  Insertion Aquaporine-2 (AQP2)</text>
+    <text x="300" y="138" font-size="10.5" fill="#14532d">  → Réabsorption H₂O (↓ urine)</text>
+    <text x="300" y="164" font-size="10.5" font-weight="800" fill="#1d4ed8">• Endothélium (V2) :</text>
+    <text x="300" y="182" font-size="10.5" fill="#1e3a8a">  ↑ Facteurs de coagulation</text>
+    <text x="300" y="199" font-size="10" font-weight="700" fill="#166534">  (vWF / FVIII → hémophilie !)</text>
+
+    <rect x="558" y="58" width="242" height="172" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="679" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">V1 (IP₃/Ca²⁺) &amp; V3 (V1b)</text>
+    <text x="572" y="104" font-size="10.5" font-weight="700" fill="#9a3412">• V1 : Vasoconstriction artérioles</text>
+    <text x="572" y="124" font-size="10.5" fill="#7c2d12">• V1a : Glycogénolyse hépatique</text>
+    <text x="572" y="144" font-size="10.5" fill="#7c2d12">• V1 : Agrégation plaquettaire</text>
+    <text x="572" y="174" font-size="10.5" font-weight="700" fill="#5b21b6">• V3 (= V1b) : ↑ sécrétion ACTH</text>
+    <text x="572" y="194" font-size="10" fill="#6d28d9">  au niveau hypophysaire</text>
+  </g>
+
+  <g id="j2s0Path" opacity="0">
+    <rect x="40" y="246" width="760" height="140" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="420" y="268" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">Les 3 Pathologies de la Vasopressine (Dia 2)</text>
+    <rect x="58" y="282" width="228" height="88" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="172" y="303" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">1. Diabète insipide CENTRAL</text>
+    <text x="172" y="323" text-anchor="middle" font-size="10.5" fill="#1e3a8a">Défaut de SÉCRÉTION (hypophyse)</text>
+    <text x="172" y="346" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">→ Traité par DESMOPRESSINE ✓</text>
+
+    <rect x="306" y="282" width="228" height="88" rx="9" fill="#ffffff" stroke="#fdba74"/>
+    <text x="420" y="303" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">2. Diabète insipide NÉPHROGÉNIQUE</text>
+    <text x="420" y="323" text-anchor="middle" font-size="10.5" fill="#9a3412">Défaut d'ACTION rénale (ex. Lithium)</text>
+    <text x="420" y="346" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">→ Desmopressine inefficace ✗</text>
+
+    <rect x="554" y="282" width="228" height="88" rx="9" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="668" y="303" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">3. SIADH (Excès / ectopique)</text>
+    <text x="668" y="323" text-anchor="middle" font-size="10.5" fill="#7f1d1d">Rétention d'eau → Hyponatrémie</text>
+    <text x="668" y="346" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">→ Vaptans (TOLVAPTAN) ✓</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#j2s0Reg, #j2s0Rec, #j2s0Path", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Régulation & V1/V2/V3 (Dia 1)",
+              color: "blue",
+              fx: [420, 140],
+              title: "1. Vasopressine (ADH) : stimuli, frein par l'éthanol et récepteurs V1 / V2 / V3",
+              text: "Sécrétée par le <strong>noyau supraoptique</strong> en réponse à l'<strong>hyperosmolarité</strong>, hypovolémie, hypotension, Angiotensine II, stress, nicotine et morphine — et <strong>inhibée par l'éthanol</strong> ! Elle agit sur <strong>V2 (AMPc)</strong> (perméabilité à l'eau au tubule distal/collecteur via <strong>Aquaporine-2</strong> + <strong>sécrétion de facteurs de coagulation</strong>), <strong>V1 (IP₃)</strong> (vasoconstriction artériolaire, glycogénolyse V1a, agrégation plaquettaire) et <strong>V3 = V1b</strong> (sécrétion d'<strong>ACTH</strong>).",
+              why: "Retiens que la vasopressine porte deux noms qui résument ses deux récepteurs : <strong>hormone antidiurétique (ADH)</strong> pour son effet rénal <strong>V2</strong>, et <strong>vasopressine</strong> pour son effet vasoconstricteur <strong>V1</strong> ! Et l'effet V2 sur les facteurs de coagulation explique l'indication surprenante de la desmopressine dans l'hémophilie légère.",
+              slideImg: "assets/figs/ch02/ch02_aqp2.png",
+              slideDia: "Dia 2",
+              slideCaption: "Dia 2 — Mécanisme cellulaire V2 (AMPc → PKA → translocation des canaux Aquaporine-2 à la membrane luminale).",
+              examNote: "Associe chaque récepteur : <strong>V2 (AMPc)</strong> = eau (AQP2) + <strong>facteurs de coagulation</strong> · <strong>V1 (IP₃)</strong> = vaisseaux + plaquettes + glycogénolyse (V1a) · <strong>V3 (V1b)</strong> = ACTH.",
+              apply(svg) { svgSet(svg, "#j2s0Reg, #j2s0Rec", { opacity: 1 }); }
+            },
+            {
+              badge: "3 Pathologies (Dia 2)",
+              color: "purple",
+              fx: [420, 315],
+              title: "2. Les 3 pathologies : Diabète insipide central, néphrogénique et SIADH",
+              text: "<strong>1) Diabète insipide hypophysaire (central)</strong> = insuffisance de <strong>sécrétion</strong> d'ADH (→ traité par substitution : <strong>desmopressine</strong>). <strong>2) Diabète insipide néphrogénique</strong> = insuffisance d'<strong>action</strong> au rein (ex. sous <strong>Lithium</strong> → desmopressine inefficace !). <strong>3) SIADH</strong> = excès de sécrétion inappropriée (souvent production ectopique tumorale) → rétention d'eau et <strong>hyponatrémie</strong> (→ <strong>vaptans</strong>).",
+              why: "Bien distinguer central vs néphrogénique est crucial : si le rein ne répond plus à l'ADH (diabète insipide néphrogénique), donner de la desmopressine ne sert à rien !",
+              examNote: "Retiens le trio pathologie → traitement : <strong>DI central → Desmopressine</strong> · <strong>DI néphrogénique (ex. Lithium) → pas de desmopressine</strong> · <strong>SIADH → Tolvaptan</strong>.",
+              apply(svg) { svgSet(svg, "#j2s0Reg, #j2s0Rec, #j2s0Path", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "j02_analogues",
+          tabTitle: "2. Analogues & Antagonistes de l'ADH",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Analogues (Desmopressine, Terlipressine) &amp; Antagonistes (Tolvaptan, Conivaptan)</text>
+
+  <g id="j2s1Desmo" opacity="0">
+    <rect x="40" y="58" width="372" height="164" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">DESMOPRESSINE (V2 pur · 3000× V2/V1)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="700" fill="#1e3a8a">SAR : Cys(1) déaminé + D-Arg(8) → T½ 75 min (effet 6–20 h)</text>
+    <text x="54" y="122" font-size="10.5" fill="#14532d">• Diabète insipide central (nasal, SC, PO)</text>
+    <text x="54" y="140" font-size="10.5" font-weight="700" fill="#dc2626">• Énurésie nocturne &gt; 8 ans : UNIQUEMENT PO !</text>
+    <text x="54" y="156" font-size="10" fill="#7f1d1d">  (spray nasal = 3–4× plus d'hyponatrémie/convulsions !)</text>
+    <text x="54" y="176" font-size="10.5" font-weight="700" fill="#166534">• Hémophilie légère / von Willebrand type 1 (via V2)</text>
+    <text x="54" y="200" font-size="10" font-weight="700" fill="#dc2626">EI V2 : Hyponatrémie sévère → convulsions (intoxication H₂O)</text>
+  </g>
+
+  <g id="j2s1Terli" opacity="0">
+    <rect x="428" y="58" width="372" height="164" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">TERLIPRESSINE (V1 prolongé ~8 h)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#9a3412">SAR : Cys(1) N-α-triglycyl (prodrogue) + Lys(8)</text>
+    <text x="444" y="124" font-size="10.5" fill="#7c2d12">• Action V2 minimale · Action V1 faible mais prolongée (~8 h)</text>
+    <text x="444" y="144" font-size="10.5" font-weight="700" fill="#1d4ed8">• Voie : perfusion IV uniquement</text>
+    <text x="444" y="164" font-size="10.5" font-weight="800" fill="#991b1b">• Indic. : Varices œsophagiennes saignantes</text>
+    <text x="444" y="180" font-size="10" fill="#7c2d12">  (↓ pression porto-cave par vasoconstriction splanchnique)</text>
+    <text x="444" y="200" font-size="10" font-weight="700" fill="#dc2626">EI V1 : Spasme coronarien (angor), crampes · ⚠ HTA/coron.</text>
+  </g>
+
+  <g id="j2s1Inter" opacity="0">
+    <rect x="40" y="236" width="372" height="150" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="226" y="258" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Interactions sur l'action V2 (Dia 5)</text>
+    <text x="54" y="282" font-size="10.5" font-weight="800" fill="#166534">Amplifient l'ADH (V2 ↑) :</text>
+    <text x="54" y="300" font-size="10.5" fill="#14532d">• Carbamazépine (antiépileptique)</text>
+    <text x="54" y="317" font-size="10.5" fill="#14532d">• Chlorpropamide (sulfamidé hypoglycémiant)</text>
+    <text x="54" y="334" font-size="10.5" fill="#14532d">• AINS (indométhacine)</text>
+    <text x="54" y="358" font-size="10.5" font-weight="800" fill="#dc2626">Inhibent l'ADH (V2 ↓) : LITHIUM (+ déméclocycline)</text>
+  </g>
+
+  <g id="j2s1Vap" opacity="0">
+    <rect x="428" y="236" width="372" height="150" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="614" y="258" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">Vaptans : Antagonistes V1/V2 (Dia 6)</text>
+    <text x="444" y="282" font-size="11" font-weight="800" fill="#4c1d95">• TOLVAPTAN : antagoniste V2 spécifique (non peptid.)</text>
+    <text x="444" y="304" font-size="11" font-weight="700" fill="#5b21b6">• CONIVAPTAN : antagoniste V1 + V2 (IV)</text>
+    <rect x="444" y="318" width="340" height="54" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="614" y="338" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4c1d95">Indication : Hyponatrémie &lt; 125 mmol/L</text>
+    <text x="614" y="356" text-anchor="middle" font-size="10.5" fill="#5b21b6">(euvolémique ou hypervolémique : SIADH, IC, cirrhose)</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#j2s1Desmo, #j2s1Terli, #j2s1Inter, #j2s1Vap", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Séquences & Desmopressine (Dias 3–4)",
+              color: "blue",
+              fx: [226, 140],
+              title: "1. Séquences nonapeptidiques et Desmopressine (V2 pur · 3000×)",
+              text: "Ocytocine et vasopressine sont des <strong>nonapeptides cycliques</strong> avec un <strong>pont disulfure Cys(1)–Cys(6)</strong> indispensable à l'action agoniste et une amide C-terminale. La <strong>Desmopressine</strong> (<strong>Cys1 déaminé + D-Arg en 8</strong>) a un rapport <strong>V2/V1 3000× supérieur</strong> à l'ADH et une <strong>T½ de 75 min</strong> (vs 20 min pour l'AVP, efficace 6–20 h). Voies : nasale, SC ou <strong>PO</strong>. Indications : <strong>diabète insipide central</strong>, <strong>énurésie nocturne &gt; 8 ans (UNIQUEMENT forme orale !)</strong> et <strong>hémophilie légère / von Willebrand type 1</strong>.",
+              why: "Pourquoi la forme <strong>orale uniquement</strong> dans l'énurésie nocturne de l'enfant (Folia juillet 2009) ? Parce que le <strong>spray nasal</strong> expose à un risque <strong>3 à 4 fois plus élevé d'hyponatrémie sévère avec convulsions</strong> (intoxication à l'eau) !",
+              slideImg: "assets/figs/ch02/ch02_seq.png",
+              slideDia: "Dia 3",
+              slideCaption: "Dia 3 — Séquences officielles des 4 nonapeptides : Ocytocine, Arg-vasopressine, Desmopressine (Cys1 déaminé + D-Arg) et Terlipressine (N-α-triglycyl + Lys).",
+              examNote: "★ <strong>Points clés Desmopressine :</strong> Cys1 déaminé + D-Arg → <strong>3000× plus V2/V1</strong>, T½ 75 min · <strong>3 indications</strong> (DI central, énurésie &gt; 8 ans <strong>PO uniquement</strong>, hémophilie légère/vW type 1).",
+              apply(svg) { svgSet(svg, "#j2s1Desmo", { opacity: 1 }); }
+            },
+            {
+              badge: "Terlipressine (Dias 3–4)",
+              color: "orange",
+              fx: [614, 140],
+              title: "2. Terlipressine (V1 prolongé ~8 h) : varices œsophagiennes saignantes",
+              text: "La <strong>Terlipressine</strong> (<strong>Cys1 N-α-triglycyl + Lys en 8</strong>) est une prodrogue libérant progressivement la lysine-vasopressine : action <strong>V2 minimale</strong>, action <strong>V1 faible mais prolongée (~8 h)</strong>, en <strong>perfusion IV</strong>. Indication unique : <strong>varices œsophagiennes saignantes</strong> (en attendant la sclérothérapie), en diminuant la pression porto-cave par <strong>vasoconstriction splanchnique</strong>. EI V1 : <strong>spasme coronarien (angor), crampes abdominales</strong> (attention HTA grave, grossesse, coronaropathie).",
+              why: "Compare le miroir parfait des deux analogues : <strong>Desmopressine = V2 pur</strong> (rein + coagulation, risque hyponatrémie) vs <strong>Terlipressine = V1 prolongé</strong> (vaisseaux splanchniques, risque spasme coronarien).",
+              examNote: "Terlipressine = <strong>N-α-triglycyl + Lys8</strong> · <strong>V1 (~8 h, IV)</strong> → <strong>varices œsophagiennes saignantes</strong> · EI = <strong>spasme coronarien / angor</strong>.",
+              apply(svg) { svgSet(svg, "#j2s1Desmo, #j2s1Terli", { opacity: 1 }); }
+            },
+            {
+              badge: "Interactions & Vaptans (Dias 5–6)",
+              color: "purple",
+              fx: [420, 310],
+              title: "3. Interactions V2 (Lithium, Carbamazépine...) et Vaptans (Tolvaptan / Conivaptan)",
+              text: "<strong>Interactions V2 (dia 5)</strong> : l'action V2 est <strong>amplifiée</strong> par <strong>carbamazépine</strong>, <strong>chlorpropamide</strong> et <strong>AINS (indométhacine)</strong> ; elle est <strong>inhibée</strong> par le <strong>Lithium</strong> (trouble bipolaire → diabète insipide néphrogénique !) et la <em>déméclocycline</em>. <strong>Antagonistes (dia 6)</strong> : <strong>Tolvaptan</strong> (antagoniste <strong>V2 spécifique</strong> non peptidique) et <strong>Conivaptan</strong> (antagoniste <strong>V1 + V2</strong>, IV) → <strong>hyponatrémie sévère (&lt; 125 mmol/L)</strong> euvolémique ou hypervolémique (<strong>SIADH, insuffisance cardiaque, cirrhose</strong>).",
+              why: "En bloquant le récepteur V2, le tolvaptan empêche la translocation des aquaporines-2 → le rein élimine de l'eau libre sans perdre de sodium (« aquarétique ») → la natrémie remonte !",
+              slideImg: "assets/figs/ch02/ch02_vaptan.png",
+              slideDia: "Dia 6",
+              slideCaption: "Dia 6 — Blocage du récepteur V2 par un vaptan (Tolvaptan) : plus de translocation d'AQP2 → urine diluée → correction de l'hyponatrémie.",
+              examNote: "★ <strong>Tolvaptan</strong> = antagoniste <strong>V2 spécifique non peptidique</strong> · <strong>Conivaptan</strong> = antagoniste <strong>V1 + V2 (IV)</strong> · Seuil dia 6 : <strong>hyponatrémie &lt; 125 mmol/L</strong> (SIADH, IC, cirrhose).",
+              apply(svg) { svgSet(svg, "#j2s1Desmo, #j2s1Terli, #j2s1Inter, #j2s1Vap", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "j02_myo_pg",
+          tabTitle: "3. Cellule Myométriale & Prostanoïdes",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Myomètre &amp; Prostanoïdes : Contraction (Ocytociques) vs Relaxation (Tocolytiques)</text>
+
+  <g id="j2s2Myo" opacity="0">
+    <rect x="40" y="58" width="372" height="168" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">Voie CONTRACTION (Ocytociques · Dia 7)</text>
+    <text x="54" y="104" font-size="10.5" font-weight="700" fill="#7f1d1d">• Ocytocine (récept. OXT) &amp; PGF2α (récept. FP)</text>
+    <text x="54" y="122" font-size="10.5" fill="#991b1b">  → Gq → Phospholipase C → IP₃ → ↑ Ca²⁺ libre</text>
+    <text x="54" y="140" font-size="10.5" fill="#991b1b">  → Calmoduline → MLCK → Phosphorylation Myosine</text>
+    <text x="54" y="162" font-size="11.5" font-weight="800" fill="#dc2626">→ CONTRACTION UTÉRINE !</text>
+    <text x="54" y="188" font-size="10.5" fill="#7f1d1d">+ Entrée de Ca²⁺ via canaux calciques de type L</text>
+    <text x="54" y="206" font-size="10" fill="#991b1b">(bloqués par nifédipine et MgSO₄)</text>
+
+    <rect x="428" y="58" width="372" height="168" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Voie RELAXATION (Tocolytiques · Dia 7)</text>
+    <text x="444" y="104" font-size="10.5" font-weight="700" fill="#14532d">• β2-mimétiques → Gs → ↑ AMPc → PKA ⊣ MLCK</text>
+    <text x="444" y="124" font-size="10.5" fill="#14532d">• Donneurs de NO → sGC → ↑ GMPc → PKG ⊣ MLCK</text>
+    <text x="444" y="144" font-size="10.5" font-weight="700" fill="#1d4ed8">• Anticalciques (Nifédipine) / MgSO₄ ⊣ Ca²⁺</text>
+    <text x="444" y="164" font-size="10.5" font-weight="700" fill="#5b21b6">• Atosiban ⊣ récepteur de l'ocytocine (OXT)</text>
+    <text x="444" y="188" font-size="10.5" font-weight="800" fill="#dc2626">⚠ Inhibiteurs COX (AINS) : INTERDITS grossesse !</text>
+    <text x="444" y="205" font-size="10" fill="#991b1b">(fermeture prématurée du canal artériel !)</text>
+  </g>
+
+  <g id="j2s2Pg" opacity="0">
+    <rect x="40" y="240" width="760" height="146" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">Rappel Prostanoïdes : 4 grandes familles à distinguer (Dias 8–9)</text>
+    <rect x="56" y="276" width="174" height="96" rx="8" fill="#ffffff" stroke="#fdba74"/>
+    <text x="143" y="295" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">PGE₂ / PGE₁</text>
+    <text x="143" y="313" text-anchor="middle" font-size="10" fill="#7c2d12">Fièvre (EP3), protection</text>
+    <text x="143" y="328" text-anchor="middle" font-size="10" fill="#7c2d12">gastrique (Misoprostol)</text>
+    <text x="143" y="344" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">⚠ Avortement · Dinoprostone</text>
+    <text x="143" y="360" text-anchor="middle" font-size="9.5" fill="#1d4ed8">Alprostadil = impuissance</text>
+
+    <rect x="242" y="276" width="174" height="96" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="329" y="295" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">PGF₂α (récept. FP)</text>
+    <text x="329" y="316" text-anchor="middle" font-size="10" font-weight="700" fill="#7f1d1d">Contraction utérine</text>
+    <text x="329" y="332" text-anchor="middle" font-size="10" fill="#7f1d1d">(règles, accouchement)</text>
+    <text x="329" y="352" text-anchor="middle" font-size="10" fill="#991b1b">+ Vasoconstriction (HTA)</text>
+    <text x="329" y="366" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">→ Carboprost (IM)</text>
+
+    <rect x="428" y="276" width="174" height="96" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="515" y="295" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">PGI₂ Prostacycline</text>
+    <text x="515" y="318" text-anchor="middle" font-size="10" fill="#14532d">Récepteur IP (vaisseaux)</text>
+    <text x="515" y="336" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Vasodilatation +</text>
+    <text x="515" y="354" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">ANTITHROMBOTIQUE ✓</text>
+
+    <rect x="614" y="276" width="170" height="96" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="699" y="295" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">TXA₂ Thromboxane</text>
+    <text x="699" y="318" text-anchor="middle" font-size="10" fill="#7f1d1d">Récepteur TP (plaquettes)</text>
+    <text x="699" y="336" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Agrégation + Vasoconstr.</text>
+    <text x="699" y="354" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">PROTHROMBOTIQUE !</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#j2s2Myo, #j2s2Pg", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Myomètre (Dia 7)",
+              color: "red",
+              fx: [420, 140],
+              title: "1. Mécanismes moléculaires de la contraction et de la relaxation utérines",
+              text: "Dans la cellule myométriale (dia 7) : la <strong>contraction</strong> passe par la hausse du <strong>Ca²⁺ intracellulaire</strong> (récepteurs <strong>OXT</strong> et <strong>FP</strong> → Gq/PLC/IP₃ + entrée via canaux Ca²⁺ L) activant la <strong>MLCK</strong>. La <strong>relaxation (tocolyse)</strong> bloque cette cascade à 4 endroits : <strong>β2-mimétiques</strong> (↑ AMPc → PKA ⊣ MLCK), <strong>donneurs de NO</strong> (↑ GMPc → PKG ⊣ MLCK), <strong>anticalciques / MgSO₄</strong> (bloquent le Ca²⁺), et <strong>atosiban</strong> (bloque OXT).",
+              why: "Ce seul schéma (Goodman & Gilman, dia 7) te permet de retrouver TOUS les mécanismes d'action des ocytociques et des tocolytiques sans rien apprendre par cœur au hasard !",
+              slideImg: "assets/figs/ch02/ch02_myometre.png",
+              slideDia: "Dia 7",
+              slideCaption: "Dia 7 — Schéma officiel de la cellule myométriale : cibles des ocytociques (OXT, PGF2α) et des tocolytiques (β2, NO, anticalciques, MgSO₄, atosiban).",
+              examNote: "Retiens que la contraction utérine dépend du <strong>Ca²⁺ → calmoduline → MLCK</strong> (via OXT/FP/canaux L), tandis que <strong>AMPc (β2)</strong> et <strong>GMPc (NO)</strong> inhibent la MLCK → relaxation.",
+              apply(svg) { svgSet(svg, "#j2s2Myo", { opacity: 1 }); }
+            },
+            {
+              badge: "Prostanoïdes (Dias 8–9)",
+              color: "orange",
+              fx: [420, 315],
+              title: "2. Rappel prostanoïdes : PGE2/PGE1, PGF2α, PGI2 (antithromb.) vs TXA2 (prothromb.)",
+              text: "<strong>PGE₂ / PGE₁</strong> : inflammation (<em>tumor, rubor</em>), fièvre (EP3 cérébral), protection muqueuse gastrique (<strong>misoprostol</strong> = analogue stable PGE₁ → ⚠ <strong>risque d'avortement</strong> !), contraction de l'utérus gravide ; <strong>alprostadil</strong> (PGE₁, Caverject®) en injection intracaverneuse contre l'<strong>impuissance</strong>. <strong>PGF₂α (FP)</strong> : contraction utérine (règles, accouchement) + vasoconstriction/HTA. <strong>PGI₂ (prostacycline, IP)</strong> : vasodilatation + <strong>antiagrégant (antithrombotique)</strong> ≠ <strong>TXA₂ (TP)</strong> : <strong>agrégant (prothrombotique)</strong>.",
+              why: "Note bien le lien avec le Ch. 06 (érection) : l'<strong>alprostadil (PGE1)</strong> relaxe les corps caverneux en injection locale, alors que sur l'utérus les prostaglandines <strong>PGE2 (dinoprostone), PGE1 (misoprostol) et PGF2α (carboprost)</strong> sont des ocytociques !",
+              slideImg: "assets/figs/ch02/ch02_prostanoides.png",
+              slideDia: "Dia 8",
+              slideCaption: "Dia 8 — Pharmacodynamie officielle des prostanoïdes (PGE2, PGF2α, misoprostol) et utilisations en gynéco-obstétrique.",
+              examNote: "Contraste à savoir instantanément : <strong>PGI₂ = antithrombotique</strong> vs <strong>TXA₂ = prothrombotique</strong> · <strong>Misoprostol = PGE₁</strong> (protection gastrique MAIS abortif) · <strong>Alprostadil = PGE₁</strong> (impuissance).",
+              apply(svg) { svgSet(svg, "#j2s2Myo, #j2s2Pg", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "j02_oxy_toco",
+          tabTitle: "4. Ocytociques & Tocolytiques en Clinique",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Ocytociques (Ocytocine, Carbétocine, Carboprost, Dinoprostone) &amp; Tocolytiques</text>
+
+  <g id="j2s3Oxy" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Ocytocine &amp; Carbétocine (Dias 10–11)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="700" fill="#1e3a8a">Ocytocine : T½ = 5 min · IM ou perf IV (1–20 mU/min)</text>
+    <text x="54" y="119" font-size="10" fill="#1e3a8a">→ Induction / maintien accouchement (hôpital + monitoring !)</text>
+    <text x="54" y="137" font-size="10.5" font-weight="700" fill="#166534">Carbétocine : analogue longue durée → HPP / césarienne</text>
+    <text x="54" y="158" font-size="10" font-weight="700" fill="#dc2626">EI : souffrance fœtale, rupture utérine, hypotension,</text>
+    <text x="54" y="173" font-size="10" font-weight="800" fill="#991b1b">  et à forte dose action sur V2 → rétention d'eau !</text>
+    <text x="54" y="198" font-size="10" fill="#7f1d1d">CI : prééclampsie, mal. rénale/card., dystocie, antéc. césar.</text>
+  </g>
+
+  <g id="j2s3Autres" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">Autres Ocytociques (Dia 12)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#991b1b">• Méthylergométrine (ergot) : HPP · EI HTA/angor</text>
+    <text x="444" y="117" font-size="10" font-weight="800" fill="#dc2626">  ★ NOUVEAU : commercialisation arrêtée en mai 2026 !</text>
+    <text x="444" y="139" font-size="10.5" font-weight="700" fill="#1e3a8a">• Carboprost (15-Me PGF2α, IM) : contraction +</text>
+    <text x="444" y="154" font-size="10" fill="#1e3a8a">  relaxation cervicale → HPP / hypotonie utérine</text>
+    <text x="444" y="176" font-size="10.5" font-weight="700" fill="#5b21b6">• Dinoprostone (PGE2, gel/comp. vag.) : induction</text>
+    <text x="444" y="192" font-size="10" fill="#4c1d95">  du travail à tout moment (+ misoprostol off-label)</text>
+  </g>
+
+  <g id="j2s3Toco" opacity="0">
+    <rect x="40" y="236" width="760" height="150" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="258" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Tocolytiques : Menace d'accouchement prématuré entre 22ᵉ et 34ᵉ semaines (Dia 13)</text>
+    <rect x="58" y="274" width="222" height="58" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="169" y="295" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">Atosiban (perf. IV)</text>
+    <text x="169" y="313" text-anchor="middle" font-size="10" fill="#4c1d95">Antagoniste ocytocine (max 48 h)</text>
+
+    <rect x="296" y="274" width="218" height="58" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="405" y="295" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">β2-mimétiques</text>
+    <text x="405" y="313" text-anchor="middle" font-size="10" fill="#1e3a8a">Fénotérol, Salbutamol (↑ AMPc)</text>
+
+    <rect x="530" y="274" width="252" height="58" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="656" y="295" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">Antagonistes calciques</text>
+    <text x="656" y="313" text-anchor="middle" font-size="10" fill="#14532d">Nifédipine (bloque canaux Ca²⁺ L)</text>
+
+    <rect x="58" y="342" width="724" height="32" rx="7" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="420" y="362" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">⚠ PIÈGE EXAMEN : NE PAS utiliser les AINS pendant la grossesse → fermeture du canal artériel !</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#j2s3Oxy, #j2s3Autres, #j2s3Toco", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Ocytocine & Carbétocine (Dias 10–11)",
+              color: "blue",
+              fx: [226, 140],
+              title: "1. Ocytocine (T½ 5 min) & Carbétocine (longue durée) : indications, EI et CI",
+              text: "L'<strong>ocytocine</strong> (T½ = <strong>5 min</strong>, IM ou perfusion IV 1–20 mU/min, récepteurs IP₃ proches de V1) déclenche l'éjection du lait, les contractions utérines et une vasodilatation. Indication : <strong>induction/maintien de l'accouchement</strong> (<strong>uniquement à l'hôpital sous monitoring continu</strong> fœtal et utérin). <strong>Carbétocine</strong> = analogue longue durée → <strong>hémorragie du post-partum / atonie utérine après césarienne</strong>. EI ocytocine : <strong>souffrance fœtale, rupture utérine, hypotension</strong>, et <strong>à fortes doses effet V2 → rétention d'eau</strong> ! CI : prééclampsie, maladie rénale/cardiaque, dystocie, antécédents de césarienne.",
+              why: "Pourquoi l'ocytocine provoque-t-elle une <strong>rétention d'eau</strong> à fortes doses ? Regarde la dia 3 : sa séquence nonapeptidique ne diffère de la vasopressine que de <strong>2 acides aminés</strong> (Ile/Leu vs Phe/Arg) → à forte dose, elle active aussi les <strong>récepteurs V2</strong> !",
+              slideImg: "assets/figs/ch02/ch02_ocytocine.png",
+              slideDia: "Dia 10",
+              slideCaption: "Dia 10 — Réflexes de libération de l'ocytocine (tétée, distension cervicale/vaginale) et ses 3 effets physiologiques.",
+              examNote: "★ <strong>Pièges examen :</strong> T½ ocytocine = <strong>5 min</strong> · Forte dose → <strong>effet V2 (rétention d'eau)</strong> · <strong>Carbétocine</strong> = analogue longue durée dans l'<strong>atonie post-césarienne / HPP</strong>.",
+              apply(svg) { svgSet(svg, "#j2s3Oxy", { opacity: 1 }); }
+            },
+            {
+              badge: "Autres ocytociques · ★ 2026 (Dia 12)",
+              color: "orange",
+              fx: [614, 140],
+              title: "2. Méthylergométrine (★ arrêtée mai 2026), Carboprost et Dinoprostone",
+              text: "<strong>Méthylergométrine</strong> (alcaloïde de l'ergot de seigle, PO/IM/IV, HPP/hypotonie, EI : HTA et douleur angineuse) → <strong>★ NOUVEAU : commercialisation arrêtée en mai 2026</strong> ! <strong>Carboprost</strong> = <strong>15-méthyl PGF₂α</strong> (IM) : contraction utérine + relaxation cervicale → <strong>hémorragie du post-partum / hypotonie</strong>. <strong>Dinoprostone</strong> = <strong>PGE₂</strong> (comp. vag. / gel endocervical ; + misoprostol off-label) : contraction + relaxation cervicale → <strong>induction du travail à tout moment de la grossesse</strong> (EI : douleurs utérines, nausées, vomissements).",
+              why: "Distinction clinique très propre sur la dia 12 : <strong>Carboprost (PGF₂α, IM)</strong> = urgence d'<strong>hémorragie du post-partum</strong>, alors que <strong>Dinoprostone (PGE₂, gel/comprimé vaginal)</strong> = maturation du col et <strong>induction du travail</strong> à tout stade de la grossesse.",
+              examNote: "★ <strong>NOUVEAU 2026–2027 (surligné en jaune dia 12) :</strong> <strong>Méthylergométrine</strong> → commercialisation arrêtée en mai 2026 ! Distingue bien <strong>Carboprost (PGF₂α → HPP)</strong> vs <strong>Dinoprostone (PGE₂ → induction)</strong>.",
+              apply(svg) { svgSet(svg, "#j2s3Oxy, #j2s3Autres", { opacity: 1 }); }
+            },
+            {
+              badge: "Tocolytiques & Piège AINS (Dia 13)",
+              color: "green",
+              fx: [420, 315],
+              title: "3. Médicaments tocolytiques (22ᵉ–34ᵉ semaines) et contre-indication des AINS",
+              text: "Indication : supprimer les contractions utérines en cas de <strong>menace d'accouchement prématuré entre les 22ᵉ et 34ᵉ semaines</strong> de grossesse. Trois classes : <strong>1) Atosiban</strong> (<strong>antagoniste de l'ocytocine</strong>, perfusion IV max 48 h répétable, efficacité discutée) ; <strong>2) β2-mimétiques</strong> (<strong>fénotérol, salbutamol</strong>) ; <strong>3) Antagonistes calciques</strong> (<strong>nifédipine</strong>). <strong>⚠ PIÈGE ABSOLU :</strong> ne jamais utiliser les <strong>AINS</strong> pendant la grossesse même s'ils réduisent les prostaglandines, car ils provoquent la <strong>fermeture prématurée du canal artériel</strong> !",
+              why: "Chez le fœtus, la <strong>PGE₂</strong> maintient le <strong>canal artériel ouvert</strong>. Donner un AINS (inhibiteur de COX) fait chuter la PGE₂ → le canal artériel se ferme <em>in utero</em> → hypertension pulmonaire fœtale grave !",
+              examNote: "★ <strong>Fenêtre exacte dia 13 :</strong> <strong>22ᵉ à 34ᵉ semaines</strong> · 3 classes (<strong>Atosiban</strong>, <strong>β2-mimétiques fénotérol/salbutamol</strong>, <strong>Nifédipine</strong>) · <strong>AINS interdits (fermeture du canal artériel)</strong>.",
+              apply(svg) { svgSet(svg, "#j2s3Oxy, #j2s3Autres, #j2s3Toco", { opacity: 1 }); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initJonasChapter(window.JONAS_CHAPTER_DATA);
+  </script>
+</body>
+</html>

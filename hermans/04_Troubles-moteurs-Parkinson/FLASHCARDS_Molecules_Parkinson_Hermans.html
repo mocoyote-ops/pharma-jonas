@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="creme">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rappel Actif — Molécules Parkinson (Pr. Hermans, Ch. 4)</title>
+  <style>
+    /* =====================================================================
+       THÈMES ANTI-FATIGUE OCULAIRE (mémorisés dans localStorage)
+       ===================================================================== */
+    :root, [data-theme="blanc"] {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-2: #f0f4f8;
+      --border: #d8e0e8;
+      --text: #1b2430;
+      --text-muted: #556272;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+    }
+
+    [data-theme="creme"] {
+      --bg: #f6f1e7;
+      --surface: #fffdf8;
+      --surface-2: #f2eadc;
+      --border: #e2d6c1;
+      --text: #2a241c;
+      --text-muted: #6b5f4f;
+      --accent: #9a4a1c;
+      --accent-soft: #fdf3ea;
+      --accent-border: #ecc8ae;
+      --green: #1f6f43;
+      --green-bg: #eef7f1;
+      --green-border: #bfe2cc;
+      --amber: #9a5b08;
+      --amber-bg: #fef6e4;
+      --amber-border: #f2d399;
+      --red: #a62626;
+      --red-bg: #fdf0ef;
+      --red-border: #f0c0bc;
+      --purple: #5b3b8c;
+      --purple-bg: #f5f0fb;
+      --purple-border: #d8c8ef;
+      --shadow: 0 8px 28px rgba(68, 52, 32, 0.08);
+    }
+
+    [data-theme="sauge"] {
+      --bg: #edf3ee;
+      --surface: #f9fcf9;
+      --surface-2: #e3ece5;
+      --border: #cbd9ce;
+      --text: #1c2b22;
+      --text-muted: #4d6355;
+      --accent: #1f6f54;
+      --accent-soft: #e7f6f0;
+      --accent-border: #b4dfcf;
+      --green: #166534;
+      --green-bg: #ecfdf3;
+      --green-border: #b7ebc9;
+      --amber: #9a5b08;
+      --amber-bg: #fef8e7;
+      --amber-border: #f3d999;
+      --red: #a92828;
+      --red-bg: #fdf1f1;
+      --red-border: #f3c4c4;
+      --purple: #5b3b8c;
+      --purple-bg: #f4f1fa;
+      --purple-border: #d7cbec;
+      --shadow: 0 8px 28px rgba(24, 52, 36, 0.07);
+    }
+
+    [data-theme="nordique"] {
+      --bg: #ecf0f5;
+      --surface: #f8fafc;
+      --surface-2: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --accent: #2e5c8a;
+      --accent-soft: #ebf3fa;
+      --accent-border: #bcd4eb;
+      --green: #1e6b45;
+      --green-bg: #edf7f1;
+      --green-border: #b8e0ca;
+      --amber: #9a5b08;
+      --amber-bg: #fef7e6;
+      --amber-border: #f2d599;
+      --red: #a62b2b;
+      --red-bg: #fcf0f0;
+      --red-border: #f0c2c2;
+      --purple: #553c8b;
+      --purple-bg: #f3f0fa;
+      --purple-border: #d5caeb;
+      --shadow: 0 8px 28px rgba(30, 41, 59, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* =====================================================================
+       LAYOUT GLOBAL
+       ===================================================================== */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 295px 1fr;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .course-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .sidebar-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .sidebar-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .progress-box {
+      margin-top: 12px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .prog-green { background: var(--green); transition: width 0.25s ease; }
+    .prog-amber { background: #d97706; transition: width 0.25s ease; }
+    .prog-red   { background: var(--red); transition: width 0.25s ease; }
+
+    .sidebar-controls {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .seg-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .seg-btn {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .mol-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 10px 18px;
+    }
+
+    .group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 10px 8px 4px;
+    }
+
+    .mol-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      margin-bottom: 3px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .mol-item:hover {
+      background: var(--surface-2);
+    }
+
+    .mol-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--border);
+    }
+
+    .status-dot.mastered { background: var(--green); }
+    .status-dot.partial  { background: #d97706; }
+    .status-dot.review   { background: var(--red); }
+
+    /* =====================================================================
+       ZONE PRINCIPALE
+       ===================================================================== */
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+    }
+
+    .btn.active-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .theme-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stage {
+      flex: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+
+    /* =====================================================================
+       CARTE DE RAPPEL ACTIF
+       ===================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-front {
+      padding: 44px 32px 34px;
+      text-align: center;
+      position: relative;
+    }
+
+    .card-counter {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .molecule-name {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .molecule-alias {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      min-height: 22px;
+    }
+
+    .recall-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    .prompt-chip {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .reveal-btn {
+      padding: 13px 30px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .reveal-btn:hover {
+      opacity: 0.93;
+      transform: translateY(-1px);
+    }
+
+    .reveal-btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      padding: 9px 20px;
+      font-size: 13px;
+    }
+
+    .kbd-hint {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       RÉPONSE DÉTAILLÉE
+       ===================================================================== */
+    .card-answer {
+      display: none;
+      border-top: 2px dashed var(--border);
+      padding: 28px 30px 32px;
+      background: var(--surface);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .card-answer.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .class-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .class-banner-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .class-banner-main {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .class-banner-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .info-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      background: var(--bg);
+    }
+
+    .info-block.exam-block {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .info-block.danger-block {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    .info-block.pearl-block {
+      background: var(--purple-bg);
+      border-color: var(--purple-border);
+    }
+
+    .block-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exam-block .block-title   { color: var(--amber); }
+    .danger-block .block-title { color: var(--red); }
+    .pearl-block .block-title  { color: var(--purple); }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14.5px;
+    }
+
+    .info-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .info-list li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .exam-block .info-list li::before   { color: var(--amber); }
+    .danger-block .info-list li::before { color: var(--red); }
+    .pearl-block .info-list li::before  { color: var(--purple); }
+
+    /* =====================================================================
+       BARRE D'AUTO-ÉVALUATION + NAVIGATION
+       ===================================================================== */
+    .eval-bar {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eval-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .eval-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .eval-btn {
+      flex: 1;
+      min-width: 150px;
+      max-width: 220px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .eval-btn:hover { transform: translateY(-1px); }
+
+    .eval-btn.review {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+    .eval-btn.review.selected {
+      box-shadow: 0 0 0 2.5px var(--red);
+    }
+
+    .eval-btn.partial {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+    .eval-btn.partial.selected {
+      box-shadow: 0 0 0 2.5px #d97706;
+    }
+
+    .eval-btn.mastered {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+    .eval-btn.mastered.selected {
+      box-shadow: 0 0 0 2.5px var(--green);
+    }
+
+    .nav-row {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover { background: var(--surface-2); }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .empty-state h2 { margin-bottom: 8px; }
+    .empty-state p  { color: var(--text-muted); margin-bottom: 18px; }
+
+    /* =====================================================================
+       RESPONSIVE MOBILE
+       ===================================================================== */
+    .mobile-menu-btn { display: none; }
+
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: 0; top: 0; bottom: 0;
+        width: 290px;
+        z-index: 40;
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        box-shadow: 12px 0 32px rgba(0,0,0,0.18);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-menu-btn { display: inline-flex; }
+      .topbar { padding: 12px 16px; }
+      .stage { padding: 18px 14px 48px; }
+      .card-front { padding: 30px 18px 24px; }
+      .card-answer { padding: 20px 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR : CHOIX D'UN MÉDICAMENT -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="course-tag">WFARM2114 • Pr. Hermans • Ch. 4</div>
+        <div class="sidebar-title">Parkinson — Molécules</div>
+        <div class="sidebar-sub">Rappel actif 1 par 1 (cours 2024)</div>
+
+        <div class="progress-box">
+          <div class="progress-top">
+            <span id="progText">0 / 20 maîtrisés</span>
+            <span id="progPct">0 %</span>
+          </div>
+          <div class="progress-bar">
+            <div class="prog-green" id="progGreen" style="width:0%"></div>
+            <div class="prog-amber" id="progAmber" style="width:0%"></div>
+            <div class="prog-red"   id="progRed"   style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-controls">
+        <input type="text" class="search-input" id="searchInput" placeholder="Chercher une molécule..." />
+        <div class="seg-row">
+          <button class="seg-btn active" id="sortAlphaBtn" title="Sans dévoiler la classe">A → Z (neutre)</button>
+          <button class="seg-btn" id="sortClassBtn" title="Regrouper par classe">Par classe</button>
+        </div>
+      </div>
+
+      <div class="mol-list" id="molList"></div>
+    </aside>
+
+    <!-- ZONE PRINCIPALE -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn mobile-menu-btn" id="mobileMenuBtn">☰ Molécules</button>
+          <button class="btn" id="shuffleBtn">🔀 Mélanger</button>
+          <button class="btn" id="filterReviewBtn">🎯 Uniquement à revoir</button>
+          <button class="btn" id="resetBtn" title="Remettre la progression à zéro">↺ Reset</button>
+        </div>
+        <div class="topbar-right">
+          <select class="theme-select" id="themeSelect" aria-label="Style visuel">
+            <option value="creme">Style B : Crème</option>
+            <option value="blanc">Style A : Blanc</option>
+            <option value="sauge">Style E : Sauge</option>
+            <option value="nordique">Style H : Nordique</option>
+          </select>
+        </div>
+      </header>
+
+      <section class="stage" id="stage"></section>
+    </main>
+  </div>
+
+  <script>
+    /* =====================================================================
+       BASE DE DONNÉES COMPLÈTE — 100 % FIDÈLE AU COURS HERMANS 2024 (43 DIAPOS)
+       ===================================================================== */
+    const MOLECULES = [
+      {
+        id: "ldopa",
+        name: "L-DOPA (Lévodopa)",
+        alias: "Spécialités citées au cours : Prolopa®, Stalevo® (autrefois Sinemet®)",
+        classe: "1. Agent dopaminergique — Précurseur de la dopamine (PRODROGUE)",
+        cible: "Substrat de la DOPA-décarboxylase (convertie en dopamine dans les terminaisons dopaminergiques résiduelles du striatum)",
+        mecanisme: [
+          "<strong>L-hydroxyphénylalanine (isomère L)</strong> : précurseur naturel de la dopamine = <strong>prodrogue</strong> (la dopamine ne passe pas la BHE).",
+          "Acide aminé neutre, fortement hydrophile → traverse les barrières digestive et hémato-encéphalique (BHE) par <strong>transport actif des acides aminés aromatiques</strong> (saturable et sujet à compétition).",
+          "Captée dans les terminaisons des neurones dopaminergiques <strong>résiduels</strong> du striatum, puis convertie en dopamine par la <strong>DOPA-décarboxylase</strong> (cofacteur : <strong>pyridoxine = vitamine B6</strong>).",
+          "<strong>Limite intrinsèque :</strong> nécessite une activité dopaminergique résiduelle (contrairement aux agonistes directs)."
+        ],
+        indications: [
+          "<strong>Traitement le plus efficace</strong> de la maladie de Parkinson (traitement uniquement symptomatique, pas curatif).",
+          "<strong>1re ligne chez le patient > 60 ans</strong> (CBIP/Folia 2012 ; < 60 ans → agoniste dopaminergique pour retarder la L-DOPA).",
+          "Efficacité par symptôme : <strong>bradykinésie & rigidité +++</strong> (rapide) ; <strong>tremblement +/−</strong> (progressif) ; <strong>instabilité posturale −−</strong> (peu efficace).",
+          "Améliore aussi l'humeur et l'impression de bien-être."
+        ],
+        pk: [
+          "<strong>Demi-vie courte : 1 à 3 h</strong> (pic sanguin 1 à 2 h après 1 prise).",
+          "Effet de premier passage important ; métabolisme périphérique massif par la DOPA-décarboxylase → <strong>seul 1 %</strong> atteindrait le cerveau sans inhibiteur.",
+          "<strong>TOUJOURS en association fixe</strong> avec un inhibiteur de décarboxylase périphérique (en Belgique : jamais seule !). Disponibilité cérébrale ×10, dose réduite de 5 à 10×.",
+          "Rapports : <strong>bensérazide/L-DOPA 1:4</strong> (Belgique) ; carbidopa/L-DOPA 1:4 (ou 1:10 hors Belgique). Posologie initiale : 25/100 mg 3×/j → jusqu'à 50/200 mg 3–4×/j.",
+          "<strong>Formes galéniques :</strong> standard ; <strong>dispersible</strong> (facilite la déglutition chez le sujet âgé, action rapide) ; <strong>HBS</strong> (flotte dans l'estomac, libération 6–8 h, prendre avec assez d'eau) ; <strong>CR</strong> (matrice polymère 2–2,5 h, plus en Belgique). Formes prolongées utiles plus tard pour les fluctuations.",
+          "Excrétion urinaire inchangée ou glucuronoconjuguée."
+        ],
+        ei: [
+          "<strong>Gastro-intestinaux (jusqu'à 80 % au début) :</strong> anorexie, nausées, vomissements (stimulation du centre du vomissement par la dopamine). Tolérance en quelques semaines. Prévention : fractionner les prises, formes retard, antiacides, repas (attention compétition AA), ou <strong>dompéridone</strong> (JAMAIS métoclopramide car passe la BHE ! Attention dompéridone = allongement QT / torsades de pointe).",
+          "<strong>Cardiovasculaires :</strong> activation récepteurs β-adrénergiques → tachycardie, faible risque d'arythmie, hypertension (prévention : propranolol, fractionner). <strong>Hypotension orthostatique (30 %)</strong> (déjà présente dans le syndrome dysautonomique du Parkinson). S'atténuent en quelques semaines.",
+          "<strong>Endocrinien :</strong> inhibition de la sécrétion de prolactine (voie tubéro-infundibulaire).",
+          "<strong>Complications motrices à long terme :</strong> <strong>dyskinésies</strong> (50 % à 1 an, 75 % à 5 ans, liées aux taux élevés et aux variations), <strong>akinésie de fin de dose</strong>, phénomènes <strong>ON-OFF</strong> (10–15 min, aléatoires).",
+          "<strong>Troubles psychiques :</strong> troubles cognitifs, troubles de la personnalité, psychoses, confusion, hallucinations, anxiété."
+        ],
+        ci_inter: [
+          "<strong>Usages difficiles (mais pas impossibles) :</strong> patients psychotiques (antipsychotiques = bloqueurs D2 !), glaucome (effet orthosympathique), troubles cardiaques, risque d'ulcère gastrique, grossesse/allaitement, <strong>mélanomes / lésions cutanées mal diagnostiquées</strong>.",
+          "<strong>Neuroleptiques :</strong> incompatibilité pharmacologique (antagonistes D2).",
+          "<strong>Aliments riches en protéines :</strong> compétition avec les acides aminés aromatiques sur le transport actif intestinal → baisse d'absorption (d'où l'intérêt parfois d'un régime pauvre en protéines).",
+          "<strong>Suppléments de fer :</strong> oxydation de la L-DOPA dans le tube digestif.",
+          "<strong>IMAO-A (ex. moclobémide) :</strong> risque de crise hypertensive (accumulation d'autres catécholamines).",
+          "<strong>Vitamine B6 (pyridoxine) :</strong> favorise la décarboxylation périphérique (sauf si inhibiteur co-administré).",
+          "<strong>Anticholinergiques :</strong> interaction pharmacologique (PAS interdit, mais adapter posologies) + ralentissement vidange gastrique modifiant la résorption."
+        ],
+        exam: [
+          "Diapo 16 : <strong>« NE PAS CONFONDRE !! COMPRENDRE L'USAGE !!! »</strong> → savoir la demi-vie de la L-DOPA (1–3 h) et celle des inhibiteurs (2 h).",
+          "<strong>Annale classique :</strong> « Passage de L-DOPA 200 mg 2×/j à 100 mg 4×/j, expliquez. » → Demi-vie courte + perte progressive des capacités de stockage neuronal → fractionner lisse les variations plasmatiques, réduit akinésie de fin de dose et dyskinésies à dose totale égale.",
+          "<strong>4 leviers contre les fluctuations :</strong> (1) fractionner les doses, (2) combiner formes retard (HBS) et rapides (dispersible), (3) régime pauvre en protéines, (4) associer agoniste DA / I-COMT / IMAO-B / amantadine."
+        ]
+      },
+      {
+        id: "benserazide",
+        name: "Bensérazide",
+        alias: "En association fixe avec L-DOPA : Prolopa® (125 dispersible, 125 HBS, 250)",
+        classe: "2. Inhibiteur enzymatique — Inhibiteur de la DOPA-décarboxylase périphérique",
+        cible: "Enzyme ciblée (en toutes lettres) : <strong>DOPA-décarboxylase</strong>, exclusivement en périphérie",
+        mecanisme: [
+          "Inhibe la <strong>DOPA-décarboxylase</strong> uniquement au niveau <strong>périphérique</strong> (ne traverse pas la barrière hémato-encéphalique).",
+          "Empêche la décarboxylation prématurée de la L-DOPA en dopamine dans le tube digestif, le foie et les tissus périphériques.",
+          "Ne bloque PAS la conversion de la L-DOPA en dopamine dans le cerveau (striatum)."
+        ],
+        indications: [
+          "<strong>Jamais utilisé seul</strong> : toujours en association fixe avec la L-DOPA.",
+          "<strong>Forme de référence en Belgique</strong> dans le cours : rapport <strong>bensérazide / L-DOPA de 1:4</strong> (ex. Prolopa®).",
+          "<strong>Double bénéfice :</strong> (1) augmente jusqu'à 10× la disponibilité cérébrale de L-DOPA → permet de réduire la dose de L-DOPA de 5 à 10× ; (2) réduit la dopamine périphérique → prévient nausées, vomissements et activation cardiovasculaire."
+        ],
+        pk: [
+          "<strong>Demi-vie : 2 heures</strong> (identique à la carbidopa ; adaptée à la demi-vie de la L-DOPA de 1–3 h).",
+          "Rapport fixe <strong>1:4</strong> avec la L-DOPA en Belgique.",
+          "Disponible en formes standard, dispersible (rapide) et HBS (libération prolongée 6–8 h)."
+        ],
+        ei: [
+          "Pas d'effet indésirable propre détaillé au cours : au contraire, il <strong>réduit les effets secondaires périphériques</strong> de la L-DOPA (nausées/vomissements, effets cardiovasculaires).",
+          "Les effets indésirables restants sont ceux de l'association L-DOPA/inhibiteur (notamment centraux : dyskinésies, fluctuations, troubles psychiques)."
+        ],
+        ci_inter: [
+          "<strong>Vitamine B6 (pyridoxine) :</strong> la co-administration de bensérazide neutralise l'interaction périphérique de la vitamine B6 avec la L-DOPA."
+        ],
+        exam: [
+          "<strong>Question d'annale Hermans :</strong> « Citez les inhibiteurs d'enzymes et les enzymes ciblées (pas d'acronymes). » → <strong>Bensérazide et carbidopa = inhibiteurs de la DOPA-décarboxylase</strong> (périphérique).",
+          "Mot-clé indispensable : <strong>activité EXCLUSIVEMENT PÉRIPHÉRIQUE</strong> (ne passe pas la BHE).",
+          "Bien retenir la spécificité belge : rapport <strong>1:4</strong> (Prolopa® dans l'exemple clinique 2014 → 2020 du cours)."
+        ]
+      },
+      {
+        id: "carbidopa",
+        name: "Carbidopa",
+        alias: "Association fixe avec L-DOPA, et trithérapie Stalevo® (L-DOPA + carbidopa + entacapone)",
+        classe: "2. Inhibiteur enzymatique — Inhibiteur de la DOPA-décarboxylase périphérique",
+        cible: "Enzyme ciblée (en toutes lettres) : <strong>DOPA-décarboxylase</strong>, exclusivement en périphérie",
+        mecanisme: [
+          "Inhibiteur de la <strong>DOPA-décarboxylase à activité exclusivement périphérique</strong> (ne franchit pas la BHE).",
+          "Prévient la décarboxylation rapide de la L-DOPA dans les tissus périphériques afin qu'une bien plus grande fraction atteigne le SNC."
+        ],
+        indications: [
+          "<strong>Jamais seule</strong> : toujours en association fixe avec la L-DOPA.",
+          "Entre aussi dans la trithérapie <strong>Stalevo®</strong> = carbidopa + entacapone + L-DOPA.",
+          "<strong>Double bénéfice :</strong> disponibilité cérébrale de L-DOPA augmentée jusqu'à <strong>10×</strong> (dose réduite de <strong>5 à 10×</strong>) + diminution de la dopamine périphérique (moins de nausées, vomissements et effets cardiovasculaires)."
+        ],
+        pk: [
+          "<strong>Demi-vie : 2 heures</strong> (comme le bensérazide).",
+          "Rapports commerciaux : <strong>carbidopa/L-DOPA 1:4</strong> ou <strong>1:10 (mais pas en Belgique !)</strong>.",
+          "Posologies citées au cours : initiale <strong>25 mg carbidopa / 100 mg L-DOPA, 3×/j</strong> ; plus tard jusqu'à <strong>50 mg / 200 mg, 3 à 4×/j</strong>.",
+          "Autrefois Sinemet® CR (matrice polymère 2–2,5 h), plus commercialisé en Belgique."
+        ],
+        ei: [
+          "Pas d'effet indésirable propre décrit au cours ; réduit les effets périphériques de la L-DOPA."
+        ],
+        ci_inter: [
+          "Neutralise l'effet accélérateur de la <strong>vitamine B6 (pyridoxine)</strong> sur la décarboxylation périphérique de la L-DOPA."
+        ],
+        exam: [
+          "<strong>Détail belge :</strong> le rapport 1:10 existe mais <strong>pas en Belgique</strong>.",
+          "Citer le nom complet de l'enzyme : <strong>DOPA-décarboxylase</strong> (pas d'acronyme à l'examen !).",
+          "Chiffres clés de la diapo 12 : disponibilité cérébrale <strong>×10</strong>, réduction de dose <strong>5 à 10×</strong>."
+        ]
+      },
+      {
+        id: "entacapone",
+        name: "Entacapone",
+        alias: "Comtan® / trithérapie Stalevo® (carbidopa + entacapone + L-DOPA)",
+        classe: "2. Inhibiteur enzymatique — Inhibiteur de la COMT",
+        cible: "Enzyme ciblée (en toutes lettres) : <strong>catéchol-O-méthyltransférase (COMT)</strong> au niveau périphérique",
+        mecanisme: [
+          "Inhibe la <strong>catéchol-O-méthyltransférase (COMT)</strong> en <strong>périphérie</strong>.",
+          "Bloque la seconde voie de dégradation périphérique de la L-DOPA (complète l'action des inhibiteurs de la DOPA-décarboxylase).",
+          "Stabilise les taux plasmatiques de L-DOPA et empêche la formation de <strong>3-méthyl-DOPA</strong>, qui inhibe probablement la capture de la L-DOPA au niveau de la BHE."
+        ],
+        indications: [
+          "Utilisé <strong>UNIQUEMENT en adjuvant</strong> de l'association L-DOPA + inhibiteur de décarboxylase (jamais en monothérapie).",
+          "Intérêt principal : patients présentant des <strong>fluctuations de fin de dose</strong> (akinésie de fin de dose) et phénomènes <strong>ON-OFF</strong>.",
+          "Existe en association fixe triple : <strong>Stalevo®</strong> = carbidopa + entacapone + L-DOPA."
+        ],
+        pk: [
+          "Posologie : <strong>200 mg à prendre AVEC CHAQUE DOSE de lévodopa</strong> (max. 2 g/jour).",
+          "<strong>Obligation : réduire les doses de L-DOPA de 10 à 30 %</strong> en raison de l'augmentation de biodisponibilité."
+        ],
+        ei: [
+          "Effets liés à la <strong>potentialisation dopaminergique</strong> (signe qu'il faut réduire la dose de L-DOPA !) : <strong>dyskinésies</strong> (peut augmenter les mouvements anormaux involontaires), nausées, anorexie.",
+          "Troubles gastro-intestinaux propres : <strong>diarrhée</strong>."
+        ],
+        ci_inter: [
+          "Potentialisation directe de la L-DOPA → ajustement/réduction de 10–30 % de la posologie de L-DOPA indispensable."
+        ],
+        exam: [
+          "<strong>Question d'annale :</strong> écrire l'enzyme en toutes lettres : <strong>catéchol-O-méthyltransférase</strong> (pas « COMT » seul !).",
+          "Seul inhibiteur de COMT vu au cours.",
+          "Piège classique : améliore l'akinésie de fin de dose et les effets ON-OFF, <strong>MAIS peut aggraver les dyskinésies</strong> → d'où la réduction de 10 à 30 % de la L-DOPA."
+        ]
+      },
+      {
+        id: "selegiline",
+        name: "Sélégiline",
+        alias: "IMAO-B de référence du chapitre",
+        classe: "3. Inhibiteur enzymatique — Inhibiteur de la MAO-B",
+        cible: "Enzyme ciblée (en toutes lettres) : <strong>monoamine oxydase B (MAO-B)</strong> — inhibition <strong>IRRÉVERSIBLE</strong> et sélective",
+        mecanisme: [
+          "Inhibiteur <strong>irréversible et sélectif de la monoamine oxydase B (MAO-B)</strong>, enzyme responsable de la dégradation de la <strong>dopamine</strong> (dans le SNC).",
+          "Rappel essentiel : <strong>MAO-B → dopamine</strong> ; <strong>MAO-A → sérotonine et noradrénaline</strong>.",
+          "Prévient la dégradation de la dopamine → prolonge/renforce la transmission dopaminergique (mais action dopaminergique <strong>faible</strong>)."
+        ],
+        indications: [
+          "<strong>En monothérapie</strong> au début : permet de <strong>retarder l'utilisation de la L-DOPA</strong>.",
+          "<strong>En association avec la L-DOPA</strong> (fluctuations).",
+          "<strong>Serait neuroprotecteur</strong> et ralentirait la progression de la maladie (au conditionnel dans le cours)."
+        ],
+        pk: [
+          "Administration orale : <strong>2 × 5 mg/jour</strong>.",
+          "Forme des <strong>métabolites de type amphétamine</strong> (contrairement à la rasagiline) → effet plus excitant / insomniant."
+        ],
+        ei: [
+          "Troubles digestifs (<strong>nausées</strong>), <strong>vertiges</strong> et <strong>insomnies</strong> (favorisées par les métabolites amphétaminiques)."
+        ],
+        ci_inter: [
+          "<strong>L'arrêt du traitement doit être PROGRESSIF !</strong>",
+          "<strong>Spécificité MAO-B indispensable :</strong> si perte de sélectivité (inhibition MAO-A), risque de <strong>crises hypertensives</strong> par accumulation périphérique de noradrénaline (lien avec le régime tyramine du Ch. 3)."
+        ],
+        exam: [
+          "Écrire l'enzyme en toutes lettres : <strong>monoamine oxydase B</strong>.",
+          "Bien connaître la différence avec la <strong>rasagiline</strong> (pas de métabolite amphétaminique, moins excitante) et le <strong>safinamide</strong> (réversible + antagoniste NMDA, pas en monothérapie).",
+          "Ne pas oublier : <strong>sevrage progressif</strong> + action globale <strong>faible</strong>."
+        ]
+      },
+      {
+        id: "rasagiline",
+        name: "Rasagiline",
+        alias: "IMAO-B sans métabolite amphétaminique",
+        classe: "3. Inhibiteur enzymatique — Inhibiteur de la MAO-B",
+        cible: "Enzyme ciblée (en toutes lettres) : <strong>monoamine oxydase B (MAO-B)</strong> — inhibition sélective et irréversible",
+        mecanisme: [
+          "Inhibiteur sélectif de la <strong>monoamine oxydase B (MAO-B)</strong> : prévient la dégradation de la dopamine dans le cerveau.",
+          "Même logique que la sélégiline : la sélectivité MAO-B évite l'accumulation périphérique de noradrénaline (MAO-A) et les crises hypertensives."
+        ],
+        indications: [
+          "Mêmes indications que la sélégiline : <strong>monothérapie</strong> (retarder le recours à la L-DOPA) ou <strong>en association avec la L-DOPA</strong>."
+        ],
+        pk: [
+          "<strong>Point clé : PAS de métabolite de type amphétamine</strong> (différence majeure avec la sélégiline)."
+        ],
+        ei: [
+          "<strong>Moins excitante</strong> que la sélégiline (moins d'insomnies) grâce à l'absence de métabolite amphétaminique.",
+          "Sinon profil similaire aux IMAO-B (nausées, vertiges, etc.)."
+        ],
+        ci_inter: [
+          "Sélectivité MAO-B requise (éviter les interactions MAO-A / crises hypertensives)."
+        ],
+        exam: [
+          "<strong>Question comparative idéale :</strong> Rasagiline vs Sélégiline → même classe (IMAO-B), mêmes indications (monothérapie ou association), mais la rasagiline n'a <strong>pas de métabolite amphétaminique → moins excitante</strong>."
+        ]
+      },
+      {
+        id: "safinamide",
+        name: "Safinamide",
+        alias: "Xadago®▼",
+        classe: "3. Inhibiteur enzymatique — Inhibiteur de la MAO-B à propriétés MIXTES",
+        cible: "Double cible : <strong>monoamine oxydase B (MAO-B)</strong> (sélectif & <strong>RÉVERSIBLE</strong>) + <strong>récepteurs NMDA du glutamate</strong> (antagoniste)",
+        mecanisme: [
+          "<strong>Propriétés MIXTES :</strong>",
+          "1) Inhibition <strong>sélective et RÉVERSIBLE</strong> de la monoamine oxydase B (opposé à la sélégiline irréversible).",
+          "2) <strong>Antagoniste des récepteurs NMDA du glutamate</strong> (comme l'<strong>amantadine</strong>)."
+        ],
+        indications: [
+          "Maladie de Parkinson avec <strong>fluctuations motrices dues à l'usage chronique de lévodopa</strong>.",
+          "<strong>Enregistré UNIQUEMENT en complément de la L-DOPA</strong> — <strong>PAS en monothérapie</strong> (contrairement à sélégiline et rasagiline !)."
+        ],
+        pk: [
+          "Posologie : <strong>50 à 100 mg/jour en 1 prise</strong>, en association à la lévodopa."
+        ],
+        ei: [
+          "Comparables aux autres IMAO-B : surtout <strong>hypotension orthostatique</strong>, nausées, céphalées, dyskinésies, vertiges, insomnie, <strong>chutes</strong>."
+        ],
+        ci_inter: [
+          "Réservé à l'association avec la L-DOPA (pas de données comparatives démontrant une supériorité)."
+        ],
+        exam: [
+          "<strong>Avis critique explicite du Pr. Hermans :</strong> « New 2016… mieux que sélégiline et rasagiline ? Wait and see ! 2021 : we still wait… 2024 : no update… » → <strong>pas d'études comparatives</strong>, donc <strong>aucune plus-value prouvée</strong> par rapport aux autres antiparkinsoniens.",
+          "3 différences clés à retenir : <strong>réversible</strong>, <strong>antagoniste NMDA</strong> (pont avec l'amantadine), et <strong>pas en monothérapie</strong>."
+        ]
+      },
+      {
+        id: "apomorphine",
+        name: "Apomorphine",
+        alias: "Agoniste dopaminergique injectable (secours)",
+        classe: "4. Agoniste des récepteurs dopaminergiques",
+        cible: "Récepteurs dopaminergiques (action directe ; analogie structurale avec la dopamine)",
+        mecanisme: [
+          "Agoniste direct des récepteurs dopaminergiques (analogie de structure avec la dopamine).",
+          "<strong>Avantage de classe vs L-DOPA :</strong> ne dépend PAS de l'activité résiduelle des neurones dopaminergiques et pas de compétition de résorption avec les protéines alimentaires."
+        ],
+        indications: [
+          "<strong>Usage limité : injection sous-cutanée (s.c.) dans les phases aiguës de blocage (OFF)</strong> (« médicament de secours »).",
+          "<strong>TOUJOURS associée à la dompéridone</strong> (antiémétique périphérique)."
+        ],
+        pk: [
+          "<strong>Très faible biodisponibilité par voie orale</strong> → administration par voie <strong>sous-cutanée</strong> uniquement."
+        ],
+        ei: [
+          "<strong>Effet émétique très marqué</strong> (d'où l'association obligatoire à la dompéridone, jamais métoclopramide !).",
+          "<strong>Néphrotoxicité</strong>.",
+          "Effets communs des agonistes DA : nausées/vomissements, vertiges, somnolence, hypotension orthostatique, céphalées, dyskinésies, hallucinations/paranoïa, érythromélalgie, comportements addictifs."
+        ],
+        ci_inter: [
+          "Antiémétique associé : <strong>dompéridone</strong> (ne passe pas la BHE ; attention allongement QT) et <strong>JAMAIS métoclopramide</strong> (bloqueur D2 central → aggrave le Parkinson)."
+        ],
+        exam: [
+          "Seule molécule <strong>injectable (s.c.)</strong> du chapitre, réservée aux <strong>blocages aigus (phases OFF)</strong>.",
+          "Mot-clé PK : <strong>faible biodisponibilité orale</strong>. Effets clés : <strong>émétique (+ dompéridone) + néphrotoxicité</strong>."
+        ]
+      },
+      {
+        id: "bromocriptine",
+        name: "Bromocriptine",
+        alias: "Dérivé de l'ergot (mésilate = sel, pas ester) — plus dispo en Belgique (oct. 2024)",
+        classe: "4. Agoniste des récepteurs dopaminergiques — Dérivé de l'ERGOT",
+        cible: "<strong>Agoniste PARTIEL</strong> des récepteurs dopaminergiques (action directe)",
+        mecanisme: [
+          "<strong>Agoniste partiel</strong> direct des récepteurs dopaminergiques.",
+          "<strong>Dérivé de l'ergot de seigle</strong> (source de toxicités spécifiques graves).",
+          "Ne dépend pas des neurones dopaminergiques résiduels ni de la compétition alimentaire."
+        ],
+        indications: [
+          "<strong>3 indications classiques des agonistes :</strong> (1) monothérapie pour retarder la L-DOPA ; (2) substitution chez les patients mal contrôlés sous L-DOPA (fluctuations, dyskinésies) ; (3) association avec L-DOPA pour réduire sa posologie.",
+          "Efficace, mais <strong>sans avantages par rapport à la L-DOPA</strong> et plus d'effets secondaires que les non-ergot → <strong>second choix</strong>."
+        ],
+        pk: [
+          "<strong>Demi-vie : 8 à 20 heures</strong> → <strong>2 prises/jour</strong>.",
+          "<strong>Statut Belgique : NON DISPONIBLE actuellement en Belgique (octobre 2024)</strong>."
+        ],
+        ei: [
+          "<strong>Spécifiques aux dérivés de l'ergot :</strong> <strong>fibrose pulmonaire et rétropéritonéale</strong>, <strong>phénomènes de Raynaud</strong>.",
+          "Effets communs des agonistes DA : nausées, vomissements, vertiges, somnolence, hypotension orthostatique, maux de tête, dyskinésies, hallucinations/paranoïa, érythromélalgie, comportements addictifs."
+        ],
+        ci_inter: [
+          "Profil d'effets indésirables plus lourd que les dérivés non-ergot (ropinirole, pramipexole, rotigotine) → remplacée par ces derniers."
+        ],
+        exam: [
+          "Remarque chimique sur la diapo 32 : <strong>« Attention, c'est simplement un sel (mésilate), pas un ester ! »</strong>",
+          "Signature des <strong>dérivés de l'ergot</strong> à citer absolument : <strong>fibrose pulmonaire/rétropéritonéale + phénomène de Raynaud</strong>.",
+          "Statut à connaître : <strong>non disponible en Belgique (oct. 2024)</strong>."
+        ]
+      },
+      {
+        id: "pergolide",
+        name: "Pergolide",
+        alias: "Autre dérivé de l'ergot cité avec la bromocriptine",
+        classe: "4. Agoniste des récepteurs dopaminergiques — Dérivé de l'ERGOT",
+        cible: "Récepteurs dopaminergiques (action directe)",
+        mecanisme: [
+          "Agoniste dopaminergique direct appartenant aux <strong>dérivés de l'ergot de seigle</strong> (cité sur la diapo 30 aux côtés de la bromocriptine).",
+          "Action directe indépendante des neurones dopaminergiques résiduels."
+        ],
+        indications: [
+          "Même logique de classe que les agonistes DA (monothérapie ou association à la L-DOPA), mais supplanté par les dérivés <strong>non-ergot</strong>."
+        ],
+        pk: [
+          "Pas de paramètre PK individuel détaillé dans le cours."
+        ],
+        ei: [
+          "<strong>Toxicités propres aux dérivés de l'ergot :</strong> <strong>fibrose pulmonaire et rétropéritonéale</strong>, <strong>phénomènes de Raynaud</strong>.",
+          "Effets indésirables communs aux agonistes DA (nausées, hypotension orthostatique, somnolence, dyskinésies, hallucinations, érythromélalgie, comportements addictifs)."
+        ],
+        ci_inter: [
+          "Délaissement des dérivés de l'ergot au profit des non-ergot (pramipexole, ropinirole, rotigotine) en raison du risque de fibrose et de Raynaud."
+        ],
+        exam: [
+          "Savoir le classer sans hésiter parmi les <strong>agonistes dopaminergiques dérivés de l'ergot</strong> (avec bromocriptine et cabergoline) et associer immédiatement <strong>fibrose + Raynaud</strong>."
+        ]
+      },
+      {
+        id: "cabergoline",
+        name: "Cabergoline",
+        alias: "Agoniste DA ergoté — surtout endocrinologie (prolactinomes / lactation)",
+        classe: "4. Agoniste des récepteurs dopaminergiques — Dérivé de l'ERGOT",
+        cible: "Récepteurs dopaminergiques (action directe, y compris voie tubéro-infundibulaire / hypophyse)",
+        mecanisme: [
+          "Agoniste dopaminergique direct dérivé de l'ergot.",
+          "Inhibe fortement la sécrétion de prolactine (par stimulation dopaminergique hypophysaire)."
+        ],
+        indications: [
+          "<strong>Usage principal (chapitre endocrinologie) :</strong> <strong>inhiber la lactation</strong> ou <strong>prise en charge préopératoire des prolactinomes</strong>.",
+          "Dans le Parkinson : pourrait être utilisé en <strong>adjuvant de la L-DOPA</strong>, mais <strong>rare en Belgique</strong>."
+        ],
+        pk: [
+          "<strong>Demi-vie TRÈS LONGUE</strong> (point mis en avant par le cours)."
+        ],
+        ei: [
+          "Effets communs des agonistes DA + toxicités des dérivés de l'ergot (<strong>fibrose pulmonaire et rétropéritonéale, phénomène de Raynaud</strong>)."
+        ],
+        ci_inter: [
+          "Usage antiparkinsonien marginal en Belgique au profit des non-ergot."
+        ],
+        exam: [
+          "Diapo 34 : savoir faire le lien avec le <strong>chapitre endocrinologie (Jonas)</strong> → <strong>demi-vie très longue</strong>, <strong>lactation / prolactinomes</strong>, usage rare en adjuvant de la L-DOPA en Belgique."
+        ]
+      },
+      {
+        id: "pramipexole",
+        name: "Pramipexole",
+        alias: "Couple de référence « non-ergot » avec le ropinirole",
+        classe: "4. Agoniste des récepteurs dopaminergiques — Dérivé NON-ERGOT",
+        cible: "Agoniste direct avec <strong>sélectivité pour la famille des récepteurs D2</strong>",
+        mecanisme: [
+          "Agoniste dopaminergique direct <strong>non-ergot</strong>, <strong>sélectif de la famille D2</strong>.",
+          "Ne dépend pas de l'activité résiduelle des neurones dopaminergiques et pas de compétition alimentaire.",
+          "« <strong>Mieux que bromocriptine et apomorphine !</strong> » (pas de fibrose ni de Raynaud)."
+        ],
+        indications: [
+          "<strong>1er choix chez les patients < 60 ans</strong> (CBIP/Folia 2012) pour retarder le recours à la L-DOPA.",
+          "<strong>3 indications (100 % idem bromocriptine) :</strong> (1) monothérapie pour retarder la L-DOPA ; (2) substitution chez patients mal contrôlés sous L-DOPA (fluctuations, dyskinésies) ; (3) association à la L-DOPA pour réduire sa posologie."
+        ],
+        pk: [
+          "Administration orale ; pas de compétition d'absorption avec les protéines alimentaires."
+        ],
+        ei: [
+          "<strong>Effet spécifique à citer absolument : cas d'ENDORMISSEMENT SOUDAIN</strong> (rapportés avec ropinirole et pramipexole → danger conduite automobile !).",
+          "<strong>Favorise les comportements addictifs</strong> (jeux pathologiques, compulsions).",
+          "Effets communs des agonistes DA : nausées, vertiges, vomissements, somnolence, hypotension orthostatique, maux de tête, dyskinésies, hallucinations, paranoïa, érythromélalgie.",
+          "<strong>PAS</strong> de fibrose pulmonaire/rétropéritonéale ni de Raynaud (car non-ergot)."
+        ],
+        ci_inter: [
+          "Prudence chez le patient âgé (hallucinations, confusion, hypotension orthostatique) et chez les conducteurs (endormissement soudain). Incompatibilité avec neuroleptiques (antagonistes D2)."
+        ],
+        exam: [
+          "Retenir le couple <strong>Pramipexole + Ropinirole</strong> : non-ergot, sélectifs <strong>D2</strong>, <strong>1er choix < 60 ans</strong>, <strong>endormissements soudains</strong>, <strong>comportements addictifs (jeux)</strong>."
+        ]
+      },
+      {
+        id: "ropinirole",
+        name: "Ropinirole",
+        alias: "Spécialité citée au cours : Requip® (ex. clinique 8 mg + 4 mg le matin)",
+        classe: "4. Agoniste des récepteurs dopaminergiques — Dérivé NON-ERGOT",
+        cible: "Agoniste direct avec <strong>sélectivité pour la famille des récepteurs D2</strong>",
+        mecanisme: [
+          "Agoniste dopaminergique direct <strong>non-ergot</strong>, <strong>sélectif de la famille D2</strong>.",
+          "Action directe indépendante des neurones dopaminergiques résiduels et sans compétition alimentaire.",
+          "« <strong>Mieux que bromocriptine et apomorphine !</strong> » (sans toxicité fibrosante ni Raynaud)."
+        ],
+        indications: [
+          "<strong>1er choix chez les patients < 60 ans</strong> (CBIP/Folia 2012).",
+          "<strong>3 indications (100 % idem bromocriptine) :</strong> (1) monothérapie pour retarder la L-DOPA ; (2) substitution en cas de fluctuations/dyskinésies sous L-DOPA ; (3) association à la L-DOPA pour en réduire la dose (ex. clinique du cours : Requip® + Prolopa®)."
+        ],
+        pk: [
+          "Administration orale (ex. Requip® dans le cas clinique p. 42) ; pas de compétition avec les protéines alimentaires."
+        ],
+        ei: [
+          "<strong>ENDORMISSEMENT SOUDAIN</strong> (rapporté avec ropinirole et pramipexole → précaution conduite !).",
+          "<strong>Comportements addictifs</strong> (jeux pathologiques, comportements compulsifs).",
+          "Effets communs des agonistes DA : nausées, vertiges, vomissements, somnolence, hypotension orthostatique, céphalées, dyskinésies, hallucinations, paranoïa, érythromélalgie."
+        ],
+        ci_inter: [
+          "Attention conduite automobile, troubles psychiatriques/hallucinations, incompatibilité avec les neuroleptiques (bloqueurs D2)."
+        ],
+        exam: [
+          "Couple indissociable avec le <strong>pramipexole</strong> : non-ergot, sélectif <strong>D2</strong>, <strong>1er choix < 60 ans</strong>, risque d'<strong>endormissement soudain</strong> et d'<strong>addictions (jeux)</strong>."
+        ]
+      },
+      {
+        id: "rotigotine",
+        name: "Rotigotine",
+        alias: "Agoniste DA non-ergot en patch transdermique 24 h",
+        classe: "4. Agoniste des récepteurs dopaminergiques — Dérivé NON-ERGOT",
+        cible: "Récepteurs dopaminergiques (action directe, non-ergot)",
+        mecanisme: [
+          "Agoniste dopaminergique direct <strong>non-ergot</strong> (action directe, sans dépendre des neurones DA résiduels)."
+        ],
+        indications: [
+          "<strong>Maladie de Parkinson</strong>.",
+          "<strong>Syndrome des jambes sans repos (Restless Legs Syndrome) :</strong> posologie 1 mg/24 h, augmenter progressivement jusqu'à max. 3 mg/24 h (remarque du cours : <strong>seule la forme 2 mg/24 h est commercialisée en Belgique</strong>)."
+        ],
+        pk: [
+          "<strong>Système transdermique (patch) 24 heures</strong>.",
+          "<strong>Pourquoi transdermique ?</strong> Parce que la rotigotine subit un <strong>premier passage hépatique important</strong> (évité par la voie transdermique → libération continue sur 24 h)."
+        ],
+        ei: [
+          "Effets indésirables communs aux agonistes DA (nausées, somnolence, hypotension orthostatique, dyskinésies, hallucinations, comportements addictifs), sans fibrose ni Raynaud (non-ergot)."
+        ],
+        ci_inter: [
+          "Mêmes précautions générales que les agonistes DA non-ergot (hallucinations, hypotension orthostatique, neuroleptiques)."
+        ],
+        exam: [
+          "<strong>2 points uniques à ne jamais oublier :</strong>",
+          "1) Raisonnement galénique : <strong>premier passage hépatique important → patch transdermique 24 h</strong>.",
+          "2) Seule molécule du chapitre citée pour le <strong>syndrome des jambes sans repos</strong> (1 → max 3 mg/24 h ; seule la forme 2 mg/24 h en Belgique)."
+        ]
+      },
+      {
+        id: "biperidene",
+        name: "Bipéridène",
+        alias: "Anticholinergique central (chef de file de la classe)",
+        classe: "5. Anticholinergique à action centrale (Antagoniste muscarinique)",
+        cible: "Récepteurs muscariniques centraux (striatum) — corrige la balance DA/ACh par le versant cholinergique",
+        mecanisme: [
+          "Antagoniste cholinergique (antimuscarinique) à <strong>action CENTRALE</strong> : bloque l'effet excitateur de l'acétylcholine sur les neurones GABAergiques du striatum.",
+          "<strong>Structure (pharmacophore) :</strong> groupement hydrophobe + groupement polaire + <strong>amine TERTIAIRE</strong> (non chargée → indispensable pour passer la BHE, contrairement aux amines quaternaires)."
+        ],
+        indications: [
+          "Surtout efficace sur le <strong>TREMBLEMENT</strong> et la <strong>RIGIDITÉ</strong> ; <strong>peu efficace sur la bradykinésie</strong>.",
+          "Efficacité limitée en monothérapie (sauf formes mineures débutantes) → <strong>quasi toujours en association avec la L-DOPA</strong>.",
+          "<strong>Autres indications majeures :</strong> traitement des <strong>dystonies aiguës</strong> et des <strong>effets extrapyramidaux induits par les neuroleptiques</strong>.",
+          "Instauration <strong>progressive</strong> et <strong>sevrage progressif</strong>."
+        ],
+        pk: [
+          "Passage central grâce à l'<strong>amine tertiaire</strong> (pas de paramètres PK individuels demandés au cours)."
+        ],
+        ei: [
+          "<strong>Anticholinergiques périphériques :</strong> sécheresse de bouche, troubles digestifs (nausées, constipation), troubles oculaires (défaut d'accommodation, mydriase), troubles urinaires (rétention), parfois troubles cardiaques (tachycardie, arythmie).",
+          "<strong>Troubles centraux :</strong> <strong>confusion, agitation, troubles cognitifs / aggravation Alzheimer</strong>.",
+          "Avantage : <strong>peu ou pas de dyskinésies dopaminergiques</strong> (efficacité modérée)."
+        ],
+        ci_inter: [
+          "<strong>CONTRE-INDICATIONS absolues :</strong> <strong>glaucome à angle fermé</strong> et <strong>troubles prostatiques</strong> (hypertrophie bénigne → rétention urinaire).",
+          "<strong>Usage peu approprié chez le patient âgé</strong> (troubles cholinergiques + déficits cognitifs).",
+          "<strong>Interaction avec L-DOPA :</strong> PAS interdit (on corrige la balance des deux côtés), mais adapter posologies + ralentissement de la vidange gastrique altérant la résorption de la L-DOPA."
+        ],
+        exam: [
+          "<strong>Annale mot pour mot :</strong> « Importance des anticholinergiques dans le Parkinson. Usage peu approprié chez le patient âgé. » → (1) efficaces tremblement/rigidité, pas bradykinésie ; (2) CI glaucome à angle fermé + prostate ; (3) confusion/déficits cognitifs chez le sujet âgé.",
+          "Faire le pont avec le Ch. 5 : <strong>dystonies aiguës et effets extrapyramidaux des neuroleptiques</strong>.",
+          "Le cours présente les 5 anticholinergiques (bipéridène, trihexyphénidyle, procyclidine, orphénadrine, dexétimide) comme une classe homogène."
+        ]
+      },
+      {
+        id: "trihexyphenidyle",
+        name: "Trihexyphénidyle",
+        alias: "Anticholinergique central (classe homogène avec bipéridène)",
+        classe: "5. Anticholinergique à action centrale (Antagoniste muscarinique)",
+        cible: "Récepteurs muscariniques centraux du striatum",
+        mecanisme: [
+          "Antagoniste cholinergique à <strong>action CENTRALE</strong> : rétablit la balance dopamine/acétylcholine en bloquant l'hyperactivité cholinergique striatale.",
+          "Possède une <strong>amine tertiaire</strong> permettant le passage de la BHE (pharmacophore : groupement hydrophobe + polaire + amine tertiaire)."
+        ],
+        indications: [
+          "Efficace surtout sur le <strong>tremblement</strong> et la <strong>rigidité</strong> ; <strong>peu efficace sur la bradykinésie</strong>.",
+          "Quasi toujours en <strong>association avec la L-DOPA</strong> (monothérapie limitée aux formes mineures au début).",
+          "<strong>Autres indications :</strong> <strong>dystonies aiguës</strong> et <strong>effets extrapyramidaux induits par les neuroleptiques</strong>.",
+          "Installation progressive + <strong>sevrage progressif</strong>."
+        ],
+        pk: [
+          "Passage de la BHE grâce à l'amine tertiaire (pas de valeurs PK individuelles au cours)."
+        ],
+        ei: [
+          "Sécheresse buccale, constipation, nausées, mydriase/troubles d'accommodation, rétention urinaire, tachycardie/arythmie.",
+          "<strong>SNC :</strong> confusion, agitation, troubles cognitifs / Alzheimer.",
+          "Peu ou pas de dyskinésies dopaminergiques."
+        ],
+        ci_inter: [
+          "<strong>Contre-indiqué :</strong> <strong>glaucome à angle fermé</strong> et <strong>troubles prostatiques</strong>.",
+          "<strong>Peu approprié chez le sujet âgé</strong> (déficits cognitifs et terrain cholinergique).",
+          "Avec L-DOPA : pas interdit, mais revoir posologies + ralentissement de la vidange gastrique."
+        ],
+        exam: [
+          "Cité sur la diapo résumé (p. 43) avec bipéridène et procyclidine.",
+          "Même trame de réponse que toute la classe : <strong>tremblement/rigidité > bradykinésie</strong>, <strong>CI glaucome angle fermé + prostate</strong>, <strong>éviter sujet âgé</strong>, <strong>effets extrapyramidaux des neuroleptiques</strong>."
+        ]
+      },
+      {
+        id: "procyclidine",
+        name: "Procyclidine",
+        alias: "Anticholinergique central (cité sur la diapo résumé p. 43)",
+        classe: "5. Anticholinergique à action centrale (Antagoniste muscarinique)",
+        cible: "Récepteurs muscariniques centraux du striatum",
+        mecanisme: [
+          "Antagoniste muscarinique à <strong>action CENTRALE</strong> (amine tertiaire → franchit la BHE).",
+          "Corrige la balance dopamine / acétylcholine en freinant l'excitation cholinergique des neurones GABAergiques du striatum."
+        ],
+        indications: [
+          "Efficace sur <strong>tremblement et rigidité</strong> (peu efficace sur la bradykinésie).",
+          "Quasi toujours en association avec L-DOPA (monothérapie limitée aux formes mineures).",
+          "<strong>Dystonies aiguës et effets extrapyramidaux des neuroleptiques</strong>.",
+          "Début et arrêt <strong>progressifs</strong>."
+        ],
+        pk: [
+          "Amine tertiaire lipophile → passage BHE (pas de PK individuelle au cours)."
+        ],
+        ei: [
+          "Effets atropiniques : bouche sèche, constipation, nausées, mydriase/défaut d'accommodation, rétention urinaire, tachycardie/arythmie.",
+          "Effets centraux : confusion, agitation, troubles cognitifs / Alzheimer.",
+          "Peu ou pas de dyskinésies dopaminergiques."
+        ],
+        ci_inter: [
+          "<strong>CI :</strong> <strong>glaucome à angle fermé</strong>, <strong>troubles prostatiques</strong>.",
+          "<strong>Peu approprié chez le patient âgé</strong>.",
+          "Avec L-DOPA : ajuster posologies + vidange gastrique ralentie."
+        ],
+        exam: [
+          "L'un des 3 anticholinergiques retenus sur la diapo finale de résumé (avec bipéridène et trihexyphénidyle)."
+        ]
+      },
+      {
+        id: "orphenadrine",
+        name: "Orphénadrine",
+        alias: "Anticholinergique central (cité diapo 37)",
+        classe: "5. Anticholinergique à action centrale (Antagoniste muscarinique)",
+        cible: "Récepteurs muscariniques centraux du striatum",
+        mecanisme: [
+          "Anticholinergique à <strong>action CENTRALE</strong> (amine tertiaire permettant le passage de la BHE) : diminue la transmission cholinergique striatale."
+        ],
+        indications: [
+          "Tremblement et rigidité (peu efficace sur la bradykinésie), quasi toujours en association à la L-DOPA.",
+          "Dystonies aiguës et effets extrapyramidaux induits par les neuroleptiques.",
+          "Instauration et sevrage progressifs."
+        ],
+        pk: [
+          "Pas de paramètre PK individuel au cours (classe homogène)."
+        ],
+        ei: [
+          "Classiques anticholinergiques (bouche sèche, constipation, mydriase, rétention urinaire, tachycardie) + centraux (confusion, agitation, troubles cognitifs/Alzheimer). Peu/pas de dyskinésies."
+        ],
+        ci_inter: [
+          "<strong>CI :</strong> glaucome à angle fermé, troubles prostatiques. <strong>Peu approprié chez le sujet âgé</strong>.",
+          "Avec L-DOPA : revoir posologies + vidange gastrique ralentie."
+        ],
+        exam: [
+          "Savoir reconnaître le nom comme <strong>anticholinergique central antiparkinsonien</strong> (diapo 37) et réciter le profil complet de la classe."
+        ]
+      },
+      {
+        id: "dexetimide",
+        name: "Dexétimide",
+        alias: "Anticholinergique central (cité diapo 37)",
+        classe: "5. Anticholinergique à action centrale (Antagoniste muscarinique)",
+        cible: "Récepteurs muscariniques centraux du striatum",
+        mecanisme: [
+          "Anticholinergique à <strong>action CENTRALE</strong> (amine tertiaire → passage BHE) : corrige le déséquilibre DA/ACh par blocage muscarinique central."
+        ],
+        indications: [
+          "Tremblement et rigidité (peu efficace sur la bradykinésie), quasi toujours en association à la L-DOPA.",
+          "Dystonies aiguës et effets extrapyramidaux induits par les neuroleptiques.",
+          "Instauration et sevrage progressifs."
+        ],
+        pk: [
+          "Pas de paramètre PK individuel au cours (classe homogène)."
+        ],
+        ei: [
+          "Bouche sèche, constipation, nausées, troubles oculaires (accommodation, mydriase), rétention urinaire, tachycardie/arythmie, confusion/agitation/troubles cognitifs. Peu/pas de dyskinésies."
+        ],
+        ci_inter: [
+          "<strong>CI :</strong> glaucome à angle fermé, troubles prostatiques. <strong>Peu approprié chez le sujet âgé</strong>.",
+          "Avec L-DOPA : revoir posologies + vidange gastrique ralentie."
+        ],
+        exam: [
+          "Savoir l'identifier immédiatement comme <strong>anticholinergique central</strong> (diapo 37) et réciter les points clés de la classe."
+        ]
+      },
+      {
+        id: "amantadine",
+        name: "Amantadine",
+        alias: "Antiviral à mécanisme double — plus disponible en Belgique (2011)",
+        classe: "6. Classe à part — Amantadine (Antiviral / antiparkinsonien à mécanisme double)",
+        cible: "Action sur les 2 plateaux de la balance : <strong>libération de dopamine endogène</strong> + <strong>effets antimuscariniques</strong> (+ <strong>antagoniste NMDA du glutamate</strong>)",
+        mecanisme: [
+          "Composé <strong>antiviral</strong> à l'origine, dont l'intérêt antiparkinsonien a été <strong>découvert accidentellement</strong>.",
+          "<strong>Mécanisme DOUBLE (seule molécule du chapitre à agir des 2 côtés de la balance !) :</strong> favorise la <strong>libération de dopamine endogène</strong> ET exerce des <strong>effets antimuscariniques</strong>.",
+          "Également <strong>antagoniste des récepteurs NMDA du glutamate</strong> (rapprochée du safinamide sur la diapo 29)."
+        ],
+        indications: [
+          "<strong>Efficacité (limitée) sur les 3 symptômes : tremblement, rigidité ET bradykinésie</strong>.",
+          "Usage <strong>au début du traitement</strong>, ainsi que <strong>plus tardivement en association à la L-DOPA</strong> pour corriger les <strong>fluctuations, dyskinésies et phénomènes ON-OFF</strong>."
+        ],
+        pk: [
+          "<strong>Effet de courte durée</strong>.",
+          "<strong>Statut Belgique : n'est plus disponible en Belgique (depuis 2011)</strong>, mais bien disponible dans les pays voisins."
+        ],
+        ei: [
+          "<strong>SNC :</strong> irritabilité, dépression, insomnie, confusion.",
+          "<strong>Autres effets variables :</strong> céphalées, troubles gastro-intestinaux, réactions cutanées."
+        ],
+        ci_inter: [
+          "Attention aux effets centraux (confusion, insomnie) surtout chez le sujet âgé."
+        ],
+        exam: [
+          "<strong>3 points signatures :</strong> (1) antiviral découvert par hasard ; (2) <strong>mécanisme double</strong> (libération DA + antimuscarinique + antagoniste NMDA) ; (3) <strong>couvre les 3 symptômes</strong> (efficacité limitée) et utile contre les <strong>dyskinésies / ON-OFF</strong> sous L-DOPA.",
+          "Ne pas oublier : <strong>plus disponible en Belgique depuis 2011</strong> (dispo pays voisins)."
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       ÉTAT & PERSISTANCE (localStorage)
+       ===================================================================== */
+    const STORAGE_KEY = "hermans_ch4_parkinson_progress_v1";
+    const THEME_KEY   = "hermans_ch4_parkinson_theme_v1";
+
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let sortMode = "alpha"; // "alpha" | "class"
+    let filterReviewOnly = false;
+    let searchQuery = "";
+    let deck = [];
+    let currentIndex = 0;
+    let isRevealed = false;
+
+    const sidebar = document.getElementById("sidebar");
+    const molListEl = document.getElementById("molList");
+    const stageEl = document.getElementById("stage");
+    const searchInput = document.getElementById("searchInput");
+    const sortAlphaBtn = document.getElementById("sortAlphaBtn");
+    const sortClassBtn = document.getElementById("sortClassBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const filterReviewBtn = document.getElementById("filterReviewBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const themeSelect = document.getElementById("themeSelect");
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeSelect.value = theme;
+      localStorage.setItem(THEME_KEY, theme);
+    }
+
+    function buildDeck(keepId = null, doShuffle = false) {
+      let list = [...MOLECULES];
+
+      if (filterReviewOnly) {
+        list = list.filter(m => progress[m.id] !== "mastered");
+      }
+
+      if (searchQuery.trim() !== "") {
+        const q = searchQuery.trim().toLowerCase();
+        list = list.filter(m =>
+          m.name.toLowerCase().includes(q) ||
+          m.alias.toLowerCase().includes(q)
+        );
+      }
+
+      if (doShuffle) {
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+      } else if (sortMode === "alpha") {
+        list.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+      }
+      // Si sortMode === "class", on garde l'ordre naturel par classe du cours
+
+      deck = list;
+
+      if (keepId) {
+        const foundIdx = deck.findIndex(m => m.id === keepId);
+        currentIndex = foundIdx >= 0 ? foundIdx : 0;
+      } else if (currentIndex >= deck.length) {
+        currentIndex = 0;
+      }
+    }
+
+    function updateProgressUI() {
+      const total = MOLECULES.length;
+      let mastered = 0, partial = 0, review = 0;
+      MOLECULES.forEach(m => {
+        if (progress[m.id] === "mastered") mastered++;
+        else if (progress[m.id] === "partial") partial++;
+        else if (progress[m.id] === "review") review++;
+      });
+      const pct = Math.round((mastered / total) * 100);
+      document.getElementById("progText").textContent = `${mastered} / ${total} maîtrisés`;
+      document.getElementById("progPct").textContent = `${pct} %`;
+      document.getElementById("progGreen").style.width = `${(mastered / total) * 100}%`;
+      document.getElementById("progAmber").style.width = `${(partial / total) * 100}%`;
+      document.getElementById("progRed").style.width   = `${(review / total) * 100}%`;
+    }
+
+    function renderSidebar() {
+      molListEl.innerHTML = "";
+      const activeId = deck[currentIndex] ? deck[currentIndex].id : null;
+
+      if (deck.length === 0) {
+        molListEl.innerHTML = `<div style="padding:16px;font-size:13px;color:var(--text-muted);text-align:center;">Aucune molécule ne correspond au filtre.</div>`;
+        return;
+      }
+
+      let lastGroup = null;
+      deck.forEach((m, idx) => {
+        if (sortMode === "class") {
+          const grp = m.classe.split("—")[0].trim();
+          if (grp !== lastGroup) {
+            const lbl = document.createElement("div");
+            lbl.className = "group-label";
+            lbl.textContent = grp;
+            molListEl.appendChild(lbl);
+            lastGroup = grp;
+          }
+        }
+
+        const btn = document.createElement("button");
+        btn.className = "mol-item" + (m.id === activeId ? " active" : "");
+        const st = progress[m.id] || "";
+        btn.innerHTML = `
+          <span>${m.name}</span>
+          <span class="status-dot ${st}" title="${st || 'Non révisé'}"></span>
+        `;
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          isRevealed = false;
+          renderAll();
+          sidebar.classList.remove("open");
+        });
+        molListEl.appendChild(btn);
+      });
+    }
+
+    function renderList(items) {
+      return `<ul class="info-list">${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
+    }
+
+    function renderStage() {
+      if (deck.length === 0) {
+        stageEl.innerHTML = `
+          <div class="empty-state">
+            <h2>Bravo ! 🎉</h2>
+            <p>${filterReviewOnly ? "Toutes les molécules sont marquées comme maîtrisées !" : "Aucune molécule trouvée pour cette recherche."}</p>
+            <button class="reveal-btn" id="clearFiltersBtn">Afficher toutes les molécules</button>
+          </div>
+        `;
+        document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+          filterReviewOnly = false;
+          searchQuery = "";
+          searchInput.value = "";
+          filterReviewBtn.classList.remove("active-pill");
+          buildDeck();
+          isRevealed = false;
+          renderAll();
+        });
+        return;
+      }
+
+      const m = deck[currentIndex];
+      const st = progress[m.id] || "";
+
+      stageEl.innerHTML = `
+        <article class="card">
+          <div class="card-front">
+            <div class="card-counter">Médicament ${currentIndex + 1} sur ${deck.length}</div>
+            <h1 class="molecule-name">${m.name}</h1>
+            <div class="molecule-alias">${isRevealed ? m.alias : "Récite tout ce que tu sais à voix haute avant de cliquer…"}</div>
+
+            ${!isRevealed ? `
+              <div class="recall-prompts">
+                <span class="prompt-chip">Classe & cible (sans acronyme) ?</span>
+                <span class="prompt-chip">Mécanisme d'action ?</span>
+                <span class="prompt-chip">Indications & place ?</span>
+                <span class="prompt-chip">PK / Posologie / Belgique ?</span>
+                <span class="prompt-chip">Effets indésirables ?</span>
+                <span class="prompt-chip">CI & Interactions ?</span>
+              </div>
+              <button class="reveal-btn" id="toggleRevealBtn">Voir la réponse complète</button>
+              <div class="kbd-hint">Raccourcis : <kbd>Espace</kbd> révéler • <kbd>←</kbd> <kbd>→</kbd> changer • <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> évaluer</div>
+            ` : `
+              <button class="reveal-btn secondary" id="toggleRevealBtn">Masquer la réponse</button>
+            `}
+          </div>
+
+          <div class="card-answer ${isRevealed ? "visible" : ""}" id="cardAnswer">
+            <div class="class-banner">
+              <div class="class-banner-label">Classe & Cible pharmacologique</div>
+              <div class="class-banner-main">${m.classe}</div>
+              <div class="class-banner-sub">${m.cible}</div>
+            </div>
+
+            <div class="sections-grid">
+              <div class="info-block">
+                <div class="block-title">⚙️ Mécanisme d'action</div>
+                ${renderList(m.mecanisme)}
+              </div>
+
+              <div class="info-block">
+                <div class="block-title">🎯 Indications & place dans la stratégie</div>
+                ${renderList(m.indications)}
+              </div>
+
+              <div class="info-block">
+                <div class="block-title">⏱️ Pharmacocinétique, posologie & statut Belgique</div>
+                ${renderList(m.pk)}
+              </div>
+
+              <div class="info-block danger-block">
+                <div class="block-title">⚠️ Effets indésirables</div>
+                ${renderList(m.ei)}
+              </div>
+
+              <div class="info-block pearl-block">
+                <div class="block-title">🚫 Contre-indications, précautions & interactions</div>
+                ${renderList(m.ci_inter)}
+              </div>
+
+              <div class="info-block exam-block">
+                <div class="block-title">🎓 Ce que le Pr. Hermans attend à l'examen</div>
+                ${renderList(m.exam)}
+              </div>
+            </div>
+
+            <div class="eval-bar">
+              <div class="eval-label">Compare avec ce que tu viens de réciter :</div>
+              <div class="eval-buttons">
+                <button class="eval-btn review ${st === 'review' ? 'selected' : ''}" data-status="review">❌ À revoir (1)</button>
+                <button class="eval-btn partial ${st === 'partial' ? 'selected' : ''}" data-status="partial">🟠 Presque (2)</button>
+                <button class="eval-btn mastered ${st === 'mastered' ? 'selected' : ''}" data-status="mastered">✅ Maîtrisé (3)</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="nav-row">
+          <button class="nav-btn" id="prevBtn">← Précédent</button>
+          <button class="nav-btn" id="nextBtn">Suivant →</button>
+        </div>
+      `;
+
+      document.getElementById("toggleRevealBtn").addEventListener("click", () => {
+        isRevealed = !isRevealed;
+        renderStage();
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => goStep(-1));
+      document.getElementById("nextBtn").addEventListener("click", () => goStep(1));
+
+      document.querySelectorAll(".eval-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setStatus(m.id, btn.dataset.status);
+        });
+      });
+    }
+
+    function setStatus(id, status) {
+      progress[id] = status;
+      saveProgress();
+      updateProgressUI();
+      if (filterReviewOnly && status === "mastered") {
+        buildDeck();
+        isRevealed = false;
+      } else {
+        // Passe automatiquement au suivant si l'utilisateur clique une évaluation
+        if (currentIndex < deck.length - 1) {
+          currentIndex++;
+          isRevealed = false;
+        }
+      }
+      renderAll();
+    }
+
+    function goStep(delta) {
+      if (deck.length === 0) return;
+      currentIndex = (currentIndex + delta + deck.length) % deck.length;
+      isRevealed = false;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderAll() {
+      updateProgressUI();
+      renderSidebar();
+      renderStage();
+    }
+
+    /* =====================================================================
+       ÉVÉNEMENTS & RACCOURCIS CLAVIER
+       ===================================================================== */
+    sortAlphaBtn.addEventListener("click", () => {
+      sortMode = "alpha";
+      sortAlphaBtn.classList.add("active");
+      sortClassBtn.classList.remove("active");
+      const keep = deck[currentIndex]?.id;
+      buildDeck(keep, false);
+      renderAll();
+    });
+
+    sortClassBtn.addEventListener("click", () => {
+      sortMode = "class";
+      sortClassBtn.classList.add("active");
+      sortAlphaBtn.classList.remove("active");
+      const keep = deck[currentIndex]?.id;
+      buildDeck(keep, false);
+      renderAll();
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      buildDeck(null, true);
+      currentIndex = 0;
+      isRevealed = false;
+      renderAll();
+    });
+
+    filterReviewBtn.addEventListener("click", () => {
+      filterReviewOnly = !filterReviewOnly;
+      filterReviewBtn.classList.toggle("active-pill", filterReviewOnly);
+      buildDeck();
+      currentIndex = 0;
+      isRevealed = false;
+      renderAll();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      buildDeck();
+      currentIndex = 0;
+      isRevealed = false;
+      renderAll();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (confirm("Remettre toute ta progression à zéro pour ce chapitre ?")) {
+        progress = {};
+        saveProgress();
+        filterReviewOnly = false;
+        filterReviewBtn.classList.remove("active-pill");
+        buildDeck();
+        currentIndex = 0;
+        isRevealed = false;
+        renderAll();
+      }
+    });
+
+    themeSelect.addEventListener("change", (e) => applyTheme(e.target.value));
+    mobileMenuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+
+    document.addEventListener("keydown", (e) => {
+      if (document.activeElement === searchInput) return;
+      if (e.code === "Space" || e.code === "Enter") {
+        e.preventDefault();
+        isRevealed = !isRevealed;
+        renderStage();
+      } else if (e.code === "ArrowRight") {
+        goStep(1);
+      } else if (e.code === "ArrowLeft") {
+        goStep(-1);
+      } else if (isRevealed && deck[currentIndex]) {
+        if (e.key === "1") setStatus(deck[currentIndex].id, "review");
+        if (e.key === "2") setStatus(deck[currentIndex].id, "partial");
+        if (e.key === "3") setStatus(deck[currentIndex].id, "mastered");
+      }
+    });
+
+    /* INIT */
+    const savedTheme = localStorage.getItem(THEME_KEY) || "creme";
+    applyTheme(savedTheme);
+    buildDeck();
+    renderAll();
+  </script>
+</body>
+</html>

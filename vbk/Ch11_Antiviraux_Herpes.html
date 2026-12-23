@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 11 — Antiviraux Antiherpétiques (Version Cours Intégral) | Van Bambeke</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine.js"></script>
+  <script>
+    window.CHAPTER_DATA = {
+      id: "ch11",
+      num: "11",
+      dias: "18 dias • Cours Intégral",
+      title: "Antiviraux Antiherpétiques",
+      subtitle: "Herpèsvirus (HSV, VZV, EBV, CMV), Analogues de la guanosine (Aciclovir, Ganciclovir & prodrogues) et Foscarnet",
+      prev: "Ch10_Antiparasitaires_Malaria.html",
+      next: "Ch12_Antiviraux_VIH.html",
+      mnemo: "🧬 « Aciclovir = 1re phosphorylation par kinase virale (sélectivité !) → terminateur sans 3'-OH ; Prodrogues Val- = biodisponibilité ↑ ; Ganciclovir = CMV (neutropénie) ; Foscarnet = pyrophosphate, 0 résistance croisée ! »",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Classe",
+            "Cible / Mécanisme",
+            "Spectre",
+            "Effets indésirables",
+            "Pièges & CI"
+      ],
+      "rows": [
+            [
+                  "<b>Aciclovir / Valaciclovir</b>",
+                  "Analogue de la guanosine (prodrogue Val-)",
+                  "ADN polymérase virale (1re P par thymidine kinase virale → terminateur sans 3'-OH)",
+                  "HSV-1, HSV-2, VZV (varicelle, zona). Inactif sur CMV !",
+                  "Troubles GI, insuffisance rénale réversible (cristallurie IV), troubles SNC (céphalées, agitation, hallucinations, convulsions)",
+                  "Adapter la posologie en insuffisance rénale ; Valaciclovir = prodrogue augmentant la biodisponibilité orale"
+            ],
+            [
+                  "<b>Ganciclovir / Valganciclovir</b>",
+                  "Analogue de la guanosine (prodrogue Val-)",
+                  "ADN polymérase virale (1re P par kinase virale UL97 du CMV)",
+                  "CMV (et HSV, VZV) — réservé au CMV chez l'immunocompromis",
+                  "Neutropénie réversible, thrombocytopénie réversible, troubles SNC (céphalées, agitation, hallucinations, convulsions)",
+                  "Indications limitées par la myélotoxicité ! Valganciclovir = prodrogue orale"
+            ],
+            [
+                  "<b>Foscarnet</b>",
+                  "Analogue du pyrophosphate",
+                  "Site de liaison du pyrophosphate de l'ADN polymérase virale (sans phosphorylation !)",
+                  "HSV-1/2, VZV, CMV, VIH — actif sur souches résistantes à l'aciclovir",
+                  "Toxicité rénale réversible (potentialisée par autres néphrotoxiques), SNC (convulsions, irritabilité), intolérance digestive, anémie, troubles électrolytiques",
+                  "Voie IV uniquement ; AUCUNE résistance croisée avec les analogues de nucléosides !"
+            ]
+      ]
+},
+      card7: [
+      [
+            "⚙️ Mécanisme",
+            "Analogues de la guanosine (aciclovir, ganciclovir) : activés en triphosphate (1re phosphorylation par une enzyme VIRALE → sélectivité !) puis bloquent l'ADN polymérase virale en tant que terminateurs de chaîne (absence d'OH en 3'). Foscarnet : inhibe directement le site pyrophosphate sans activation."
+      ],
+      [
+            "🛡️ Résistance",
+            "Mutation ou perte de la kinase virale (thymidine kinase pour HSV/VZV, UL97 pour CMV) → résistance aux analogues nucléosidiques, mais le foscarnet reste actif (zéro résistance croisée)."
+      ],
+      [
+            "💊 PK / Voies",
+            "Absorption orale faible et demi-vie courte (2–4 h) → intérêt des prodrogues à la valine (valaciclovir, valganciclovir) ou voies locale/IV. Bonne distribution y compris dans le SNC. Élimination rénale → ajuster en cas d'IR."
+      ],
+      [
+            "🎯 Spectre",
+            "Aciclovir/Valaciclovir = HSV-1/2 et VZV. Ganciclovir/Valganciclovir = CMV (rétinite, pneumonie, GI, systémique chez l'immunocompromis). Foscarnet = CMV, HSV/VZV résistants, et VIH."
+      ],
+      [
+            "🏥 Indications",
+            "HSV/VZV : pas systématique chez l'immunocompétent (sauf récidives, herpès néonatal, atteinte pulmonaire/oculaire) ; systématique chez l'immunocompromis (+ prophylaxie avant chimio). CMV : ganciclovir ou foscarnet chez l'immunocompromis."
+      ],
+      [
+            "⚠️ Effets indésirables",
+            "Aciclovir = GI + IR réversible + SNC ; Ganciclovir = neutropénie + thrombocytopénie + SNC ; Foscarnet = IR (potentialisée par néphrotoxiques) + SNC + GI + anémie + troubles électrolytiques."
+      ],
+      [
+            "🚨 Pièges examen",
+            "Pourquoi l'aciclovir est-il sélectif ? 1re phosphorylation par une enzyme VIRALE ! Pourquoi le foscarnet n'a-t-il pas de résistance croisée ? Aucune phosphorylation requise ! Pourquoi les prodrogues Val- ? Compenser la faible absorption orale et la t½ courte (2–4 h)."
+      ]
+],
+      quiz: [
+      {
+            "q": "D'où provient la sélectivité de l'aciclovir pour les cellules infectées par HSV ou VZV ?",
+            "opts": [
+                  "Il ne pénètre que dans les cellules infectées",
+                  "La 1re phosphorylation est réalisée exclusivement par une enzyme VIRALE (thymidine kinase)",
+                  "Il détruit uniquement la capside virale",
+                  "Il n'est actif qu'à pH acide"
+            ],
+            "ans": 1,
+            "exp": "Dans une cellule saine, l'aciclovir n'est pas phosphorylé et reste inactif. L'enzyme virale réalise la 1re phosphorylation, puis les kinases cellulaires complètent jusqu'au triphosphate actif."
+      },
+      {
+            "q": "Pourquoi l'aciclovir bloque-t-il la synthèse de l'ADN viral une fois incorporé ?",
+            "opts": [
+                  "Il coupe l'ADN en deux",
+                  "Il ne possède pas de groupement 3'-OH, ce qui empêche la fixation du nucléotide suivant (terminateur de chaîne)",
+                  "Il détruit l'ARN messager",
+                  "Il chélate le calcium nucléaire"
+            ],
+            "ans": 1,
+            "exp": "L'absence de fonction hydroxyle en position 3' rend impossible l'établissement de la liaison phosphodiester avec le nucléotide suivant : c'est un terminateur de chaîne."
+      },
+      {
+            "q": "Quel est le principal facteur limitant l'usage clinique du ganciclovir / valganciclovir ?",
+            "opts": [
+                  "Son inactivité sur le CMV",
+                  "Sa toxicité hématologique (neutropénie et thrombocytopénie réversibles)",
+                  "Son administration uniquement cutanée",
+                  "Son absence de diffusion dans le SNC"
+            ],
+            "ans": 1,
+            "exp": "Le ganciclovir provoque une neutropénie et une thrombocytopénie réversibles (en plus de troubles du SNC), ce qui limite son usage aux infections graves à CMV chez l'immunocompromis."
+      },
+      {
+            "q": "Un patient immunodéprimé présente un HSV résistant à l'aciclovir. Quel médicament n'a aucune résistance croisée avec les analogues de nucléosides ?",
+            "opts": [
+                  "Valaciclovir",
+                  "Ganciclovir",
+                  "Foscarnet",
+                  "Valganciclovir"
+            ],
+            "ans": 2,
+            "exp": "Le foscarnet est un analogue du pyrophosphate qui bloque directement le site pyrophosphate de l'ADN polymérase virale sans nécessiter de phosphorylation."
+      }
+],
+      scenes: [
+        {
+          id: "sc_herpes_bio",
+          tabTitle: "1. Herpèsvirus, Cycle & Structures",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">Famille des Herpèsvirus (Virus à ADN) &amp; Analogues de Guanosine</text>
+  <g id="grp-virus" opacity="0.25">
+    <rect x="35" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="159" y="96" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">LES 5 HERPÈSVIRUS</text>
+    <text x="159" y="128" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">HSV-1 / HSV-2 (Neurones)</text>
+    <text x="159" y="148" text-anchor="middle" fill="#94a3b8" font-size="11">Labial, oculaire, génital</text>
+    <text x="159" y="182" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">HSV-3 / VZV (Neurones)</text>
+    <text x="159" y="202" text-anchor="middle" fill="#94a3b8" font-size="11">Varicelle → Zona (dermatome)</text>
+    <text x="159" y="236" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">HSV-4 / EBV (Lympho B)</text>
+    <text x="159" y="256" text-anchor="middle" fill="#94a3b8" font-size="11">Mononucléose infectieuse</text>
+    <text x="159" y="290" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">HSV-5 / CMV</text>
+    <text x="159" y="310" text-anchor="middle" fill="#fca5a5" font-size="11">Monocytes, œil, NN : retard mental</text>
+    <rect x="52" y="330" width="214" height="30" rx="6" fill="#0c4a6e"/>
+    <text x="159" y="350" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="700">Latence à vie + Réactivations</text>
+  </g>
+  <g id="grp-cycle" opacity="0.25">
+    <rect x="296" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+    <text x="420" y="96" text-anchor="middle" fill="#d8b4fe" font-size="15" font-weight="700">CYCLE ADN &amp; ARSENAL</text>
+    <rect x="313" y="116" width="214" height="68" rx="8" fill="#3b0764"/>
+    <text x="420" y="140" text-anchor="middle" fill="#f3e8ff" font-size="12" font-weight="700">Cible clé : ADN Polymérase</text>
+    <text x="420" y="162" text-anchor="middle" fill="#d8b4fe" font-size="11">Réplication intranucléaire de l'ADN</text>
+    <text x="420" y="214" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">HSV-1/2 &amp; VZV :</text>
+    <text x="420" y="234" text-anchor="middle" fill="#e2e8f0" font-size="11">Aciclovir, Valaciclovir (+ Vaccin VZV)</text>
+    <text x="420" y="274" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">CMV (HSV-5) :</text>
+    <text x="420" y="294" text-anchor="middle" fill="#e2e8f0" font-size="11">Ganciclovir, Valganciclovir, Foscarnet</text>
+    <text x="420" y="316" text-anchor="middle" fill="#94a3b8" font-size="10">(+ maribavir, letermovir)</text>
+    <text x="420" y="352" text-anchor="middle" fill="#fca5a5" font-size="11">Résistance → Foscarnet</text>
+  </g>
+  <g id="grp-struct" opacity="0.25">
+    <rect x="557" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="681" y="96" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">ANALOGUES GUANOSINE</text>
+    <rect x="574" y="116" width="214" height="72" rx="8" fill="#064e3b"/>
+    <text x="681" y="140" text-anchor="middle" fill="#d1fae5" font-size="12" font-weight="700">Aciclovir &amp; Ganciclovir</text>
+    <text x="681" y="160" text-anchor="middle" fill="#a7f3d0" font-size="11">Sucre cyclique ouvert (acyclique)</text>
+    <text x="681" y="178" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">Pas de 3'-OH fonctionnel !</text>
+    <rect x="574" y="206" width="214" height="74" rx="8" fill="#1e1b4b" stroke="#818cf8"/>
+    <text x="681" y="230" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="700">Prodrogues L-Valine</text>
+    <text x="681" y="250" text-anchor="middle" fill="#a5b4fc" font-size="11">Valaciclovir • Valganciclovir</text>
+    <text x="681" y="268" text-anchor="middle" fill="#6ee7b7" font-size="11">↑ Absorption orale !</text>
+    <text x="681" y="320" text-anchor="middle" fill="#cbd5e1" font-size="11">Mimétisme de la</text>
+    <text x="681" y="340" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">(désoxy)guanosine</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#grp-virus,#grp-cycle,#grp-struct').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "1. Pathologies Herpès",
+              color: "blue",
+              fx: [159, 210],
+              title: "Dias 1–3 : Les 5 herpèsvirus, latence, primo-infection et zona en dermatome",
+              text: "Les herpèsvirus sont des virus à ADN capables d'établir une <b>latence à vie</b> dans nos cellules, suivie de réactivations. <b>HSV-1 et HSV-2</b> (transmission par contact oral ou génital) restent latents dans les <b>neurones</b> : primo-infection mucocutanée (bouche, œil, organes génitaux), puis réactivations en herpès labial, cutané ou génital. <b>HSV-3 (VZV)</b> se transmet par contact et aérosols, reste latent dans les neurones : la primo-infection est la <b>varicelle</b>, et la réactivation est le <b>zona</b>, qui suit classiquement le trajet d'une racine nerveuse depuis la colonne vertébrale jusqu'au thorax (un <b>dermatome</b>). <b>HSV-4 (EBV)</b> infecte les lymphocytes B (mononucléose). <b>HSV-5 (CMV)</b> persiste dans les monocytes, lymphocytes et épithéliums : syndrome mononucléosique, atteinte oculaire, fièvre et myalgies, et risque grave de <b>retard mental chez le nouveau-né</b>.",
+              why: "Comprendre quel virus reste latent dans quel tissu et quelle pathologie il déclenche permet de saisir d'emblée pourquoi tous les herpèsvirus ne se traitent pas de la même façon.",
+              slideImg: "assets/ch11_figs/fig_pathologies.png",
+              slideDia: "Dia 2 • Pathologies causées par les virus herpès",
+              slideCaption: "Tableau comparatif des 5 grands herpèsvirus humains : transmission, site de latence, primo-infection et réactivation.",
+              examNote: "HSV-1/2 & VZV = latence neuronale (zona = dermatome). EBV = lymphocytes B. CMV = monocytes/épithéliums + danger chez le nouveau-né (retard mental) et l'immunocompromis.",
+              apply(svg) { svg.querySelector('#grp-virus').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "2. Cycle & Arsenal",
+              color: "purple",
+              fx: [420, 210],
+              title: "Dias 4–6 : Cycle réplicatif ADN et traitements disponibles en Belgique",
+              text: "Comme tous les virus à ADN, le virus herpès pénètre dans la cellule hôte, libère son génome qui migre vers le noyau, et mobilise une <b>ADN polymérase virale</b> pour répliquer massivement son ADN avant l'assemblage de nouveaux virions. C'est cette enzyme de réplication qui constitue la cible pharmacologique majeure. En Belgique (dia 6), l'arsenal thérapeutique s'organise clairement : contre <b>HSV-1 et HSV-2</b>, les premiers choix sont l'<b>aciclovir</b> et le <b>valaciclovir</b>, avec le <b>foscarnet</b> en recours. Contre <b>VZV (HSV-3)</b>, on dispose d'un <b>vaccin</b> (varicelle, et prévention des réactivations en zona chez les personnes à risque) ainsi que de l'<b>aciclovir</b> et du <b>valaciclovir</b>. Pour <b>EBV</b>, un vaccin est en développement. Pour le <b>CMV (HSV-5)</b>, le vaccin est en développement, et les médicaments disponibles sont le <b>ganciclovir</b>, le <b>valganciclovir</b> et le <b>foscarnet</b> (auxquels s'ajoutent plus récemment le maribavir et le létermovir).",
+              why: "Retenez que les médicaments antiviraux bloquent la réplication active du virus : ils ne détruisent pas le virus latent caché dans les neurones, mais écourtent et contrôlent les poussées.",
+              slideImg: "assets/ch11_figs/fig_cycle.png",
+              slideDia: "Dia 4 • Cycle infectieux du virus herpès",
+              slideCaption: "Étapes du cycle de réplication intranucléaire d'un virus à ADN comme le virus herpès.",
+              examNote: "1ers choix Belgique : HSV-1/2 & VZV = aciclovir / valaciclovir (+ vaccin VZV) ; CMV = ganciclovir / valganciclovir / foscarnet.",
+              apply(svg) { svg.querySelector('#grp-virus').setAttribute('opacity','1'); svg.querySelector('#grp-cycle').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "3. Structures & Prodrogues",
+              color: "green",
+              fx: [681, 210],
+              title: "Dias 7–8 : Structure chimique des analogues de la guanosine et prodrogues Val-",
+              text: "La première grande classe d'antiherpétiques regroupe les <b>analogues des nucléosides</b>, et plus précisément des <b>analogues de la (désoxy)guanosine</b>. Comparez la structure de la désoxyguanosine naturelle à celle de l'<b>aciclovir</b> et du <b>ganciclovir</b> (dia 8) : la base guanine est conservée intacte, mais le cycle désoxyribose à cinq atomes est remplacé par une <b>chaîne acyclique</b> ouverte. Cette modification supprime le groupement hydroxyle en position 3' indispensable à l'allongement de l'ADN ! Pour contourner la mauvaise absorption intestinale de ces molécules polaires, on a synthétisé des <b>prodrogues estérifiées par l'acide aminé L-valine</b> : le <b>valaciclovir</b> (prodrogue de l'aciclovir) et le <b>valganciclovir</b> (prodrogue du ganciclovir). Après absorption orale facilitée, elles sont rapidement hydrolysées pour libérer le principe actif.",
+              why: "La chimie médicinale explique toute la pharmacologie de cette classe : la base guanine permet la reconnaissance par les enzymes virales, la chaîne ouverte bloque l'élongation, et l'ester de valine résout le problème de biodisponibilité orale.",
+              slideImg: "assets/ch11_figs/fig_structures.png",
+              slideDia: "Dia 8 • Structure chimique des analogues de guanosine",
+              slideCaption: "Comparaison de la (désoxy)guanosine naturelle avec l'aciclovir, le ganciclovir et leurs prodrogues valaciclovir et valganciclovir.",
+              examNote: "Aciclovir & Ganciclovir = analogues acycliques de la guanosine. Valaciclovir & Valganciclovir = prodrogues esters de valine améliorant l'absorption orale.",
+              apply(svg) { svg.querySelectorAll('#grp-virus,#grp-cycle,#grp-struct').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_analogues",
+          tabTitle: "2. Activation, PK, EI & Clinique",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">Activation Sélective, Pharmacocinétique &amp; Profils Cliniques</text>
+  <g id="grp-activ" opacity="0.25">
+    <rect x="40" y="65" width="760" height="125" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="420" y="90" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">ACTIVATION EN 3 PHOSPHORYLATIONS → TERMINATEUR DE CHAÎNE</text>
+    <rect x="65" y="108" width="135" height="58" rx="8" fill="#0f172a" stroke="#60a5fa"/>
+    <text x="132" y="133" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">Aciclovir</text>
+    <text x="132" y="151" text-anchor="middle" fill="#93c5fd" font-size="10">Cellule infectée</text>
+    <line x1="200" y1="137" x2="290" y2="137" stroke="#f59e0b" stroke-width="3"/>
+    <text x="245" y="126" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700">Enzyme VIRALE</text>
+    <rect x="290" y="108" width="150" height="58" rx="8" fill="#451a03" stroke="#f59e0b"/>
+    <text x="365" y="133" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">Aciclovir-MP</text>
+    <text x="365" y="151" text-anchor="middle" fill="#fde68a" font-size="10">SÉLECTIVITÉ TOTALE</text>
+    <line x1="440" y1="137" x2="520" y2="137" stroke="#38bdf8" stroke-width="3"/>
+    <text x="480" y="126" text-anchor="middle" fill="#93c5fd" font-size="10">Kinases cell.</text>
+    <rect x="520" y="108" width="255" height="58" rx="8" fill="#14532d" stroke="#4ade80"/>
+    <text x="647" y="133" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="700">Aciclovir-TP → ADN pol. virale</text>
+    <text x="647" y="151" text-anchor="middle" fill="#86efac" font-size="10">Pas de 3'-OH → Arrêt de chaîne !</text>
+  </g>
+  <g id="grp-pkei" opacity="0.25">
+    <rect x="40" y="212" width="365" height="175" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="222" y="240" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="700">PK &amp; EFFETS INDÉSIRABLES</text>
+    <text x="222" y="266" text-anchor="middle" fill="#e2e8f0" font-size="11">• PO faible, t½ courte (2–4 h) → prodrogues Val-</text>
+    <text x="222" y="288" text-anchor="middle" fill="#7dd3fc" font-size="11">• Bonne distribution SNC • Élimination rénale (IR!)</text>
+    <text x="222" y="318" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">Aciclovir : GI, IR réversible, SNC</text>
+    <text x="222" y="342" text-anchor="middle" fill="#f87171" font-size="11" font-weight="700">Ganciclovir : Neutropénie, Thrombocytopénie</text>
+    <text x="222" y="364" text-anchor="middle" fill="#fca5a5" font-size="11">+ troubles SNC (céphalées, convulsions)</text>
+  </g>
+  <g id="grp-clin" opacity="0.25">
+    <rect x="435" y="212" width="365" height="175" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="617" y="240" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="700">USAGE CLINIQUE CIBLÉ</text>
+    <text x="617" y="266" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Val/Aciclovir (HSV &amp; VZV) :</text>
+    <text x="617" y="286" text-anchor="middle" fill="#cbd5e1" font-size="11">Immunocompétent : pas systématique (sauf grave/récidive)</text>
+    <text x="617" y="306" text-anchor="middle" fill="#a7f3d0" font-size="11">Immunocompromis : TOUTE poussée + prophylaxie</text>
+    <text x="617" y="338" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">(Val)Ganciclovir (CMV) :</text>
+    <text x="617" y="360" text-anchor="middle" fill="#fca5a5" font-size="11">Immunocompromis uniquement (rétinite, pneumonie, GI)</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#grp-activ,#grp-pkei,#grp-clin').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "4. Activation & Terminaison",
+              color: "blue",
+              fx: [365, 137],
+              title: "Dias 9–10 : Triple phosphorylation sélective et blocage de l'ADN polymérase",
+              text: "Les analogues de guanosine sont inactifs tels quels : ils doivent subir une <b>triphosphorylation</b> pour devenir des analogues de nucléotides capables d'inhiber l'<b>ADN polymérase virale</b>. La clé de leur <b>sélectivité remarquable</b> (dia 9) repose sur la <b>1re phosphorylation</b> : elle est assurée exclusivement par une <b>enzyme virale</b> (la thymidine kinase pour HSV/VZV, ou une kinase virale comme UL97 pour le CMV avec le ganciclovir). Ainsi, l'activation n'a lieu <b>que dans les cellules infectées</b> ! Les 2e et 3e phosphorylations sont ensuite effectuées par des kinases cellulaires. Une fois incorporé dans le brin d'ADN viral en cours de synthèse (dia 10), l'aciclovir-triphosphate agit comme un <b>terminateur de chaîne</b> : l'<b>absence de groupement 3'-OH</b> rend impossible la fixation du nucléotide suivant, ce qui bloque définitivement la réplication de l'ADN viral.",
+              why: "C'est le mécanisme star de ce chapitre : double sécurité sélective grâce à la 1re phosphorylation par une kinase virale ET à la plus forte affinité du triphosphate pour l'ADN polymérase virale que pour la polymérase humaine.",
+              slideImg: "assets/ch11_figs/fig_activation.png",
+              slideDia: "Dia 9 • Mode d'action et activation des analogues de guanosine",
+              slideCaption: "Seule l'enzyme virale initie la 1re phosphorylation, confinant la forme active aux cellules infectées.",
+              examNote: "1re phosphorylation = enzyme VIRALE (activation uniquement dans cellules infectées) → 2e/3e P cellulaires → terminateur de chaîne (pas de 3'-OH).",
+              apply(svg) { svg.querySelector('#grp-activ').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "5. PK & Toxicités",
+              color: "amber",
+              fx: [222, 300],
+              title: "Dias 11–12 : Pharmacocinétique (SNC, rein, t½ 2–4 h) & Effets indésirables",
+              text: "Sur le plan <b>pharmacocinétique</b> (dia 11), les analogues de guanosine ont une <b>absorption orale faible</b> et une <b>demi-vie courte de 2 à 4 heures</b>, ce qui explique le recours aux administrations répétées à hautes doses ou aux <b>prodrogues orales</b> (valaciclovir, valganciclovir). Ils existent aussi par <b>voie locale</b> (dermatologie, gynécologie) et par <b>voie intraveineuse</b>. Leur <b>distribution est bonne, y compris dans le SNC</b> (essentiel pour les encéphalites herpétiques), et leur <b>élimination est rénale</b> : il faut impérativement <b>ajuster la posologie en cas d'insuffisance rénale</b> ! Côté <b>effets indésirables</b> (dia 12) : l'<b>aciclovir</b> provoque des troubles gastro-intestinaux, une <b>insuffisance rénale réversible</b> et des <b>troubles du SNC</b> (céphalées, agitation, hallucinations, convulsions). Le <b>ganciclovir</b> est nettement plus toxique sur la moelle osseuse : <b>neutropénie réversible</b>, <b>thrombocytopénie réversible</b> et également des troubles du SNC.",
+              why: "Retenez le parallèle et la différence : les deux molécules donnent des troubles du SNC (puisqu'elles diffusent bien dans le SNC !), mais l'aciclovir se distingue par l'insuffisance rénale réversible tandis que le ganciclovir se distingue par la neutropénie et la thrombocytopénie.",
+              slideImg: "assets/ch11_figs/fig_term.png",
+              slideDia: "Dia 10 • Terminaison de chaîne par l'aciclovir-3P",
+              slideCaption: "L'absence d'OH en 3' bloque l'élongation du brin d'ADN viral après triphosphorylation.",
+              examNote: "PK : absorption PO faible, t½ 2–4 h → prodrogues Val- ; bonne diffusion SNC ; élimination rénale (adapter si IR). EI : Aciclovir = GI, IR, SNC ; Ganciclovir = neutropénie, thrombocytopénie, SNC.",
+              apply(svg) { svg.querySelector('#grp-activ').setAttribute('opacity','1'); svg.querySelector('#grp-pkei').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "6. Usage Clinique",
+              color: "green",
+              fx: [617, 300],
+              title: "Dias 13–14 : Indications selon le statut immunitaire (HSV, VZV, CMV)",
+              text: "Les diapositives 13 et 14 distinguent soigneusement le <b>patient immunocompétent</b> du <b>patient immunocompromis</b>. Avec le <b>val/aciclovir</b> dans l'<b>Herpes simplex</b> : chez l'immunocompétent, le traitement n'est <b>pas systématique</b> lors d'une infection primaire labiale, oculaire ou génitale, mais indiqué en cas d'<b>infection récidivante</b> ou d'<b>herpès néonatal</b>. Chez l'immunocompromis, on traite <b>toute poussée herpétique</b> et on instaure une <b>prophylaxie</b> en cas de sérologie positive ou avant une chimiothérapie. Pour <b>Varicella zoster</b> : chez l'immunocompétent, on traite les <b>atteintes pulmonaires et oculaires</b> (le zona n'est pas traité systématiquement), alors que chez l'immunocompromis, <b>toute poussée</b> est traitée. Enfin, le <b>(val)ganciclovir</b> (dia 14) est actif sur CMV, HSV et VZV, mais ses indications sont strictement <b>limitées par sa toxicité</b> : il est réservé aux <b>infections à CMV du patient immunocompromis</b> (rétinite, pneumonie, infections gastro-intestinales et systémiques).",
+              why: "En pratique officinale comme à l'examen, ne pas sur-traiter un herpès bénin chez un adulte sain, mais ne jamais laisser passer une poussée chez un patient immunodéprimé ou une atteinte oculaire/néonatale.",
+              slideImg: "assets/ch11_figs/fig_clinique.png",
+              slideDia: "Dia 13 • Usage clinique de Val/aciclovir",
+              slideCaption: "Indications différenciées chez le patient immunocompétent versus immunocompromis pour HSV et VZV.",
+              examNote: "Val/aciclovir : immunocompromis = toute poussée (+ prophylaxie) ; immunocompétent = récidives, herpès néonatal, VZV oculaire/pulmonaire. (Val)ganciclovir = CMV chez immunocompromis.",
+              apply(svg) { svg.querySelectorAll('#grp-activ,#grp-pkei,#grp-clin').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_foscarnet",
+          tabTitle: "3. Foscarnet & Synthèse",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">Foscarnet (Analogue du Pyrophosphate) &amp; Synthèse Antiherpétiques</text>
+  <g id="grp-fosc-mech" opacity="0.25">
+    <rect x="40" y="65" width="760" height="145" rx="12" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
+    <text x="420" y="96" text-anchor="middle" fill="#fda4af" font-size="15" font-weight="700">FOSCARNET — ANALOGUE DU PYROPHOSPHATE (PPi)</text>
+    <text x="420" y="126" text-anchor="middle" fill="#f8fafc" font-size="13">Complexe direct sur le site de liaison du pyrophosphate de l'ADN polymérase virale</text>
+    <text x="420" y="152" text-anchor="middle" fill="#fde68a" font-size="12">→ Inhibe le clivage du pyrophosphate à partir des nucléotides triphosphates</text>
+    <rect x="140" y="168" width="560" height="30" rx="6" fill="#064e3b"/>
+    <text x="420" y="188" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700">✓ AUCUNE phosphorylation requise → ZÉRO résistance croisée avec aciclovir / ganciclovir !</text>
+  </g>
+  <g id="grp-fosc-clin" opacity="0.25">
+    <rect x="40" y="232" width="365" height="155" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="222" y="260" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">SPECTRE &amp; INDICATIONS</text>
+    <text x="222" y="288" text-anchor="middle" fill="#e2e8f0" font-size="11">• Inhibe ADN pol. herpès + RT du VIH</text>
+    <text x="222" y="310" text-anchor="middle" fill="#bae6fd" font-size="11">• Spectre : HSV-1/2, VZV, CMV, VIH</text>
+    <text x="222" y="332" text-anchor="middle" fill="#6ee7b7" font-size="11">• Effet additif / synergique en association</text>
+    <text x="222" y="356" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">Indications : CMV &amp; Herpès résistants</text>
+  </g>
+  <g id="grp-fosc-ei" opacity="0.25">
+    <rect x="435" y="232" width="365" height="155" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="617" y="260" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="700">EFFETS SECONDAIRES (LOURDS)</text>
+    <text x="617" y="288" text-anchor="middle" fill="#fee2e2" font-size="11">• Toxicité rénale réversible (↑ si néphrotoxiques)</text>
+    <text x="617" y="310" text-anchor="middle" fill="#fde68a" font-size="11">• SNC : céphalées, convulsions, irritabilité</text>
+    <text x="617" y="332" text-anchor="middle" fill="#cbd5e1" font-size="11">• Intolérance digestive</text>
+    <text x="617" y="356" text-anchor="middle" fill="#f87171" font-size="12" font-weight="700">• ANÉMIE + TROUBLES ÉLECTROLYTIQUES !</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#grp-fosc-mech,#grp-fosc-clin,#grp-fosc-ei').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "7. Foscarnet : Mécanisme",
+              color: "red",
+              fx: [420, 140],
+              title: "Dias 15–16 : Foscarnet, analogue du pyrophosphate agissant sans phosphorylation",
+              text: "La deuxième classe d'antiherpétiques (dias 15–16) est représentée par le <b>foscarnet</b>, une petite molécule très simple (phosphonoformiate trisodique) qui est un <b>analogue structurel du pyrophosphate</b>. Lors de la synthèse normale de l'ADN, l'ADN polymérase clive un pyrophosphate (PPi) à partir de chaque nucléotide triphosphate entrant. Le foscarnet forme directement des <b>complexes avec l'ADN polymérase virale au niveau du site de liaison du pyrophosphate</b> et <b>inhibe le clivage du pyrophosphate</b> à partir des nucléotides triphosphates. Avantage capital : contrairement à l'aciclovir et au ganciclovir, le foscarnet est <b>actif directement, sans aucune phosphorylation</b> préalable par une kinase virale !",
+              why: "Si un virus herpès mute ou perd sa thymidine kinase pour échapper à l'aciclovir, le foscarnet s'en moque complètement puisqu'il court-circuite toute la cascade de phosphorylation.",
+              slideImg: "assets/ch11_figs/fig_foscarnet.png",
+              slideDia: "Dia 16 • Structure chimique et mécanisme du foscarnet",
+              slideCaption: "Le foscarnet mime le pyrophosphate et bloque directement le site de liaison du PPi sur l'ADN polymérase virale.",
+              examNote: "Foscarnet = analogue du pyrophosphate → complexe au site PPi de l'ADN polymérase → bloque le clivage du PPi sans aucune phosphorylation.",
+              apply(svg) { svg.querySelector('#grp-fosc-mech').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "8. Clinique Foscarnet & Bilan",
+              color: "amber",
+              fx: [420, 310],
+              title: "Dias 17–18 : Usage clinique, toxicités du foscarnet & l'essentiel du chapitre",
+              text: "Sur la diapositive 17, le <b>foscarnet</b> inhibe l'ADN polymérase des virus herpès ainsi que la <b>transcriptase inverse du VIH</b> : son spectre couvre <b>HSV-1/2, VZV, CMV et VIH</b>. Il présente un <b>effet additif ou synergique</b> avec d'autres antiviraux et surtout <b>aucune résistance croisée</b> avec les analogues de nucléosides. Ses indications sont les <b>infections à CMV</b> et les <b>infections à virus herpès résistantes à l'aciclovir</b>. Ses effets secondaires imposent un suivi hospitalier strict : <b>toxicité rénale réversible</b> (potentialisée par d'autres néphrotoxiques), <b>toxicité SNC</b> (céphalées, convulsions, irritabilité), intolérance digestive, <b>anémie</b> et <b>troubles électrolytiques</b>. En synthèse (dia 18) : contre HSV/VZV, aciclovir en 1re intention, valaciclovir chez l'immunocompétent, foscarnet si résistance ; contre le CMV, ganciclovir/valganciclovir ou foscarnet.",
+              why: "Comparez le trio final de la dia 18 : Aciclovir/Valaciclovir (1re intention HSV/VZV, IR/GI/SNC), Ganciclovir (CMV, neutropénie/thrombopénie), Foscarnet (CMV & résistances, 0 résistance croisée, IR + anémie + électrolytes).",
+              slideImg: "assets/ch11_figs/fig_essentiel.png",
+              slideDia: "Dia 18 • Antiherpétiques : l'essentiel en quelques mots",
+              slideCaption: "Synthèse officielle du cours comparant analogues de guanosine et foscarnet.",
+              examNote: "Foscarnet : HSV1/2, VZV, CMV, VIH ; 0 résistance croisée ; toxicité rénale (potentialisée), SNC, GI, anémie, troubles électrolytiques.",
+              apply(svg) { svg.querySelectorAll('#grp-fosc-mech,#grp-fosc-clin,#grp-fosc-ei').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initChapter(window.CHAPTER_DATA);
+  </script>
+</body>
+</html>

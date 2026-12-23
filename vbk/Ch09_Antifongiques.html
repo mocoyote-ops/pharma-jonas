@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 09 — Antifongiques : Polyènes, Dérivés Azolés, Allylamines &amp; Échinocandines (Version Cours Intégral) | Van Bambeke</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine.js"></script>
+  <script>
+    window.CHAPTER_DATA = {
+      id: "ch09",
+      num: "09",
+      dias: "Dias 1–24 · Version Cours Intégral (2025–2026)",
+      title: "Antifongiques : Polyènes, Dérivés Azolés, Allylamines & Échinocandines",
+      subtitle: "Cours intégral diapo par diapo : types de mycoses, cibles fongiques (ergostérol vs paroi β-1,3-D-glucane), polyènes et formes lipidiques, azolés (Erg11p, pH gastrique, CYP/P-gp, QTc, grossesse), terbinafine (squalène époxydase, CYP2D6) et échinocandines (caspofungine vs anidulafungine).",
+      prev: "Ch08_Antituberculeux.html",
+      next: "Ch10_Antiparasitaires_Malaria.html",
+      mnemo: "<strong>« P-A-A-E : Polyènes percent l'ergostérol (formes lipidiques = rein protégé, antagonisme azolés !) · Azolés bloquent Erg11p (CYP+++, QTc, Itra/Posa = pH acide, Fluco = LCR mais CI grossesse) · Terbinafine = dermatophytes + dysgueusie + CYP2D6 · Échinocandines = paroi β-1,3-glucane (IV seul, anidulafungine = 0 CYP) ! »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Classe",
+            "Cible / Mécanisme",
+            "Spectre",
+            "Effets indésirables",
+            "Pièges & CI"
+      ],
+      "rows": [
+            [
+                  "<b>Amphotéricine B (AmBisome® / Abelcet®)</b>",
+                  "Polyène antifongique",
+                  "Intercalation dans l'ergostérol membranaire → pores (passage d'eau et d'ions) · Fongicide",
+                  "Spectre large (Candida, Aspergillus, Cryptococcus), peu de résistance",
+                  "Immédiat : fièvre, frissons, nausées, hypotension, arythmies · Court terme : néphrotoxicité (réduite par formes lipidiques) · Moyen terme : anémie",
+                  "Mauvaise résorption orale (IV en systémique) · ANTAGONISME avec les azolés (qui suppriment l'ergostérol) !"
+            ],
+            [
+                  "<b>Nystatine</b>",
+                  "Polyène antifongique",
+                  "Intercalation dans l'ergostérol membranaire → pores · Fongicide",
+                  "Candida, dermatophytes (usage topique / oral local)",
+                  "Résorption digestive NULLE → toxicité systémique absente",
+                  "Strictement local : candidoses orales/buccales, dermatophyties, décontamination intestinale"
+            ],
+            [
+                  "<b>Miconazole</b>",
+                  "Imidazole (1er azolé)",
+                  "Inhibition de la 14α-déméthylase (Erg11p, CYP fongique) par liaison à l'hème",
+                  "Candida (usage essentiellement topique car mauvaise résorption digestive)",
+                  "Intolérance cutanée locale · Même en gel buccal : inhibition puissante du CYP2C9 !",
+                  "Interaction majeure avec les AVK (warfarine, acénocoumarol) → risque hémorragique !"
+            ],
+            [
+                  "<b>Fluconazole</b>",
+                  "Triazole (Azolé)",
+                  "Inhibition d'Erg11p (biosynthèse de l'ergostérol)",
+                  "Candidoses, méningites cryptococciques (excellente pénétration LCR) · PAS Aspergillus",
+                  "Prolongation QTc, troubles digestifs, inhibiteur CYP (2C9, 2C19, 3A4) et P-gp",
+                  "CONTRE-INDIQUÉ pendant la grossesse ! Résorption à pH neutre ou acide ; t½ > 24 h"
+            ],
+            [
+                  "<b>Voriconazole / Isavuconazole</b>",
+                  "Triazoles (Azolés)",
+                  "Inhibition d'Erg11p (biosynthèse de l'ergostérol)",
+                  "Infections invasives graves à Candida et puissante activité sur Aspergillus (aspergilloses invasives)",
+                  "Prolongation QTc (voriconazole), inhibiteurs CYP/P-gp · Voriconazole : t½ courte = 6 h (≠ autres > 24 h)",
+                  "Résorption digestive même à pH neutre · Surveillance étroite des substrats CYP3A4/2C19/2C9"
+            ],
+            [
+                  "<b>Itraconazole / Posaconazole</b>",
+                  "Triazoles (Azolés)",
+                  "Inhibition d'Erg11p (Posaconazole : pas de résistance croisée avec les autres azolés !)",
+                  "Itra : candidoses, aspergilloses · Posa : aspergilloses invasives, Candida résistant au fluconazole, 1re intention immunodéprimés graves",
+                  "Prolongation QTc, troubles digestifs, puissants inhibiteurs CYP3A4 et P-gp",
+                  "Résorption dépendante d'un pH gastrique ACIDE → éviter co-administration d'antiacides / IPP !"
+            ],
+            [
+                  "<b>Terbinafine</b>",
+                  "Allylamine",
+                  "Inhibition de la squalène époxydase (étape précoce synthèse ergostérol)",
+                  "Actif UNIQUEMENT sur les dermatophytes (peau, ongles, cuir chevelu)",
+                  "Dysgueusie (perte du goût), troubles gastro-intestinaux, rash cutané",
+                  "Bien résorbée mais effet de 1er passage important · Inhibiteur du CYP2D6"
+            ],
+            [
+                  "<b>Caspofungine / Anidulafungine</b>",
+                  "Échinocandines",
+                  "Inhibition de la β-(1,3)-D-glucane synthase (synthèse des glycanes de la paroi fongique)",
+                  "Caspo : candidoses sévères, aspergilloses invasives (intolérance/échec) · Anidula : candidoses non neutropéniques",
+                  "Très bonne tolérance (cible pariétale absente chez l'homme) · Mauvaise résorption orale → voie IV uniquement",
+                  "Caspofungine : métabolisation hépatique → AUC ↓ par inducteurs CYP450 (rifampicine, IP VIH, phénytoïne, carbamazépine, dexaméthasone) · Anidulafungine : liaison prot. > 99 %, 0 métabolisme hépatique, 0 interaction CYP !"
+            ]
+      ]
+},
+      card7: [
+      [
+            "⚙️ Mécanisme",
+            "Deux grandes cibles spécifiques en Belgique : 1) Ergostérol et sa synthèse (Polyènes = pores membranaires ; Azolés = Erg11p/14α-déméthylase ; Terbinafine = squalène époxydase) ; 2) Paroi en β-(1,3)-D-glucane (Échinocandines). (5-FC et griséofulvine non disponibles en Belgique)."
+      ],
+      [
+            "🛡️ Résistance",
+            "Polyènes : peu de résistance. Azolés : résistance croisée fréquente SAUF le posaconazole (pas de résistance croisée avec les autres azolés, actif sur Candida résistant au fluconazole)."
+      ],
+      [
+            "💊 PK / Voies",
+            "Polyènes : mauvaise résorption (AmB → IV, formes lipidiques = moins néphrotoxiques) ou nulle (nystatine = topique). Azolés : t½ > 24 h sauf voriconazole (6 h) ; LCR = fluconazole ; pH acide requis = itraconazole & posaconazole (pas d'antiacides). Terbinafine : 1er passage important. Échinocandines : IV uniquement."
+      ],
+      [
+            "🎯 Spectre",
+            "Dermatophytes : terbinafine (oral) / topiques. Candidoses : nystatine, miconazole, fluconazole, échinocandines. Méningite à Cryptococcus : fluconazole. Aspergilloses invasives : voriconazole, isavuconazole, itraconazole, posaconazole, AmB lipidique, caspofungine."
+      ],
+      [
+            "🏥 Indications",
+            "Mycoses superficielles (onychomycoses, candidoses muqueuses) vs mycoses systémiques invasives graves chez l'immunodéprimé (poumons, SNC, septicémies)."
+      ],
+      [
+            "⚠️ Effets indésirables",
+            "AmB : fièvre/frissons immédiats, néphrotoxicité (court terme), anémie (moyen terme). Azolés : QTc/torsades, GI, fluconazole CI grossesse. Terbinafine : dysgueusie, GI, rash. Échinocandines : excellente tolérance."
+      ],
+      [
+            "🚨 Pièges examen",
+            "Antagonisme Polyènes + Azolés ! Azolés = inhibiteurs puissants CYP2C19/2C9/3A4 & P-gp (CI : cisapride, quinidine, ergot ; surveillance : AVK, ciclosporine, tacrolimus, sulfonylurées ; adaptation : statines, benzodiazépines). Terbinafine = CYP2D6. Caspofungine ↓ par inducteurs CYP ≠ Anidulafungine (0 CYP) !"
+      ]
+],
+      quiz: [
+      {
+            "q": "Quel avantage majeur apportent les formes lipidiques d'amphotéricine B (AmBisome®, Abelcet®) par rapport à l'amphotéricine B libre ?",
+            "opts": [
+                  "Elles permettent une administration par voie orale",
+                  "Elles offrent une efficacité au moins équivalente avec une néphrotoxicité fortement réduite",
+                  "Elles suppriment l'antagonisme avec les dérivés azolés",
+                  "Elles inhibent la β-(1,3)-D-glucane synthase"
+            ],
+            "ans": 1,
+            "exp": "Les formulations lipidiques conservent une efficacité au moins égale à l'amphotéricine B libre tout en réduisant nettement sa toxicité rénale (dia 9)."
+      },
+      {
+            "q": "Parmi les triazoles suivants, lequel pénètre bien dans le LCR (méningite cryptococcique) mais est contre-indiqué pendant la grossesse ?",
+            "opts": [
+                  "Fluconazole",
+                  "Itraconazole",
+                  "Posaconazole",
+                  "Miconazole"
+            ],
+            "ans": 0,
+            "exp": "Le fluconazole a une excellente pénétration dans le LCR (méningites cryptococciques), s'absorbe à pH neutre ou acide, mais est contre-indiqué pendant la grossesse (dias 13 & 15)."
+      },
+      {
+            "q": "Quelles sont les trois caractéristiques clés de la terbinafine (allylamine) ?",
+            "opts": [
+                  "Cible Erg11p, spectre Aspergillus, inhibiteur CYP3A4",
+                  "Cible squalène époxydase, actif uniquement sur les dermatophytes, dysgueusie + inhibiteur CYP2D6",
+                  "Cible β-(1,3)-D-glucane synthase, voie IV uniquement, aucune interaction CYP",
+                  "Cible cholestérol, spectre Cryptococcus, néphrotoxicité"
+            ],
+            "ans": 1,
+            "exp": "La terbinafine inhibe la squalène époxydase, agit uniquement sur les dermatophytes (peau, ongles, cuir chevelu), provoque une dysgueusie et inhibe le CYP2D6 (dia 19)."
+      },
+      {
+            "q": "Quelle différence pharmacocinétique majeure oppose la caspofungine à l'anidulafungine chez un patient polymédiqué sous inducteurs du CYP450 (ex. rifampicine, carbamazépine, dexaméthasone) ?",
+            "opts": [
+                  "La caspofungine s'administre par voie orale alors que l'anidulafungine est IV",
+                  "La caspofungine subit une métabolisation hépatique (son AUC diminue sous inducteurs CYP), alors que l'anidulafungine n'a PAS de métabolisation hépatique et PAS d'interactions liées aux CYP",
+                  "L'anidulafungine est contre-indiquée avec les antiacides",
+                  "La caspofungine inhibe la squalène époxydase"
+            ],
+            "ans": 1,
+            "exp": "Les deux échinocandines sont IV, mais seule la caspofungine est métabolisée par le foie et voit son AUC chuter sous inducteurs CYP450 ; l'anidulafungine (> 99 % liée aux protéines) n'a pas d'interaction CYP (dia 23)."
+      }
+],
+      scenes: [
+        {
+          id: "sc_af_polyenes",
+          tabTitle: "1. Mycoses, Cibles & Polyènes",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Champignons, Cibles Antifongiques &amp; Polyènes (Dias 1–9)</text>
+  <g id="c9-types" opacity="0.25">
+    <rect x="36" y="54" width="768" height="82" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="420" y="78" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">MYCOSES &amp; CIBLES EN BELGIQUE (Dias 2–4)</text>
+    <text x="54" y="102" fill="#e2e8f0" font-size="11.5">• Superficielles : Onychomycoses (dermatophytes), Candidoses (muqueuses, humidité)  |  Invasives : Aspergillus, Cryptococcus</text>
+    <text x="54" y="124" fill="#fde68a" font-size="11.5" font-weight="700">• 2 cibles BE : 1) ERGOSTÉROL &amp; synthèse (Polyènes, Azolés, Allylamines)  ·  2) GLYCANES paroi (Échinocandines)</text>
+  </g>
+  <g id="c9-pore" opacity="0.25">
+    <rect x="36" y="152" width="374" height="238" rx="12" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+    <text x="223" y="178" text-anchor="middle" fill="#fca5a5" font-size="13.5" font-weight="700">POLYÈNES : Pores dans l'Ergostérol (Dias 5–7)</text>
+    <text x="52" y="206" fill="#e2e8f0" font-size="11.5">• Amphiphiles (lipophile + hydrophile), volumineuses</text>
+    <text x="52" y="226" fill="#fde68a" font-size="11.5" font-weight="700">  → Mal résorbées (AmB) ou non résorbées (Nystatine)</text>
+    <text x="52" y="254" fill="#7dd3fc" font-size="11.5">• Eucaryotes sup. = Cholestérol  |  Champignons = ERGOSTÉROL</text>
+    <rect x="52" y="272" width="342" height="98" rx="8" fill="#450a0a"/>
+    <text x="223" y="294" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700">Mécanisme en 3 étapes (FONGICIDE) :</text>
+    <text x="66" y="316" fill="#fee2e2" font-size="11">1. Formation de dimères peu solubles</text>
+    <text x="66" y="335" fill="#fee2e2" font-size="11">2. Insertion membranaire au niveau de l'ergostérol</text>
+    <text x="66" y="354" fill="#fef08a" font-size="11" font-weight="700">3. Création de pores → fuite d'eau et d'ions !</text>
+  </g>
+  <g id="c9-lipid" opacity="0.25">
+    <rect x="430" y="152" width="374" height="238" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="617" y="178" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="700">Propriétés &amp; Formes Lipidiques (Dias 8–9)</text>
+    <text x="446" y="204" fill="#d1fae5" font-size="11.5">• (+) Fongicides, spectre large, peu de résistance</text>
+    <text x="446" y="226" fill="#fca5a5" font-size="11.5" font-weight="700">• (−) ANTAGONISME avec les azolés (vide l'ergostérol !)</text>
+    <text x="446" y="250" fill="#fecaca" font-size="11">• Toxicités AmB : immédiate (fièvre, frissons, arythmies),</text>
+    <text x="446" y="268" fill="#fecaca" font-size="11">  court terme (NÉPHROTOXICITÉ), moyen terme (anémie)</text>
+    <text x="446" y="294" fill="#7dd3fc" font-size="11">• Nystatine : topique/oral local (candidoses, décontam.)</text>
+    <rect x="446" y="310" width="342" height="62" rx="8" fill="#064e3b"/>
+    <text x="617" y="333" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="700">Formes lipidiques (AmBisome®, Abelcet®) :</text>
+    <text x="617" y="355" text-anchor="middle" fill="#fef08a" font-size="11.5" font-weight="700">Même efficacité MAIS toxicité rénale RÉDUITE !</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#c9-types,#c9-pore,#c9-lipid').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "Dias 1–4 · Mycoses & Cibles",
+              color: "blue",
+              fx: [420, 95],
+              title: "1. Diversité des champignons pathogènes et cibles des antifongiques",
+              text: "Madame Van Bambeke ouvre le chapitre par un constat clé (dia 2) : « il y a champignon et champignon ». En clinique, on distingue les <b>mycoses superficielles</b> — <b>onychomycoses</b> des ongles dues aux <b>dermatophytes</b> et <b>candidoses</b> des muqueuses favorisées par l'humidité (<i>Candida albicans</i>) — et les <b>infections invasives graves</b> chez l'immunodéprimé (poumons, SNC) dues à <i><b>Aspergillus fumigatus</b></i> ou <i><b>Cryptococcus neoformans</b></i>. Comme les champignons sont des eucaryotes proches de nos cellules, les médicaments ciblent des structures propres au règne fongique (dia 3) : <b>1) l'ergostérol et sa synthèse</b> (polyènes, azolés, allylamines), <b>2) la synthèse des glycanes de la paroi</b> (échinocandines), et 3) la synthèse des acides nucléiques (5-fluorocytosine, griséofulvine — <b>non disponibles en Belgique</b>).",
+              why: "Toujours distinguer mycoses superficielles (dermatophytes, Candida muqueux) et mycoses invasives de l'immunodéprimé (Aspergillus, Cryptococcus, candidémies) pour choisir la bonne classe et la bonne voie !",
+              slideImg: "assets/ch09_figs/ch09_cibles.png",
+              slideDia: "Dia 3 — Cibles des médicaments antifongiques",
+              slideCaption: "Les trois grandes cibles antifongiques : ergostérol (membranes), glycanes (paroi) et acides nucléiques (hors Belgique).",
+              examNote: "Cibles disponibles en Belgique : Ergostérol/synthèse (polyènes, azolés, allylamines) et glycanes de la paroi (échinocandines). 5-FC et griséofulvine = pas en Belgique.",
+              apply(svg) { svg.querySelector('#c9-types').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 5–7 · Polyènes : Mécanisme",
+              color: "red",
+              fx: [223, 270],
+              title: "2. Polyènes antifongiques : structure amphiphile, ergostérol et formation de pores",
+              text: "Les <b>polyènes antifongiques</b> (amphotéricine B, nystatine) sont des <b>molécules amphiphiles</b> (possédant une face lipophile polyénique et une face hydrophile polyhydroxylée) mais très <b>volumineuses</b> → elles sont <b>mal ou non résorbées</b> par le tube digestif (dia 5). Leur cible membranaire est l'<b>ergostérol</b> des champignons, chimiquement très proche du <b>cholestérol</b> des eucaryotes supérieurs (dia 6) — d'où une sélectivité imparfaite. Leur mécanisme d'action (dia 7) se déroule en trois temps : <b>1)</b> formation de dimères peu solubles ; <b>2)</b> insertion dans la bicouche phospholipidique au contact de l'ergostérol ; <b>3)</b> assemblage d'un <b>pore aqueux transmembranaire</b> laissant fuir l'eau et les ions (potassium), ce qui tue rapidement le champignon (action <b>fongicide</b>).",
+              why: "La proximité structurale entre l'ergostérol fongique et le cholestérol humain explique à la fois l'efficacité fongicide directe des polyènes et leur toxicité systémique !",
+              slideImg: "assets/ch09_figs/ch09_polyenes_meca.png",
+              slideDia: "Dia 7 — Mécanisme d'action des polyènes antifongiques",
+              slideCaption: "Assemblage moléculaire amphotéricine B – ergostérol – phospholipides créant un pore à eau et ions.",
+              examNote: "Polyènes = molécules amphiphiles volumineuses (mal résorbées). Cible = ergostérol (proche du cholestérol). Formation de pores → fuite d'eau et d'ions → fongicide.",
+              apply(svg) { svg.querySelector('#c9-types').setAttribute('opacity','1'); svg.querySelector('#c9-pore').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 8–9 · AmB, Nystatine & Lipidiques",
+              color: "green",
+              fx: [617, 270],
+              title: "3. Polyènes en clinique : toxicités, antagonisme azolés & formes lipidiques",
+              text: "La dia 8 résume le bilan bénéfice/risque des polyènes. Points forts (+) : <b>fongicides</b>, <b>spectre large</b> et <b>peu de résistance</b>. Points faibles (−) : mauvaise résorption (amphotéricine B) voire nulle (<b>nystatine</b>), <b>antagonisme avec les azolés</b> (qui empêchent la synthèse de l'ergostérol cible !), et toxicité liée à la faible spécificité : <b>immédiate</b> (fièvre, frissons, nausées, vomissements, hypotension, arythmies), à <b>court terme</b> (<b>néphrotoxicité</b>) et à <b>moyen terme</b> (<b>anémie</b>). Indications : <b>nystatine</b> en usage topique/oral local (candidoses, dermatophyties, décontamination intestinale) ; <b>amphotéricine B</b> dans les mycoses systémiques et les mycoses oropharyngées/digestives graves. Progrès majeur (dia 9) : les <b>formes lipidiques</b> (<b>AmBisome®, Abelcet®, Amphotec®</b>) gardent une efficacité au moins équivalente à l'amphotéricine B désoxycholate libre, <b>mais avec une toxicité rénale nettement réduite</b> !",
+              why: "Retenez les 3 horizons temporels de toxicité de l'amphotéricine B (immédiat : fièvre/frissons ; court terme : rein ; moyen terme : anémie) et l'antagonisme absolu avec les azolés !",
+              slideImg: "assets/ch09_figs/ch09_lipidiques.png",
+              slideDia: "Dia 9 — Formes lipidiques de l'amphotéricine B (AmBisome®, Abelcet®)",
+              slideCaption: "Efficacité équivalente à l'amphotéricine B libre mais néphrotoxicité nettement diminuée grâce aux vecteurs lipidiques.",
+              examNote: "AmB : antagonisme avec les azolés ! Toxicité immédiate (fièvre/frissons/arythmies), court terme (néphrotoxicité), moyen terme (anémie). Formes lipidiques = rein protégé !",
+              apply(svg) { svg.querySelectorAll('#c9-types,#c9-pore,#c9-lipid').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_af_azoles",
+          tabTitle: "2. Dérivés Azolés : Erg11p, CYP & Molécules",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Dérivés Azolés : Erg11p, Interactions CYP/QTc &amp; Comparatif (Dias 10–18)</text>
+  <g id="c9-erg11" opacity="0.25">
+    <rect x="36" y="54" width="374" height="148" rx="12" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+    <text x="223" y="78" text-anchor="middle" fill="#c7d2fe" font-size="13" font-weight="700">Mécanisme : Erg11p / Hème CYP (Dias 10–12)</text>
+    <text x="52" y="104" fill="#e0e7ff" font-size="11.5">• Imidazoles (miconazole) vs Triazoles (fluco, vori, itra...)</text>
+    <text x="52" y="128" fill="#a5b4fc" font-size="11.5" font-weight="700">• Le cycle azoté se colle au fer de l'hème d'Erg11p</text>
+    <text x="52" y="150" fill="#cbd5e1" font-size="11">  (14α-déméthylase = CYP P450 fongique)</text>
+    <text x="52" y="174" fill="#fde68a" font-size="11.5" font-weight="700">→ Bloque la biosynthèse de l'ergostérol !</text>
+  </g>
+  <g id="c9-cyp" opacity="0.25">
+    <rect x="430" y="54" width="374" height="148" rx="12" fill="#450a0a" stroke="#f87171" stroke-width="2"/>
+    <text x="617" y="78" text-anchor="middle" fill="#fecaca" font-size="13" font-weight="700">PK, QTc, Grossesse &amp; CYP450 (Dias 13–14)</text>
+    <text x="446" y="102" fill="#fee2e2" font-size="11">• t½ &gt; 24 h SAUF voriconazole (6 h) · LCR = fluconazole</text>
+    <text x="446" y="122" fill="#fca5a5" font-size="11.5" font-weight="700">• QTc long (torsades) · Fluconazole CI GROSSESSE !</text>
+    <text x="446" y="146" fill="#fde68a" font-size="11.5" font-weight="700">• Inhibiteurs +++ CYP2C19, CYP2C9, CYP3A4 &amp; P-gp :</text>
+    <text x="446" y="166" fill="#e2e8f0" font-size="10.5">  CI : cisapride, quinidine, ergot · Surv. : AVK, ciclo, tacro, SU</text>
+    <text x="446" y="184" fill="#cbd5e1" font-size="10.5">  Adaptation : statines, benzodiazépines</text>
+  </g>
+  <g id="c9-fluvori" opacity="0.25">
+    <rect x="36" y="218" width="374" height="172" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="223" y="242" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">Miconazole, Fluco, Vori &amp; Isavu (Dias 15–16)</text>
+    <text x="52" y="268" fill="#e2e8f0" font-size="11">• Miconazole : 1er azolé, mauvaise abs. → topique (Candida)</text>
+    <text x="52" y="294" fill="#7dd3fc" font-size="11.5" font-weight="700">• Fluconazole : pH neutre/acide · Candidoses + LCR</text>
+    <text x="52" y="312" fill="#cbd5e1" font-size="11">  (méningites cryptococciques) · PAS Aspergillus</text>
+    <text x="52" y="338" fill="#6ee7b7" font-size="11.5" font-weight="700">• Voriconazole &amp; Isavuconazole : pH neutre OK</text>
+    <text x="52" y="358" fill="#d1fae5" font-size="11">  → Puissante activité sur ASPERGILLUS (invasives)</text>
+  </g>
+  <g id="c9-itraposa" opacity="0.25">
+    <rect x="430" y="218" width="374" height="172" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="617" y="242" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="700">Itraconazole &amp; Posaconazole : pH ACIDE (Dias 17–18)</text>
+    <text x="446" y="268" fill="#fef3c7" font-size="11.5" font-weight="700">• Itraconazole : candidoses, aspergilloses</text>
+    <text x="446" y="288" fill="#fca5a5" font-size="11.5" font-weight="700">  ⚠ Éviter co-administration d'ANTIACIDES !</text>
+    <text x="446" y="316" fill="#fde68a" font-size="11.5" font-weight="700">• Posaconazole : résorption à pH ACIDE</text>
+    <text x="446" y="336" fill="#6ee7b7" font-size="11.5" font-weight="700">  ★ PAS de résistance croisée avec les autres azolés !</text>
+    <text x="446" y="358" fill="#e2e8f0" font-size="11">  → Aspergilloses invasives, Candida fluco-R, 1re int. immunodép.</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#c9-erg11,#c9-cyp,#c9-fluvori,#c9-itraposa').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "Dias 10–12 · Erg11p & Hème",
+              color: "purple",
+              fx: [223, 128],
+              title: "4. Dérivés azolés : imidazoles vs triazoles et liaison à l'hème d'Erg11p",
+              text: "Les <b>dérivés azolés</b> se divisent en <b>imidazoles</b> (cycle à 2 azotes, ex. miconazole) et <b>triazoles</b> (cycle à 3 azotes : fluconazole, itraconazole, voriconazole, posaconazole, isavuconazole — mieux tolérés et plus sélectifs, dia 10). Ils bloquent la <b>biosynthèse de l'ergostérol</b> (dia 11) en inhibant l'enzyme <b>Erg11p</b> (la 14α-déméthylase, un cytochrome P450 fongique). Sur la dia 12, le mécanisme est limpide : tout cytochrome P450 possède un <b>hème</b> indispensable à son activité oxydo-réductase, et le cycle imidazole ou triazole vient littéralement <b>se coller à l'atome de fer de cet hème</b>, bloquant l'enzyme. C'est aussi ce qui explique leur affinité croisée pour nos propres cytochromes P450 humains !",
+              why: "Comprendre que l'azolé se lie au fer de l'hème d'un CYP fongique (Erg11p) permet de déduire immédiatement pourquoi toute cette classe inhibe nos CYP450 hépatiques !",
+              slideImg: "assets/ch09_figs/ch09_erg11p.png",
+              slideDia: "Dia 12 — Dérivés azolés et site actif d'Erg11p",
+              slideCaption: "Coordination directe du cycle imidazole ou triazole sur le fer de l'hème du cytochrome P450 fongique Erg11p.",
+              examNote: "Azolés (imidazoles / triazoles) : le cycle azoté se lie à l'hème d'Erg11p (CYP P450 fongique) → bloque la biosynthèse de l'ergostérol.",
+              apply(svg) { svg.querySelector('#c9-erg11').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 13–14 · PK, QTc & CYP450",
+              color: "red",
+              fx: [617, 128],
+              title: "5. Pharmacocinétique, sécurité (QTc, grossesse) et cascade d'interactions CYP / P-gp",
+              text: "Les propriétés transversales des azolés (dias 13–14) sont des classiques d'examen. En <b>PK</b> : absorption orale variable et parfois dépendante du pH gastrique ; distribution variable avec passage remarquable dans le <b>LCR pour le fluconazole</b> ; <b>demi-vie longue (&gt; 24 h) sauf pour le voriconazole (6 h)</b>. En <b>effets secondaires</b> : <b>prolongation de l'intervalle QTc</b> (risque de <b>torsades de pointes</b> avec d'autres médicaments allongeant le QT), troubles digestifs, intolérance cutanée par voie locale, et <b>fluconazole contre-indiqué pendant la grossesse</b>. En <b>interactions</b> (dia 14, Chen 2007) : inhibiteurs puissants des <b>CYP2C19, CYP2C9, CYP3A4</b> et de la <b>P-gp</b> → <b>contre-indiqués</b> avec terfénadine, astémizole, cisapride, quinidine, alcaloïdes de l'ergot ; <b>surveillance étroite</b> avec ciclosporine, tacrolimus, anticoagulants oraux et sulfonylurées ; <b>adaptation de posologie</b> pour statines et benzodiazépines.",
+              why: "Mémorisez les 3 niveaux de gestion clinique de la dia 14 : Contre-indiqués (cisapride, quinidine, ergot) / Surveillance étroite (AVK, immunosuppresseurs, sulfonylurées) / Adaptation posologique (statines, benzodiazépines) !",
+              slideImg: "assets/ch09_figs/ch09_ergosterol.png",
+              slideDia: "Dias 11 & 13–14 — Voie de l'ergostérol, PK et interactions CYP des azolés",
+              slideCaption: "Inhibition puissante de CYP2C19, CYP2C9, CYP3A4 et P-gp + prolongation QTc + CI grossesse pour le fluconazole.",
+              examNote: "t½ > 24 h sauf voriconazole (6 h). Fluconazole = LCR OK mais CI grossesse. Tous : QTc (torsades) + inhibiteurs CYP2C19/2C9/3A4 & P-gp.",
+              apply(svg) { svg.querySelector('#c9-erg11').setAttribute('opacity','1'); svg.querySelector('#c9-cyp').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 15–16 · Mico, Fluco, Vori, Isavu",
+              color: "blue",
+              fx: [223, 304],
+              title: "6. Profils individuels : Miconazole, Fluconazole, Voriconazole et Isavuconazole",
+              text: "Les dias 15 et 16 comparent les profils de quatre azolés majeurs. Le <b>miconazole</b> (1er antifongique azolé, imidazole) a une <b>mauvaise résorption digestive</b> → usage essentiellement <b>topique</b> dans les candidoses (attention néanmoins au gel buccal qui inhibe le CYP2C9 sous AVK !). Le <b>fluconazole</b> (double cycle triazole) bénéficie d'une <b>résorption digestive à pH neutre ou acide</b> et diffuse dans le LCR → indiqué dans les <b>candidoses</b> et les <b>méningites cryptococciques</b> (mais inactif sur <i>Aspergillus</i>). Le <b>voriconazole</b> (résorption même à pH neutre) et l'<b>isavuconazole</b> (spectre large) se distinguent par leur <b>puissante activité sur <i>Aspergillus</i></b> → traitements de choix des <b>aspergilloses invasives</b> et infections invasives graves à <i>Candida</i> (voriconazole).",
+              why: "Bien opposer le fluconazole (Candida + Cryptococcus/LCR, zéro Aspergillus) au duo voriconazole/isavuconazole (puissante activité anti-Aspergillus, absorption OK même à pH neutre) !",
+              slideImg: "assets/ch09_figs/ch09_erg11p.png",
+              slideDia: "Dias 15–16 — Miconazole, Fluconazole, Voriconazole et Isavuconazole",
+              slideCaption: "Évolution des azolés du miconazole topique au fluconazole (LCR) puis au voriconazole/isavuconazole (Aspergillus).",
+              examNote: "Miconazole = topique (mauvaise résorption). Fluconazole = pH neutre/acide, candidoses + méningites cryptococciques (LCR). Vori/Isavu = pH neutre OK + puissants sur Aspergillus.",
+              apply(svg) { svg.querySelector('#c9-erg11').setAttribute('opacity','1'); svg.querySelector('#c9-cyp').setAttribute('opacity','1'); svg.querySelector('#c9-fluvori').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 17–18 · Itraconazole & Posaconazole",
+              color: "amber",
+              fx: [617, 304],
+              title: "7. Itraconazole (piège antiacides) & Posaconazole (pH acide, 0 résistance croisée)",
+              text: "Les dias 17 et 18 présentent deux triazoles à longue chaîne latérale dont l'absorption exige un <b>pH gastrique acide</b>. L'<b>itraconazole</b> est indiqué dans les <b>candidoses et aspergilloses</b>, mais la dia 17 souligne un piège pharmacocinétique majeur : la <b>co-administration d'antiacides</b> (ou d'IPP) réduit drastiquement sa résorption ! Le <b>posaconazole</b> (dia 18) exige lui aussi une <b>résorption digestive à pH acide</b>, mais offre un atout clinique décisif : un spectre large, une puissante activité et surtout <b>aucune résistance croisée avec les autres azolés</b>. Il est donc indiqué dans les <b>aspergilloses invasives</b>, les <b>infections invasives graves à <i>Candida</i> résistant au fluconazole</b>, et en première intention chez les patients immunodéprimés atteints d'infections évolutives menaçant le pronostic vital.",
+              why: "Deux mots-clés réflexes : Itraconazole/Posaconazole = pH ACIDE (pas d'antiacides ni d'IPP !), et Posaconazole = PAS de résistance croisée (sauvetage sur Candida résistant au fluconazole) !",
+              slideImg: "assets/ch09_figs/ch09_ergosterol.png",
+              slideDia: "Dias 17–18 — Itraconazole (antiacides) et Posaconazole (pH acide, pas de résistance croisée)",
+              slideCaption: "Sensibilité de l'itraconazole et du posaconazole au pH gastrique ; absence de résistance croisée du posaconazole.",
+              examNote: "Itraconazole = candidoses + aspergilloses, éviter antiacides/IPP. Posaconazole = pH acide, PAS de résistance croisée, Candida fluco-R et immunodéprimés graves.",
+              apply(svg) { svg.querySelectorAll('#c9-erg11,#c9-cyp,#c9-fluvori,#c9-itraposa').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_af_terbi_echino",
+          tabTitle: "3. Allylamines, Échinocandines & Bilan",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Terbinafine (Allylamine) &amp; Échinocandines (Paroi β-1,3-D-Glucane) (Dias 19–24)</text>
+  <g id="c9-terbi" opacity="0.25">
+    <rect x="36" y="56" width="374" height="196" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="223" y="82" text-anchor="middle" fill="#fde68a" font-size="13.5" font-weight="700">3. ALLYLAMINES : TERBINAFINE (Dia 19)</text>
+    <text x="52" y="108" fill="#fef3c7" font-size="11.5" font-weight="700">• Inhibiteur de la SQUALÈNE ÉPOXYDASE</text>
+    <text x="52" y="130" fill="#e2e8f0" font-size="11.5">• Actif UNIQUEMENT sur les DERMATOPHYTES</text>
+    <text x="52" y="150" fill="#cbd5e1" font-size="11">  → peau, ongles (onychomycoses), cuir chevelu</text>
+    <text x="52" y="176" fill="#7dd3fc" font-size="11">• PK : bien résorbée mais 1er passage hépatique important</text>
+    <text x="52" y="200" fill="#fca5a5" font-size="11.5" font-weight="700">• EI : DYSGUEUSIE (goût), troubles GI, rash</text>
+    <text x="52" y="224" fill="#fde68a" font-size="11.5" font-weight="700">• Interaction : inhibiteur du CYP2D6 !</text>
+  </g>
+  <g id="c9-echino" opacity="0.25">
+    <rect x="430" y="56" width="374" height="196" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+    <text x="617" y="82" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="700">4. ÉCHINOCANDINES : Paroi Fongique (Dias 20–22)</text>
+    <text x="446" y="108" fill="#d1fae5" font-size="11.5" font-weight="700">• Caspofungine &amp; Anidulafungine</text>
+    <text x="446" y="132" fill="#6ee7b7" font-size="11.5" font-weight="700">• Bloquent la β-(1,3)-D-GLUCANE SYNTHASE</text>
+    <text x="446" y="154" fill="#e2e8f0" font-size="11">  → altération de la paroi → mort du champignon</text>
+    <rect x="446" y="174" width="342" height="62" rx="8" fill="#064e3b"/>
+    <text x="617" y="198" text-anchor="middle" fill="#bbf7d0" font-size="11.5" font-weight="700">Cible ABSENTE chez l'homme → très bien tolérées !</text>
+    <text x="617" y="220" text-anchor="middle" fill="#fef08a" font-size="11.5" font-weight="700">Mauvaise résorption orale → VOIE IV UNIQUEMENT</text>
+  </g>
+  <g id="c9-comp" opacity="0.25">
+    <rect x="36" y="268" width="768" height="124" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="420" y="292" text-anchor="middle" fill="#7dd3fc" font-size="13.5" font-weight="700">CASPOFUNGINE vs ANIDULAFUNGINE &amp; BILAN DU CHAPITRE (Dias 23–24)</text>
+    <text x="54" y="320" fill="#fca5a5" font-size="11.5" font-weight="700">• Caspofungine (Candida sévère + Aspergillus réfract.) : métabolisme hépatique → AUC ↓ par inducteurs CYP (rifa, IP VIH, phénytoïne, CBZ, dexa)</text>
+    <text x="54" y="346" fill="#6ee7b7" font-size="11.5" font-weight="700">• Anidulafungine (Candida non neutropénique) : liaison prot. &gt; 99 %, PAS de métabolisme hépatique → 0 interaction CYP !</text>
+    <text x="54" y="372" fill="#cbd5e1" font-size="11">• Bilan (Dia 24) : Polyènes (rein) · Azolés (CYP+++) · Terbinafine (dermatophytes, CYP2D6) · Échinocandines (glycanes, IV seul)</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#c9-terbi,#c9-echino,#c9-comp').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "Dia 19 · Terbinafine (Allylamine)",
+              color: "amber",
+              fx: [223, 154],
+              title: "8. Allylamines (Terbinafine) : squalène époxydase, dermatophytes, dysgueusie & CYP2D6",
+              text: "Troisième famille agissant sur la voie de l'ergostérol (dia 19) : les <b>allylamines</b>, représentées par la <b>terbinafine</b>. Elle bloque une étape plus précoce que les azolés en inhibant la <b>squalène époxydase</b>. Son spectre est très ciblé : elle est active <b>uniquement sur les dermatophytes</b>, ce qui en fait l'alternative orale de référence pour les infections de la <b>peau, des ongles (onychomycoses) et du cuir chevelu</b>. Sur le plan PK, elle est bien résorbée mais subit un <b>effet de premier passage hépatique important</b>. Côté sécurité, retenez ses effets indésirables caractéristiques — <b>dysgueusie</b> (perte ou altération du goût), troubles gastro-intestinaux et rash cutané — et son interaction spécifique : c'est un <b>inhibiteur du CYP2D6</b>.",
+              why: "Piège classique : ne pas prescrire de terbinafine contre Candida ou Aspergillus (elle ne couvre QUE les dermatophytes !) et retenir CYP2D6 + dysgueusie.",
+              slideImg: "assets/ch09_figs/ch09_terbinafine.png",
+              slideDia: "Dia 19 — Allylamines : structure et propriétés de la terbinafine",
+              slideCaption: "Inhibition de la squalène époxydase, spectre exclusif dermatophytes, dysgueusie et inhibition du CYP2D6.",
+              examNote: "Terbinafine = squalène époxydase, dermatophytes SEULS (peau/ongles/cuir chevelu), 1er passage hépatique, dysgueusie + GI + rash, inhibiteur CYP2D6.",
+              apply(svg) { svg.querySelector('#c9-terbi').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 20–22 · Échinocandines : Paroi",
+              color: "green",
+              fx: [617, 154],
+              title: "9. Échinocandines (Caspofungine & Anidulafungine) : blocage de la β-(1,3)-D-glucane synthase",
+              text: "Les dias 20 à 22 changent complètement de cible : nous quittons la membrane pour attaquer la <b>paroi fongique</b> avec les <b>échinocandines</b> — la <b>caspofungine</b> et l'<b>anidulafungine</b>. Comme le montre le schéma de la dia 22, ce sont de volumineux lipopeptides qui bloquent la <b>β-(1,3)-D-glucane synthase</b>, le complexe enzymatique chargé de polymériser les chaînes de β-(1,3)-D-glucanes qui forment l'armature rigide de la paroi. Privée de son intégrité pariétale, la cellule fongique meurt. Comme nos cellules humaines ne possèdent pas de paroi en β-glucanes, cette cible offre une <b>sélectivité et une tolérance excellentes</b>, mais leur taille impose la <b>voie intraveineuse</b>.",
+              why: "Retenez l'analogie simple : les échinocandines sont les « bêta-lactamines des champignons » — elles attaquent la paroi, donc toxicité humaine très faible, mais uniquement en IV !",
+              slideImg: "assets/ch09_figs/ch09_echino_meca.png",
+              slideDia: "Dia 22 — Mode d'action des échinocandines sur la β-(1,3)-D-glucane synthase",
+              slideCaption: "Inhibition de la polymérisation des chaînes de β-(1,3)-D-glucanes, fragilisant la paroi fongique.",
+              examNote: "Échinocandines (caspofungine, anidulafungine) = inhibiteurs de la β-(1,3)-D-glucane synthase (paroi fongique). Cible absente chez l'homme. Voie IV uniquement.",
+              apply(svg) { svg.querySelector('#c9-terbi').setAttribute('opacity','1'); svg.querySelector('#c9-echino').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 23–24 · Caspo vs Anidula & Bilan",
+              color: "blue",
+              fx: [420, 330],
+              title: "10. Caspofungine vs Anidulafungine (piège inducteurs CYP) et synthèse du chapitre",
+              text: "La dia 23 compare deux échinocandines très proches mais qui diffèrent sur un point crucial en pharmacie clinique. La <b>caspofungine</b> (indiquée dans les <b>candidoses sévères</b> et les <b>aspergilloses invasives</b> réfractaires ou intolérantes aux autres traitements) subit une <b>métabolisation hépatique</b> : son exposition (AUC) est <b>diminuée par les inducteurs des CYP450</b> (rifampicine, inhibiteurs de protéases VIH, phénytoïne, carbamazépine, dexaméthasone — précisément prescrits aux patients à risque d'infection fongique !). À l'inverse, l'<b>anidulafungine</b> (indiquée dans les <b>candidoses chez les patients non neutropéniques</b>, liaison aux protéines <b>&gt; 99 %</b>) ne subit <b>PAS de métabolisation hépatique</b> et n'a donc <b>AUCUNE interaction liée aux CYP</b> ! La dia 24 conclut en résumant les 4 familles en un coup d'œil.",
+              why: "Comparez toujours les deux échinocandines sur la dia 23 : Caspofungine = métabolisée par le foie (sensible aux inducteurs CYP) vs Anidulafungine = 0 métabolisme hépatique, 0 interaction CYP !",
+              slideImg: "assets/ch09_figs/ch09_echino_meca.png",
+              slideDia: "Dias 23–24 — Comparaison caspofungine vs anidulafungine et synthèse des antifongiques",
+              slideCaption: "Sensibilité de la caspofungine aux inducteurs CYP450 vs absence d'interaction CYP pour l'anidulafungine.",
+              examNote: "Caspofungine : métabolisme foie → AUC ↓ par inducteurs CYP (rifampicine, IP VIH, phénytoïne, CBZ, dexaméthasone). Anidulafungine : > 99 % liée prot., 0 métabolisme foie, 0 interaction CYP !",
+              apply(svg) { svg.querySelectorAll('#c9-terbi,#c9-echino,#c9-comp').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initChapter(window.CHAPTER_DATA);
+  </script>
+</body>
+</html>

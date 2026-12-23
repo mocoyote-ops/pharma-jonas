@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 01 — Introduction Endocrinologie | Pr J.-C. Jonas</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine_jonas_hub.js"></script>
+  <script>
+    window.JONAS_CHAPTER_DATA = {
+      id: "j01",
+      num: "01",
+      mp3File: "Ch01_Introduction_Voix_Alex.mp3",
+      dias: "Dias 1–23 · Version Cours Intégral (2026–2027)",
+      title: "Introduction : Système Endocrine, PK/PD & Stratégies Hormonales",
+      subtitle: "Les bases indispensables de tout le cours de Pr Jonas : axes hypophysaires, 4 modes de régulation, chimie/PK (peptides vs stéroïdes vs T4), 3 familles de récepteurs (GPCR, Tyr-K, nucléaires HRE/PPAR) et 6 stratégies médicamenteuses.",
+      prev: null,
+      next: "Ch02_Vasopressine_Ocytociques_Tocolytiques_Jonas.html",
+      mnemo: "<strong>« Minutes (Peptides) · Heures (Stéroïdes) · Jours (T4) »</strong> · <strong>« V1 = PLC (vaisseaux) · V2 = AMPc (rein) »</strong> · <strong>« Fibrates = PPARα · Glitazones = PPARγ »</strong>",
+      molTable: {
+      "headers": [
+            "Classe / Exemple",
+            "Cible / Récepteur",
+            "Voie / Mécanisme",
+            "PK clé (T½ / Voie)",
+            "Rôle / Exemple examen (Ch. 01)"
+      ],
+      "rows": [
+            [
+                  "Peptides (TRH, Insuline, GH, ADH, FSH/LH)",
+                  "Membranaire (GPCR ou Tyr-K)",
+                  "Second messager rapide (AMPc, PLC, Tyr-K)",
+                  "Hydrophile · Parentérale/nasale · Libre · <strong>T½ = minutes</strong>",
+                  "Stockés en granules (exocytose). Ex. Insuline 51 AA (21+30), TRH 3 AA."
+            ],
+            [
+                  "Hormones thyroïdiennes (T4, T3)",
+                  "Intracellulaire nucléaire (HRE)",
+                  "Hétérodimère → transcription Pol II (lent)",
+                  "Lipophile · PO · Colloïde · Liées <strong>TBG</strong> · <strong>T½ = jours</strong>",
+                  "Dérivées de la tyrosine MAIS lipophiles ! Substitution post-thyroïdectomie."
+            ],
+            [
+                  "Stéroïdes (Cortisol, Sexuelles, Vit D3)",
+                  "Intracellulaire nucléaire (HRE)",
+                  "Homodimère/hétérodimère → transcription Pol II",
+                  "Lipophile · PO (⚠ 1er passage) · Liées <strong>CBG/TeBG</strong> · <strong>T½ = heures</strong>",
+                  "<strong>Pas de stockage</strong> (diffusion simple). Activation : cortisone → cortisol."
+            ],
+            [
+                  "Fibrates",
+                  "<strong>PPARα</strong> (intracellulaire)",
+                  "Facteur de transcription sur ADN",
+                  "Voie orale (lipophile)",
+                  "Hypolipémiants (cours Pr O. Feron, cité dia 20)."
+            ],
+            [
+                  "Thiazolidinediones (Glitazones)",
+                  "<strong>PPARγ</strong> (intracellulaire)",
+                  "Facteur de transcription sur ADN",
+                  "Voie orale (lipophile)",
+                  "Antidiabétiques oraux insulino-sensibilisateurs (dia 20)."
+            ],
+            [
+                  "Tétracosactide",
+                  "Récepteur ACTH (corticosurrénale)",
+                  "Analogue d'ACTH → <strong>stimule</strong> le cortisol",
+                  "Parentérale (peptide)",
+                  "<strong>Test diagnostique de stimulation</strong> surrénalienne (dia 22)."
+            ],
+            [
+                  "Dexaméthasone",
+                  "Récepteur glucocorticoïde (hypophyse)",
+                  "Corticoïde puissant → <strong>freine</strong> CRH/ACTH",
+                  "Orale / parentérale",
+                  "<strong>Test diagnostique d'inhibition</strong> du cortisol (dia 22)."
+            ]
+      ]
+},
+      cardSummary: [
+      [
+            "Concentrations",
+            "<strong>10⁻¹² à 10⁻⁹ mol/L</strong> dans le plasma ; arrêt du signal par élimination (T½) + internalisation/dégradation."
+      ],
+      [
+            "4 Régulations",
+            "<strong>A. Nerveuse</strong> (SNA catécholamines ; SNC stress/horloge/ADH) · <strong>B. Rétrocontrôles</strong> (boucle longue/courte) · <strong>C. Humorale</strong> (5 variables) · <strong>D. Rythmes</strong> (circadiens ~24 h &amp; ultradiens &lt; 24 h)."
+      ],
+      [
+            "PK : Solubilité",
+            "<strong>Peptides</strong> (hydrophiles, granules, libres, parentérale, <strong>min</strong>) · <strong>Stéroïdes</strong> (lipophiles, pas stockés, CBG/TeBG, <strong>heures</strong>) · <strong>Thyroxine</strong> (lipophile, colloïde, TBG, <strong>jours</strong>)."
+      ],
+      [
+            "Transporteurs",
+            "<strong>Albumine</strong> = haute capacité / faible affinité · <strong>CBG, TBG, TeBG</strong> = haute affinité / faible capacité (allonge T½ ; seule la fraction libre agit)."
+      ],
+      [
+            "3 Récepteurs",
+            "<strong>1. GPCR</strong> (Adénylate cyclase Gs↑/Gi↓ · PLC Gq) · <strong>2. Enzymatiques</strong> (Tyr-K intrinsèque Insuline/IGF-1 · cytosolique GH/PRL · Guanylate cyclase ANP) · <strong>3. Nucléaires HRE</strong> (+ PPARα/γ)."
+      ],
+      [
+            "6 Stratégies",
+            "1) Substitution · 2) Stimulation (DT2) · 3) Suppression (synthèse/sécrétion/action) · 4) Tests (tétracosactide/dexaméthasone) · 5) Modulation rétrocontrôle · 6) Effets pharmacologiques (corticoïdes)."
+      ]
+],
+      openQuestions: [
+      {
+            "q": "Compare la pharmacocinétique et la pharmacodynamie d'une hormone peptidique et d'une hormone stéroïdienne (solubilité, stockage, transport sanguin, demi-vie, voie d'administration, localisation du récepteur et délai d'action).",
+            "a": "<strong>Peptide</strong> : hydrophile, stocké en granules (exocytose), circule libre, T½ courte (minutes), voie parentérale/nasale, récepteur <strong>membranaire</strong> (GPCR ou enzymatique), action rapide.<br><strong>Stéroïde</strong> : lipophile, <strong>non stocké</strong> (diffusion simple), lié aux protéines (albumine + CBG/TeBG), T½ intermédiaire (heures), voie orale/transcutanée/parentérale (attention 1er passage hépatique), récepteur <strong>intracellulaire nucléaire (HRE)</strong> modulant la transcription, action lente mais durable."
+      },
+      {
+            "q": "Explique la différence entre les récepteurs de la vasopressine V1 et V2, et classe les hormones suivantes selon leur récepteur : insuline, prolactine, somatostatine, ocytocine, ANP, fibrates, glitazones.",
+            "a": "• <strong>Vasopressine V1</strong> : GPCR couplé à la <strong>Phospholipase C</strong> (IP₃/Ca²⁺, vasoconstriction) vs <strong>V2</strong> : GPCR couplé à l'<strong>Adénylate cyclase (Gs ↑ AMPc)</strong>.<br>• <strong>Insuline</strong> : Tyr-kinase intrinsèque · <strong>Prolactine</strong> : Tyr-kinase cytosolique · <strong>Somatostatine</strong> : GPCR Gi (↓ AMPc) · <strong>Ocytocine</strong> : GPCR PLC · <strong>ANP</strong> : Guanylate cyclase (↑ GMPc) · <strong>Fibrates</strong> : récepteur nucléaire <strong>PPARα</strong> · <strong>Glitazones</strong> : récepteur nucléaire <strong>PPARγ</strong>."
+      },
+      {
+            "q": "Cite les 5 variables biologiques contrôlées par des boucles humorales homéostatiques et les hormones impliquées pour chacune.",
+            "a": "1) <strong>Osmolalité plasmatique</strong> → ADH · 2) <strong>PA / volémie</strong> → aldostérone, (vasopressine), ANP · 3) <strong>Glycémie</strong> → insuline, glucagon, cortisol, catécholamines, GH · 4) <strong>Kaliémie (K⁺)</strong> → aldostérone · 5) <strong>Calcémie (Ca²⁺ ionisé)</strong> → parathormone (PTH), calcitonine, Vitamine D."
+      },
+      {
+            "q": "Donne les 3 niveaux possibles de suppression hormonale et un exemple de médicament pour chaque niveau, ainsi que les 2 médicaments utilisés pour les tests diagnostiques de l'axe corticotrope.",
+            "a": "• <strong>Inhibition de la synthèse</strong> : antithyroïdiens, inhibiteurs de l'aromatase.<br>• <strong>Inhibition de la sécrétion</strong> : somatostatine (GH), agonistes D2 (PRL).<br>• <strong>Inhibition de l'action</strong> : antagonistes, superagonistes (GnRH en continu), SERM.<br>• <strong>Tests cortisol</strong> : <strong>tétracosactide</strong> (stimulation) et <strong>dexaméthasone</strong> (freinage/inhibition)."
+      }
+],
+      scenes: [
+        {
+          id: "j01_axes",
+          tabTitle: "1. Système Endocrine & Cycle Hormonal",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="aB0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#2563eb"/></marker>
+    <marker id="aP0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Le Système Endocrine : Hypophyse Antérieure, Postérieure &amp; Cycle d'une Hormone</text>
+
+  <g id="j1s0Ant" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">Axe Hypothalamus → Antéhypophyse (Dia 2)</text>
+    <text x="56" y="102" font-size="10.5" fill="#4c1d95">• GnRH → FSH / LH → Testicule (T) &amp; Ovaire (E2, Prog.)</text>
+    <text x="56" y="120" font-size="10.5" fill="#4c1d95">• PIH (= Dopamine, frein) → Prolactine (PRL)</text>
+    <text x="56" y="138" font-size="10.5" fill="#4c1d95">• TRH → TSH → Thyroïde (T4 → T3)</text>
+    <text x="56" y="156" font-size="10.5" fill="#4c1d95">• GHRH (+) / Somatostatine (−) → GH (STH) → Foie (IGF-1)</text>
+    <text x="56" y="174" font-size="10.5" fill="#4c1d95">• CRH → ACTH → Corticosurrénale (Corticostéroïdes)</text>
+    <text x="226" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed">Système porte hypothalamo-hypophysaire</text>
+  </g>
+
+  <g id="j1s0Post" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Post-Hypophyse &amp; Glandes Indépendantes (Dia 3)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#1e3a8a">Post-hypophyse (transport axoplasmique) :</text>
+    <text x="444" y="119" font-size="10.5" fill="#1e3a8a">• ADH (vasopressine) &amp; Ocytocine</text>
+    <text x="444" y="142" font-size="10.5" font-weight="700" fill="#166534">Glandes sans contrôle hypophysaire direct :</text>
+    <text x="444" y="160" font-size="10.5" fill="#14532d">• Médullosurrénale (Adrénaline / NA) · Rein (EPO, Vit D)</text>
+    <text x="444" y="178" font-size="10.5" fill="#14532d">• Pancréas (B: Insuline · A: Glucagon · D: Somatostatine)</text>
+    <text x="444" y="196" font-size="10.5" fill="#14532d">• Parathyroïde (PTH) · Thyroïde cell. C (Calcitonine)</text>
+  </g>
+
+  <g id="j1s0Cycle" opacity="0">
+    <rect x="40" y="236" width="760" height="150" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="258" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Cycle d'une sécrétion endocrine : paramètres clefs (Dia 4)</text>
+    <rect x="56" y="276" width="128" height="44" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="120" y="295" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">1. Stimulation</text>
+    <text x="120" y="311" text-anchor="middle" font-size="10" fill="#14532d">Glande → Sécrétion</text>
+    <path d="M184,298 L214,298" fill="none" stroke="#16a34a" stroke-width="2.4" marker-end="url(#aB0)"/>
+
+    <rect x="218" y="276" width="162" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="299" y="295" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">2. Transport sanguin</text>
+    <text x="299" y="311" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">10⁻¹² à 10⁻⁹ mol/L !</text>
+    <path d="M380,298 L410,298" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#aB0)"/>
+
+    <rect x="414" y="276" width="166" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="497" y="295" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">3. Récepteur spécifique</text>
+    <text x="497" y="311" text-anchor="middle" font-size="10" fill="#4c1d95">Cellule cible → Réponse</text>
+    <path d="M580,298 L610,298" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#aP0)"/>
+
+    <rect x="614" y="276" width="168" height="44" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="698" y="295" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">4. Arrêt du signal</text>
+    <text x="698" y="311" text-anchor="middle" font-size="10" fill="#7f1d1d">Internalis. / Élimin. (T½)</text>
+
+    <text x="420" y="352" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Un taux plasmatique infime (picomolaire à nanomolaire) suffit car l'affinité des récepteurs est énorme !</text>
+    <text x="420" y="370" text-anchor="middle" font-size="10.5" fill="#14532d">Balance dynamique permanente : Sécrétion (+) ↔ Métabolisme / Élimination / Internalisation (−)</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#j1s0Ant, #j1s0Post, #j1s0Cycle", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Antéhypophyse (Dia 2)",
+              color: "purple",
+              fx: [226, 130],
+              title: "1. L'axe Hypothalamus → Hypophyse antérieure → Glandes périphériques",
+              text: "L'<strong>hypothalamus</strong> sécrète des neurohormones hypophysiotropes (GnRH, TRH, GHRH, CRH activatrices ; <strong>PIH = dopamine</strong> et <strong>somatostatine</strong> inhibitrices) qui pilotent le <strong>lobe antérieur de l'hypophyse</strong> (FSH/LH, Prolactine, TSH, GH/STH, ACTH), lequel commande les glandes périphériques (gonades, thyroïde, foie/IGF-1, corticosurrénale).",
+              why: "Retiens que la <strong>prolactine</strong> est l'exception célèbre : son contrôle hypothalamique principal est un <strong>frein permanent par la dopamine (PIH)</strong> ! Et la <strong>GH</strong> a un double contrôle : accélérateur (GHRH) + frein (somatostatine).",
+              slideImg: "assets/figs/ch01/ch01_axes_ant.png",
+              slideDia: "Dia 2",
+              slideCaption: "Dia 2 — Aperçu global officiel de l'axe hypothalamo-antéhypophysaire et des hormones effectrices.",
+              examNote: "Cette carte (dia 2) est le squelette de tout le cours de Monsieur Jonas : chaque ligne correspond à un chapitre entier !",
+              apply(svg) { svgSet(svg, "#j1s0Ant", { opacity: 1 }); }
+            },
+            {
+              badge: "Post-hypophyse & autres (Dia 3)",
+              color: "blue",
+              fx: [614, 130],
+              title: "2. Post-hypophyse (transport axoplasmique) et glandes indépendantes",
+              text: "Le <strong>lobe postérieur</strong> ne fabrique pas d'hormones : l'<strong>ADH (vasopressine)</strong> et l'<strong>ocytocine</strong> descendent directement de l'hypothalamus par <strong>transport axoplasmique</strong>. D'autres glandes travaillent sans contrôle hypophysaire direct : médullosurrénale (adrénaline/NA), rein (EPO, Vit D), pancréas (insuline B, glucagon A, somatostatine D), parathyroïdes (PTH) et cellules C thyroïdiennes (calcitonine).",
+              why: "Regarde bien la différence anatomique : antéhypophyse = communication <strong>vasculaire</strong> (système porte) ; post-hypophyse = prolongement <strong>nerveux</strong> direct des neurones hypothalamiques.",
+              slideImg: "assets/figs/ch01/ch01_axes_post.png",
+              slideDia: "Dia 3",
+              slideCaption: "Dia 3 — Post-hypophyse (ADH, ocytocine) et glandes indépendantes (pancréas, rein, parathyroïde, médullosurrénale).",
+              examNote: "Dans le pancréas endocrine : <strong>cellules B → insuline</strong>, <strong>cellules A → glucagon</strong>, <strong>cellules D → somatostatine</strong> (action paracrine locale).",
+              apply(svg) { svgSet(svg, "#j1s0Ant, #j1s0Post", { opacity: 1 }); }
+            },
+            {
+              badge: "Paramètres clés (Dia 4)",
+              color: "green",
+              fx: [420, 305],
+              title: "3. Cycle d'une sécrétion endocrine : concentrations infimes et arrêt du signal",
+              text: "Une stimulation déclenche la sécrétion hormonale → hausse plasmatique très faible (<strong>10⁻¹² à 10⁻⁹ mol/L</strong>) → diffusion et transport sanguin → liaison au <strong>récepteur spécifique</strong> sur la cellule cible → réponse physiologique. En parallèle, l'<strong>arrêt du signal</strong> dépend du métabolisme/élimination (<strong>T½</strong>) et de l'<strong>internalisation/dégradation</strong> du complexe hormone-récepteur.",
+              why: "Pourquoi une hormone agit-elle à des concentrations picomolaires (10⁻¹² M) ? Parce que l'affinité de son récepteur est extrêmement élevée ! C'est aussi pour cela qu'une petite modification de la fraction libre ou de la clairance suffit à provoquer un trouble endocrinien.",
+              examNote: "Ordre de grandeur à retenir (dia 4) : <strong>10⁻¹² à 10⁻⁹ moles/L</strong> ; l'arrêt du signal combine <strong>élimination plasmatique (T½)</strong> et <strong>internalisation/dégradation</strong>.",
+              apply(svg) { svgSet(svg, "#j1s0Ant, #j1s0Post, #j1s0Cycle", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "j01_regul",
+          tabTitle: "2. Les 4 Modes de Régulation Hormonale",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Les 4 Modes de Régulation Hormonale (Dias 5 à 11)</text>
+
+  <g id="j1s1Sn" opacity="0">
+    <rect x="40" y="58" width="372" height="156" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">A. Contrôle Nerveux (Dia 6)</text>
+    <text x="56" y="103" font-size="11" font-weight="700" fill="#1e3a8a">1. SN périphérique autonome :</text>
+    <text x="56" y="121" font-size="10.5" fill="#1e3a8a">• Prépondérant : catécholamines (médullosurrénale)</text>
+    <text x="56" y="138" font-size="10.5" fill="#1e3a8a">• Modulateur : insuline, glucagon, ACTH, neurohormones</text>
+    <text x="56" y="161" font-size="11" font-weight="700" fill="#5b21b6">2. SN central :</text>
+    <text x="56" y="179" font-size="10.5" fill="#4c1d95">• Neurohormones hypophysiotropes (horloge + stress)</text>
+    <text x="56" y="196" font-size="10.5" fill="#4c1d95">• Post-hypophyse : ADH et Ocytocine</text>
+  </g>
+
+  <g id="j1s1Retro" opacity="0">
+    <rect x="428" y="58" width="372" height="156" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">B. Rétrocontrôle Hormonal (Dia 7)</text>
+    <text x="444" y="104" font-size="11" font-weight="700" fill="#7f1d1d">Cascade : Hypothalamus → Hypophyse ant. → Glande</text>
+    <text x="444" y="126" font-size="10.5" fill="#991b1b">• Boucle LONGUE : hormone finale freine hypophyse &amp; hypothal.</text>
+    <text x="444" y="145" font-size="10.5" fill="#991b1b">• Boucles COURTES : hypophyse → hypothalamus</text>
+    <text x="444" y="168" font-size="10.5" font-weight="700" fill="#166534">Rôle : STABILISER la sécrétion hormonale ✓</text>
+    <text x="444" y="190" font-size="10.5" fill="#c2410c">(Rares rétrocontrôles POSITIFS : pic LH, ocytocine accouch.)</text>
+  </g>
+
+  <g id="j1s1HumRyt" opacity="0">
+    <rect x="40" y="230" width="372" height="156" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="226" y="252" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">C. Contrôle Humoral — Homéostasie (Dias 8–9)</text>
+    <text x="56" y="274" font-size="10.5" fill="#14532d">• Osmolalité plasmatique → ADH</text>
+    <text x="56" y="292" font-size="10.5" fill="#14532d">• Pression artérielle / volémie → Aldostérone, ADH, ANP</text>
+    <text x="56" y="310" font-size="10.5" fill="#14532d">• Glycémie → Insuline, Glucagon, Cortisol, Catéchol., GH</text>
+    <text x="56" y="328" font-size="10.5" fill="#14532d">• Kaliémie (K⁺) → Aldostérone</text>
+    <text x="56" y="346" font-size="10.5" fill="#14532d">• Calcémie (Ca²⁺ ionisé) → PTH, Calcitonine, Vitamine D</text>
+    <text x="226" y="372" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Capteur → Comparateur (consigne) → Hormone → Effecteur</text>
+  </g>
+
+  <g id="j1s1Rythme" opacity="0">
+    <rect x="428" y="230" width="372" height="156" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="614" y="252" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">D. Rythmes Biologiques (Dias 10–11)</text>
+    <text x="444" y="276" font-size="11" font-weight="800" fill="#9a3412">1. Circadiens (~ 24 h) :</text>
+    <text x="444" y="294" font-size="10.5" fill="#7c2d12">• Lumière/obscurité : Mélatonine (pic nocturne)</text>
+    <text x="444" y="312" font-size="10.5" fill="#7c2d12">• Éveil/sommeil : Cortisol (pic MATINAL ~8h) · GH (nuit)</text>
+    <text x="444" y="336" font-size="11" font-weight="800" fill="#5b21b6">2. Ultradiens (&lt; 24 h — pulses) :</text>
+    <text x="444" y="354" font-size="10.5" fill="#4c1d95">• CRH-ACTH-cortisol, GH, GnRH (pulses!), insuline</text>
+    <text x="444" y="372" font-size="10" font-weight="700" fill="#c2410c">(Les deux rythmes coexistent sur la même hormone !)</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#j1s1Sn, #j1s1Retro, #j1s1HumRyt, #j1s1Rythme", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Nerveux & Rétrocontrôle (Dias 5–7)",
+              color: "red",
+              fx: [420, 130],
+              title: "1. Contrôle nerveux (autonome/central) et rétrocontrôles négatifs",
+              text: "<strong>A. Système nerveux</strong> : le SN autonome a un rôle prépondérant sur les <strong>catécholamines</strong> et modulateur sur insuline/glucagon/ACTH ; le SN central pilote les neurohormones (horloge interne, stress) et la post-hypophyse (ADH, ocytocine). <strong>B. Rétrocontrôle hormonal</strong> : l'hormone glandulaire finale freine l'hypophyse et l'hypothalamus (<strong>boucle longue</strong>) ; l'hypophyse freine l'hypothalamus (<strong>boucle courte</strong>) → <strong>stabilisation</strong>.",
+              why: "Le rétrocontrôle négatif est le levier de presque toute la pharmacologie endocrinienne : donner un corticoïde exogène freine CRH et ACTH (risque d'atrophie surrénalienne !) ; donner un œstroprogestatif freine LH/FSH (contraception) ; bloquer le rétrocontrôle par clomifène relance l'ovulation !",
+              slideImg: "assets/figs/ch01/ch01_retro.png",
+              slideDia: "Dia 7",
+              slideCaption: "Dia 7 — Schéma officiel des rétrocontrôles négatifs : boucle longue (hormone glandulaire) et boucles courtes.",
+              examNote: "Retiens que le rétrocontrôle négatif <strong>stabilise</strong> la sécrétion, tandis que les rares <strong>rétrocontrôles positifs</strong> (ex. pic pré-ovulatoire de LH, ocytocine lors de l'accouchement) provoquent une <strong>auto-amplification</strong>.",
+              apply(svg) { svgSet(svg, "#j1s1Sn, #j1s1Retro", { opacity: 1 }); }
+            },
+            {
+              badge: "Boucles humorales (Dias 8–9)",
+              color: "green",
+              fx: [226, 305],
+              title: "2. Contrôle humoral : les 5 variables homéostatiques contrôlées",
+              text: "Une boucle homéostatique stabilise une <strong>variable biologique</strong> autour d'une valeur consigne (capteur → comparateur → hormone → effecteurs). Les 5 couples de la dia 9 : <strong>osmolalité</strong> (ADH), <strong>PA / volémie</strong> (aldostérone, ADH, ANP), <strong>glycémie</strong> (insuline, glucagon, cortisol, catécholamines, GH), <strong>kaliémie K⁺</strong> (aldostérone), <strong>calcémie Ca²⁺ ionisé</strong> (PTH, calcitonine, Vitamine D).",
+              why: "Contrairement au rétrocontrôle hormonal qui stabilise le taux de l'hormone elle-même, le contrôle humoral stabilise la <strong>constante sanguine</strong> (glycémie, calcémie, osmolalité...) — c'est pour cela qu'il fonctionne sans passer par l'hypophyse !",
+              examNote: "Sache associer instantanément chaque variable de la dia 9 à ses hormones : <strong>osmolalité → ADH</strong> · <strong>K⁺ → aldostérone</strong> · <strong>Ca²⁺ → PTH/calcitonine/Vit D</strong> · <strong>glycémie → insuline vs 4 hyperglycémiantes</strong>.",
+              apply(svg) { svgSet(svg, "#j1s1Sn, #j1s1Retro, #j1s1HumRyt", { opacity: 1 }); }
+            },
+            {
+              badge: "Rythmes biologiques (Dias 10–11)",
+              color: "orange",
+              fx: [614, 305],
+              title: "3. Rythmes circadiens (~24 h) et ultradiens (< 24 h)",
+              text: "<strong>1) Rythmes circadiens (~24 h)</strong> : influencés par la lumière/obscurité (<strong>mélatonine</strong>) ou le rythme veille-sommeil : <strong>CRH–ACTH–cortisol</strong> (pic maximal tôt le <strong>matin</strong>) et <strong>GH</strong> (grands pics durant le <strong>sommeil</strong>). <strong>2) Rythmes ultradiens (&lt; 24 h)</strong> : sécrétion pulsatile (CRH-ACTH-cortisol, GH, <strong>gonadolibérines GnRH</strong>, insuline). Les deux rythmes coexistent souvent !",
+              why: "Conséquence thérapeutique directe en pharmacie : on donne les <strong>glucocorticoïdes le matin</strong> pour mimer le pic circadien naturel du cortisol (et limiter le freinage de l'axe), et on injecte la <strong>GH le soir</strong> avant le coucher !",
+              slideImg: "assets/figs/ch01/ch01_rythmes.png",
+              slideDia: "Dia 11",
+              slideCaption: "Dia 11 — Courbes officielles : pic circadien matinal ACTH/cortisol (avec pulses ultradiens) et pics nocturnes de GH pendant le sommeil.",
+              examNote: "Retiens que <strong>circadien (~24 h)</strong> et <strong>ultradien (&lt; 24 h)</strong> coexistent sur le cortisol et la GH, et que le <strong>rythme pulsatile</strong> de la GnRH est indispensable à son effet physiologique.",
+              apply(svg) { svgSet(svg, "#j1s1Sn, #j1s1Retro, #j1s1HumRyt, #j1s1Rythme", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "j01_pk",
+          tabTitle: "3. Chimie & Pharmacocinétique des Hormones",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Classification Chimique &amp; Pharmacocinétique : Hydrophiles vs Lipophiles (Dias 12–15)</text>
+
+  <g id="j1s2Class" opacity="0">
+    <rect x="38" y="58" width="244" height="162" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="160" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">1. PEPTIDES (Hydrophiles)</text>
+    <text x="52" y="102" font-size="10.5" fill="#1e3a8a">• Oligopeptides (TRH = 3 AA)</text>
+    <text x="52" y="120" font-size="10.5" fill="#1e3a8a">• Polypeptides (Insuline 51 AA,</text>
+    <text x="52" y="135" font-size="10.5" fill="#1e3a8a">  glucagon, prolactine, GH)</text>
+    <text x="52" y="153" font-size="10.5" fill="#1e3a8a">• Glycoprotéines (TSH, FSH, LH)</text>
+    <text x="160" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">Stockés en granules → exocytose</text>
+    <text x="160" y="200" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">Circulent LIBRES · T½ = MINUTES</text>
+
+    <rect x="298" y="58" width="244" height="162" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="420" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">2. DÉRIVÉS D'ACIDES AMINÉS</text>
+    <text x="312" y="102" font-size="10.5" fill="#7c2d12">• Catécholamines (Adrénaline, NA)</text>
+    <text x="312" y="120" font-size="10.5" fill="#7c2d12">• Hydroxyindoles (Mélatonine)</text>
+    <text x="312" y="138" font-size="10.5" font-weight="700" fill="#c2410c">• Hormones THYROÏDIENNES</text>
+    <text x="312" y="154" font-size="10.5" fill="#7c2d12">  (T4, T3 — dérivés iodés Tyr)</text>
+    <text x="420" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ea580c">Lipophiles · Colloïde · Liées TBG</text>
+    <text x="420" y="200" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">T½ T4 = JOURS (~7 jours !)</text>
+
+    <rect x="558" y="58" width="244" height="162" rx="11" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="680" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">3. LIPIDES (Lipophiles)</text>
+    <text x="572" y="102" font-size="10.5" fill="#4c1d95">• Stéroïdes (corticoïdes, sexuelles,</text>
+    <text x="572" y="117" font-size="10.5" fill="#4c1d95">  Vitamine D3 — cholestérol)</text>
+    <text x="572" y="135" font-size="10.5" fill="#4c1d95">• Rétinoïdes (ac. rétinoïque)</text>
+    <text x="572" y="153" font-size="10.5" fill="#4c1d95">• Éicosanoïdes (PG, TX, LT)</text>
+    <text x="680" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed">PAS de stockage · Diffusion simple</text>
+    <text x="680" y="200" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">Liées CBG/TeBG · T½ = HEURES</text>
+  </g>
+
+  <g id="j1s2Admin" opacity="0">
+    <rect x="38" y="236" width="374" height="150" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="225" y="258" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Administration &amp; Transport (Dia 14)</text>
+    <text x="54" y="280" font-size="10.5" fill="#14532d">• Peptides : PARENTÉRALE / nasale (digérés si PO !)</text>
+    <text x="54" y="298" font-size="10.5" fill="#14532d">• Lipophiles : PO (⚠ 1er passage hépatique!), patch, SC</text>
+    <text x="54" y="316" font-size="10.5" font-weight="700" fill="#dc2626">• Continu ≠ Pulsatile (ex. GnRH : bloque vs stimule !)</text>
+    <text x="54" y="340" font-size="10.5" fill="#166534">• Albumine : HAUTE capacité · FAIBLE affinité</text>
+    <text x="54" y="358" font-size="10.5" fill="#166534">• CBG / TBG / TeBG : HAUTE affinité · FAIBLE capacité</text>
+    <text x="54" y="375" font-size="10" font-weight="700" fill="#1d4ed8">→ Seule la fraction LIBRE agit ; la liaison allonge T½ !</text>
+  </g>
+
+  <g id="j1s2Metab" opacity="0">
+    <rect x="428" y="236" width="374" height="150" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="615" y="258" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">Métabolisme &amp; Demi-vies (Dia 15)</text>
+    <text x="444" y="280" font-size="10.5" font-weight="700" fill="#166534">• Activation : Cortisone → Cortisol · Testo → Œstradiol</text>
+    <text x="444" y="299" font-size="10.5" fill="#7f1d1d">• Dégradation : peptidases plasmatiques / tissulaires</text>
+    <text x="444" y="318" font-size="10.5" fill="#7f1d1d">• Inactivation (hydroxylation) &amp; Conjugaison hépatique</text>
+    <text x="444" y="336" font-size="10.5" fill="#7f1d1d">  (sulfo-/glucurono-conjugaison) → bile &amp; reins</text>
+    <rect x="444" y="348" width="342" height="28" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="615" y="366" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">T½ : Peptides (min) &lt; Stéroïdes (heures) &lt; T4 (jours)</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#j1s2Class, #j1s2Admin, #j1s2Metab", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "3 Classes chimiques (Dias 12–13)",
+              color: "blue",
+              fx: [420, 130],
+              title: "1. Peptides (hydrophiles) vs Hormones thyroïdiennes & Stéroïdes (lipophiles)",
+              text: "Trois familles chimiques (dia 12) : <strong>1) Peptidiques</strong> (oligopeptides TRH = 3 AA ; polypeptides insuline 51 AA = 21+30, glucagon, PRL ; glycoprotéines TSH, FSH, LH, HCG) → <strong>hydrophiles</strong>, stockées en granules, sécrétées par exocytose, circulent <strong>libres</strong>. <strong>2) Dérivés d'AA</strong> (catécholamines, mélatonine, et <strong>hormones thyroïdiennes T4/T3 lipophiles</strong> stockées dans la colloïde). <strong>3) Lipidiques</strong> (stéroïdes issus du cholestérol, rétinoïdes, éicosanoïdes) → <strong>lipophiles</strong>, <strong>pas de stockage</strong>, diffusion simple, liées aux protéines.",
+              why: "La <strong>solubilité</strong> (hydrophile vs lipophile) prédit TOUT le comportement d'une hormone : une hormone lipophile (stéroïde) traverse librement les membranes → impossible de la stocker dans une vésicule, mais elle se donne par voie orale et voyage sur des transporteurs plasmatiques !",
+              slideImg: "assets/figs/ch01/ch01_pk_tab.png",
+              slideDia: "Dia 13",
+              slideCaption: "Dia 13 — Tableau officiel comparant Peptides (hydrophiles), Hormones thyroïdiennes (lipophiles) et Stéroïdes (lipophiles) sur toute leur PK.",
+              examNote: "Piège classique : les <strong>stéroïdes</strong> ne sont <strong>PAS stockés</strong> (seul le cholestérol précurseur est stocké) ; les <strong>hormones thyroïdiennes</strong> sont des dérivés d'acides aminés (tyrosine) MAIS <strong>lipophiles</strong> !",
+              apply(svg) { svgSet(svg, "#j1s2Class", { opacity: 1 }); }
+            },
+            {
+              badge: "Voies & Transport (Dia 14)",
+              color: "green",
+              fx: [225, 305],
+              title: "2. Voies d'administration, mode pulsatile/continu et transporteurs sanguins",
+              text: "<strong>Administration</strong> : voie <strong>parentérale ou nasale</strong> pour les peptides (digérés par voie orale, sauf rares exceptions) ; voie <strong>orale</strong> (⚠ <strong>effet de 1er passage hépatique</strong> !), transcutanée ou parentérale pour les lipophiles. Attention : certaines hormones ont des effets opposés selon le rythme <strong>continu vs pulsatile</strong> (<strong>GnRH</strong> !). <strong>Transport</strong> : <strong>albumine</strong> (haute capacité, faible affinité) vs transporteurs spécifiques <strong>CBG, TBG, TeBG</strong> (haute affinité, faible capacité) → allongent la <strong>demi-vie</strong>.",
+              why: "Seule la <strong>fraction libre</strong> est biologiquement active et métabolisable. Les protéines spécifiques (CBG pour cortisol, TBG pour thyroxine, TeBG/SHBG pour testostérone/œstradiol) servent de réservoir tampon qui protège l'hormone d'une élimination trop rapide.",
+              examNote: "Contraste à maîtriser (dia 14) : <strong>Albumine = haute capacité / faible affinité</strong> · <strong>CBG, TBG, TeBG = haute affinité / faible capacité</strong>.",
+              apply(svg) { svgSet(svg, "#j1s2Class, #j1s2Admin", { opacity: 1 }); }
+            },
+            {
+              badge: "Métabolisme & T½ (Dia 15)",
+              color: "red",
+              fx: [615, 305],
+              title: "3. Métabolisme (activation / conjugaison) et échelle des demi-vies",
+              text: "Le métabolisme peut être une <strong>activation</strong> (<strong>cortisone → cortisol</strong> ; <strong>testostérone → œstradiol</strong>), une <strong>dégradation</strong> (peptidases plasmatiques/tissulaires), une <strong>inactivation</strong> (hydroxylation) ou une <strong>solubilisation hépatique</strong> (sulfo-/glucurono-conjugaison) avant excrétion biliaire ou rénale. <strong>Demi-vies</strong> : <strong>minutes</strong> (peptides) &lt; <strong>heures</strong> (stéroïdes) &lt; <strong>jours</strong> (thyroxine T4).",
+              why: "Cette hiérarchie des demi-vies explique pourquoi une perfusion d'ocytocine s'arrête en quelques minutes, un corticoïde agit sur la journée, et une dose de L-thyroxine (T4, T½ ~7 jours) met plusieurs semaines à atteindre l'équilibre !",
+              examNote: "Retiens les <strong>2 exemples d'activation métabolique</strong> de la dia 15 : <strong>cortisone → cortisol</strong> et <strong>testostérone → œstradiol</strong>, et l'échelle <strong>minutes (peptides) · heures (stéroïdes) · jours (thyroxine)</strong>.",
+              apply(svg) { svgSet(svg, "#j1s2Class, #j1s2Admin, #j1s2Metab", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "j01_pd",
+          tabTitle: "4. Pharmacodynamie : 3 Familles de Récepteurs",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Pharmacodynamie : Les 3 Grandes Familles de Récepteurs (Dias 16–20)</text>
+
+  <g id="j1s3Gpcr" opacity="0">
+    <rect x="38" y="58" width="250" height="328" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="163" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">1. Protéines G (GPCR · Dia 17)</text>
+    <text x="163" y="96" text-anchor="middle" font-size="10" fill="#3b82f6">7 hélices transmembranaires</text>
+    <rect x="50" y="106" width="226" height="128" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="163" y="123" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">Adénylate cyclase (AMPc → PKA)</text>
+    <text x="58" y="141" font-size="10" font-weight="700" fill="#166534">Gs (↑) : Glucagon, ACTH, TSH,</text>
+    <text x="58" y="156" font-size="10" font-weight="700" fill="#166534">  FSH, LH, ADH V2, PTH, Calcit., β</text>
+    <text x="58" y="178" font-size="10" font-weight="700" fill="#dc2626">Gi (↓) : Somatostatine, α2-adrén.</text>
+    <text x="58" y="198" font-size="9.5" fill="#1e3a8a">Effet : glycogénolyse, lipolyse,</text>
+    <text x="58" y="212" font-size="9.5" fill="#1e3a8a">  canaux Ca²⁺, aquaporines...</text>
+
+    <rect x="50" y="244" width="226" height="128" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="163" y="262" text-anchor="middle" font-size="11" font-weight="800" fill="#c2410c">Phospholipase C (IP₃/Ca²⁺ + DAG)</text>
+    <text x="58" y="282" font-size="10.5" font-weight="700" fill="#9a3412">Gq (↑) :</text>
+    <text x="58" y="299" font-size="10.5" fill="#7c2d12">• α1-adrénergique</text>
+    <text x="58" y="315" font-size="10.5" fill="#7c2d12">• Ocytocine · Vasopressine V1</text>
+    <text x="58" y="331" font-size="10.5" fill="#7c2d12">• Angiotensine II · TRH · GnRH</text>
+    <text x="58" y="355" font-size="9.5" fill="#c2410c">→ Contraction muscles lisses / sécrétion</text>
+  </g>
+
+  <g id="j1s3Enz" opacity="0">
+    <rect x="302" y="58" width="236" height="328" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">2. Enzymatiques (Dia 18)</text>
+    <text x="420" y="96" text-anchor="middle" font-size="10" fill="#15803d">Membranaires · Rapides/croissance</text>
+
+    <rect x="314" y="108" width="212" height="84" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="420" y="128" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">Tyr-Kinase INTRINSÈQUE</text>
+    <text x="420" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">• INSULINE</text>
+    <text x="420" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">• IGF-1</text>
+    <text x="420" y="182" text-anchor="middle" font-size="9.5" fill="#15803d">(autophosphorylation Tyr)</text>
+
+    <rect x="314" y="202" width="212" height="94" rx="8" fill="#ffffff" stroke="#86efac"/>
+    <text x="420" y="222" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">Tyr-Kinase CYTOSOLIQUE (JAK)</text>
+    <text x="420" y="242" text-anchor="middle" font-size="10.5" fill="#14532d">• Hormone de croissance (GH)</text>
+    <text x="420" y="259" text-anchor="middle" font-size="10.5" fill="#14532d">• Prolactine (PRL)</text>
+    <text x="420" y="276" text-anchor="middle" font-size="10.5" fill="#14532d">• Cytokines · Leptine</text>
+
+    <rect x="314" y="306" width="212" height="66" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="420" y="326" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">Guanylate cyclase (↑ GMPc)</text>
+    <text x="420" y="348" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">• Peptide natriurétique (ANP)</text>
+  </g>
+
+  <g id="j1s3Nuc" opacity="0">
+    <rect x="552" y="58" width="250" height="328" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="677" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">3. Intracellulaires (Dias 19–20)</text>
+    <text x="677" y="96" text-anchor="middle" font-size="10" fill="#7c3aed">Hormones LIPOPHILES (action lente)</text>
+
+    <rect x="564" y="108" width="226" height="122" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="677" y="128" text-anchor="middle" font-size="11" font-weight="800" fill="#4c1d95">Facteurs de transcription</text>
+    <text x="677" y="148" text-anchor="middle" font-size="10.5" fill="#5b21b6">Dimères (Homodimères ou</text>
+    <text x="677" y="164" text-anchor="middle" font-size="10.5" fill="#5b21b6">Hétérodimères RAR/RXR)</text>
+    <text x="677" y="185" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4c1d95">→ Liaison sur HRE de l'ADN</text>
+    <text x="677" y="204" text-anchor="middle" font-size="10.5" fill="#5b21b6">→ Modifie transcription Pol II</text>
+    <text x="677" y="220" text-anchor="middle" font-size="10" fill="#6d28d9">(Stéroïdes, T3, Vit D3, Rétinoïdes)</text>
+
+    <rect x="564" y="242" width="226" height="130" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="677" y="262" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">Médicaments PPAR (Dia 20 !)</text>
+    <text x="574" y="286" font-size="10.5" font-weight="700" fill="#7f1d1d">• Fibrates → PPARα</text>
+    <text x="574" y="302" font-size="10" fill="#991b1b">  (hypolipémiants · cours Feron)</text>
+    <text x="574" y="324" font-size="10.5" font-weight="700" fill="#7f1d1d">• Glitazones → PPARγ</text>
+    <text x="574" y="340" font-size="10" fill="#991b1b">  (antidiabétiques oraux)</text>
+    <text x="677" y="362" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">+ agonistes partiels &amp; antagonistes</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#j1s3Gpcr, #j1s3Enz, #j1s3Nuc", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "GPCR (Dia 17)",
+              color: "blue",
+              fx: [163, 210],
+              title: "1. Récepteurs membranaires couplés aux protéines G (AMPc vs PLC)",
+              text: "Les hormones hydrophiles agissent en surface via des récepteurs à 7 hélices couplés aux protéines G (rapide, secondes/minutes) : <strong>Adénylate cyclase (AMPc → PKA)</strong> stimulée (<strong>Gs ↑</strong>) par <strong>glucagon, ACTH, TSH, FSH, LH, vasopressine V2, calcitonine, PTH, β-adrénergique</strong>, et inhibée (<strong>Gi ↓</strong>) par <strong>somatostatine</strong> et <strong>α2-adrénergique</strong> ; <strong>Phospholipase C (IP₃/Ca²⁺ + DAG → PKC)</strong> stimulée (<strong>Gq</strong>) par <strong>α1, ocytocine, vasopressine V1, angiotensine II, TRH, GnRH</strong>.",
+              why: "Regarde le contraste V1 vs V2 de la vasopressine (ADH) dès le Ch. 01 : <strong>V1 = Phospholipase C (Ca²⁺ → vasoconstriction)</strong>, alors que <strong>V2 = Adénylate cyclase (↑ AMPc → aquaporines au rein)</strong> !",
+              slideImg: "assets/figs/ch01/ch01_gpcr.png",
+              slideDia: "Dia 17",
+              slideCaption: "Dia 17 — Schéma officiel des GPCR : voie Adénylate cyclase (Gs ↑ / Gi ↓ → AMPc/PKA) vs voie Phospholipase C (IP₃/Ca²⁺ + DAG/PKC).",
+              examNote: "Liste exacte à savoir classer : <strong>↑ AMPc</strong> (Glucagon, ACTH/TSH/FSH/LH, V2, PTH, Calcitonine, β) · <strong>↓ AMPc</strong> (Somatostatine, α2) · <strong>PLC/Ca²⁺</strong> (α1, Ocytocine, V1, Ang II, TRH, GnRH).",
+              apply(svg) { svgSet(svg, "#j1s3Gpcr", { opacity: 1 }); }
+            },
+            {
+              badge: "Récepteurs enzymatiques (Dia 18)",
+              color: "green",
+              fx: [420, 210],
+              title: "2. Récepteurs membranaires à activité enzymatique régulée par le ligand",
+              text: "Trois sous-types sur la dia 18 : <strong>1) Tyrosine kinase intrinsèque</strong> : <strong>Insuline</strong> et <strong>IGF-1</strong> (le récepteur possède lui-même le domaine kinase) ; <strong>2) Tyrosine kinase cytosolique</strong> (associée, type JAK) : <strong>GH</strong>, <strong>Prolactine</strong>, <strong>Cytokines</strong> et <strong>Leptine</strong> ; <strong>3) Guanylate cyclase (↑ GMP cyclique)</strong> : <strong>Peptide natriurétique auriculaire (ANP)</strong>.",
+              why: "Ne confonds pas l'insuline (tyrosine kinase <strong>intrinsèque</strong>, intégrée dans le récepteur tétramérique α₂β₂) avec la GH et la prolactine (qui recrutent une tyrosine kinase <strong>cytosolique</strong> comme JAK2).",
+              slideImg: "assets/figs/ch01/ch01_rtk.png",
+              slideDia: "Dia 18",
+              slideCaption: "Dia 18 — Récepteurs enzymatiques : Tyr-kinase intrinsèque (Insuline, IGF-1), Tyr-kinase cytosolique (GH, Prolactine, Cytokines, Leptine) et Guanylate cyclase (ANP).",
+              examNote: "Classement exact dia 18 : <strong>Tyr-K intrinsèque = Insuline &amp; IGF-1</strong> · <strong>Tyr-K cytosolique = GH, Prolactine, Leptine, Cytokines</strong> · <strong>Guanylate cyclase = ANP</strong>.",
+              apply(svg) { svgSet(svg, "#j1s3Gpcr, #j1s3Enz", { opacity: 1 }); }
+            },
+            {
+              badge: "Récepteurs nucléaires & PPAR (Dias 19–20)",
+              color: "purple",
+              fx: [677, 210],
+              title: "3. Récepteurs intracellulaires nucléaires (HRE) et médicaments PPARα / PPARγ",
+              text: "Les <strong>hormones lipophiles</strong> (stéroïdes, hormones thyroïdiennes, Vit D3, rétinoïdes) traversent la membrane et se lient à des <strong>récepteurs intracellulaires facteurs de transcription</strong>. Sous forme d'<strong>homodimères</strong> ou d'<strong>hétérodimères (RAR/RXR)</strong>, ils se fixent sur un <strong>HRE</strong> (<em>Hormone Response Element</em>) de l'ADN promoteur pour moduler la transcription par l'<strong>ARN polymérase II</strong> (action lente : heures/jours). Deux classes de médicaments utilisent ce mécanisme (dia 20) : <strong>fibrates → PPARα</strong> (hypolipémiants) et <strong>thiazolidinediones / glitazones → PPARγ</strong> (antidiabétiques).",
+              why: "Comme il faut transcrire de nouveaux ARNm puis synthétiser de nouvelles protéines, l'effet des hormones lipophiles (corticoïdes, thyroxine, œstrogènes) est <strong>lent à apparaître mais durable</strong> (même après disparition de l'hormone du sang).",
+              slideImg: "assets/figs/ch01/ch01_hre.png",
+              slideDia: "Dia 19",
+              slideCaption: "Dia 19 — Dimères hormone-récepteur (homodimères ou hétérodimères RAR/RXR) se liant sur l'HRE pour moduler l'ARN polymérase II.",
+              examNote: "★ <strong>Médicaments cités dia 20 :</strong> <strong>Fibrates → PPARα</strong> · <strong>Thiazolidinediones (glitazones) → PPARγ</strong> · + existence d'agonistes partiels (SERM) et d'antagonistes nucléaires.",
+              apply(svg) { svgSet(svg, "#j1s3Gpcr, #j1s3Enz, #j1s3Nuc", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "j01_meds",
+          tabTitle: "5. Les 6 Stratégies Pharmacologiques",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Les 6 Stratégies des Médicaments du Système Hormonal (Dias 21–23)</text>
+
+  <g id="j1s4A" opacity="0">
+    <rect x="40" y="60" width="372" height="148" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="226" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">1. Thérapie hormonale substitutive (Dia 21)</text>
+    <text x="54" y="104" font-size="10.5" fill="#14532d">• Congénital : GH dans le nanisme</text>
+    <text x="54" y="122" font-size="10.5" fill="#14532d">• Médical : Insuline (DT1), ADH (diabète insipide)</text>
+    <text x="54" y="140" font-size="10.5" fill="#14532d">• Chirurgical : Thyroxine (T4) après thyroïdectomie</text>
+    <text x="54" y="158" font-size="10.5" fill="#14532d">• Physiologique : THS de la ménopause</text>
+    <text x="226" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Remplacer une hormone manquante ✓</text>
+
+    <rect x="428" y="60" width="372" height="148" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="614" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">2. Stimulation de la libération / action (Dia 21)</text>
+    <text x="444" y="110" font-size="10.5" fill="#1e3a8a">Si défaut PARTIEL de production ou d'efficacité :</text>
+    <text x="444" y="134" font-size="11" font-weight="700" fill="#1d4ed8">• Insulino-sécrétagogues (DT2)</text>
+    <text x="444" y="156" font-size="11" font-weight="700" fill="#1d4ed8">• Insulino-sensibilisateurs (DT2)</text>
+    <text x="614" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">Aider l'hormone endogène restante ✓</text>
+  </g>
+
+  <g id="j1s4B" opacity="0">
+    <rect x="40" y="224" width="372" height="162" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="226" y="246" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">3. Suppression hormonale &amp; 4. Tests (Dia 22)</text>
+    <text x="54" y="268" font-size="10.5" fill="#7f1d1d">• Inhib. synthèse : antithyroïdiens, anti-aromatases</text>
+    <text x="54" y="286" font-size="10.5" fill="#7f1d1d">• Inhib. sécrétion : somatostatine (GH), agonistes D2 (PRL)</text>
+    <text x="54" y="304" font-size="10.5" fill="#7f1d1d">• Inhib. action : antagonistes, superagonistes, SERM</text>
+    <rect x="54" y="318" width="344" height="56" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="226" y="337" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2410c">4. Tests diagnostiques (primaire vs secondaire)</text>
+    <text x="226" y="356" text-anchor="middle" font-size="10.5" fill="#9a3412">Cortisol : Tétracosactide (stimul.) &amp; Dexaméthasone (frein.)</text>
+  </g>
+
+  <g id="j1s4C" opacity="0">
+    <rect x="428" y="224" width="372" height="162" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="614" y="246" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">5. Modulation &amp; 6. Effets pharmacologiques (Dia 23)</text>
+    <rect x="442" y="260" width="344" height="54" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="614" y="279" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4c1d95">5. Jouer sur le rétrocontrôle négatif :</text>
+    <text x="614" y="298" text-anchor="middle" font-size="10.5" fill="#5b21b6">Activer → Contraception · Inhiber → Déclencher l'ovulation</text>
+
+    <rect x="442" y="324" width="344" height="50" rx="8" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="614" y="343" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4c1d95">6. Effets à dose pharmacologique :</text>
+    <text x="614" y="361" text-anchor="middle" font-size="10.5" fill="#5b21b6">Glucocorticoïdes : anti-inflammatoire &amp; immunosuppresseur</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#j1s4A, #j1s4B, #j1s4C", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Substitution & Stimulation (Dia 21)",
+              color: "green",
+              fx: [420, 130],
+              title: "1. Thérapie substitutive (4 causes) et stimulation d'une hormone endogène",
+              text: "<strong>1) Thérapie hormonale substitutive</strong> (hormone naturelle ou analogue) si déficit : <strong>congénital</strong> (GH dans le nanisme), <strong>médical</strong> (insuline dans le DT1, ADH dans le diabète insipide), <strong>chirurgical</strong> (thyroxine après thyroïdectomie), <strong>physiologique</strong> (THS de la ménopause). <strong>2) Stimulation de la libération ou de l'action</strong> si défaut partiel : <strong>insulino-sécrétagogues</strong> et <strong>insulino-sensibilisateurs</strong> dans le diabète de type 2.",
+              why: "Distinction logique fondamentale : dans le <strong>diabète de type 1</strong> (plus de cellules β → déficit total), on fait de la <strong>substitution</strong> (insuline) ; dans le <strong>diabète de type 2</strong> (déficit partiel / résistance), on fait de la <strong>stimulation</strong> de la sécrétion ou de la sensibilité !",
+              examNote: "Connais un exemple précis pour chacun des <strong>4 motifs de substitution</strong> de la dia 21 : congénital (GH), médical (insuline/ADH), chirurgical (T4), physiologique (THS ménopause).",
+              apply(svg) { svgSet(svg, "#j1s4A", { opacity: 1 }); }
+            },
+            {
+              badge: "Suppression & Tests (Dia 22)",
+              color: "red",
+              fx: [226, 305],
+              title: "2. Suppression hormonale (3 niveaux) et tests diagnostiques des axes",
+              text: "<strong>3) Suppression hormonale</strong> (excès ou cancer hormonodépendant) à 3 niveaux : <strong>inhiber la synthèse</strong> (antithyroïdiens, inhibiteurs de l'aromatase), <strong>inhiber la sécrétion</strong> (somatostatine pour GH, agonistes D2 pour PRL), <strong>inhiber l'action</strong> (antagonistes, superagonistes, SERM). <strong>4) Tests diagnostiques</strong> (distinguer trouble primaire vs secondaire) : <strong>tétracosactide</strong> (test de stimulation du cortisol) et <strong>dexaméthasone</strong> (test de freinage/inhibition du cortisol).",
+              why: "En endocrinologie, si un patient a trop ou trop peu de cortisol, les <strong>tests dynamiques</strong> (stimuler avec un analogue d'ACTH = tétracosactide, ou freiner avec un corticoïde puissant = dexaméthasone) permettent de localiser exactement où est la panne : glande périphérique (primaire) ou hypophyse/hypothalamus (secondaire) !",
+              examNote: "★ <strong>Exemples de tests dia 22 :</strong> <strong>Tétracosactide</strong> = analogue d'ACTH (stimulation) · <strong>Dexaméthasone</strong> = freinage de l'axe corticotrope.",
+              apply(svg) { svgSet(svg, "#j1s4A, #j1s4B", { opacity: 1 }); }
+            },
+            {
+              badge: "Modulation & Pharmaco (Dia 23)",
+              color: "purple",
+              fx: [614, 305],
+              title: "3. Modulation du rétrocontrôle et usage à dose pharmacologique",
+              text: "<strong>5) Modulation de phénomènes physiologiques</strong> : <strong>activer le rétrocontrôle négatif</strong> pour bloquer l'ovulation (<strong>contraception hormonale</strong>) ou au contraire <strong>inhiber le rétrocontrôle négatif</strong> pour déclencher l'ovulation (ex. clomifène). <strong>6) Effets à dose pharmacologique</strong> : exploiter une propriété particulière d'une hormone/dérivé, comme les effets <strong>anti-inflammatoire et immunosuppresseur des glucocorticoïdes</strong>.",
+              why: "Ici le patient n'a PAS forcément de maladie endocrinienne au départ ! On détourne simplement la puissance des hormones (ex. glucocorticoïdes à dose supra-physiologique dans l'asthme ou les maladies auto-immunes, ou pilule œstroprogestative).",
+              examNote: "Retiens les <strong>6 grandes catégories</strong> (dias 21–23) : 1) Substitution · 2) Stimulation · 3) Suppression · 4) Diagnostic · 5) Modulation du rétrocontrôle · 6) Effets pharmacologiques.",
+              apply(svg) { svgSet(svg, "#j1s4A, #j1s4B, #j1s4C", { opacity: 1 }); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initJonasChapter(window.JONAS_CHAPTER_DATA);
+  </script>
+</body>
+</html>

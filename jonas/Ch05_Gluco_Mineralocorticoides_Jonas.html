@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 05 — Gluco- &amp; Minéralocorticoïdes | Pr J.-C. Jonas</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine_jonas_hub.js"></script>
+  <script>
+    window.JONAS_CHAPTER_DATA = {
+      id: "j05",
+      num: "05",
+      mp3File: "Ch05_Gluco_Mineralocorticoides_Voix_Alex.mp3",
+      dias: "Dias 1–43 · Version Cours Intégral (2026–2027)",
+      title: "Gluco- & Minéralocorticoïdes",
+      subtitle: "Cours complet : stéroïdogenèse & inhibiteurs, axe HPA & tests (tétracosactide/dexaméthasone), piège 11β-HSD2 & réglisse, anti-inflammation & Cushing, SAR des synthétiques (fludrocortisone, prednisolone, dexa/bétaméthasone), substitution Addison/HCS, spironolactone et asthme.",
+      prev: "Ch04_Inflammation_Prostaglandines_Leucotrienes_Jonas.html",
+      next: "Ch06_Hormones_Sexuelles_Jonas.html",
+      mnemo: "<strong>« Réglisse bloque 11β-HSD2 → hyperaldostéronisme · 9α-F+Δ1,2+16-CH3 = Dexa/Béta (GC=30, MC=0) · Cortisone/Prednisone = prodrogues foie · JAMAIS d'arrêt brutal ! »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Cible / Récepteur",
+            "Action & PK clé",
+            "Indication clinique / Piège",
+            "Dia"
+      ],
+      "rows": [
+            [
+                  "Hydrocortisone (Cortisol)",
+                  "Agoniste GR & MR (GC=1, MC=1, S)",
+                  "Glucocorticoïde endogène de référence (T½ 90 min, CBG)",
+                  "Substitution insuffisance surrénale aiguë (100 mg IV) & chronique (20–30 mg/j), HCS",
+                  "Dia 7, 29–31"
+            ],
+            [
+                  "Cortisone",
+                  "Prodrogue → Cortisol (11β-HSD1 foie)",
+                  "Inactive telle quelle (11-céto) ; active après réduction hépatique",
+                  "Substitution chronique si foie normal (⚠ inefficace si IH sévère !)",
+                  "Dia 12, 28–30"
+            ],
+            [
+                  "Fludrocortisone",
+                  "Agoniste MR puissant (9α-F : MC=150, GC=15)",
+                  "Puissante rétention Na⁺/eau et excrétion K⁺",
+                  "Substitution minéralocorticoïde dans l'insuffisance surrénale PRIMAIRE (Addison)",
+                  "Dia 25, 29–30"
+            ],
+            [
+                  "Prednisone / Prednisolone",
+                  "Agonistes GR (Δ1,2 : GC=4, MC=0,8, I)",
+                  "Anti-inflammatoire & immunosuppresseur (Prednisone = prodrogue hépatique !)",
+                  "Corticothérapie systémique de choix, auto-immunes, rejet de greffe",
+                  "Dia 26, 34"
+            ],
+            [
+                  "Méthylprednisolone",
+                  "Agoniste GR (GC=5, MC minimal, I)",
+                  "Anti-inflammatoire & immunosuppresseur avec très faible rétention sodée",
+                  "Maladies inflammatoires et auto-immunes systémiques",
+                  "Dia 26, 34"
+            ],
+            [
+                  "Dexaméthasone",
+                  "Agoniste GR pur (9α-F+Δ1,2+16α-CH3 : GC=30, MC=0, L)",
+                  "Anti-inflammatoire très puissant, longue durée (36–54h), ZÉRO rétention Na⁺",
+                  "Œdème cérébral (HTIC), test de freinage du Cushing, vomissements si Addison (IM)",
+                  "Dia 6, 26, 34"
+            ],
+            [
+                  "Bétaméthasone",
+                  "Agoniste GR pur (16β-CH3 : GC=30, MC=0, L)",
+                  "Glucocorticoïde pur puissant, passe le placenta",
+                  "Maturation pulmonaire fœtale (surfactant : 10 mg avant 34 sem.), topiques",
+                  "Dia 26, 34–35"
+            ],
+            [
+                  "Béclométasone / Budésonide / Fluticasone",
+                  "Agonistes GR locaux (esters lipophiles)",
+                  "Anti-inflammatoire bronchique (phase tardive asthme) · ≠ bronchodilatateur",
+                  "Traitement de fond de l'asthme par inhalation (rincer la bouche !)",
+                  "Dia 27, 34, 38–40"
+            ],
+            [
+                  "Tétracosactide",
+                  "Agoniste récepteur ACTH (ACTH 1–24)",
+                  "Stimule directement la sécrétion de cortisol par la corticosurrénale",
+                  "Test diagnostique de stimulation (insuffisance surrénalienne, IM/IV)",
+                  "Dia 4–6"
+            ],
+            [
+                  "Kétoconazole",
+                  "Inhibiteur CYP11A1 & CYP17",
+                  "Bloque la biosynthèse des stéroïdes surrénaliens dès l'étape limitante",
+                  "Inhibition médicamenteuse du syndrome de Cushing",
+                  "Dia 4, 32"
+            ],
+            [
+                  "Métyrapone",
+                  "Inhibiteur 11β-hydroxylase (CYP11B1)",
+                  "Bloque la conversion en cortisol (lève le frein sur ACTH)",
+                  "Test de stimulation axe HPA & traitement du syndrome de Cushing",
+                  "Dia 4–6, 32"
+            ],
+            [
+                  "Trilostane / Abiratérone",
+                  "Inhibiteurs 3β-HSD (trilostane) / CYP17 (abiratérone)",
+                  "Bloquent des étapes clés de la stéroïdogenèse surrénalienne",
+                  "Inhibiteurs enzymatiques de la synthèse des stéroïdes (schéma Dia 4)",
+                  "Dia 4"
+            ],
+            [
+                  "Mifépristone (RU486)",
+                  "Antagoniste GR (et PR)",
+                  "Bloque directement l'action périphérique du cortisol sur son récepteur",
+                  "Traitement médical de l'hypercortisolisme (Cushing)",
+                  "Dia 32"
+            ],
+            [
+                  "Spironolactone",
+                  "Antagoniste MR (stéroïde)",
+                  "Bloque le récepteur à l'aldostérone (+ effet anti-androgène indésirable !)",
+                  "Hyperaldostéronisme primaire et secondaire (IC, cirrhose) · EI : gynécomastie",
+                  "Dia 33"
+            ],
+            [
+                  "Carbenoxolone (Réglisse)",
+                  "Inhibiteur de la 11β-HSD2 rénale",
+                  "Empêche l'inactivation du cortisol en cortisone dans le rein → cortisol active MR",
+                  "Piège toxique / pharmacologique : pseudo-hyperaldostéronisme (HTA + hypokaliémie)",
+                  "Dia 12"
+            ]
+      ]
+},
+      cardSummary: [
+      [
+            "1. 11β-HSD2",
+            "Le rein inactive le cortisol en cortisone via 11β-HSD2. La réglisse (carbenoxolone) bloque cette enzyme → hyperaldostéronisme !"
+      ],
+      [
+            "2. SAR Clé",
+            "9α-F seul → Fludrocortisone (MC=150) · Δ1,2 → Prednisolone (GC=4) · 9α-F + Δ1,2 + C16-CH3 → Dexaméthasone/Bétaméthasone (GC=30, MC=0)."
+      ],
+      [
+            "3. Substitution",
+            "Addison (primaire) = Hydrocortisone (2/3 matin, 1/3 soir) + Fludrocortisone. Crise aiguë = Hydrocortisone 100 mg IV bolus + 100 mg/8h."
+      ],
+      [
+            "4. Sécurité",
+            "JAMAIS d'arrêt brutal si > 1 semaine (atrophie surrénale). Bisphosphonates si > 3 mois. Asthme : GC ≠ bronchodilatateurs, rincer la bouche."
+      ]
+],
+      openQuestions: [
+      {
+            "q": "Le cortisol a la même affinité que l'aldostérone pour le récepteur MR et est 1000× plus abondant. Pourquoi ne provoque-t-il pas d'hyperaldostéronisme physiologique, et quel est l'effet de la réglisse ?",
+            "a": "Les cellules rénales expriment la <strong>11β-HSD2</strong> qui convertit le cortisol actif en <strong>cortisone inactive</strong> (alors que l'aldostérone est protégée par son 18-aldéhyde). La <strong>carbenoxolone (réglisse)</strong> inhibe la 11β-HSD2 → le cortisol active les récepteurs MR → <strong>pseudo-hyperaldostéronisme</strong> (HTA, œdèmes, hypokaliémie)."
+      },
+      {
+            "q": "Quelles modifications chimiques transforment l'hydrocortisone en fludrocortisone, en prednisolone et en dexaméthasone ?",
+            "a": "• <strong>Fludrocortisone</strong> : ajout de <strong>9α-fluor</strong> seul → puissance accrue mais surtout <strong>MC (×150) &gt;&gt; GC (×15)</strong>.<br>• <strong>Prednisolone</strong> : double liaison <strong>Δ1,2</strong> → GC ×4, MC faible (0,8).<br>• <strong>Dexaméthasone</strong> : <strong>9α-fluor + Δ1,2 + 16α-méthyl</strong> → perte totale de l'effet MC, <strong>GC pur très puissant (×30)</strong> de longue durée."
+      },
+      {
+            "q": "Pourquoi la cortisone et la prednisone posent-elles problème en cas d'insuffisance hépatique sévère ?",
+            "a": "Ce sont des <strong>prodrogues 11-céto inactives</strong> qui doivent être réduites en <strong>11β-OH</strong> actives (respectivement cortisol et prednisolone) par la <strong>11β-HSD1 hépatique</strong>. En insuffisance hépatique, il faut prescrire directement l'<strong>hydrocortisone</strong> ou la <strong>prednisolone</strong>."
+      },
+      {
+            "q": "Comment traite-t-on une insuffisance surrénalienne chronique primaire (Addison) par rapport à une insuffisance secondaire (hypophysaire) ?",
+            "a": "Dans les deux cas : <strong>hydrocortisone 20–30 mg/j</strong> (2/3 matin, 1/3 soir, doubler si stress/infection). Mais en cas d'insuffisance <strong>primaire</strong> uniquement, il faut ajouter un minéralocorticoïde : <strong>fludrocortisone 0,05–0,2 mg/j p.o.</strong> (inutile si secondaire car l'aldostérone dépend de l'angiotensine II, pas de l'ACTH)."
+      },
+      {
+            "q": "Quelle est la place des glucocorticoïdes inhalés dans l'asthme et quels conseils donner au patient au comptoir ?",
+            "a": "Ils <strong>ne sont PAS bronchodilatateurs</strong> (inefficaces sur la crise immédiate) ; ils traitent la <strong>phase tardive inflammatoire</strong> en traitement de fond. Comme 90 % de la dose se dépose dans l'oropharynx et est avalée, il faut <strong>se rincer la bouche après chaque prise</strong> (prévention candidose buccale et dysphonie) et utiliser si besoin une chambre d'inhalation."
+      },
+      {
+            "q": "Citez le traitement de l'hyperaldostéronisme et ses effets indésirables caractéristiques, ainsi que la règle d'arrêt d'une corticothérapie de plus d'une semaine.",
+            "a": "• Hyperaldostéronisme : <strong>spironolactone</strong> (antagoniste MR) → effet <strong>anti-androgène</strong> indésirable (gynécomastie, impuissance, troubles menstruels).<br>• Corticothérapie &gt; 1 semaine : <strong>ne jamais arrêter brutalement</strong> (risque d'insuffisance surrénalienne aiguë par atrophie des surrénales) ; diminuer progressivement et envisager un <strong>bisphosphonate</strong> si &gt; 3 mois à forte dose."
+      }
+],
+      scenes: [
+        {
+          id: "s0",
+          tabTitle: "1. Surrénales, Axe HPA & Tests",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Surrénales, Stéroïdogenèse, Rythme Circadien &amp; Tests Diagnostiques (Dias 2–8)</text>
+
+  <g id="j5s0Zon" opacity="0">
+    <rect x="40" y="58" width="372" height="154" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">3 Zones du Cortex Surrénal (du dehors au dedans)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="700" fill="#166534">1. Zone GLOMÉRULÉE (CYP11B2 · Angiotensine II) :</text>
+    <text x="54" y="118" font-size="10" fill="#14532d">   → Minéralocorticoïdes (ALDOSTÉRONE : TA &amp; LEC)</text>
+    <text x="54" y="138" font-size="10.5" font-weight="700" fill="#1d4ed8">2. Zone FASCICULÉE (CYP17 + CYP11B1 · ACTH) :</text>
+    <text x="54" y="154" font-size="10" fill="#1e3a8a">   → Glucocorticoïdes (CORTISOL : 20 mg/j, pic 8h matin)</text>
+    <text x="54" y="174" font-size="10.5" font-weight="700" fill="#7c3aed">3. Zone RÉTICULÉE (CYP17) → Androgènes (DHEA)</text>
+    <text x="54" y="194" font-size="10" fill="#64748b">Médullosurrénale (centre) : Adrénaline / Noradrénaline</text>
+  </g>
+
+  <g id="j5s0Inh" opacity="0">
+    <rect x="428" y="58" width="372" height="154" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">Inhibiteurs de la Stéroïdogenèse (Dia 4 &amp; 32)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#7f1d1d">• KÉTOCONAZOLE : inhibe CYP11A1 (étape limitante) &amp; CYP17</text>
+    <text x="444" y="122" font-size="10.5" font-weight="700" fill="#7f1d1d">• MÉTYRAPONE : inhibe la 11β-hydroxylase (CYP11B1)</text>
+    <text x="444" y="142" font-size="10.5" font-weight="700" fill="#7f1d1d">• TRILOSTANE : inhibe la 3β-HSD</text>
+    <text x="444" y="162" font-size="10.5" font-weight="700" fill="#7f1d1d">• ABIRATÉRONE : inhibe CYP17 (17α-OH / 17,20-lyase)</text>
+    <text x="444" y="186" font-size="10.5" font-weight="800" fill="#5b21b6">• MIFÉPRISTONE (RU486) : antagoniste GR (bloque action)</text>
+  </g>
+
+  <g id="j5s0Tst" opacity="0">
+    <rect x="40" y="230" width="760" height="156" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="254" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Axe HPA (CRH → ACTH → Cortisol) &amp; Épreuves Diagnostiques (Dias 5–8)</text>
+    <rect x="58" y="268" width="350" height="102" rx="8" fill="#ffffff" stroke="#86efac"/>
+    <text x="233" y="288" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">1. Tests de STIMULATION (Insuffisance surrénale)</text>
+    <text x="72" y="308" font-size="10.5" font-weight="700" fill="#14532d">• TÉTRACOSACTIDE (ACTH 1–24, IM/IV) : teste surrénale</text>
+    <text x="72" y="326" font-size="10.5" fill="#14532d">• CRH (IV) : teste l'hypophyse antérieure</text>
+    <text x="72" y="344" font-size="10.5" fill="#14532d">• Insuline (hypoglycémie) ou Métyrapone (lève frein)</text>
+    <text x="72" y="361" font-size="10" fill="#64748b">Cortisol : 4 µg/dL à minuit → 20 µg/dL à 8h (T½ 90 min, CBG)</text>
+
+    <rect x="428" y="268" width="354" height="102" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="605" y="288" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">2. Test d'INHIBITION (Syndrome de Cushing)</text>
+    <text x="442" y="310" font-size="10.5" font-weight="800" fill="#78350f">• DEXAMÉTHASONE (p.o. ou IM) :</text>
+    <text x="442" y="329" font-size="10.5" fill="#78350f">  - Sujet sain : freine ACTH → chute du cortisol sanguin</text>
+    <text x="442" y="348" font-size="10.5" font-weight="700" fill="#dc2626">  - Cushing : freinage ABSENT ou insuffisant !</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j5s0Zon','j5s0Inh','j5s0Tst'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "1. Surrénales, Axe HPA & Tests",
+              color: "#2563eb",
+              fx: [420, 210],
+              title: "1. 3 zones du cortex surrénal (glomérulée, fasciculée, réticulée) et stéroïdogenèse.",
+              text: "L'aldostérone dépend de l'angiotensine II (zone glomérulée, CYP11B2), alors que le cortisol (20 mg/j, pic à 8h du matin) dépend de l'ACTH (zone fasciculée, CYP17 + CYP11B1).",
+              why: "L'aldostérone dépend de l'angiotensine II (zone glomérulée, CYP11B2), alors que le cortisol (20 mg/j, pic à 8h du matin) dépend de l'ACTH (zone fasciculée, CYP17 + CYP11B1).",
+              slideImg: "assets/figs/ch05/ch05_steroidogenese.png",
+              slideDia: "Dia 4 — Stéroïdogenèse surrénalienne & inhibiteurs (Goodman & Gilman)",
+              slideCaption: "Voies de synthèse du cholestérol vers l'aldostérone, le cortisol et la DHEA, avec l'étape limitante CYP11A1 et les sites d'action du kétoconazole, trilostane, métyrapone et abiratérone.",
+              examNote: "Glomérulée (CYP11B2, Ang II → aldostérone) · Fasciculée (CYP17/CYP11B1, ACTH → cortisol 20 mg/j, pic 8h, T½ 90 min, CBG).",
+              apply(svg) { svg.getElementById('j5s0Zon').style.opacity=1; }
+            },
+            {
+              badge: "1. Surrénales, Axe HPA & Tests",
+              color: "#2563eb",
+              fx: [420, 210],
+              title: "2. Inhibiteurs de la stéroïdogenèse (kétoconazole, métyrapone, trilostane, abiratérone) et RU486.",
+              text: "Jonas interroge régulièrement la cible enzymatique précise de chaque inhibiteur indiqué en rouge sur sa diapo 4.",
+              why: "Jonas interroge régulièrement la cible enzymatique précise de chaque inhibiteur indiqué en rouge sur sa diapo 4.",
+              examNote: "Kétoconazole (CYP11A1/CYP17) · Métyrapone (11β-OHase) · Trilostane (3β-HSD) · Abiratérone (CYP17) · Mifépristone RU486 (antagoniste GR).",
+              apply(svg) { ['j5s0Zon','j5s0Inh'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            },
+            {
+              badge: "1. Surrénales, Axe HPA & Tests",
+              color: "#2563eb",
+              fx: [420, 210],
+              title: "3. Axe HPA et épreuves diagnostiques : tétracosactide (stimulation) vs dexaméthasone (freinage).",
+              text: "Bien distinguer les tests de stimulation en cas d'insuffisance surrénale (tétracosactide = ACTH 1-24) du test d'inhibition à la dexaméthasone pour diagnostiquer un syndrome de Cushing.",
+              why: "Bien distinguer les tests de stimulation en cas d'insuffisance surrénale (tétracosactide = ACTH 1-24) du test d'inhibition à la dexaméthasone pour diagnostiquer un syndrome de Cushing.",
+              slideImg: "assets/figs/ch05/ch05_axe_hpa.png",
+              slideDia: "Dia 5 — Axe hypothalamo-hypophyso-corticosurrénalien",
+              slideCaption: "Contrôle de l'axe CRH → ACTH → Cortisol, rétroactions négatives et sites d'intervention du tétracosactide, de la métyrapone et du mitotane.",
+              examNote: "Stimulation (insuffisance) : Tétracosactide (ACTH 1-24), CRH, insuline, métyrapone. Inhibition (Cushing) : Dexaméthasone.",
+              apply(svg) { ['j5s0Zon','j5s0Inh','j5s0Tst'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s1",
+          tabTitle: "2. Mode d'Action, 11β-HSD2 & Physiologie",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Mode d'Action (GR/MR), Protection Rénale 11β-HSD2 &amp; Réglisse (Dias 9–14)</text>
+
+  <g id="j5s1Gr" opacity="0">
+    <rect x="40" y="58" width="372" height="156" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Récepteur Intracellulaire &amp; SAR de Base (Dias 9–10)</text>
+    <text x="54" y="102" font-size="10.5" fill="#1e3a8a">• Cortisol diffuse → complexe GR-HSP90 → noyau → GRE</text>
+    <text x="54" y="120" font-size="10.5" fill="#1e3a8a">• Domaines : TAD · DBD (doigts de zinc) · DD · HBD</text>
+    <text x="54" y="142" font-size="10.5" font-weight="700" fill="#166534">• 3-céto + Δ4 : requis pour GC, MC, progestérone, androgène</text>
+    <text x="54" y="160" font-size="10.5" font-weight="800" fill="#dc2626">• 17α-OH : distingue la voie GC de la voie MC !</text>
+    <text x="54" y="178" font-size="10.5" font-weight="700" fill="#5b21b6">• 11β-OH : actif · 11-céto (cortisone) : INACTIF !</text>
+  </g>
+
+  <g id="j5s1Hsd" opacity="0">
+    <rect x="428" y="58" width="372" height="156" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">★ LE PIÈGE 11β-HSD2 &amp; RÉGLISSE (Dias 11–12)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#78350f">• Cortisol et Aldostérone ont la MÊME affinité pour MR !</text>
+    <text x="444" y="122" font-size="10.5" font-weight="800" fill="#166534">• REIN (11β-HSD2) : dégrade Cortisol → Cortisone inactive</text>
+    <text x="444" y="140" font-size="10" fill="#14532d">  (L'aldostérone résiste grâce à son groupement 18-aldéhyde)</text>
+    <text x="444" y="160" font-size="10.5" font-weight="700" fill="#1d4ed8">• FOIE (11β-HSD1) : active Cortisone → Cortisol !</text>
+    <text x="444" y="182" font-size="10.5" font-weight="800" fill="#dc2626">⚠ RÉGLISSE (carbenoxolone) inhibe 11β-HSD2 →</text>
+    <text x="444" y="198" font-size="10.5" font-weight="800" fill="#991b1b">  Cortisol active MR → PSEUDO-HYPERALDOSTÉRONISME !</text>
+  </g>
+
+  <g id="j5s1Phy" opacity="0">
+    <rect x="40" y="232" width="760" height="154" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="254" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Effets Physiologiques du Cortisol : Anti-Insuline &amp; Maintien Vital (Dias 13–14)</text>
+    <text x="58" y="278" font-size="10.5" font-weight="700" fill="#14532d">• Métabolisme (opposé à l'insuline = hyperglycémiant au jeûne) : ↑ néoglucogenèse hépatique, ↑ lipolyse, ↑ catabolisme protéique</text>
+    <text x="58" y="299" font-size="10.5" font-weight="700" fill="#1d4ed8">• Cardiovasculaire : indispensable à l'action des CATÉCHOLAMINES et au maintien de la pression artérielle</text>
+    <text x="58" y="320" font-size="10.5" font-weight="700" fill="#dc2626">• Calcium / Os : ↓ absorption intestinale Ca²⁺ et ↑ excrétion urinaire Ca²⁺ (→ bilan calcique négatif)</text>
+    <text x="58" y="341" font-size="10.5" fill="#14532d">• SNC &amp; Fœtus : effet orexigène &amp; euphorisant · maturation pulmonaire fœtale (SURFACTANT &lt; 34 sem.)</text>
+    <text x="58" y="362" font-size="10.5" font-weight="700" fill="#5b21b6">• Rétroaction négative : inhibe la sécrétion de CRH (hypothalamus) et d'ACTH (hypophyse)</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j5s1Gr','j5s1Hsd','j5s1Phy'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "2. Mode d'Action, 11β-HSD2 & Physiologie",
+              color: "#16a34a",
+              fx: [420, 210],
+              title: "1. Récepteur intracellulaire GR (doigts de zinc) et structure-activité de base (17α-OH, 11β-OH).",
+              text: "Le 17α-OH distingue la voie glucocorticoïde de la voie minéralocorticoïde, et le groupement 11β-OH est indispensable à l'activité biologique.",
+              why: "Le 17α-OH distingue la voie glucocorticoïde de la voie minéralocorticoïde, et le groupement 11β-OH est indispensable à l'activité biologique.",
+              slideImg: "assets/figs/ch05/ch05_sar_base.png",
+              slideDia: "Dia 10 — Relation structure / activité des corticostéroïdes naturels",
+              slideCaption: "Groupements essentiels : 3-céto + Δ4 (tous stéroïdes), 11β-OH (actif vs 11-céto inactif), 17α-OH (voie glucocorticoïde) et 18-aldéhyde (protège l'aldostérone de la 11β-HSD2).",
+              examNote: "17α-OH = distingue GC de MC · 11β-OH = actif (cortisol) vs 11-céto = inactif (cortisone) · 18-aldéhyde = protège aldostérone.",
+              apply(svg) { svg.getElementById('j5s1Gr').style.opacity=1; }
+            },
+            {
+              badge: "2. Mode d'Action, 11β-HSD2 & Physiologie",
+              color: "#16a34a",
+              fx: [420, 210],
+              title: "2. ★ Piège examen : la 11β-HSD2 rénale protège MR du cortisol… et la réglisse l'inhibe !",
+              text: "Le cortisol a la même affinité que l'aldostérone pour le récepteur MR et circule à concentration 1000× plus élevée ! Sans la 11β-HSD2 rénale, le cortisol provoquerait un hyperaldostéronisme permanent.",
+              why: "Le cortisol a la même affinité que l'aldostérone pour le récepteur MR et circule à concentration 1000× plus élevée ! Sans la 11β-HSD2 rénale, le cortisol provoquerait un hyperaldostéronisme permanent.",
+              slideImg: "assets/figs/ch05/ch05_11bhsd2.png",
+              slideDia: "Dia 12 — Interconversion Cortisol ↔ Cortisone (11β-HSD2 rénale vs 11β-HSD1 hépatique)",
+              slideCaption: "Dans le rein, la 11β-HSD2 inactive le cortisol en cortisone ; la carbenoxolone (réglisse) bloque cette enzyme et déclenche un hyperaldostéronisme !",
+              examNote: "11β-HSD2 (rein) : Cortisol → Cortisone inactive. Inhibée par carbenoxolone (réglisse) → hyperaldostéronisme (HTA + hypokaliémie) ! 11β-HSD1 (foie) : Cortisone → Cortisol.",
+              apply(svg) { ['j5s1Gr','j5s1Hsd'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            },
+            {
+              badge: "2. Mode d'Action, 11β-HSD2 & Physiologie",
+              color: "#16a34a",
+              fx: [420, 210],
+              title: "3. Effets physiologiques du cortisol : anti-insuline, catécholamines, calcium et surfactant fœtal.",
+              text: "Comprendre les effets physiologiques permet de déduire automatiquement tous les effets secondaires du syndrome de Cushing sans rien apprendre par cœur.",
+              why: "Comprendre les effets physiologiques permet de déduire automatiquement tous les effets secondaires du syndrome de Cushing sans rien apprendre par cœur.",
+              examNote: "Effets physiologiques : anti-insuline (hyperglycémiant), permissif catécholamines (TA), ↓Ca²⁺, orexigène/euphorisant, surfactant fœtal, rétroaction négative.",
+              apply(svg) { ['j5s1Gr','j5s1Hsd','j5s1Phy'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s2",
+          tabTitle: "3. Anti-Inflammation & Syndrome de Cushing",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Effets Anti-Inflammatoires, Immunosuppresseurs &amp; Syndrome de Cushing (Dias 17–24)</text>
+
+  <g id="j5s2Ai" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Action Pharmacologique à Forte Dose (Dias 17–21)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="800" fill="#166534">1. Anti-inflammatoire (double verrou) :</text>
+    <text x="54" y="119" font-size="10" fill="#14532d">   • Induit la LIPOCORTINE → inhibe PLA2 (↓ PG ET ↓ LT !)</text>
+    <text x="54" y="135" font-size="10" fill="#14532d">   • Réprime l'induction de COX-2 (via inhibition NF-κB / AP-1)</text>
+    <text x="54" y="156" font-size="10.5" font-weight="800" fill="#5b21b6">2. Anti-allergique : ↓ histamine / sérotonine</text>
+    <text x="54" y="176" font-size="10.5" font-weight="800" fill="#dc2626">3. Immunosuppresseur : ↓ IL-2, iNOS, cytokines +</text>
+    <text x="54" y="194" font-size="10" fill="#7f1d1d">   APOPTOSE des lymphocytes / leucocytes (lymphomes !)</text>
+  </g>
+
+  <g id="j5s2Cu" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">Syndrome de Cushing : Signes Cardinaux (Dias 22–24)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#7f1d1d">• Visage lunaire (moon face), bosse de bison, obésité tronculaire</text>
+    <text x="444" y="121" font-size="10.5" font-weight="700" fill="#7f1d1d">• Atrophie musculaire (membres fins) &amp; cutanée, ecchymoses</text>
+    <text x="444" y="140" font-size="10.5" font-weight="800" fill="#dc2626">• OSTÉOPOROSE (↓ ostéoblastes, ↑ ostéoclastes) &amp; tendons fragiles</text>
+    <text x="444" y="159" font-size="10.5" fill="#7f1d1d">• Diabète, retard de croissance, cataracte / glaucome</text>
+    <text x="444" y="178" font-size="10.5" fill="#7f1d1d">• Infections opportunistes (candidoses, réveil tuberculose)</text>
+    <text x="444" y="197" font-size="10.5" font-weight="700" fill="#b45309">• Effet MC : rétention Na⁺ (HTA, œdèmes) + HYPOKALIÉMIE</text>
+  </g>
+
+  <g id="j5s2At" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">⚠ Règle d'Or : Atrophie Surrénalienne &amp; Sevrage Progressif</text>
+    <text x="58" y="288" font-size="11" font-weight="700" fill="#9a3412">• Corticothérapie prolongée (&gt; 1–2 semaines à dose supraphysiologique) → freine CRH et ACTH → ATROPHIE des surrénales !</text>
+    <text x="58" y="312" font-size="11" font-weight="800" fill="#dc2626">• NE JAMAIS ARRÊTER BRUTALEMENT : risque mortel d'INSUFFISANCE CORTICOSURRÉNALIENNE AIGUË (choc) !</text>
+    <text x="58" y="336" font-size="11" font-weight="700" fill="#166534">• Impossible de dissocier l'effet anti-inflammatoire des effets métaboliques et osseux (même récepteur GR !).</text>
+    <text x="58" y="360" font-size="10.5" font-weight="700" fill="#1d4ed8">• Prévention ostéoporose si traitement &gt; 3 mois à forte dose : BISPHOSPHONATES (alendronate) + Ca²⁺/Vit D.</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j5s2Ai','j5s2Cu','j5s2At'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "3. Anti-Inflammation & Syndrome de Cushing",
+              color: "#7c3aed",
+              fx: [420, 210],
+              title: "1. Triple action à forte dose : anti-inflammatoire (lipocortine + NF-κB), anti-allergique et immunosuppresseur.",
+              text: "Contrairement aux AINS qui ne bloquent que la COX, les glucocorticoïdes bloquent TOUTE la cascade (PLA2 via lipocortine + répression COX-2 + cytokines IL-2/NF-κB + apoptose lymphocytaire).",
+              why: "Contrairement aux AINS qui ne bloquent que la COX, les glucocorticoïdes bloquent TOUTE la cascade (PLA2 via lipocortine + répression COX-2 + cytokines IL-2/NF-κB + apoptose lymphocytaire).",
+              examNote: "GC = lipocortine (bloque PLA2 → ↓PG + ↓LT) + inhibition NF-κB/AP-1 (↓COX-2, ↓IL-2, ↓iNOS) + apoptose des lymphocytes.",
+              apply(svg) { svg.getElementById('j5s2Ai').style.opacity=1; }
+            },
+            {
+              badge: "3. Anti-Inflammation & Syndrome de Cushing",
+              color: "#7c3aed",
+              fx: [420, 210],
+              title: "2. Syndrome de Cushing : signes physiques, ostéoporose, infections et atrophie surrénalienne.",
+              text: "Jonas insiste en diapo 22 : il est ESSENTIEL de connaître les signes du Cushing, l'atrophie surrénalienne, la prévention de l'ostéoporose et l'interdiction absolue d'arrêt brutal.",
+              why: "Jonas insiste en diapo 22 : il est ESSENTIEL de connaître les signes du Cushing, l'atrophie surrénalienne, la prévention de l'ostéoporose et l'interdiction absolue d'arrêt brutal.",
+              slideImg: "assets/figs/ch05/ch05_cushing.png",
+              slideDia: "Dia 24 — Syndrome de Cushing (Rang)",
+              slideCaption: "Tableau clinique complet du syndrome de Cushing : visage lunaire, bosse de bison, fonte musculaire, peau fine, ostéoporose, fragilisation des tendons, cataracte et hypertension.",
+              examNote: "Cushing : moon face, buffalo hump, atrophie musculaire/cutanée, ostéoporose (bisphosphonates si > 3 mois !), diabète, infections, hypokaliémie. JAMAIS d'arrêt brutal (> 1 sem.) !",
+              apply(svg) { ['j5s2Ai','j5s2Cu','j5s2At'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s3",
+          tabTitle: "4. Corticoïdes Synthétiques & SAR",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Corticoïdes Synthétiques : SAR, Tableau des Puissances &amp; Voies (Dias 25–29, 34)</text>
+
+  <g id="j5s3Sar" opacity="0">
+    <rect x="40" y="58" width="760" height="148" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="420" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Les 4 Modifications Chimiques à Connaître par Cœur (Dias 25–27)</text>
+    <rect x="56" y="94" width="174" height="98" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="143" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">9α-Fluor seul</text>
+    <text x="66" y="134" font-size="10" fill="#78350f">• ↓ liaison CBG, ↑ affinité</text>
+    <text x="66" y="150" font-size="10" font-weight="800" fill="#dc2626">• MC &gt;&gt; GC (150 vs 15 !)</text>
+    <text x="66" y="172" font-size="10" font-weight="700" fill="#166534">→ FLUDROCORTISONE</text>
+
+    <rect x="242" y="94" width="174" height="98" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="329" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">Double liaison Δ1,2</text>
+    <text x="252" y="134" font-size="10" fill="#1e3a8a">• Action GC × 4</text>
+    <text x="252" y="150" font-size="10" fill="#1e3a8a">• Action MC légère (0,8)</text>
+    <text x="252" y="172" font-size="10" font-weight="700" fill="#1d4ed8">→ PREDNISOLONE</text>
+
+    <rect x="428" y="94" width="174" height="98" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="515" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">9α-F + Δ1,2 + C16-CH3</text>
+    <text x="438" y="134" font-size="10" font-weight="800" fill="#166534">• PERTE TOTALE MC !</text>
+    <text x="438" y="150" font-size="10" font-weight="700" fill="#14532d">• GC PUR très puissant (×30)</text>
+    <text x="438" y="172" font-size="10" font-weight="700" fill="#166534">→ DEXA / BÉTAMÉTHASONE</text>
+
+    <rect x="614" y="94" width="172" height="98" rx="8" fill="#faf5ff" stroke="#7c3aed"/>
+    <text x="700" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">Esters C17 / C21</text>
+    <text x="624" y="134" font-size="10" fill="#4c1d95">• Propionate / valérate :</text>
+    <text x="624" y="149" font-size="10" fill="#4c1d95">  ↑ liposolubilité (topique)</text>
+    <text x="624" y="166" font-size="10" font-weight="700" fill="#5b21b6">• Carbothioate C21 : vite</text>
+    <text x="624" y="180" font-size="10" fill="#4c1d95">  dégradé si systémique</text>
+  </g>
+
+  <g id="j5s3Tab" opacity="0">
+    <rect x="40" y="224" width="760" height="162" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+    <text x="420" y="246" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">Échelle de Puissance (GC / MC) &amp; Durée Biologique — Piège Prodrogues Hépatiques</text>
+    <text x="58" y="270" font-size="10.5" font-weight="700" fill="#1e3a8a">• Courte durée (8–12 h) : Hydrocortisone (GC=1, MC=1) · Cortisone (prodrogue hépatique !) · Fludrocortisone (GC=15, MC=150)</text>
+    <text x="58" y="294" font-size="10.5" font-weight="700" fill="#166534">• Durée intermédiaire (18–36 h) : Prednisone (prodrogue !) / Prednisolone (GC=4, MC=0,8) · Méthylprednisolone (GC=5, MC≈0)</text>
+    <text x="58" y="318" font-size="10.5" font-weight="800" fill="#7c3aed">• Longue durée (36–54 h) : Dexaméthasone &amp; Bétaméthasone (GC=30, MC=0 !) → œdème cérébral, surfactant, test freinage</text>
+    <text x="58" y="346" font-size="11" font-weight="800" fill="#dc2626">⚠ PIÈGE HÉPATIQUE : Cortisone → Cortisol et Prednisone → Prednisolone nécessitent le FOIE (11β-HSD1) !</text>
+    <text x="58" y="366" font-size="10.5" font-weight="700" fill="#991b1b">  En insuffisance hépatique sévère, donner la forme déjà active (Hydrocortisone ou Prednisolone) !</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j5s3Sar','j5s3Tab'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "4. Corticoïdes Synthétiques & SAR",
+              color: "#d97706",
+              fx: [420, 210],
+              title: "1. Les 4 règles SAR : 9α-Fluor (fludrocortisone), Δ1,2 (prednisolone), C16-CH3 (dexa/béta = GC pur), esters C17/C21.",
+              text: "Connaître ces 4 substituants permet de reconstruire instantanément le profil GC/MC de n'importe quel corticoïde à l'examen !",
+              why: "Connaître ces 4 substituants permet de reconstruire instantanément le profil GC/MC de n'importe quel corticoïde à l'examen !",
+              slideImg: "assets/figs/ch05/ch05_synthetiques_struct.png",
+              slideDia: "Dia 26 — Structures des corticoïdes synthétiques (SAR)",
+              slideCaption: "Prednisolone, Méthylprednisolone, Triamcinolone, Dexaméthasone (16α-CH3) et Bétaméthasone (16β-CH3) : impact de 9α-F, Δ1,2 et C16-méthyl.",
+              examNote: "9α-F seul → Fludrocortisone (MC=150) · Δ1,2 → Prednisolone (GC=4) · 9α-F + Δ1,2 + C16-CH3 → Dexaméthasone/Bétaméthasone (GC=30, MC=0 !).",
+              apply(svg) { svg.getElementById('j5s3Sar').style.opacity=1; }
+            },
+            {
+              badge: "4. Corticoïdes Synthétiques & SAR",
+              color: "#d97706",
+              fx: [420, 210],
+              title: "2. Tableau des puissances (GC/MC), durées d'action (S/I/L) et piège des prodrogues hépatiques.",
+              text: "Deux prodrogues inactives nécessitent le foie (11β-HSD1) : la cortisone (→ cortisol) et la prednisone (→ prednisolone). Attention en insuffisance hépatique !",
+              why: "Deux prodrogues inactives nécessitent le foie (11β-HSD1) : la cortisone (→ cortisol) et la prednisone (→ prednisolone). Attention en insuffisance hépatique !",
+              slideImg: "assets/figs/ch05/ch05_table_synthetiques.png",
+              slideDia: "Dia 34 — Tableau officiel des corticoïdes synthétiques (puissances & durées)",
+              slideCaption: "Comparaison Prednisolone, Prednisone, Méthylprednisolone, Triamcinolone, Dexaméthasone, Bétaméthasone, Béclométasone et Budésonide.",
+              examNote: "Courte : Hydrocortisone (1/1), Fludrocortisone (15/150) · Interm. : Prednisolone (4/0,8), Méthylprednisolone (5/min) · Longue : Dexa/Béta (30/0). Prodrogues foie : Cortisone, Prednisone !",
+              apply(svg) { ['j5s3Sar','j5s3Tab'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s4",
+          tabTitle: "5. Substitution (Addison/HCS) & Hypersécrétions",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Pathologies Surrénaliennes : Substitution (Addison / HCS) &amp; Hypersécrétions (Dias 30–33)</text>
+
+  <g id="j5s4Sub" opacity="0">
+    <rect x="40" y="58" width="372" height="164" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Insuffisance Surrénalienne (Aiguë &amp; Chronique)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="800" fill="#dc2626">• AIGUË (choc) : Hydrocortisone succinate 100 mg IV</text>
+    <text x="54" y="118" font-size="10" fill="#7f1d1d">  bolus, puis perfusion 100 mg / 8 h (stress maximal !)</text>
+    <text x="54" y="138" font-size="10.5" font-weight="700" fill="#14532d">• CHRONIQUE : Hydrocortisone 20–30 mg/j (2/3 matin,</text>
+    <text x="54" y="154" font-size="10" fill="#14532d">  1/3 soir) · DOUBLER si infection (vomissements → dexa IM)</text>
+    <text x="54" y="175" font-size="10.5" font-weight="800" fill="#1d4ed8">• Si PRIMAIRE (Addison) : + FLUDROCORTISONE</text>
+    <text x="54" y="191" font-size="10" fill="#1e3a8a">  0,05–0,2 mg/j p.o. (pas nécessaire si secondaire à ACTH !)</text>
+  </g>
+
+  <g id="j5s4Hcs" opacity="0">
+    <rect x="428" y="58" width="372" height="164" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Hyperplasie Congénitale des Surrénales (HCS)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#1e3a8a">• Défaut enzymatique (souvent 21-OHase) → ↓ Cortisol</text>
+    <text x="444" y="122" font-size="10.5" font-weight="800" fill="#dc2626">• Levée du frein → ↑↑ ACTH → hyperplasie surrénale</text>
+    <text x="444" y="140" font-size="10.5" font-weight="700" fill="#9d174d">  et déviation vers ↑↑ ANDROGÈNES (virilisation !)</text>
+    <text x="444" y="164" font-size="10.5" font-weight="800" fill="#166534">• Traitement précoce : HYDROCORTISONE 0,6 mg/kg/j</text>
+    <text x="444" y="182" font-size="10" fill="#14532d">  pour freiner l'ACTH et éviter la virilisation + petite taille</text>
+  </g>
+
+  <g id="j5s4Hyp" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">Hypersécrétions : Cushing &amp; Hyperaldostéronisme (Spironolactone)</text>
+    <text x="58" y="286" font-size="10.5" font-weight="700" fill="#78350f">• Excès de cortisol (Cushing) : chirurgie (+ substitution à vie) · Kétoconazole / Métyrapone (↓ synthèse) · Mifépristone RU486 (antag. GR)</text>
+    <text x="58" y="310" font-size="10.5" font-weight="700" fill="#1d4ed8">• Hyperaldostéronisme : primaire (tumeur → HTA, hypokaliémie, SRA freiné) vs secondaire (IC, cirrhose, néphrose → SRA activé, œdèmes)</text>
+    <text x="58" y="336" font-size="11" font-weight="800" fill="#166534">• Traitement : SPIRONOLACTONE (stéroïde antagoniste du récepteur MR à l'aldostérone)</text>
+    <text x="58" y="358" font-size="10.5" font-weight="800" fill="#dc2626">  ⚠ Effet ANTI-ANDROGÈNE indésirable : gynécomastie, impuissance (♂), troubles menstruels (♀) !</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j5s4Sub','j5s4Hcs','j5s4Hyp'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "5. Substitution (Addison/HCS) & Hypersécrétions",
+              color: "#dc2626",
+              fx: [420, 210],
+              title: "1. Insuffisance surrénalienne aiguë (100 mg IV bolus + 100 mg/8h) et chronique (Addison : + fludrocortisone).",
+              text: "Bien distinguer l'insuffisance primaire (maladie d'Addison : manque cortisol ET aldostérone → hydrocortisone + fludrocortisone) de la secondaire (manque ACTH → hydrocortisone seule).",
+              why: "Bien distinguer l'insuffisance primaire (maladie d'Addison : manque cortisol ET aldostérone → hydrocortisone + fludrocortisone) de la secondaire (manque ACTH → hydrocortisone seule).",
+              slideImg: "assets/figs/ch05/ch05_table_naturels.png",
+              slideDia: "Dia 29 — Corticoïdes naturels & Fludrocortisone (substitution)",
+              slideCaption: "Hydrocortisone (choix de substitution glucocorticoïde) et Fludrocortisone (choix de substitution minéralocorticoïde).",
+              examNote: "Aiguë : Hydrocortisone 100 mg IV puis 100 mg/8h. Chronique : 20–30 mg/j (2/3 matin, 1/3 soir), doubler si fièvre. Si PRIMAIRE → + Fludrocortisone !",
+              apply(svg) { svg.getElementById('j5s4Sub').style.opacity=1; }
+            },
+            {
+              badge: "5. Substitution (Addison/HCS) & Hypersécrétions",
+              color: "#dc2626",
+              fx: [420, 210],
+              title: "2. Hyperplasie congénitale des surrénales (déficit 21-OHase) : hydrocortisone précoce pour freiner l'ACTH.",
+              text: "Sans cortisol, l'ACTH monte en flèche et dévie tous les précurseurs vers les androgènes (virilisation). L'hydrocortisone précoce rétablit le frein sur l'ACTH.",
+              why: "Sans cortisol, l'ACTH monte en flèche et dévie tous les précurseurs vers les androgènes (virilisation). L'hydrocortisone précoce rétablit le frein sur l'ACTH.",
+              examNote: "HCS (déficit 21-OHase) : ↓cortisol → ↑↑ACTH → ↑↑androgènes (virilisation). Traitement précoce : hydrocortisone 0,6 mg/kg/j pour freiner ACTH.",
+              apply(svg) { ['j5s4Sub','j5s4Hcs'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            },
+            {
+              badge: "5. Substitution (Addison/HCS) & Hypersécrétions",
+              color: "#dc2626",
+              fx: [420, 210],
+              title: "3. Hypersécrétions (Cushing & Hyperaldostéronisme) : spironolactone (antagoniste MR + EI anti-androgènes).",
+              text: "La spironolactone bloque le récepteur à l'aldostérone mais garde une affinité anti-androgène : gynécomastie, impuissance et troubles menstruels !",
+              why: "La spironolactone bloque le récepteur à l'aldostérone mais garde une affinité anti-androgène : gynécomastie, impuissance et troubles menstruels !",
+              examNote: "Spironolactone = antagoniste MR (hyperaldostéronisme 1aire ou 2aire). EI classique : effet anti-androgène (gynécomastie, impuissance, troubles menstruels).",
+              apply(svg) { ['j5s4Sub','j5s4Hcs','j5s4Hyp'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        },
+        {
+          id: "s5",
+          tabTitle: "6. Indications, Asthme, CI & Conseils",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Indications Majeures, Asthme (GC Inhalés), CI &amp; Principes Pratiques (Dias 35–43)</text>
+
+  <g id="j5s5Ind" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Indications Clés des GC Synthétiques (Dia 35)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="800" fill="#166534">• Surfactant fœtal (&lt; 34 sem.) : 10 mg BÉTAMÉTHASONE</text>
+    <text x="54" y="120" font-size="10.5" fill="#1e3a8a">• Allergies &amp; dermatoses : asthme, eczéma, rhinite, psoriasis</text>
+    <text x="54" y="138" font-size="10.5" fill="#1e3a8a">• Auto-immunes : lupus, Crohn, arthrite rhumatoïde, Basedow</text>
+    <text x="54" y="156" font-size="10.5" fill="#1e3a8a">• Rejet de greffe (jusqu'à 100 mg/j prednisone) · Lymphomes</text>
+    <text x="54" y="174" font-size="10.5" font-weight="700" fill="#7c3aed">• Œdème cérébral (Dexaméthasone : 0 rétention Na⁺ !)</text>
+    <text x="54" y="192" font-size="10.5" fill="#1e3a8a">• Hypercalcémie aiguë · Soins palliatifs (cancer)</text>
+  </g>
+
+  <g id="j5s5Ast" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">GC dans l'Asthme (Dias 38–40 · Barnes NEJM)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#dc2626">• NE SONT PAS BRONCHODILATATEURS !</text>
+    <text x="444" y="120" font-size="10.5" fill="#14532d">• N'agissent PAS sur la phase immédiate ; bloquent la</text>
+    <text x="444" y="136" font-size="10.5" font-weight="700" fill="#166534">  PHASE TARDIVE inflammatoire (éosinophiles, Th2, LT)</text>
+    <text x="444" y="156" font-size="10.5" fill="#14532d">• Inhalés (béclométasone, budésonide, fluticasone) :</text>
+    <text x="444" y="173" font-size="10" font-weight="700" fill="#b45309">  10 % poumons · 90 % avalés (→ rinçage bouche / chambre !)</text>
+    <text x="444" y="191" font-size="10" fill="#7f1d1d">  EI locaux : candidose buccale, dysphonie · + passage syst.!</text>
+  </g>
+
+  <g id="j5s5Reg" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">Contre-Indications Long Terme &amp; 5 Principes du Pharmacien (Dias 36–37)</text>
+    <text x="58" y="286" font-size="10.5" font-weight="800" fill="#dc2626">• CI long terme : Infections évolutives (TBC), Diabète, Glaucome, Décompensation cardiaque, Ulcères GD, Psychose</text>
+    <text x="58" y="310" font-size="10.5" font-weight="700" fill="#1e3a8a">• 1) Dose d'attaque puis réduction progressive jusqu'à la dose minimale efficace · 2) Prise unique le MATIN (ou 1 jour / 2)</text>
+    <text x="58" y="332" font-size="10.5" font-weight="700" fill="#166534">• 3) Favoriser voie LOCALE · 4) JAMAIS d'arrêt brutal si &gt; 1 semaine de traitement (sevrage progressif obligatoire)</text>
+    <text x="58" y="354" font-size="10.5" font-weight="800" fill="#5b21b6">• 5) Prévention ostéoporose si &gt; 3 mois à forte dose : BISPHOSPHONATES (alendronate) ! Rincer la bouche après inhalateur.</text>
+  </g>
+</svg>`,
+          reset(svg) { ['j5s5Ind','j5s5Ast','j5s5Reg'].forEach(id=>{const e=svg.getElementById(id);if(e)e.style.opacity=0;}); },
+          steps: [
+            {
+              badge: "6. Indications, Asthme, CI & Conseils",
+              color: "#0891b2",
+              fx: [420, 210],
+              title: "1. Indications majeures : bétaméthasone (< 34 sem.), œdème cérébral (dexa), auto-immunes, greffes.",
+              text: "Bien connaître les molécules choisies dans chaque indication spécifique (bétaméthasone pour le surfactant fœtal, dexaméthasone pour l'œdème cérébral car 0 effet MC).",
+              why: "Bien connaître les molécules choisies dans chaque indication spécifique (bétaméthasone pour le surfactant fœtal, dexaméthasone pour l'œdème cérébral car 0 effet MC).",
+              examNote: "Surfactant (< 34 sem.) : 10 mg Bétaméthasone · Œdème cérébral : Dexaméthasone (MC=0) · Rejet greffe : Prednisone · Auto-immunes / Allergies / Lymphomes.",
+              apply(svg) { svg.getElementById('j5s5Ind').style.opacity=1; }
+            },
+            {
+              badge: "6. Indications, Asthme, CI & Conseils",
+              color: "#0891b2",
+              fx: [420, 210],
+              title: "2. Asthme : les GC ne sont PAS bronchodilatateurs ! Voie inhalée (10 % poumons / 90 % avalés → rinçage).",
+              text: "Diapo 39–40 : les GC inhalés (béclométasone, budésonide, fluticasone) bloquent la phase tardive inflammatoire mais ne soulagent pas le bronchospasme aigu ; et 90 % de la dose est avalée (d'où le rinçage buccal et la chambre d'inhalation) !",
+              why: "Diapo 39–40 : les GC inhalés (béclométasone, budésonide, fluticasone) bloquent la phase tardive inflammatoire mais ne soulagent pas le bronchospasme aigu ; et 90 % de la dose est avalée (d'où le rinçage buccal et la chambre d'inhalation) !",
+              slideImg: "assets/figs/ch05/ch05_asthme_barnes.png",
+              slideDia: "Dia 40 — Pharmacocinétique des GC inhalés (P.J. Barnes, NEJM 1995)",
+              slideCaption: "Seulement 10 % de la dose inhalée atteint les poumons ; 90 % se déposent dans l'oropharynx et sont avalés (inactivation de premier passage hépatique variable, d'où possibles effets systémiques !).",
+              examNote: "Asthme : GC ≠ bronchodilatateurs ! Bloquent la phase TARDIVE. Inhalés : 10 % poumons, 90 % avalés → rincer la bouche (candidose/dysphonie) + chambre d'inhalation !",
+              apply(svg) { ['j5s5Ind','j5s5Ast'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            },
+            {
+              badge: "6. Indications, Asthme, CI & Conseils",
+              color: "#0891b2",
+              fx: [420, 210],
+              title: "3. Contre-indications au long cours et les 5 principes pharmacothérapeutiques du pharmacien.",
+              text: "Savoir citer les 6 contre-indications (infections, diabète, glaucome, IC, ulcères, psychose) et les 5 règles d'or (dose minimale, prise le matin, voie locale, sevrage progressif, bisphosphonates si > 3 mois).",
+              why: "Savoir citer les 6 contre-indications (infections, diabète, glaucome, IC, ulcères, psychose) et les 5 règles d'or (dose minimale, prise le matin, voie locale, sevrage progressif, bisphosphonates si > 3 mois).",
+              examNote: "CI long terme : Infections, Diabète, Glaucome, IC, Ulcères, Psychose. 5 règles : dose minimale, matin (ou 1j/2), voie locale, sevrage lent (> 1 sem.), bisphosphonates (> 3 mois).",
+              apply(svg) { ['j5s5Ind','j5s5Ast','j5s5Reg'].forEach(id=>svg.getElementById(id).style.opacity=1); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initJonasChapter(window.JONAS_CHAPTER_DATA);
+  </script>
+</body>
+</html>

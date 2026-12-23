@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 07 — Voies Métaboliques : Sulfamides/Triméthoprime, Nitroimidazoles &amp; Nitrofuranes (Version Cours Intégral) | Van Bambeke</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine.js"></script>
+  <script>
+    window.CHAPTER_DATA = {
+      id: "ch07",
+      num: "07",
+      dias: "Dias 1–24 · Version Cours Intégral (2024–2025)",
+      title: "Voies Métaboliques : Sulfamides/Triméthoprime, Nitroimidazoles & Nitrofuranes",
+      subtitle: "Cours intégral diapo par diapo : synthèse bactérienne de l'acide tétrahydrofolique (DHPS + DHFR = cotrimoxazole), sulfasalazine, grossesse, hémolyse G6PD, hyperkaliémie + IECA, nitroimidazoles (PFOR anaérobes, effet disulfiram) et nitrofuranes (potentiel rédox, IU basses, CI IR, poumon).",
+      prev: "Ch06_Acides_Nucleiques.html",
+      next: "Ch08_Antituberculeux.html",
+      mnemo: "<strong>« SMX (DHPS) + TMP (DHFR) = synergie folates · TMP + IECA = hyperkaliémie/mort subite · Métronidazole = PFOR anaérobes + effet disulfiram · Nitrofurantoïne = potentiel rédox moins négatif, IU basse seule, CI IR, poumon si prolongé ! »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Classe",
+            "Cible / Mécanisme",
+            "Spectre",
+            "Effets indésirables",
+            "Pièges & CI"
+      ],
+      "rows": [
+            [
+                  "<b>Sulfaméthoxazole + Triméthoprime (Cotrimoxazole)</b>",
+                  "Sulfamide + Diaminopyrimidine",
+                  "Blocage séquentiel synergique de la synthèse de l'acide tétrahydrofolique : DHPS (SMX, analogue PABA) + DHFR (TMP)",
+                  "Large spectre Gram (+) et Gram (−) en combinaison (IU, digestives, MRSA communautaires) + parasites (Pneumocystis, toxoplasmose)",
+                  "Réactions toxiallergiques graves (Quincke, rash, troubles respiratoires), neutro-/thrombopénie, hémolyse G6PD, hyperkaliémie (TMP)",
+                  "Éviter grossesse (folates fœtaux ; 3e trim. = ictère NN) · Déplace AVK, sulfamides hypoglycémiants, MTX · Inhibe CYP2C9 · TMP + IECA = risque mort subite !"
+            ],
+            [
+                  "<b>Sulfadiazine</b>",
+                  "Sulfamide antibactérien",
+                  "Dihydroptéroate synthase (DHPS) — analogue compétitif du PABA",
+                  "Large spectre (notamment toxoplasmose en association, usage topique brûlures en argentique)",
+                  "Toxiallergies, hémolyse G6PD, troubles hématologiques",
+                  "Ne pas confondre avec les sulfamides hypoglycémiants (tolbutamide) ! Mêmes précautions de classe (grossesse, déplacement protéique)"
+            ],
+            [
+                  "<b>Sulfasalazine</b>",
+                  "Prodrogue covalente (5-ASA + sulfamide)",
+                  "Clivage bactérien dans le côlon → libération locale d'acide 5-aminosalicylique (anti-inflammatoire) et d'un sulfamide",
+                  "Action anti-inflammatoire et antibiotique locale dans le tube digestif (maladie de Crohn, MICI)",
+                  "Troubles digestifs, réactions d'hypersensibilité aux sulfamides ou salicylés",
+                  "Allergie aux sulfamides ou aux salicylés, déficit G6PD"
+            ],
+            [
+                  "<b>Métronidazole / Ornidazole / Tinidazole</b>",
+                  "5-Nitroimidazoles",
+                  "Réduction du groupe nitro par PFOR / ferrédoxine (potentiel rédox très bas) → radical libre toxique",
+                  "Strictement anaérobes et micro-aérophiles : C. difficile, C. perfringens, B. fragilis, H. pylori, abcès cérébraux/abdominaux, Trichomonas",
+                  "Troubles neurologiques (paresthésies, neuropathies périphériques, encéphalopathies), agranulocytose",
+                  "+ Alcool = effet disulfiram (↑ sérotonine SNC) · + Warfarine (↓ métabolisme) · Inhibiteur CYP3A4"
+            ],
+            [
+                  "<b>Nitrofurantoïne / Nifurtoïnol</b>",
+                  "Nitrofuranes",
+                  "Réduction enzymatique à potentiel rédox moins négatif que les nitroimidazoles → bactéricide aérobie",
+                  "Gram (−), coques Gram (+) aérobies et certains anaérobes → prophylaxie et traitement des IU basses non compliquées",
+                  "Troubles digestifs (mauvaise compliance), allergies cutanées, hémolyse G6PD, coloration urines jaune/brun ; usage prolongé : infiltrations pulmonaires diffuses + polynévrite",
+                  "CONTRE-INDIQUÉE en insuffisance rénale (concentration thérapeutique uniquement urinaire + risque accru de polynévrite !)"
+            ]
+      ]
+},
+      card7: [
+      [
+            "⚙️ Mécanisme",
+            "Sulfamides (DHPS, analogues PABA) + Triméthoprime (DHFR) bloquent séquentiellement la synthèse bactérienne d'acide tétrahydrofolique. Métronidazole : réduit par PFOR/ferrédoxine uniquement en anaérobiose. Nitrofurantoïne : réduite à potentiel moins négatif (spectre aérobie)."
+      ],
+      [
+            "🛡️ Résistance",
+            "Sulfamides : hyperproduction de PABA ou mutation de la DHPS. Triméthoprime : surproduction de DHFR ou production d'une 2e DHFR de moindre affinité."
+      ],
+      [
+            "💊 PK / Voies",
+            "Cotrimoxazole : bonne absorption p.o., diffusion LCR (mais méningites résistantes), forte liaison protéique, élimination rénale/hépatique (CYP2C9). Métronidazole : p.o./rectal/vaginal, bonne diffusion LCR, rein, inhibiteur CYP3A4. Nitrofurantoïne : concentration thérapeutique UNIQUEMENT dans l'urine."
+      ],
+      [
+            "🎯 Spectre",
+            "Cotrimoxazole : large G+/G−, MRSA communautaires, Pneumocystis, toxoplasmose. Nitroimidazoles : strictement anaérobes/micro-aérophiles (C. diff., B. fragilis, H. pylori, Trichomonas). Nitrofuranes : aérobies urinaires (bactéricide)."
+      ],
+      [
+            "🏥 Indications",
+            "Cotrimoxazole : IU/digestives non compliquées, Staph sensibles, Pneumocystis/toxo. Sulfasalazine : Crohn/MICI. Métronidazole : colite C. diff., infections abdominales/gynéco B. fragilis, H. pylori, abcès cérébraux, Trichomonas. Nitrofurantoïne : IU basses non compliquées."
+      ],
+      [
+            "⚠️ Effets indésirables",
+            "Cotrimoxazole : toxiallergies graves (Quincke), neutro/thrombopénie, hémolyse G6PD, hyperkaliémie (TMP). Métronidazole : neuropathies, encéphalopathies, agranulocytose. Nitrofurantoïne : GI, allergies, G6PD, urines jaunes/brunes, infiltrations pulmonaires + polynévrite si prolongé."
+      ],
+      [
+            "🚨 Pièges examen",
+            "Cotrimoxazole : éviter grossesse (folates + ictère NN 3e trim.), déplace AVK/SU/MTX, et TMP + IECA = hyperkaliémie/mort subite ! Métronidazole + alcool = effet disulfiram (↑ sérotonine SNC) + warfarine. Nitrofurantoïne = CI absolue en insuffisance rénale !"
+      ]
+],
+      quiz: [
+      {
+            "q": "Pourquoi l'inhibition de la synthèse d'acide folique par les sulfamides est-elle sélective des bactéries ?",
+            "opts": [
+                  "Parce que les sulfamides ne pénètrent pas dans les cellules humaines",
+                  "Parce que l'homme obtient l'acide folique (vitamine B9) par l'alimentation, alors que les bactéries doivent le synthétiser de novo",
+                  "Parce que les bactéries n'utilisent pas de purines",
+                  "Parce que l'acide folique est détruit par la PFOR humaine"
+            ],
+            "ans": 1,
+            "exp": "Chez les eucaryotes, l'acide folique est la vitamine B9 apportée par l'alimentation ; les procaryotes doivent le synthétiser à partir du PABA et de la ptéridine via la DHPS."
+      },
+      {
+            "q": "Quelle interaction potentiellement mortelle associe le triméthoprime (cotrimoxazole) à une classe antihypertensive courante ?",
+            "opts": [
+                  "Triméthoprime + bêta-bloquant → bronchospasme",
+                  "Triméthoprime + IECA → hyperkaliémie sévère et risque accru de mort subite",
+                  "Triméthoprime + inhibiteur calcique → hypotension orthostatique",
+                  "Triméthoprime + diurétique de l'anse → hypokaliémie"
+            ],
+            "ans": 1,
+            "exp": "Le triméthoprime induit une hyperkaliémie ; associé à un IECA, il augmente significativement le risque d'hyperkaliémie grave et de mort subite (dia 13)."
+      },
+      {
+            "q": "Qu'est-ce qui explique que la nitrofurantoïne agisse sur les bactéries aérobies contrairement au métronidazole ?",
+            "opts": [
+                  "La nitrofurantoïne inhibe la DHFR",
+                  "La nitrofurantoïne est activée par réduction enzymatique à un potentiel rédox moins négatif que les nitroimidazoles",
+                  "La nitrofurantoïne ne possède pas de groupement nitro",
+                  "La nitrofurantoïne bloque l'ATP-synthase"
+            ],
+            "ans": 1,
+            "exp": "Le métronidazole nécessite le potentiel rédox très bas des anaérobes (complexe PFOR/ferrédoxine), alors que les nitrofuranes sont réduits à un potentiel moins négatif → spectre aérobie urinaire."
+      },
+      {
+            "q": "Pourquoi la nitrofurantoïne est-elle contre-indiquée chez le patient insuffisant rénal ?",
+            "opts": [
+                  "Parce qu'elle provoque un ictère nucléaire",
+                  "Parce qu'elle n'atteint des concentrations thérapeutiques que dans l'urine (inefficace si IR) et s'accumule dans le sang en majorant le risque de polynévrite",
+                  "Parce qu'elle est détruite par le CYP3A4 rénal",
+                  "Parce qu'elle provoque un effet disulfiram"
+            ],
+            "ans": 1,
+            "exp": "En insuffisance rénale, la nitrofurantoïne n'est plus suffisamment concentrée dans les urines (échec thérapeutique) et son accumulation systémique augmente fortement le risque de polynévrite."
+      }
+],
+      scenes: [
+        {
+          id: "sc_folates_meca",
+          tabTitle: "1. Folates : DHPS, DHFR & Indications",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Voie de l'Acide Tétrahydrofolique : Blocage Séquentiel Synergique (Dias 2–8)</text>
+  <g id="c7-select" opacity="0.25">
+    <rect x="36" y="54" width="768" height="66" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="420" y="79" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">SÉLECTIVITÉ : Eucaryotes = Vitamine B9 alimentaire  |  Procaryotes = Synthèse de novo</text>
+    <text x="420" y="102" text-anchor="middle" fill="#cbd5e1" font-size="12">L'acide tétrahydrofolique est le cofacteur indispensable à la synthèse des purines et pyrimidines</text>
+  </g>
+  <g id="c7-pathway" opacity="0.25">
+    <rect x="36" y="142" width="165" height="66" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+    <text x="118" y="170" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">PABA + Ptéridine</text>
+    <text x="118" y="190" text-anchor="middle" fill="#94a3b8" font-size="10.5">(précurseurs)</text>
+    <line x1="201" y1="175" x2="296" y2="175" stroke="#38bdf8" stroke-width="3"/>
+    <rect x="206" y="132" width="85" height="32" rx="6" fill="#7f1d1d" stroke="#f87171"/>
+    <text x="248" y="152" text-anchor="middle" fill="#fecaca" font-size="10.5" font-weight="700">DHPS ✕ SMX</text>
+    <rect x="296" y="142" width="185" height="66" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+    <text x="388" y="170" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Acide dihydrofolique</text>
+    <text x="388" y="190" text-anchor="middle" fill="#94a3b8" font-size="10.5">(via ac. ptéroïque + Glu)</text>
+    <line x1="481" y1="175" x2="585" y2="175" stroke="#38bdf8" stroke-width="3"/>
+    <rect x="488" y="132" width="90" height="32" rx="6" fill="#581c87" stroke="#c084fc"/>
+    <text x="533" y="152" text-anchor="middle" fill="#e9d5ff" font-size="10.5" font-weight="700">DHFR ✕ TMP</text>
+    <rect x="585" y="142" width="219" height="66" rx="10" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+    <text x="694" y="170" text-anchor="middle" fill="#bbf7d0" font-size="12.5" font-weight="700">Acide tétrahydrofolique</text>
+    <text x="694" y="190" text-anchor="middle" fill="#86efac" font-size="10.5">→ Purines &amp; Pyrimidines (ADN)</text>
+  </g>
+  <g id="c7-ind" opacity="0.25">
+    <rect x="36" y="232" width="374" height="160" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="223" y="258" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="700">Résistance (Dia 7)</text>
+    <text x="54" y="286" fill="#fef3c7" font-size="11.5">• Sulfamides : hyperproduction de PABA</text>
+    <text x="54" y="308" fill="#fef3c7" font-size="11.5">  ou mutation de la DHPS</text>
+    <text x="54" y="336" fill="#e9d5ff" font-size="11.5">• Triméthoprime : surproduction de DHFR</text>
+    <text x="54" y="358" fill="#e9d5ff" font-size="11.5">  ou 2e DHFR de moindre affinité</text>
+  </g>
+  <g id="c7-clin" opacity="0.25">
+    <rect x="430" y="232" width="374" height="160" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="617" y="258" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">Indications &amp; Sulfasalazine (Dia 8)</text>
+    <text x="448" y="286" fill="#d1fae5" font-size="11.5">• IU &amp; digestives non compliquées (Gram −)</text>
+    <text x="448" y="308" fill="#d1fae5" font-size="11.5">• Staphylocoques sensibles (MRSA comm.)</text>
+    <text x="448" y="330" fill="#d1fae5" font-size="11.5">• Parasites : Pneumocystis, toxoplasmose</text>
+    <text x="448" y="358" fill="#fde68a" font-size="11.5" font-weight="700">• Sulfasalazine (5-ASA + sulfamide) → Crohn</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#c7-select,#c7-pathway,#c7-ind,#c7-clin').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "Dias 1–3 · Cible Folates",
+              color: "blue",
+              fx: [420, 88],
+              title: "1. Pourquoi la synthèse de l'acide folique est une cible bactérienne spécifique",
+              text: "Les <b>sulfamides</b> et les <b>diaminopyrimidines</b> (comme le triméthoprime) ciblent une voie métabolique essentielle : la synthèse de l'<b>acide tétrahydrofolique</b>, cofacteur indispensable à la fabrication des <b>purines et des pyrimidines</b> (donc de l'ADN). La sélectivité envers les bactéries repose sur une différence biologique majeure : chez les <b>eucaryotes</b> (l'homme), l'acide folique est la <b>vitamine B9</b> apportée par l'alimentation, alors que les <b>procaryotes</b> doivent le synthétiser eux-mêmes de novo.",
+              why: "Toujours commencer une réponse d'examen sur les anti-métabolites par ce principe de toxicité sélective : l'homme mange sa vitamine B9, la bactérie doit la fabriquer !",
+              slideImg: "assets/ch07_figs/ch07_folate_select.png",
+              slideDia: "Dia 3 — Sulfamides, diaminopyrimidines et cible spécifique de l'acide folique",
+              slideCaption: "Différence eucaryotes (vitamine B9 alimentaire) vs procaryotes (synthèse bactérienne) pour l'acide folique.",
+              examNote: "Acide tétrahydrofolique = cofacteur purines/pyrimidines. Eucaryotes = vitamine B9 alimentaire ; procaryotes = synthèse endogène.",
+              apply(svg) { svg.querySelector('#c7-select').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 4–6 · DHPS + DHFR",
+              color: "purple",
+              fx: [420, 175],
+              title: "2. Blocage séquentiel : DHPS (sulfamides) et DHFR (triméthoprime)",
+              text: "La biosynthèse bactérienne comporte deux étapes ciblées en tandem. D'abord, la <b>dihydroptéroate synthase (DHPS)</b> condense l'<b>acide para-aminobenzoïque (PABA)</b> avec la ptéridine pour former l'acide ptéroïque, qui reçoit ensuite l'acide glutamique pour donner l'acide folique : les <b>sulfamides</b> (<b>sulfaméthoxazole, sulfadiazine</b>) miment le PABA et bloquent compétitivement la DHPS. Ensuite, la <b>dihydrofolate réductase (DHFR)</b> réduit l'acide dihydrofolique en <b>acide tétrahydrofolique</b> actif : le <b>triméthoprime</b> bloque cette deuxième enzyme. Attention à la dia 6 : « il y a sulfamide et sulfamide » — le groupement sulfamide existe aussi dans des antidiabétiques comme le <b>tolbutamide</b>, sans activité antibactérienne !",
+              why: "La dia 6 insiste sur le piège classique de chimie pharmaceutique : sulfamide antibactérien (amine aromatique en para, mime du PABA) ≠ sulfamide hypoglycémiant (sulfonylurée comme le tolbutamide).",
+              slideImg: "assets/ch07_figs/ch07_folate_dhps.png",
+              slideDia: "Dia 4 — Inhibition de la dihydroptéroate synthase (DHPS) par les sulfamides",
+              slideCaption: "Compétition structurale entre le PABA et le noyau sulfamide au niveau de la DHPS.",
+              examNote: "Sulfamides (sulfaméthoxazole, sulfadiazine) = inhibiteurs DHPS (analogues PABA). Triméthoprime = inhibiteur DHFR. Tolbutamide = sulfamide hypoglycémiant, PAS antibiotique.",
+              apply(svg) { svg.querySelector('#c7-select').setAttribute('opacity','1'); svg.querySelector('#c7-pathway').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 7–8 · Résistance & Indications",
+              color: "green",
+              fx: [420, 310],
+              title: "3. Synergie cotrimoxazole, résistances, indications & sulfasalazine",
+              text: "Pris isolément, sulfamides et triméthoprime sont <b>bactériostatiques</b>, mais leur combinaison (<b>SMX/TMP = cotrimoxazole</b>) exerce une <b>synergie</b> puissante à large spectre (Gram +, Gram − et certains parasites). Résistances : pour les sulfamides, <b>hyperproduction de PABA</b> ou <b>mutation de la DHPS</b> ; pour le triméthoprime, <b>surproduction de DHFR</b> ou <b>production d'une 2e DHFR de moindre affinité</b>. Indications clés : <b>infections urinaires et digestives non compliquées à Gram (−)</b>, <b>staphylocoques sensibles (MRSA communautaires)</b>, et antiparasitaire (<b>pneumonies à <i>Pneumocystis</i></b>, <b>toxoplasmose</b>). Cas particulier : la <b>sulfasalazine</b> est une prodrogue covalente peu résorbable (acide aminosalicylique + sulfamide) clivée dans le tube digestif pour libérer un anti-inflammatoire et un antibiotique dans la <b>maladie de Crohn</b> et les MICI.",
+              why: "La sulfasalazine (dia 8) est un exemple brillant de prodrogue ciblée vers le côlon grâce à son clivage bactérien local.",
+              slideImg: "assets/ch07_figs/ch07_sulfasalazine.png",
+              slideDia: "Dia 8 — Indications du cotrimoxazole et mécanisme prodrogue de la sulfasalazine",
+              slideCaption: "Clivage de la sulfasalazine dans le tube digestif en acide aminosalicylique (proche aspirine) et sulfamide.",
+              examNote: "SMX/TMP = synergie bactériostatique. Résistances : ↑PABA / mut. DHPS vs ↑DHFR / 2e DHFR. Sulfasalazine = prodrogue clivée dans le côlon (Crohn / MICI).",
+              apply(svg) { svg.querySelectorAll('#c7-select,#c7-pathway,#c7-ind,#c7-clin').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_cotrim_pk_ei",
+          tabTitle: "2. Cotrimoxazole : PK, G6PD & Interactions",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Cotrimoxazole (SMX/TMP) : PK, Grossesse, G6PD &amp; Interactions Critiques (Dias 9–14)</text>
+  <g id="c7-pk" opacity="0.25">
+    <rect x="36" y="56" width="374" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="223" y="80" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">Pharmacocinétique &amp; Grossesse (Dia 9)</text>
+    <text x="52" y="106" fill="#e2e8f0" font-size="11.5">• Bonne absorption orale (combinaison)</text>
+    <text x="52" y="126" fill="#e2e8f0" font-size="11.5">• Diffusion LCR (mais germes résistants)</text>
+    <text x="52" y="146" fill="#fde68a" font-size="11.5" font-weight="700">• Forte liaison prot. + passage placentaire</text>
+    <text x="52" y="168" fill="#fca5a5" font-size="11">  → Éviter grossesse (5 mg/j folates ; 3e trim. = ictère NN)</text>
+    <text x="52" y="190" fill="#cbd5e1" font-size="11">• Élimination rénale (IU) + foie (inhib. CYP2C9)</text>
+  </g>
+  <g id="c7-g6pd" opacity="0.25">
+    <rect x="430" y="56" width="374" height="158" rx="12" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+    <text x="617" y="80" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="700">Effets Secondaires &amp; Déficit G6PD (Dias 10–12)</text>
+    <text x="446" y="106" fill="#fecaca" font-size="11.5" font-weight="700">• Toxiallergies graves : Quincke, rash, dyspnée</text>
+    <text x="446" y="128" fill="#e2e8f0" font-size="11.5">• Troubles hématologiques : neutro-/thrombopénie</text>
+    <text x="446" y="152" fill="#f87171" font-size="11.5" font-weight="700">• HÉMOLYSE si déficit en G6PD (stress oxydatif !)</text>
+    <text x="446" y="176" fill="#fde68a" font-size="11.5" font-weight="700">• HYPERKALIÉMIE liée au triméthoprime !</text>
+  </g>
+  <g id="c7-inter" opacity="0.25">
+    <rect x="36" y="234" width="768" height="156" rx="12" fill="#450a0a" stroke="#f87171" stroke-width="2.5"/>
+    <text x="420" y="260" text-anchor="middle" fill="#fecaca" font-size="14" font-weight="700">INTERACTIONS MÉDICAMENTEUSES MAJEURES (Dia 13 — Schalekamp 2007)</text>
+    <text x="56" y="290" fill="#fde68a" font-size="12" font-weight="700">1. Déplacement protéines plasmatiques → ↑ effet : coumariniques (AVK), sulfamides hypoglycémiants, méthotrexate</text>
+    <text x="56" y="318" fill="#e2e8f0" font-size="12">2. Interférences métaboliques : ↓ métabolisme phénytoïne (sauf SMX), ↑ métabolisme ciclosporine</text>
+    <text x="56" y="352" fill="#fca5a5" font-size="13" font-weight="700">3. ★ ALERTE CLINIQUE : Triméthoprime + IECA → HYPERKALIÉMIE sévère &amp; risque accru de MORT SUBITE !</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#c7-pk,#c7-g6pd,#c7-inter').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "Dia 9 · PK & Grossesse",
+              color: "blue",
+              fx: [223, 135],
+              title: "4. Pharmacocinétique du cotrimoxazole et précautions pendant la grossesse",
+              text: "Le cotrimoxazole présente une <b>bonne absorption orale</b> et une large diffusion tissulaire, y compris dans les liquides interstitiels et le <b>LCR</b> (mais les germes des méningites sont aujourd'hui résistants). Il se caractérise par une <b>forte liaison aux protéines plasmatiques</b> et un <b>passage placentaire</b> : il faut donc l'<b>éviter pendant la grossesse</b> car il interfère avec le métabolisme de l'acide folique du fœtus (si vraiment indispensable, donner <b>5 mg/jour d'acide folique</b> à la mère), avec un risque supplémentaire au <b>dernier trimestre : l'ictère du nouveau-né</b> (déplacement de la bilirubine). Élimination rénale (expliquant l'indication urinaire) et métabolisme hépatique partiel, avec <b>inhibition du CYP2C9</b>.",
+              why: "Deux risques distincts pendant la grossesse : au 1er trimestre interférence avec les folates fœtaux (tube neural), et au 3e trimestre ictère nucléaire du nouveau-né par déplacement de la bilirubine !",
+              slideImg: "assets/ch07_figs/ch07_folate_dhfr.png",
+              slideDia: "Dia 5 & 9 — Action sur la DHFR et impact sur le métabolisme des folates chez le fœtus",
+              slideCaption: "Le passage placentaire et l'inhibition de la DHFR imposent d'éviter le cotrimoxazole pendant la grossesse.",
+              examNote: "Passage placentaire → éviter grossesse (si requis : +5 mg/j acide folique ; 3e trim. = ictère du nouveau-né). Élimination rénale + inhibiteur CYP2C9.",
+              apply(svg) { svg.querySelector('#c7-pk').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 10–12 · EI & G6PD",
+              color: "red",
+              fx: [617, 135],
+              title: "5. Effets secondaires : toxiallergies, hématotoxicité, hyperkaliémie et déficit G6PD",
+              text: "Quatre grands volets d'effets secondaires (dias 10–12) : 1) des <b>réactions toxiallergiques potentiellement graves</b> (œdème de Quincke, troubles respiratoires, rash cutané sévère) ; 2) des <b>troubles hématologiques</b> (neutropénie, thrombopénie) ; 3) une <b>hyperkaliémie</b> spécifiquement induite par le <b>triméthoprime</b> (qui bloque les canaux sodiques tubulaires à la manière de l'amiloride) ; et 4) une <b>anémie hémolytique aiguë chez les patients déficients en glucose-6-phosphate déshydrogénase (G6PD)</b>. Madame Van Bambeke consacre deux dias entières au déficit G6PD : sans G6PD, le globule rouge ne régénère plus le NADPH et le glutathion réduit, et éclate face aux médicaments oxydants (sulfamides, nitrofurantoïne, phénicolés, etc.).",
+              why: "Le déficit en G6PD est le déficit enzymatique le plus fréquent au monde : savoir expliquer le mécanisme oxydatif (défaut de NADPH → glutathion) rapporte toujours des points !",
+              slideImg: "assets/ch07_figs/ch07_g6pd.png",
+              slideDia: "Dia 11 — Hémolyse chez les patients déficients en G6PD : pourquoi ?",
+              slideCaption: "Rôle protecteur de la G6PD contre le stress oxydatif dans le globule rouge face aux médicaments hémolytiques.",
+              examNote: "EI cotrimoxazole : toxiallergies graves (Quincke), neutro/thrombopénie, hyperkaliémie (triméthoprime) et hémolyse si déficit en G6PD.",
+              apply(svg) { svg.querySelector('#c7-pk').setAttribute('opacity','1'); svg.querySelector('#c7-g6pd').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 13–14 · Interactions & Bilan",
+              color: "amber",
+              fx: [420, 312],
+              title: "6. Interactions médicamenteuses critiques : AVK, MTX et alerte TMP + IECA",
+              text: "La dia 13 rassemble des interactions majeures de pharmacie clinique. D'abord, par <b>déplacement de la liaison aux protéines plasmatiques</b> (et inhibition CYP2C9), les sulfamides augmentent dangereusement l'effet des <b>anticoagulants coumariniques (AVK)</b>, des <b>sulfamides hypoglycémiants</b> (hypoglycémie) et du <b>méthotrexate</b> (toxicité hématologique). Ensuite, par interférence métabolique, ils diminuent le métabolisme de la <b>phénytoïne</b> (sauf le sulfaméthoxazole) et augmentent celui de la <b>ciclosporine</b>. Enfin, alerte rouge : l'association <b>triméthoprime + IECA</b> expose à une <b>hyperkaliémie sévère et un risque accru de mort subite</b> (étude Schalekamp 2007 : « Mieux vaut prévenir que guérir »).",
+              why: "L'association cotrimoxazole + AVK et l'association cotrimoxazole + IECA font partie des interactions les plus surveillées au comptoir en Belgique !",
+              slideImg: "assets/ch07_figs/ch07_g6pd.png",
+              slideDia: "Dia 13–14 — Interactions médicamenteuses et synthèse des sulfamides",
+              slideCaption: "Déplacement protéique (AVK, sulfamides hypoglycémiants, MTX) et hyperkaliémie fatale avec les IECA.",
+              examNote: "Déplace AVK, sulfamides hypoglycémiants, méthotrexate. Inhibe CYP2C9. Triméthoprime + IECA = hyperkaliémie sévère / mort subite !",
+              apply(svg) { svg.querySelectorAll('#c7-pk,#c7-g6pd,#c7-inter').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_nitro",
+          tabTitle: "3. Nitroimidazoles & Nitrofuranes",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Comparaison Rédox : Nitroimidazoles (Anaérobes) vs Nitrofuranes (Urinaires) (Dias 15–24)</text>
+  <g id="c7-metro-meca" opacity="0.25">
+    <rect x="36" y="56" width="374" height="156" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="223" y="80" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">NITROIMIDAZOLES : Action PFOR (Dias 15–18)</text>
+    <text x="52" y="106" fill="#e2e8f0" font-size="11.5">• Métronidazole, Ornidazole, Tinidazole (groupe NO₂)</text>
+    <text x="52" y="128" fill="#7dd3fc" font-size="11.5" font-weight="700">• Activation PFOR / Ferrédoxine (potentiel rédox BAS)</text>
+    <text x="52" y="150" fill="#cbd5e1" font-size="11">  → transfert d'1 électron → radical libre toxique ADN</text>
+    <text x="52" y="176" fill="#6ee7b7" font-size="11.5" font-weight="700">• STRICTEMENT anaérobes &amp; micro-aérophiles !</text>
+  </g>
+  <g id="c7-metro-clin" opacity="0.25">
+    <rect x="36" y="228" width="374" height="162" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="223" y="252" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="700">Métronidazole : PK, EI &amp; Indications (Dias 19–20)</text>
+    <text x="52" y="276" fill="#e2e8f0" font-size="11">• Voies orale, rectale, vaginale · Diffuse bien dans LCR</text>
+    <text x="52" y="296" fill="#e2e8f0" font-size="11">• Ind. : C. diff., B. fragilis, H. pylori, abcès, Trichomonas</text>
+    <text x="52" y="320" fill="#fca5a5" font-size="11.5" font-weight="700">• + Alcool = EFFET DISULFIRAM (↑ sérotonine SNC)</text>
+    <text x="52" y="342" fill="#fde68a" font-size="11">• + Warfarine (↓ métab.) · Inhibiteur CYP3A4</text>
+    <text x="52" y="364" fill="#fca5a5" font-size="11">• EI : paresthésies, neuropathies, encéphalopathie, agranulo.</text>
+  </g>
+  <g id="c7-furane" opacity="0.25">
+    <rect x="430" y="56" width="374" height="334" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+    <text x="617" y="82" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="700">NITROFURANES : Nitrofurantoïne (Dias 21–24)</text>
+    <text x="448" y="112" fill="#d1fae5" font-size="11.5">• Nitrofurantoïne (R=H) &amp; Nifurtoïnol (R=CH₂OH)</text>
+    <text x="448" y="138" fill="#6ee7b7" font-size="11.5" font-weight="700">• Réduction à potentiel MOINS NÉGATIF :</text>
+    <text x="448" y="158" fill="#d1fae5" font-size="11">  → Spectre AÉROBIE (Gram −, coques Gram +) ! Bactéricide</text>
+    <rect x="448" y="176" width="338" height="62" rx="8" fill="#064e3b"/>
+    <text x="617" y="199" text-anchor="middle" fill="#fef08a" font-size="11.5" font-weight="700">Concentration thérapeutique UNIQUEMENT dans l'urine</text>
+    <text x="617" y="221" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="700">→ IU basses non compliquées · CI si IR !</text>
+    <text x="448" y="264" fill="#fde68a" font-size="11">• Colore les urines en jaune/brun · Troubles GI, allergies</text>
+    <text x="448" y="288" fill="#fca5a5" font-size="11.5" font-weight="700">• Hémolyse réversible si déficit en G6PD</text>
+    <text x="448" y="316" fill="#f87171" font-size="11.5" font-weight="700">• Usage prolongé :</text>
+    <text x="448" y="338" fill="#fecaca" font-size="11.5">  1. Infiltrations pulmonaires diffuses réversibles</text>
+    <text x="448" y="360" fill="#fecaca" font-size="11.5">  2. Polynévrite (surtout chez l'insuffisant rénal !)</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#c7-metro-meca,#c7-metro-clin,#c7-furane').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "Dias 15–18 · Nitroimidazoles",
+              color: "blue",
+              fx: [223, 134],
+              title: "7. Nitroimidazoles : structure, spectre anaérobie et activation par la PFOR",
+              text: "Les <b>nitroimidazoles</b> (<b>métronidazole, ornidazole, tinidazole</b>) possèdent un noyau imidazole porteur d'un <b>groupement nitro (–NO₂)</b> indispensable à l'activité. Ce sont des prodrogues activées <b>uniquement chez les anaérobes et micro-aérophiles</b>, car leur réduction exige un <b>potentiel rédox très bas</b> : le complexe <b>pyruvate-ferrédoxine oxydoréductase (PFOR)</b> oxyde le pyruvate en acétyl-CoA et réduit la <b>ferrédoxine</b>, qui transfère un électron unique au métronidazole pour former un <b>radical libre toxique</b> détruisant l'ADN. Spectre : <i>Helicobacter pylori</i> (extra- et intracellulaire), <i>Campylobacter</i>, <i>Clostridium difficile</i>, autres anaérobes (<i>B. fragilis</i>) et parasites anaérobies.",
+              why: "Nos cellules humaines et les bactéries aérobies n'ont pas de système rédox suffisamment négatif (pas de PFOR) : le métronidazole reste donc inactif chez elles !",
+              slideImg: "assets/ch07_figs/ch07_metro_pfor.png",
+              slideDia: "Dia 18 — Activation du métronidazole par le complexe PFOR / ferrédoxine",
+              slideCaption: "Réduction mono-électronique du groupement nitro générant un radical libre toxique uniquement en milieu anaérobie.",
+              examNote: "Métronidazole, ornidazole, tinidazole : groupe NO₂ activé par PFOR/ferrédoxine (potentiel rédox bas) → strictement anaérobes et micro-aérophiles.",
+              apply(svg) { svg.querySelector('#c7-metro-meca').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 19–20 · Métronidazole Clinique",
+              color: "amber",
+              fx: [223, 308],
+              title: "8. Métronidazole : PK, effet disulfiram, toxicités et indications",
+              text: "Le métronidazole est bien absorbé par <b>voies orale, rectale et vaginale</b>, diffuse largement dans les liquides et le <b>LCR</b> (utile dans les <b>abcès cérébraux</b> !), s'élimine par voie rénale et inhibe le <b>CYP3A4</b>. Interactions majeures : avec l'<b>alcool</b>, <b>effet disulfiram</b> (expliqué dans le cours par une augmentation de la sérotonine dans le SNC) ; avec les anticoagulants oraux, réduction du métabolisme de la <b>warfarine</b>. Effets secondaires : <b>troubles neurologiques</b> (paresthésies, neuropathies périphériques, encéphalopathies) et <b>troubles hématologiques</b> (agranulocytose). Indications (dia 20) : <i>C. difficile</i> et <i>C. perfringens</i>, infections abdominales/gynécologiques à <i>B. fragilis</i>, <i>H. pylori</i> (en association), abcès cérébraux et abdominaux, <i>Trichomonas</i>.",
+              why: "N'oubliez pas la diffusion dans le LCR du métronidazole : c'est un atout majeur pour les abcès cérébraux à germes anaérobies !",
+              slideImg: "assets/ch07_figs/ch07_metro_struct.png",
+              slideDia: "Dia 16 & 19–20 — Nitroimidazoles : structure, PK, effet disulfiram et indications",
+              slideCaption: "Bonne diffusion tissulaire et LCR, mais interdiction d'alcool (effet disulfiram) et surveillance warfarine.",
+              examNote: "Métronidazole : diffuse dans LCR (abcès cérébraux), inhibe CYP3A4, effet disulfiram avec alcool, ↑ warfarine, neuropathies/encéphalopathies/agranulocytose.",
+              apply(svg) { svg.querySelector('#c7-metro-meca').setAttribute('opacity','1'); svg.querySelector('#c7-metro-clin').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "Dias 21–24 · Nitrofuranes",
+              color: "green",
+              fx: [617, 220],
+              title: "9. Nitrofuranes (nitrofurantoïne) : potentiel rédox, IU basses, CI IR et poumon",
+              text: "Les <b>nitrofuranes</b> (<b>nitrofurantoïne</b>, R=H ; <b>nifurtoïnol</b>, R=CH₂OH) portent eux aussi un groupement nitro, mais sur un noyau furane : leur différence clé avec les nitroimidazoles est une <b>activation par réduction enzymatique à un potentiel rédox moins négatif</b>, ce qui élargit leur spectre aux <b>bactéries aérobies</b> (Gram −, coques Gram + et certains anaérobes) avec une action <b>bactéricide</b>. PK : concentration thérapeutique <b>uniquement dans l'urine</b> → indiqués en <b>prophylaxie et traitement des infections urinaires basses non compliquées</b>, et <b>contre-indiqués en insuffisance rénale</b> ! Ils colorent l'urine en jaune/brun. EI : troubles digestifs (compliance difficile), allergies cutanées, <b>hémolyse réversible si déficit G6PD</b>, et en <b>usage prolongé</b> : <b>infiltrations pulmonaires diffuses réversibles</b> et <b>polynévrite</b> (surtout si insuffisance rénale).",
+              why: "Piège d'examen classique : la nitrofurantoïne ne traite JAMAIS une pyélonéphrite ni une infection systémique (taux tissulaires nuls), uniquement la cystite basse simple chez un patient à fonction rénale correcte !",
+              slideImg: "assets/ch07_figs/ch07_nitrofurane.png",
+              slideDia: "Dia 22 — Structure des nitrofuranes et différence de potentiel rédox",
+              slideCaption: "Réduction à potentiel moins négatif conférant un spectre aérobie urinaire bactéricide.",
+              examNote: "Nitrofurantoïne : potentiel rédox moins négatif (aérobies), concentration urinaire seule → IU basses simples, CI si IR, urines jaunes/brunes, G6PD, poumon + polynévrite si prolongé.",
+              apply(svg) { svg.querySelectorAll('#c7-metro-meca,#c7-metro-clin,#c7-furane').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initChapter(window.CHAPTER_DATA);
+  </script>
+</body>
+</html>

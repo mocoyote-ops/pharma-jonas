@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="creme">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Carte Interactive des Antidépresseurs — Pr Hermans (WFARM2114)</title>
+<style>
+  :root, [data-theme="creme"] {
+    --bg: #f8f5ef;
+    --surface: #ffffff;
+    --surface-2: #f2ede3;
+    --border: #dfd7c8;
+    --text: #22201c;
+    --muted: #655f55;
+    --accent: #2c5f8a;
+    --accent-soft: #e6eff7;
+    --zone-na: rgba(217, 119, 134, 0.16);
+    --zone-na-border: rgba(190, 75, 95, 0.35);
+    --zone-na-text: #9a2f43;
+    --zone-mix: rgba(148, 163, 184, 0.14);
+    --zone-mix-border: rgba(100, 116, 139, 0.32);
+    --zone-mix-text: #475569;
+    --zone-5ht: rgba(217, 179, 67, 0.18);
+    --zone-5ht-border: rgba(168, 132, 24, 0.38);
+    --zone-5ht-text: #856404;
+    --shadow: 0 4px 18px rgba(34, 32, 28, 0.06);
+  }
+  [data-theme="blanc"] {
+    --bg: #f7f9fc;
+    --surface: #ffffff;
+    --surface-2: #eef2f7;
+    --border: #d8e0ea;
+    --text: #161e2e;
+    --muted: #5a677a;
+    --accent: #1d4ed8;
+    --accent-soft: #e8f0fe;
+    --zone-na: rgba(225, 29, 72, 0.09);
+    --zone-na-border: rgba(225, 29, 72, 0.28);
+    --zone-na-text: #9f1239;
+    --zone-mix: rgba(100, 116, 139, 0.09);
+    --zone-mix-border: rgba(100, 116, 139, 0.28);
+    --zone-mix-text: #334155;
+    --zone-5ht: rgba(202, 138, 4, 0.11);
+    --zone-5ht-border: rgba(202, 138, 4, 0.30);
+    --zone-5ht-text: #854d0e;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="sauge"] {
+    --bg: #eef3ef;
+    --surface: #fafcfa;
+    --surface-2: #e3ece5;
+    --border: #c9d9cc;
+    --text: #1c2820;
+    --muted: #4f6356;
+    --accent: #2d6a4f;
+    --accent-soft: #dff0e6;
+    --zone-na: rgba(196, 98, 112, 0.14);
+    --zone-na-border: rgba(176, 76, 90, 0.32);
+    --zone-na-text: #8c2f3e;
+    --zone-mix: rgba(110, 128, 120, 0.13);
+    --zone-mix-border: rgba(95, 115, 105, 0.30);
+    --zone-mix-text: #3e5248;
+    --zone-5ht: rgba(198, 165, 65, 0.16);
+    --zone-5ht-border: rgba(160, 128, 35, 0.34);
+    --zone-5ht-text: #7a5c0c;
+    --shadow: 0 4px 18px rgba(28, 40, 32, 0.06);
+  }
+  [data-theme="nordique"] {
+    --bg: #edf1f5;
+    --surface: #f8fafc;
+    --surface-2: #e2e8f0;
+    --border: #cbd5e1;
+    --text: #1e293b;
+    --muted: #52637a;
+    --accent: #3b6ea5;
+    --accent-soft: #e0ecf8;
+    --zone-na: rgba(190, 90, 110, 0.13);
+    --zone-na-border: rgba(175, 75, 95, 0.30);
+    --zone-na-text: #882d40;
+    --zone-mix: rgba(100, 116, 139, 0.12);
+    --zone-mix-border: rgba(100, 116, 139, 0.28);
+    --zone-mix-text: #334155;
+    --zone-5ht: rgba(195, 158, 55, 0.15);
+    --zone-5ht-border: rgba(165, 130, 30, 0.34);
+    --zone-5ht-text: #7c5b08;
+    --shadow: 0 4px 18px rgba(30, 41, 59, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  /* Header */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .title-block p {
+    margin: 2px 0 0;
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+  .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .theme-group {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .theme-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .theme-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  /* Toolbar */
+  .toolbar {
+    max-width: 1440px;
+    margin: 14px auto 0;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .pill:hover { border-color: var(--accent); }
+  .pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .pill.toggle-on {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .pill.quiz-on {
+    background: #b45309;
+    color: #fff;
+    border-color: #b45309;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Main layout */
+  .main-grid {
+    max-width: 1440px;
+    margin: 14px auto 28px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Map container */
+  .map-card {
+    padding: 16px 18px 18px;
+  }
+  .map-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .map-header h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .map-subtitle {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  svg#chart {
+    width: 100%;
+    min-width: 680px;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+
+  /* Legend under chart */
+  .legend-bar {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    align-items: center;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .halo-demo {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2.5px dashed #b91c1c;
+    display: inline-block;
+  }
+  .arrow-demo {
+    width: 24px;
+    height: 2px;
+    background: #1d4ed8;
+    position: relative;
+    display: inline-block;
+  }
+  .arrow-demo::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: -3px;
+    border-left: 6px solid #1d4ed8;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+  }
+
+  /* Atypical section */
+  .atypical-section {
+    margin-top: 16px;
+    padding: 14px 16px;
+  }
+  .atypical-section h3 {
+    margin: 0 0 4px;
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+  .atypical-section p.sub {
+    margin: 0 0 12px;
+    font-size: 0.79rem;
+    color: var(--muted);
+  }
+  .atypical-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+  }
+  .atyp-card {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .atyp-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .atyp-card.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .atyp-card .name {
+    font-weight: 700;
+    font-size: 0.88rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .atyp-card .brand {
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .atyp-card .mech {
+    font-size: 0.76rem;
+    margin-top: 6px;
+    color: var(--text);
+  }
+  .badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Side Detail Panel */
+  .detail-panel {
+    padding: 16px 18px;
+    position: sticky;
+    top: 74px;
+  }
+  .detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .detail-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .detail-brand {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .kv-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .kv-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+  .kv-box .lbl {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .kv-box .val {
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* Receptor bars (3rd dimension) */
+  .section-lbl {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 14px 0 6px;
+  }
+  .rec-row {
+    display: grid;
+    grid-template-columns: 112px 1fr 34px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 0.78rem;
+  }
+  .rec-bar-bg {
+    height: 9px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .rec-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .rec-val {
+    text-align: right;
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .info-box {
+    background: var(--surface-2);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    padding: 9px 11px;
+    font-size: 0.81rem;
+    margin-top: 10px;
+  }
+  .info-box.warn {
+    border-left-color: #b91c1c;
+    background: rgba(185, 28, 28, 0.07);
+  }
+  .info-box.meta {
+    border-left-color: #1d4ed8;
+    background: rgba(29, 78, 216, 0.07);
+  }
+  .info-box strong { display: block; margin-bottom: 2px; font-size: 0.78rem; }
+
+  /* Compare bar */
+  .compare-box {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .compare-select {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  /* Quiz banner */
+  .quiz-banner {
+    display: none;
+    background: #fef3c7;
+    color: #78350f;
+    border: 1px solid #f59e0b;
+    border-radius: 10px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .quiz-banner.show { display: flex; }
+
+  /* SVG node styling */
+  .drug-node { cursor: pointer; transition: opacity 0.2s; }
+  .drug-node.dimmed { opacity: 0.16; }
+  .drug-node:hover circle.main-dot { stroke-width: 3; }
+  .drug-label {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--text);
+    pointer-events: none;
+  }
+  .drug-sub {
+    font-size: 10px;
+    font-weight: 600;
+    fill: var(--muted);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-block">
+    <h1>Carte Interactive des Antidépresseurs — Pr Hermans (Ch. 3)</h1>
+    <p>Axe vertical : Ratio réel <strong>NA : 5-HT</strong> (Rang &amp; Dale) · Axe horizontal : <strong>Sédatif ↔ Stimulant</strong> · 3<sup>e</sup> dimension : <strong>Autres récepteurs (M1, H1, α1)</strong> &amp; <strong>Métabolites actifs</strong></p>
+  </div>
+  <div class="header-controls">
+    <div class="theme-group" title="Choisir un thème reposant">
+      <button class="theme-btn active" data-set-theme="creme">Crème</button>
+      <button class="theme-btn" data-set-theme="blanc">Blanc</button>
+      <button class="theme-btn" data-set-theme="sauge">Sauge</button>
+      <button class="theme-btn" data-set-theme="nordique">Nordique</button>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="pill-group" id="familyFilters">
+    <button class="pill active" data-family="ALL">Tous</button>
+    <button class="pill" data-family="ATC"><span class="dot" style="background:#b91c1c"></span>ATC (1G / 2G)</button>
+    <button class="pill" data-family="ISRS"><span class="dot" style="background:#0f766e"></span>ISRS</button>
+    <button class="pill" data-family="IRSN_IRN"><span class="dot" style="background:#1d4ed8"></span>IRSN &amp; IRN</button>
+  </div>
+
+  <div class="pill-group">
+    <button class="pill toggle-on" id="btnMetabolites">➔ Flèches métabolites / dose</button>
+    <button class="pill toggle-on" id="btnReceptors">◎ Halo autres cibles (M1/H1/α1)</button>
+    <button class="pill" id="btnQuiz">🎯 Mode Test (Masquer noms)</button>
+  </div>
+</div>
+
+<div class="main-grid">
+  <!-- LEFT COLUMN: 2D+3D MAP + ATYPICALS -->
+  <div>
+    <div class="card map-card">
+      <div class="quiz-banner" id="quizBanner">
+        <span>🎯 Mode Test actif : essaie d'identifier chaque pastille selon sa position (NA:5-HT + sédatif/stimulant), puis clique dessus pour révéler la molécule !</span>
+        <button class="pill" id="btnRevealAll" style="padding:4px 10px;font-size:0.75rem;">Tout révéler</button>
+      </div>
+
+      <div class="map-header">
+        <h2>Position réelle sur les 3 axes pharmacologiques</h2>
+        <span class="map-subtitle">Clique sur n'importe quel médicament pour voir sa fiche d'examen et son profil de récepteurs →</span>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="chart" viewBox="0 0 860 590" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-item"><span class="dot" style="background:#b91c1c;width:11px;height:11px;"></span> <strong>ATC</strong> (tri/tétracycliques)</span>
+        <span class="legend-item"><span class="dot" style="background:#0f766e;width:11px;height:11px;"></span> <strong>ISRS</strong> (5-HT sélectifs)</span>
+        <span class="legend-item"><span class="dot" style="background:#1d4ed8;width:11px;height:11px;"></span> <strong>IRSN / IRN</strong> (sans M1/H1/α1)</span>
+        <span class="legend-item"><span class="halo-demo"></span> <strong>Halo rouge</strong> = blocage M1 / H1 / α1 (effets II<sup>aires</sup>)</span>
+        <span class="legend-item"><span class="arrow-demo"></span> <strong>Flèche</strong> = glissement vers NA (métabolite actif ou haute dose)</span>
+      </div>
+    </div>
+
+    <!-- ATYPICALS / OTHER MECHANISMS -->
+    <div class="card atypical-section">
+      <h3>Autres antidépresseurs hors axe pur NA / 5-HT (mécanismes particuliers du cours)</h3>
+      <p class="sub">Ces molécules n'agissent pas simplement par inhibition de recapture 5-HT/NA — clique dessus pour afficher leur profil complet à droite.</p>
+      <div class="atypical-grid" id="atypicalGrid"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN: DETAIL + 3RD DIMENSION PROFILE -->
+  <aside class="card detail-panel" id="detailPanel">
+    <!-- Filled dynamically -->
+  </aside>
+</div>
+
+<script>
+const DRUGS = [
+  // === NA-SELECTIVE (10 -> 1000) ===
+  {
+    id: "reboxetine",
+    name: "Réboxétine",
+    brand: "Edronax®",
+    family: "IRSN_IRN",
+    familyLabel: "IRN (Inhibiteur sélectif recapture NA)",
+    color: "#1d4ed8",
+    ratio: 900,
+    ratioText: "~900–1000 : 1 (NA pur)",
+    zone: "NA-sélectif",
+    xScore: 90, // -100 sédatif -> +100 très stimulant
+    xLabel: "Très stimulant",
+    hasSideTargets: false,
+    receptors: { SERT: 5, NET: 98, DAT: 5, M1: 5, H1: 5, A1: 5 },
+    metabolite: null,
+    summary: "Inhibiteur sélectif de la recapture de la noradrénaline (IRN pur), sans les effets secondaires muscariniques/histaminiques des ATC.",
+    examTips: "Très stimulant → utilisé uniquement en add-on (ou on lui préfère une alternative « tout-en-un » comme la venlafaxine). Cible surtout les troubles biologiques / apathie."
+  },
+  {
+    id: "maprotiline",
+    name: "Maprotiline",
+    brand: "Ludiomil®",
+    family: "ATC",
+    familyLabel: "Tétracyclique (2e génération)",
+    color: "#b91c1c",
+    ratio: 520,
+    ratioText: "~500–600 : 1 (NA-sélectif)",
+    zone: "NA-sélectif",
+    xScore: -68,
+    xLabel: "Sédatif (++)",
+    hasSideTargets: true,
+    receptors: { SERT: 10, NET: 92, DAT: 5, M1: 60, H1: 88, A1: 55 },
+    metabolite: null,
+    summary: "Antidépresseur tétracyclique de 2e génération, très sélectif sur la recapture de la NA, mais avec fort blocage H1 (sédatif ++).",
+    examTips: "Piège d'examen : bien que NA-sélectif, il est SÉDATIF (++) à cause de H1 ! Attention : abaisse fortement le seuil épileptique (comme bupropione, clozapine, tramadol)."
+  },
+  {
+    id: "desipramine",
+    name: "Désipramine",
+    brand: "(métabolite de l'imipramine)",
+    family: "ATC",
+    familyLabel: "ATC 1re génération (amine IIaire)",
+    color: "#b91c1c",
+    ratio: 120,
+    ratioText: "~120 : 1 (NA-sélectif)",
+    zone: "NA-sélectif",
+    xScore: 28,
+    xLabel: "Peu sédatif / légèrement stimulant",
+    hasSideTargets: true,
+    receptors: { SERT: 20, NET: 92, DAT: 5, M1: 50, H1: 35, A1: 50 },
+    metabolite: "Métabolite actif déméthylé de l'IMIPRAMINE : la déméthylation en bout de chaîne latérale fait basculer l'activité fortement vers NA > 5-HT.",
+    summary: "ATC 1G très orienté NA. Exemple classique du Pr Hermans pour illustrer l'effet de la déméthylation hépatique.",
+    examTips: "Retenir la flèche : Imipramine (mixte ~1:1) → déméthylation → Désipramine (NA-sélectif ~120:1)."
+  },
+  {
+    id: "protriptyline",
+    name: "Protriptyline",
+    brand: "(ATC -ptyline)",
+    family: "ATC",
+    familyLabel: "ATC 1re génération",
+    color: "#b91c1c",
+    ratio: 26,
+    ratioText: "~25 : 1 (NA-sélectif)",
+    zone: "NA-sélectif",
+    xScore: 38,
+    xLabel: "Plutôt stimulant",
+    hasSideTargets: true,
+    receptors: { SERT: 25, NET: 85, DAT: 5, M1: 65, H1: 30, A1: 45 },
+    metabolite: null,
+    summary: "Présent sur le graphique Rang & Dale du cours dans la zone NA-sélective (entre nortriptyline et désipramine).",
+    examTips: "Peu utilisé en pratique belge, mais présent sur l'axe officiel du cours."
+  },
+  {
+    id: "nortriptyline",
+    name: "Nortriptyline",
+    brand: "Nortrilen®",
+    family: "ATC",
+    familyLabel: "ATC 1re génération (amine IIaire)",
+    color: "#b91c1c",
+    ratio: 13.5,
+    ratioText: "~14 : 1 (NA-sélectif)",
+    zone: "NA-sélectif",
+    xScore: 12,
+    xLabel: "Non sédatif (-)",
+    hasSideTargets: true,
+    receptors: { SERT: 30, NET: 85, DAT: 5, M1: 55, H1: 40, A1: 55 },
+    metabolite: "Métabolite actif déméthylé de l'AMITRIPTYLINE : renforce la balance NA > 5-HT et perd une grande partie de la sédation.",
+    summary: "ATC 1G orienté NA, beaucoup moins sédatif (-) que l'amitriptyline.",
+    examTips: "Douleur chronique (voies descendantes inhibitrices surtout NA !). Retenir la flèche Amitriptyline → Nortriptyline."
+  },
+
+  // === NON-SELECTIVE (0.1 -> 10) ===
+  {
+    id: "duloxetine",
+    name: "Duloxétine",
+    brand: "Cymbalta®",
+    family: "IRSN_IRN",
+    familyLabel: "IRSN (ajouté du cours, diapo 28)",
+    color: "#1d4ed8",
+    ratio: 2.8,
+    ratioText: "Mixte NA + 5-HT (composante NA marquée)",
+    zone: "Non-sélectif (NA + 5-HT)",
+    xScore: 22,
+    xLabel: "Neutre à légèrement stimulant",
+    hasSideTargets: false,
+    receptors: { SERT: 75, NET: 80, DAT: 10, M1: 5, H1: 5, A1: 5 },
+    metabolite: null,
+    summary: "Inhibiteur de la recapture NA + 5-HT sans blocage M1/H1/α1. Le Pr Hermans souligne son effet NA marqué utile dans la douleur chronique.",
+    examTips: "Douleur chronique : contrairement à l'amitriptyline (faible dose), la duloxétine s'utilise aux MÊMES DOSES que pour la dépression !"
+  },
+  {
+    id: "venlafaxine_high",
+    name: "Venlafaxine (haute dose + ODV)",
+    brand: "Efexor® 150–300 mg/j",
+    family: "IRSN_IRN",
+    familyLabel: "IRSN — Phase haute dose & métabolite ODV",
+    color: "#1d4ed8",
+    ratio: 1.6,
+    ratioText: "5-HT + NA (renforcé par ODV)",
+    zone: "Non-sélectif (NA + 5-HT)",
+    xScore: 62,
+    xLabel: "Plutôt stimulant",
+    hasSideTargets: false,
+    receptors: { SERT: 85, NET: 72, DAT: 10, M1: 5, H1: 5, A1: 5 },
+    metabolite: "CYP2D6 → O-desméthylvenlafaxine (ODV, métabolite actif, t½ = 11h vs 5h pour venlafaxine), qui RENFORCE l'effet noradrénergique !",
+    summary: "À dose élevée (≥150–300 mg/j) et via l'accumulation de son métabolite ODV, la venlafaxine quitte le profil ISRS pur pour devenir un vrai IRSN stimulant.",
+    examTips: "Top vente ! Toujours en libération prolongée (Efexor Exel®). Attention au syndrome de discontinuation sévère à l'arrêt brutal. Combo classique : Remergon® + Efexor®."
+  },
+  {
+    id: "amitriptyline",
+    name: "Amitriptyline",
+    brand: "Redomex®",
+    family: "ATC",
+    familyLabel: "ATC 1re génération (amine IIIaire)",
+    color: "#b91c1c",
+    ratio: 1.25,
+    ratioText: "~1,2 : 1 (Non-sélectif)",
+    zone: "Non-sélectif (NA + 5-HT)",
+    xScore: -80,
+    xLabel: "Très sédatif (++)",
+    hasSideTargets: true,
+    receptors: { SERT: 75, NET: 78, DAT: 5, M1: 95, H1: 95, A1: 85 },
+    metabolite: "Déméthylé (CYP2D6) en NORTRIPTYLINE → remonte dans la zone NA-sélective !",
+    summary: "Chef de file des « -ptylines ». Efficace mais très sale pharmacologiquement : fort blocage M1 (atropinique), H1 (sédation ++, prise de poids) et α1 (hypotension orthostatique).",
+    examTips: "Très déconseillé chez la personne âgée, dangereux en overdose (arythmies). Utilisé à FAIBLE DOSE (10 mg 3×/j) dans la douleur chronique et dans l'énurésie nocturne."
+  },
+  {
+    id: "imipramine",
+    name: "Imipramine",
+    brand: "Tofranil®",
+    family: "ATC",
+    familyLabel: "ATC 1re génération (amine IIIaire)",
+    color: "#b91c1c",
+    ratio: 0.9,
+    ratioText: "~1 : 1 (Non-sélectif)",
+    zone: "Non-sélectif (NA + 5-HT)",
+    xScore: -42,
+    xLabel: "Sédatif (+)",
+    hasSideTargets: true,
+    receptors: { SERT: 75, NET: 75, DAT: 5, M1: 75, H1: 70, A1: 75 },
+    metabolite: "Déméthylé (CYP1A2) en DÉSIPRAMINE → bondit dans la zone NA-sélective (~120:1) !",
+    summary: "Chef de file des « -pramines ». Exemple type du cours pour le métabolisme par déméthylation en métabolite actif.",
+    examTips: "Métabolisé par CYP1A2 (attention aux ISRS inhibiteurs comme fluvoxamine → toxicité ATC !). Aussi utilisé dans l'énurésie nocturne."
+  },
+  {
+    id: "clomipramine",
+    name: "Clomipramine",
+    brand: "Anafranil®",
+    family: "ATC",
+    familyLabel: "ATC 1re génération",
+    color: "#b91c1c",
+    ratio: 0.18,
+    ratioText: "~0,18 : 1 (ATC le plus 5-HT)",
+    zone: "Non-sélectif (limite 5-HT)",
+    xScore: -48,
+    xLabel: "Sédatif (+)",
+    hasSideTargets: true,
+    receptors: { SERT: 92, NET: 55, DAT: 5, M1: 80, H1: 75, A1: 75 },
+    metabolite: "Déméthylation (CYP1A2/2D6) en desméthylclomipramine (qui renforce aussi la composante NA).",
+    summary: "L'ATC le plus sérotoninergique du graphique, juste au-dessus de la ligne 0,1.",
+    examTips: "Risque de syndrome sérotoninergique en association. Métabolisé par CYP1A2 et 2D6."
+  },
+
+  // === 5-HT-SELECTIVE (0.001 -> 0.1) ===
+  {
+    id: "fluoxetine",
+    name: "Fluoxétine",
+    brand: "Prozac®",
+    family: "ISRS",
+    familyLabel: "ISRS",
+    color: "#0f766e",
+    ratio: 0.068,
+    ratioText: "~0,07 : 1 (5-HT sélectif)",
+    zone: "5-HT-sélectif",
+    xScore: 56,
+    xLabel: "Plutôt stimulant",
+    hasSideTargets: false,
+    receptors: { SERT: 88, NET: 22, DAT: 10, M1: 5, H1: 5, A1: 5 },
+    metabolite: "Métabolisée en NORFLUOXÉTINE (métabolite actif, t½ = 7 jours !). Délai de wash-out de 5 semaines avant un IMAO !",
+    summary: "ISRS plutôt stimulant et anorexigène (utilisé aussi dans la boulimie).",
+    examTips: "Pièges majeurs : 1) t½ très longue (norfluoxétine = 7j → 5 sem avant IMAO) ; 2) Inhibe 4 CYP (3A4, 2D6, 2C9, 2C19) ; 3) Attention levée d'inhibition / suicide en début de traitement."
+  },
+  {
+    id: "venlafaxine_low",
+    name: "Venlafaxine (petite dose)",
+    brand: "Efexor® 37,5–75 mg/j",
+    family: "IRSN_IRN",
+    familyLabel: "IRSN — À petite dose : profil 5-HT",
+    color: "#1d4ed8",
+    ratio: 0.036,
+    ratioText: "~0,04 : 1 (surtout 5-HT à faible dose)",
+    zone: "5-HT-sélectif (à petite dose)",
+    xScore: 22,
+    xLabel: "Neutre / début stimulant",
+    hasSideTargets: false,
+    receptors: { SERT: 85, NET: 18, DAT: 5, M1: 5, H1: 5, A1: 5 },
+    metabolite: "En augmentant la dose ET via le métabolite actif ODV (CYP2D6, t½ 11h), l'effet remonte vers NA + 5-HT !",
+    summary: "Sur le graphique Rang & Dale, la venlafaxine apparaît dans la zone 5-HT car à petite dose elle inhibe surtout la recapture de la sérotonine.",
+    examTips: "Phrase clé du cours (diapo 47) : « À petite dose : surtout 5-HT. À dose élevée : 5-HT + NAdr et plutôt stimulant. ODV renforce effet NAdr. »"
+  },
+  {
+    id: "fluvoxamine",
+    name: "Fluvoxamine",
+    brand: "Floxyfral®",
+    family: "ISRS",
+    familyLabel: "ISRS",
+    color: "#0f766e",
+    ratio: 0.011,
+    ratioText: "~0,01 : 1 (5-HT sélectif)",
+    zone: "5-HT-sélectif",
+    xScore: -58,
+    xLabel: "Plutôt sédatif",
+    hasSideTargets: false,
+    receptors: { SERT: 92, NET: 8, DAT: 5, M1: 5, H1: 10, A1: 5 },
+    metabolite: null,
+    summary: "L'ISRS au profil plutôt sédatif.",
+    examTips: "Champion des interactions enzymatiques : inhibe les 5 CYP du tableau d'Hermans (1A2, 3A4, 2D6, 2C9, 2C19) ! Danger avec clozapine, olanzapine, imipramine, BZD..."
+  },
+  {
+    id: "paroxetine",
+    name: "Paroxétine",
+    brand: "Seroxat®",
+    family: "ISRS",
+    familyLabel: "ISRS",
+    color: "#0f766e",
+    ratio: 0.011,
+    ratioText: "~0,01 : 1 (5-HT sélectif)",
+    zone: "5-HT-sélectif",
+    xScore: -24,
+    xLabel: "Plutôt anxiolytique",
+    hasSideTargets: false,
+    receptors: { SERT: 94, NET: 12, DAT: 5, M1: 18, H1: 5, A1: 5 },
+    metabolite: null,
+    summary: "ISRS particulièrement utilisé comme anxiolytique (trouble anxieux généralisé).",
+    examTips: "Puissant inhibiteur du CYP2D6 (et métabolisé par 2D6 → attention codéine/tramadol non activés, ou toxicité ATC). Syndrome de sevrage marqué si arrêt brutal."
+  },
+  {
+    id: "sertraline",
+    name: "Sertraline",
+    brand: "Serlain®",
+    family: "ISRS",
+    familyLabel: "ISRS",
+    color: "#0f766e",
+    ratio: 0.011,
+    ratioText: "~0,01 : 1 (5-HT sélectif)",
+    zone: "5-HT-sélectif",
+    xScore: 4,
+    xLabel: "Neutre (ni sédatif ni excitant)",
+    hasSideTargets: false,
+    receptors: { SERT: 93, NET: 8, DAT: 18, M1: 5, H1: 5, A1: 5 },
+    metabolite: null,
+    summary: "ISRS neutre (bonne tolérance, peu d'interactions CYP — uniquement 2D6 dans le tableau).",
+    examTips: "Retenir les 2 ISRS neutres : Sertraline et Citalopram."
+  },
+  {
+    id: "citalopram",
+    name: "Citalopram",
+    brand: "Cipramil®",
+    family: "ISRS",
+    familyLabel: "ISRS (le plus sélectif 5-HT)",
+    color: "#0f766e",
+    ratio: 0.0016,
+    ratioText: "~0,0015 : 1 (Ultra 5-HT sélectif !)",
+    zone: "5-HT-sélectif (extrême)",
+    xScore: 0,
+    xLabel: "Neutre (1er choix)",
+    hasSideTargets: false,
+    receptors: { SERT: 98, NET: 3, DAT: 2, M1: 3, H1: 5, A1: 3 },
+    metabolite: null,
+    summary: "Tout en bas de l'échelle : le plus sélectif pour la recapture de la sérotonine. Neutre, très sûr en psychiatrie, souvent 1er choix.",
+    examTips: "⚠️ PIÈGE D'EXAMEN : allonge l'intervalle QT ! (Ne pas oublier de le mentionner). Métabolisé par CYP2D6."
+  }
+];
+
+const ATYPICALS = [
+  {
+    id: "bupropione",
+    name: "Bupropione",
+    brand: "Wellbutrin XR® / Zyban®",
+    familyLabel: "IRND (NA + Dopamine)",
+    badgeColor: "#7c3aed",
+    badgeText: "Stimulant · NA + DA",
+    ratioText: "Recapture NA + Dopamine (pas 5-HT)",
+    xLabel: "Plutôt stimulant",
+    receptors: { SERT: 5, NET: 72, DAT: 78, M1: 5, H1: 5, A1: 5 },
+    metabolite: "Anciennement « amfébutamone » (effet amphétaminique). En Belgique uniquement en forme XR.",
+    summary: "Inhibiteur de la recapture de la noradrénaline et de la dopamine. Utilisé chez les patients démotivés/apathiques, souvent en add-on avec un ISRS, et dans le sevrage tabagique (Zyban®).",
+    examTips: "⚠️ Abaisse le seuil épileptique (surtout à dose élevée / libération rapide). Pas de troubles sexuels 5-HT."
+  },
+  {
+    id: "mirtazapine",
+    name: "Mirtazapine",
+    brand: "Remergon®",
+    familyLabel: "Antagoniste α2 présynaptique (+ H1, 5-HT)",
+    badgeColor: "#9333ea",
+    badgeText: "Sédatif · Prise de poids",
+    ratioText: "Bloque α2 → ↑ libération NA et 5-HT",
+    xLabel: "Sédatif + prise de poids",
+    receptors: { SERT: 10, NET: 10, DAT: 5, M1: 15, H1: 95, A1: 35 },
+    metabolite: "Combo synergique cité par Hermans : Remergon® (mirtazapine) + Efexor® (venlafaxine).",
+    summary: "N'inhibe PAS les transporteurs ! Bloque les autorécepteurs/hétérorécepteurs α2 (lève le rétrocontrôle négatif → ↑ libération NA et 5-HT) + bloque H1 et certains récepteurs 5-HT.",
+    examTips: "Sédatif + prise de poids marquée (via blocage H1 et 5-HT2C). Intéressant chez le déprimé insomniaque / anorexique."
+  },
+  {
+    id: "trazodone",
+    name: "Trazodone",
+    brand: "Trazolan®",
+    familyLabel: "SARI (Antagoniste 5-HT2A + ISRS faible)",
+    badgeColor: "#0284c7",
+    badgeText: "Très sédatif · Soir",
+    ratioText: "Antag. 5-HT2A + faible recapture 5-HT",
+    xLabel: "Très sédatif (somnifère)",
+    receptors: { SERT: 55, NET: 5, DAT: 5, M1: 5, H1: 60, A1: 75 },
+    metabolite: "Demi-vie courte → prise uniquement le soir !",
+    summary: "Bonne efficacité / faible toxicité. De plus en plus utilisé comme somnifère (même si ce n'est pas l'indication RCP exacte).",
+    examTips: "Retenir l'acronyme SARI = Serotonin 2A Antagonist / Reuptake Inhibitor. Prise le soir (sédation + t½ courte)."
+  },
+  {
+    id: "vortioxetine",
+    name: "Vortioxétine",
+    brand: "Brintellix®",
+    familyLabel: "Multimodal sérotoninergique (2019)",
+    badgeColor: "#0d9488",
+    badgeText: "Neutre · 0 CYP",
+    ratioText: "ISRS + modulation directe 5-HT1A/1B/3/7/1D",
+    xLabel: "Plutôt neutre",
+    receptors: { SERT: 90, NET: 5, DAT: 5, M1: 5, H1: 5, A1: 5 },
+    metabolite: "Ne modifie PAS les CYP450 !",
+    summary: "ISRS + agoniste 5-HT1A, agoniste partiel 5-HT1B, antagoniste 5-HT3, 5-HT7 et 5-HT1D. Efficacité non supérieure aux autres ISRS/duloxétine.",
+    examTips: "Uniquement chez l'adulte, peu de recul, cher (€€ non remboursé). Avantage : neutre et ne modifie pas les CYP."
+  },
+  {
+    id: "moclobemide",
+    name: "Moclobémide",
+    brand: "(IMAO-A réversible)",
+    familyLabel: "IMAO-A sélectif et réversible",
+    badgeColor: "#d97706",
+    badgeText: "2e/3e choix · Agitation",
+    ratioText: "Inhibe dégradation 5-HT & NA (MAO-A)",
+    xLabel: "Plutôt stimulant (insomnie/agitation)",
+    receptors: { SERT: 65, NET: 65, DAT: 30, M1: 5, H1: 5, A1: 10 },
+    metabolite: "Réversible → PAS de crise hypertensive à la tyramine (fromages, chianti), contrairement aux anciens IMAO irréversibles (phénelzine retirée en 2019).",
+    summary: "2e ou 3e choix après échec d'autres AD. Nécessite >80% d'inhibition MAO. Effet après 2–3 semaines.",
+    examTips: "⚠️ Contre-indiqué avec ISRS (syndrome sérotoninergique !). Délai 2 sem (5 sem après fluoxétine). Interdiction des sympathomimétiques."
+  },
+  {
+    id: "esketamine",
+    name: "Eskétamine",
+    brand: "Spravato® (intranasal)",
+    familyLabel: "Antagoniste NMDA (glutamate)",
+    badgeColor: "#e11d48",
+    badgeText: "Effet rapide · Hôpital",
+    ratioText: "Hors monoamines (voie glutamatergique)",
+    xLabel: "Action rapide (urgence)",
+    receptors: { SERT: 0, NET: 0, DAT: 0, M1: 0, H1: 0, A1: 0 },
+    metabolite: "Énantiomère S de la kétamine. 56 mg, 2×/semaine en thérapie adjuvante.",
+    summary: "Administration intranasale en milieu hospitalier pour les dépressions résistantes ou urgences psychiatriques.",
+    examTips: "Différence clé : EFFET RAPIDE (>< ISRS et ATC qui mettent 2–3 semaines)."
+  }
+];
+
+const METABOLITE_ARROWS = [
+  { from: "imipramine", to: "desipramine", label: "déméthylation (CYP1A2)", curve: 58 },
+  { from: "amitriptyline", to: "nortriptyline", label: "déméthylation (CYP2D6)", curve: -52 },
+  { from: "venlafaxine_low", to: "venlafaxine_high", label: "↑ dose + ODV (CYP2D6)", curve: 46 }
+];
+
+// State
+let activeFamily = "ALL";
+let showMetabolites = true;
+let showReceptors = true;
+let quizMode = false;
+let revealedIds = new Set();
+let selectedDrug = DRUGS.find(d => d.id === "citalopram");
+let compareDrugId = "";
+
+// Chart geometry
+const W = 860, H = 590;
+const PAD = { top: 44, right: 34, bottom: 56, left: 78 };
+const PLOT_W = W - PAD.left - PAD.right;
+const PLOT_H = H - PAD.top - PAD.bottom;
+
+function ratioToY(ratio) {
+  // log10 from 0.001 (-3) at bottom to 1000 (+3) at top
+  const logVal = Math.log10(ratio);
+  const norm = (3 - logVal) / 6; // 0 at top (1000), 1 at bottom (0.001)
+  return PAD.top + norm * PLOT_H;
+}
+
+function scoreToX(score) {
+  // score from -100 to +100
+  const norm = (score + 100) / 200;
+  return PAD.left + 32 + norm * (PLOT_W - 64);
+}
+
+function renderChart() {
+  const svg = document.getElementById("chart");
+  const styles = getComputedStyle(document.documentElement);
+  const cZoneNA = styles.getPropertyValue("--zone-na").trim();
+  const cZoneNABorder = styles.getPropertyValue("--zone-na-border").trim();
+  const cZoneNAText = styles.getPropertyValue("--zone-na-text").trim();
+  const cZoneMix = styles.getPropertyValue("--zone-mix").trim();
+  const cZoneMixBorder = styles.getPropertyValue("--zone-mix-border").trim();
+  const cZoneMixText = styles.getPropertyValue("--zone-mix-text").trim();
+  const cZone5HT = styles.getPropertyValue("--zone-5ht").trim();
+  const cZone5HTBorder = styles.getPropertyValue("--zone-5ht-border").trim();
+  const cZone5HTText = styles.getPropertyValue("--zone-5ht-text").trim();
+  const cBorder = styles.getPropertyValue("--border").trim();
+  const cMuted = styles.getPropertyValue("--muted").trim();
+  const cText = styles.getPropertyValue("--text").trim();
+  const cSurface = styles.getPropertyValue("--surface").trim();
+
+  const y1000 = ratioToY(1000);
+  const y10 = ratioToY(10);
+  const y01 = ratioToY(0.1);
+  const y0001 = ratioToY(0.001);
+  const xCenter = scoreToX(0);
+
+  let html = `
+    <defs>
+      <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+      </marker>
+      <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#991b1b" />
+      </marker>
+    </defs>
+  `;
+
+  // 3 Horizontal Zones (Exact Rang & Dale / Hermans zones)
+  html += `
+    <rect x="${PAD.left}" y="${y1000}" width="${PLOT_W}" height="${y10 - y1000}" fill="${cZoneNA}" stroke="${cZoneNABorder}" stroke-width="1" />
+    <rect x="${PAD.left}" y="${y10}" width="${PLOT_W}" height="${y01 - y10}" fill="${cZoneMix}" stroke="${cZoneMixBorder}" stroke-width="1" />
+    <rect x="${PAD.left}" y="${y01}" width="${PLOT_W}" height="${y0001 - y01}" fill="${cZone5HT}" stroke="${cZone5HTBorder}" stroke-width="1" />
+  `;
+
+  // Zone watermarks / clinical labels on the right
+  html += `
+    <text x="${PAD.left + PLOT_W - 12}" y="${y1000 + 22}" text-anchor="end" font-size="13" font-weight="800" fill="${cZoneNAText}">NA-sélectif (NA &gt; 5-HT)</text>
+    <text x="${PAD.left + PLOT_W - 12}" y="${y1000 + 38}" text-anchor="end" font-size="11" font-weight="600" fill="${cZoneNAText}" opacity="0.85">Troubles biologiques · Douleur chronique</text>
+
+    <text x="${PAD.left + PLOT_W - 12}" y="${y10 + 22}" text-anchor="end" font-size="13" font-weight="800" fill="${cZoneMixText}">Non-sélectif (NA + 5-HT)</text>
+    <text x="${PAD.left + PLOT_W - 12}" y="${y10 + 38}" text-anchor="end" font-size="11" font-weight="600" fill="${cZoneMixText}" opacity="0.85">Double recapture équilibrée</text>
+
+    <text x="${PAD.left + PLOT_W - 12}" y="${y01 + 22}" text-anchor="end" font-size="13" font-weight="800" fill="${cZone5HTText}">5-HT-sélectif (5-HT &gt; NA)</text>
+    <text x="${PAD.left + PLOT_W - 12}" y="${y01 + 38}" text-anchor="end" font-size="11" font-weight="600" fill="${cZone5HTText}" opacity="0.85">Troubles émotionnels · Anxiété</text>
+  `;
+
+  // Vertical center guide (Neutre)
+  html += `
+    <line x1="${xCenter}" y1="${PAD.top}" x2="${xCenter}" y2="${PAD.top + PLOT_H}" stroke="${cBorder}" stroke-width="1.4" stroke-dasharray="5 5" />
+    <text x="${xCenter}" y="${PAD.top - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="${cMuted}">⚖️ NEUTRE</text>
+    <text x="${PAD.left + 12}" y="${PAD.top - 12}" text-anchor="start" font-size="11.5" font-weight="800" fill="#6d28d9">← PLUS SÉDATIF (H1 / soir)</text>
+    <text x="${PAD.left + PLOT_W - 12}" y="${PAD.top - 12}" text-anchor="end" font-size="11.5" font-weight="800" fill="#c2410c">PLUS STIMULANT (matin) →</text>
+  `;
+
+  // Y-axis ticks (log scale)
+  const ticks = [1000, 100, 10, 1, 0.1, 0.01, 0.001];
+  ticks.forEach(t => {
+    const y = ratioToY(t);
+    html += `
+      <line x1="${PAD.left - 6}" y1="${y}" x2="${PAD.left}" y2="${y}" stroke="${cText}" stroke-width="1.3" />
+      <line x1="${PAD.left}" y1="${y}" x2="${PAD.left + PLOT_W}" y2="${y}" stroke="${cBorder}" stroke-width="0.7" opacity="0.55" />
+      <text x="${PAD.left - 10}" y="${y + 4}" text-anchor="end" font-size="11.5" font-weight="700" fill="${cText}">${t}</text>
+    `;
+  });
+
+  // Y-axis title
+  html += `
+    <text transform="translate(20, ${PAD.top + PLOT_H / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="${cText}">
+      Ratio NA : 5-HT (inhibition de recapture — échelle log)
+    </text>
+  `;
+
+  // X-axis bottom ticks
+  const xLabels = [
+    { s: -85, t: "Très sédatif (++)" },
+    { s: -42, t: "Sédatif / Anxiolytique" },
+    { s: 0,   t: "Neutre" },
+    { s: 45,  t: "Stimulant" },
+    { s: 88,  t: "Très stimulant" }
+  ];
+  xLabels.forEach(xl => {
+    const x = scoreToX(xl.s);
+    html += `
+      <line x1="${x}" y1="${PAD.top + PLOT_H}" x2="${x}" y2="${PAD.top + PLOT_H + 6}" stroke="${cMuted}" stroke-width="1.2" />
+      <text x="${x}" y="${PAD.top + PLOT_H + 21}" text-anchor="middle" font-size="11" font-weight="700" fill="${cMuted}">${xl.t}</text>
+    `;
+  });
+  html += `
+    <text x="${PAD.left + PLOT_W / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="800" fill="${cText}">
+      Profil clinique d'activation (Sédatif ↔ Stimulant — Cours Pr Hermans)
+    </text>
+  `;
+
+  // Metabolite / Dose Arrows
+  if (showMetabolites) {
+    METABOLITE_ARROWS.forEach(arr => {
+      const d1 = DRUGS.find(d => d.id === arr.from);
+      const d2 = DRUGS.find(d => d.id === arr.to);
+      if (!d1 || !d2) return;
+      const visible = (activeFamily === "ALL" || activeFamily === d1.family);
+      const opacity = visible ? 0.9 : 0.12;
+      const x1 = scoreToX(d1.xScore), y1 = ratioToY(d1.ratio);
+      const x2 = scoreToX(d2.xScore), y2 = ratioToY(d2.ratio);
+      const mx = (x1 + x2) / 2 + arr.curve;
+      const my = (y1 + y2) / 2;
+      const isBlue = d1.family === "IRSN_IRN";
+      const stroke = isBlue ? "#1d4ed8" : "#991b1b";
+      const marker = isBlue ? "url(#arrowBlue)" : "url(#arrowRed)";
+
+      // Slightly shorten endpoint so arrow lands cleanly at circle rim
+      const dx = x2 - mx, dy = y2 - my;
+      const dist = Math.hypot(dx, dy) || 1;
+      const ex = x2 - (dx / dist) * 14;
+      const ey = y2 - (dy / dist) * 14;
+
+      html += `
+        <g opacity="${opacity}">
+          <path d="M ${x1} ${y1} Q ${mx} ${my} ${ex} ${ey}" fill="none" stroke="${stroke}" stroke-width="2.2" stroke-dasharray="${isBlue ? '6 3' : 'none'}" marker-end="${marker}" />
+          <rect x="${mx - 58}" y="${my - 10}" width="116" height="17" rx="5" fill="${cSurface}" opacity="0.88" stroke="${stroke}" stroke-width="0.7" />
+          <text x="${mx}" y="${my + 2}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${stroke}">${arr.label}</text>
+        </g>
+      `;
+    });
+  }
+
+  // Drug nodes
+  DRUGS.forEach(d => {
+    const x = scoreToX(d.xScore);
+    const y = ratioToY(d.ratio);
+    const isSelected = selectedDrug && selectedDrug.id === d.id;
+    const isDimmed = activeFamily !== "ALL" && d.family !== activeFamily;
+    const hideLabel = quizMode && !revealedIds.has(d.id);
+
+    // Label placement adjustments to avoid any overlap
+    let lx = x + 13, ly = y + 4, anchor = "start";
+    if (d.id === "reboxetine") { lx = x - 14; anchor = "end"; }
+    if (d.id === "venlafaxine_high") { lx = x - 14; ly = y - 10; anchor = "end"; }
+    if (d.id === "fluoxetine") { lx = x + 14; ly = y + 4; anchor = "start"; }
+    if (d.id === "paroxetine") { lx = x - 12; ly = y - 12; anchor = "middle"; }
+    if (d.id === "fluvoxamine") { lx = x - 14; ly = y + 4; anchor = "end"; }
+    if (d.id === "sertraline") { lx = x + 14; ly = y + 4; anchor = "start"; }
+    if (d.id === "amitriptyline") { lx = x + 14; ly = y + 14; anchor = "start"; }
+    if (d.id === "imipramine") { lx = x + 14; ly = y + 12; anchor = "start"; }
+    if (d.id === "clomipramine") { lx = x + 14; ly = y + 4; anchor = "start"; }
+    if (d.id === "maprotiline") { lx = x + 15; ly = y + 4; anchor = "start"; }
+    if (d.id === "venlafaxine_low") { lx = x + 14; ly = y + 4; anchor = "start"; }
+    if (d.id === "citalopram") { lx = x + 14; ly = y + 4; anchor = "start"; }
+
+    html += `<g class="drug-node ${isDimmed ? 'dimmed' : ''}" data-id="${d.id}">`;
+
+    // 3rd Dimension: Side-target halo (M1 / H1 / alpha1)
+    if (showReceptors && d.hasSideTargets) {
+      html += `<circle cx="${x}" cy="${y}" r="14.5" fill="rgba(185, 28, 28, 0.10)" stroke="#b91c1c" stroke-width="1.7" stroke-dasharray="3.5 2.5" />`;
+    }
+
+    // Selected ring
+    if (isSelected) {
+      html += `<circle cx="${x}" cy="${y}" r="18.5" fill="none" stroke="#1d4ed8" stroke-width="2.5" opacity="0.85" />`;
+    }
+
+    // Main dot
+    html += `<circle class="main-dot" cx="${x}" cy="${y}" r="8.5" fill="${d.color}" stroke="#ffffff" stroke-width="2" />`;
+
+    // Label
+    const displayName = hideLabel ? "???" : d.name;
+    html += `<text class="drug-label" x="${lx}" y="${ly}" text-anchor="${anchor}">${displayName}</text>`;
+    if (!hideLabel && d.brand && !d.brand.startsWith("(")) {
+      html += `<text class="drug-sub" x="${lx}" y="${ly + 12}" text-anchor="${anchor}">${d.brand}</text>`;
+    }
+    html += `</g>`;
+  });
+
+  svg.innerHTML = html;
+
+  // Bind click events
+  svg.querySelectorAll(".drug-node").forEach(node => {
+    node.addEventListener("click", () => {
+      const id = node.getAttribute("data-id");
+      const drug = DRUGS.find(d => d.id === id);
+      if (drug) {
+        if (quizMode) revealedIds.add(id);
+        selectedDrug = drug;
+        renderChart();
+        renderAtypicals();
+        renderDetail();
+      }
+    });
+  });
+}
+
+function renderAtypicals() {
+  const grid = document.getElementById("atypicalGrid");
+  grid.innerHTML = ATYPICALS.map(a => {
+    const sel = selectedDrug && selectedDrug.id === a.id ? "selected" : "";
+    const hide = quizMode && !revealedIds.has(a.id);
+    return `
+      <div class="atyp-card ${sel}" data-atyp-id="${a.id}">
+        <div class="name">
+          <span>${hide ? "???" : a.name}</span>
+          <span class="badge" style="background:${a.badgeColor}18;color:${a.badgeColor};border:1px solid ${a.badgeColor}44;">${a.badgeText}</span>
+        </div>
+        <div class="brand">${hide ? "Clique pour révéler" : a.brand}</div>
+        <div class="mech">${a.familyLabel}</div>
+      </div>
+    `;
+  }).join("");
+
+  grid.querySelectorAll(".atyp-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const id = card.getAttribute("data-atyp-id");
+      const item = ATYPICALS.find(a => a.id === id);
+      if (item) {
+        if (quizMode) revealedIds.add(id);
+        selectedDrug = item;
+        renderChart();
+        renderAtypicals();
+        renderDetail();
+      }
+    });
+  });
+}
+
+function barColor(key) {
+  const map = {
+    SERT: "#0f766e",
+    NET: "#be123c",
+    DAT: "#7c3aed",
+    M1: "#b45309",
+    H1: "#9333ea",
+    A1: "#dc2626"
+  };
+  return map[key] || "#334155";
+}
+
+function barLabel(key) {
+  const map = {
+    SERT: "5-HT (SERT)",
+    NET: "NA (NET)",
+    DAT: "Dopamine (DAT)",
+    M1: "Muscarin. M1",
+    H1: "Histamine H1",
+    A1: "Adrénerg. α1"
+  };
+  return map[key] || key;
+}
+
+function renderReceptorBars(rec, compareRec) {
+  const keys = ["SERT", "NET", "DAT", "M1", "H1", "A1"];
+  return keys.map(k => {
+    const v = rec[k] || 0;
+    const cHtml = compareRec ? `
+      <div class="rec-bar-bg" style="height:6px;margin-top:2px;opacity:0.8;">
+        <div class="rec-bar-fill" style="width:${compareRec[k] || 0}%;background:#64748b;"></div>
+      </div>` : "";
+    return `
+      <div class="rec-row">
+        <span>${barLabel(k)}</span>
+        <div>
+          <div class="rec-bar-bg">
+            <div class="rec-bar-fill" style="width:${v}%;background:${barColor(k)};"></div>
+          </div>
+          ${cHtml}
+        </div>
+        <span class="rec-val">${v >= 75 ? "+++" : v >= 45 ? "++" : v >= 15 ? "+" : "0"}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderDetail() {
+  const panel = document.getElementById("detailPanel");
+  const d = selectedDrug;
+  if (!d) return;
+
+  const allDrugs = [...DRUGS, ...ATYPICALS];
+  const comp = allDrugs.find(x => x.id === compareDrugId);
+
+  panel.innerHTML = `
+    <div class="detail-header">
+      <div>
+        <h3 class="detail-title">${d.name}</h3>
+        <div class="detail-brand">${d.brand || ""} · ${d.familyLabel}</div>
+      </div>
+    </div>
+
+    <div class="kv-row">
+      <div class="kv-box">
+        <div class="lbl">Axe NA : 5-HT</div>
+        <div class="val">${d.ratioText}</div>
+      </div>
+      <div class="kv-box">
+        <div class="lbl">Profil clinique</div>
+        <div class="val">${d.xLabel}</div>
+      </div>
+    </div>
+
+    <div class="section-lbl">3<sup>e</sup> dimension : empreinte sur les cibles</div>
+    ${renderReceptorBars(d.receptors, comp ? comp.receptors : null)}
+    ${comp ? `<div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">Barre grise fine = <strong>${comp.name}</strong></div>` : ""}
+
+    <div class="info-box">
+      <strong>À retenir (mécanisme & profil)</strong>
+      ${d.summary}
+    </div>
+
+    ${d.metabolite ? `
+      <div class="info-box meta">
+        <strong>➔ Métabolite / Dynamique</strong>
+        ${d.metabolite}
+      </div>
+    ` : ""}
+
+    <div class="info-box warn">
+      <strong>🎯 Points clés examen Pr Hermans</strong>
+      ${d.examTips}
+    </div>
+
+    <div class="compare-box">
+      <div class="section-lbl" style="margin-top:0;">Comparer son profil avec une autre molécule</div>
+      <select class="compare-select" id="compareSelect">
+        <option value="">— Aucune comparaison —</option>
+        ${allDrugs.filter(x => x.id !== d.id).map(x => `<option value="${x.id}" ${x.id === compareDrugId ? "selected" : ""}>${x.name} (${x.familyLabel.split(" ")[0]})</option>`).join("")}
+      </select>
+    </div>
+  `;
+
+  document.getElementById("compareSelect").addEventListener("change", (e) => {
+    compareDrugId = e.target.value;
+    renderDetail();
+  });
+}
+
+// Event listeners
+document.querySelectorAll(".theme-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const t = btn.getAttribute("data-set-theme");
+    document.documentElement.setAttribute("data-theme", t);
+    localStorage.setItem("hermans_ad_theme", t);
+    document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderChart();
+  });
+});
+
+// Restore saved theme
+const savedTheme = localStorage.getItem("hermans_ad_theme");
+if (savedTheme) {
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-set-theme") === savedTheme));
+}
+
+document.querySelectorAll("#familyFilters .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeFamily = btn.getAttribute("data-family");
+    document.querySelectorAll("#familyFilters .pill").forEach(b => b.classList.toggle("active", b === btn));
+    renderChart();
+  });
+});
+
+document.getElementById("btnMetabolites").addEventListener("click", function() {
+  showMetabolites = !showMetabolites;
+  this.classList.toggle("toggle-on", showMetabolites);
+  renderChart();
+});
+
+document.getElementById("btnReceptors").addEventListener("click", function() {
+  showReceptors = !showReceptors;
+  this.classList.toggle("toggle-on", showReceptors);
+  renderChart();
+});
+
+document.getElementById("btnQuiz").addEventListener("click", function() {
+  quizMode = !quizMode;
+  revealedIds.clear();
+  this.classList.toggle("quiz-on", quizMode);
+  document.getElementById("quizBanner").classList.toggle("show", quizMode);
+  renderChart();
+  renderAtypicals();
+});
+
+document.getElementById("btnRevealAll").addEventListener("click", () => {
+  DRUGS.forEach(d => revealedIds.add(d.id));
+  ATYPICALS.forEach(a => revealedIds.add(a.id));
+  renderChart();
+  renderAtypicals();
+});
+
+// Initial render
+renderChart();
+renderAtypicals();
+renderDetail();
+</script>
+</body>
+</html>

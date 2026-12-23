@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 06 — Acides nucléiques (Version Cours Intégral) | Van Bambeke</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine.js"></script>
+  <script>
+    window.CHAPTER_DATA = {
+      id: "ch06",
+      num: "06",
+      dias: "Dias 1–31 · Version Cours Intégral (28 diapos + structures)",
+      title: "Acides nucléiques : Fluoroquinolones, Rifampicine & Fidaxomicine",
+      subtitle: "Cours complet pas à pas : complexe ternaire, 3 résistances, structures chimiques & SAR (norflo/cipro/oflo/lévo/moxi), courbes CMI, toxicités & étude Frost, CBIP 2018, ARN polymérase (β vs β′+σ).",
+      prev: "Ch05_Ribosome_30S.html",
+      next: "Ch07_Voies_Metaboliques.html",
+      mnemo: "<strong>« Cipro = Gram − · Moxi = Gram + · Lévo = 2× Oflo (isomère S−) · Rifa = β (1/10⁶, inducteur CYP, rouge) · Fidaxo = β′+σ (spores C. diff, local, prix!) »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Classe / Gén.",
+            "Structure clé (SAR)",
+            "Cible précise",
+            "Spectre & Hiérarchie",
+            "PK & Posologie",
+            "Indications / Pièges examen"
+      ],
+      "rows": [
+            [
+                  "Norfloxacine",
+                  "FQ 1ʳᵉ gén.",
+                  "Noyau quinolone + F(C6) + <strong>pipérazine (C7)</strong> + <strong>éthyle (N1)</strong>",
+                  "ADN gyrase (Gram −)",
+                  "Gram (−) modéré · <strong>La plus faible</strong> (Gram + et Gram −)",
+                  "t½ = <strong>3–4 h</strong> · AUC-dép. (2×/j) · <strong>Mauvaise diffusion tissulaire</strong>",
+                  "Usage très restreint (pas pour pyélonéphrite / prostatite !). Activité ++."
+            ],
+            [
+                  "Ciprofloxacine",
+                  "FQ 1ʳᵉ gén.",
+                  "F(C6) + pipérazine (C7) + <strong>cyclopropyle (N1)</strong>",
+                  "ADN gyrase (Gram −)",
+                  "<strong>Championne Gram (−)</strong> : <em>cipro ≫ lévo &gt; norflo ~ moxi</em> · <strong><em>P. aeruginosa</em></strong> !",
+                  "t½ = <strong>3–4 h</strong> · AUC-dép. (2×/j) · Élim. rénale · <strong>Inhibiteur CYP1A2</strong>",
+                  "IU compliquées, prostatite, <em>Pseudomonas</em>, intracellulaires, proph. méningocoque. <strong>Frost : −85 % AUC avec Al(OH)₃</strong> · Théophylline ! Activité +++."
+            ],
+            [
+                  "Ofloxacine",
+                  "FQ 1ʳᵉ gén.",
+                  "F(C6) + pipérazine N-Me + <strong>cycle morpholine (N1–C8)</strong> · <strong>Racémique</strong>",
+                  "ADN gyrase &amp; Topo IV",
+                  "Gram (−) et Gram (+) intermédiaire (2× moins active/g que lévo)",
+                  "t½ = <strong>6 h</strong> (grâce à la morpholine) · AUC-dép. (2×/j)",
+                  "Mélange 50 % R(+) inactif / 50 % S(−) actif → remplacée par la lévofloxacine. Activité ++."
+            ],
+            [
+                  "Lévofloxacine",
+                  "FQ 1ʳᵉ gén. (purifiée)",
+                  "<strong>Isomère S(−) pur</strong> de l'ofloxacine (carbone asym. sur morpholine)",
+                  "ADN gyrase &amp; Topo IV",
+                  "<strong>2× plus active / g que l'ofloxacine</strong> · Bon compromis Gram (−) et Gram (+)",
+                  "t½ = <strong>6 h</strong> · AUC-dép. (1–2×/j) · Élim. rénale",
+                  "IU compliquées, prostatites, pneumonies (si allergie β-lactames / intracellulaires). Activité ++++."
+            ],
+            [
+                  "Moxifloxacine",
+                  "FQ 3ᵉ gén.",
+                  "<strong>Cyclopropyle (N1)</strong> + <strong>méthoxy –OCH₃ (C8)</strong> + bicycle (C7)",
+                  "Topoisomérase IV (Gram +) + gyrase",
+                  "<strong>Championne Gram (+)</strong> (<em>S. pneumoniae</em>) + <strong>anaérobes</strong> · Faible sur <em>Pseudomonas</em> !",
+                  "t½ = <strong>12 h</strong> · SSC-dép. → <strong>1×/jour</strong>",
+                  "Pneumonies communautaires (allergie β-lactames / intracellulaires / bactéricide rapide), peau polymicrobienne. <strong>⚠ MRSA souvent résistant</strong> · QTc !"
+            ],
+            [
+                  "Rifampicine",
+                  "Rifamycine (Ansamycine)",
+                  "Grande <strong>anse macrocyclique</strong> (Prix Galien 1960s, CIBA/Lepetit)",
+                  "ARN polymérase : <strong>sous-unité β</strong> (bloque initiation ARNm)",
+                  "Gram (+), <em>N. gonorrhoeae</em>, <em>N. meningitidis</em>, <em>Legionella</em>, <strong><em>M. tuberculosis</em></strong>",
+                  "Bonne diffusion os / biofilms / cellules · <strong>Puissant inducteur CYP450</strong>",
+                  "Tuberculose, proph. méningite (Hib/méningo), os MR. <strong>Mutation 1/10⁶ → assoc. obligatoire !</strong> · Pilule (« enfants rifa ») · <strong>Urines/larmes rouges</strong>."
+            ],
+            [
+                  "Fidaxomicine",
+                  "Lipiamycine",
+                  "<strong>Antibiotique macrocyclique</strong> → métabolite actif (hydrolyse ester)",
+                  "ARN polymérase : <strong>β′ + facteur σ</strong> (≠ rifampicine !)",
+                  "<strong>Anaérobies</strong> dont <strong><em>Clostridium difficile</em></strong> (spectre étroit)",
+                  "<strong>Résorption orale NULLE</strong> → action locale digestive · Sécurité +++",
+                  "Triple action <em>C. difficile</em> : croissance + toxines + <strong>germination des spores</strong>. Échec vanco/métro ou récidive. <strong>Limite : PRIX !!!</strong>"
+            ]
+      ]
+},
+      card7: [
+      [
+            "Action (2 processus)",
+            "<strong>Réplication</strong> : FQ → complexe ternaire sur <strong>ADN gyrase</strong> (Gram −) &amp; <strong>topo IV</strong> (Gram +) → bactéricide rapide. <strong>Transcription</strong> : ARN polymérase → <strong>β</strong> (rifampicine) vs <strong>β′+σ</strong> (fidaxomicine)."
+      ],
+      [
+            "Spectre & Hiérarchie",
+            "<strong>FQ</strong> : Gram (−) <strong>cipro ≫ lévo = 2× oflo ≫ norflo ~ moxi</strong> · Gram (+) <strong>moxi ≫ lévo = 2× oflo ~ cipro &gt; norflo</strong> (moxi + anaérobes). <strong>Rifa</strong> : BK, Gram +, <em>Neisseria</em>, <em>Legionella</em>. <strong>Fidaxo</strong> : <em>C. difficile</em>."
+      ],
+      [
+            "Résistances",
+            "<strong>FQ (3 mécanismes)</strong> : 1) ↘ perméabilité (porines Gram −), 2) mutation cibles (GyrA/ParC → résistance croisée), 3) efflux actif (Gram − et +). <strong>Rifa</strong> : mutation <strong>1/10⁶</strong> → association obligatoire ! <strong>Fidaxo</strong> : ≠ rifampicine (pas de RC)."
+      ],
+      [
+            "Indications (CBIP)",
+            "<strong>FQ (remb. mai 2018)</strong> : IU compliquées, prostatite, <em>Pseudomonas</em> (cipro), intracellulaires, pneumonies basses (moxi si allergie β-lactames). <strong>Éviter</strong> en infections digestives ! <strong>Rifa</strong> : TB, proph. méningite, os MR. <strong>Fidaxo</strong> : colite <em>C. difficile</em> (échec/récidive)."
+      ],
+      [
+            "PK & PD",
+            "<strong>FQ</strong> : bonne PO (sauf cations), distribution SNC/cellules/cartilages, élim. rénale, t½ 3–12 h (1–3×/j, pic- et SSC-dép.). <strong>Fidaxo</strong> : <strong>résorption orale nulle</strong> (action locale)."
+      ],
+      [
+            "Effets indésirables",
+            "<strong>FQ</strong> : génotoxicité (<strong>CI grossesse</strong>), phototoxicité (soleil), diarrhées, <strong>tendons/cartilages (CI enfant, sportifs)</strong>, SNC/épilepsie &amp; neuropathies, <strong>QTc ↑</strong>. <strong>Rifa</strong> : hépatotoxicité + <strong>urines/larmes rouges</strong>. <strong>Fidaxo</strong> : très bien tolérée."
+      ],
+      [
+            "Interactions",
+            "<strong>FQ</strong> : <strong>chélation Ca²⁺/Al³⁺/Mg²⁺/Fe²⁺</strong> (Frost : Al(OH)₃ = −85 % AUC → espacer !), inhib. <strong>CYP1A2</strong> (théophylline), AVK (hémorragie), +AINS (SNC), +corticoïdes (tendons), +QTc. <strong>Rifa</strong> : <strong>puissant inducteur CYP450</strong> (échec pilule !)."
+      ]
+],
+      quiz: [
+      {
+            "q": "Chez les bactéries Gram (−), la cible prioritaire des fluoroquinolones est la topoisomérase IV, alors que chez les Gram (+) c'est l'ADN gyrase.",
+            "ans": false,
+            "exp": "<strong>Faux (inversé !)</strong> : chez les <strong>Gram (−)</strong> (entrée par porines), la cible prioritaire est l'<strong>ADN gyrase</strong> (GyrA/GyrB) ; chez les <strong>Gram (+)</strong> (diffusion directe), c'est la <strong>topoisomérase IV</strong> (ParC/ParE)."
+      },
+      {
+            "q": "La lévofloxacine est 2× plus active par gramme que l'ofloxacine parce qu'elle correspond à l'énantiomère S(−) pur isolé du mélange racémique.",
+            "ans": true,
+            "exp": "<strong>Vrai !</strong> L'ofloxacine est racémique (50 % R inactif + 50 % S actif sur le carbone asymétrique du cycle morpholine). La lévofloxacine ne contient que l'isomère <strong>S(−) actif</strong> → activité doublée à masse égale (t½ = 6 h)."
+      },
+      {
+            "q": "La moxifloxacine (3ᵉ génération, t½ = 12 h, 1×/j) est la fluoroquinolone la plus active contre Pseudomonas aeruginosa.",
+            "ans": false,
+            "exp": "<strong>Faux (piège majeur !)</strong> : la moxifloxacine est la championne des <strong>Gram (+)</strong> (<em>S. pneumoniae</em>) et des <strong>anaérobes</strong>, mais elle est <strong>très faible sur <em>Pseudomonas</em></strong> ! Sur les Gram (−), c'est la <strong>ciprofloxacine</strong> qui domine (<em>cipro ≫ lévo ≫ norflo ~ moxi</em>)."
+      },
+      {
+            "q": "Toutes les fluoroquinolones de 2ᵉ génération ont été retirées du marché pour cause de toxicité.",
+            "ans": true,
+            "exp": "<strong>Vrai !</strong> Mentionné explicitement sur la dia 12 (tête de mort) : inutile de mémoriser des noms de 2ᵉ génération, on passe directement de la 1ʳᵉ gén. (norflo, oflo, cipro, lévo) à la 3ᵉ gén. (moxifloxacine)."
+      },
+      {
+            "q": "Dans l'étude de Frost (1992), la prise simultanée d'hydroxyde d'aluminium Al(OH)₃ réduit l'AUC de la ciprofloxacine d'environ 85 %.",
+            "ans": true,
+            "exp": "<strong>Vrai !</strong> Cipro 750 mg seule : AUC = 13,5 ; + CaCO₃ (850 mg) : AUC = 7,8 (−42 %) ; <strong>+ Al(OH)₃ (600 mg) : AUC = 2,08 (−85 %)</strong> par chélation au niveau C3–COOH/C4=O → toujours espacer les prises !"
+      },
+      {
+            "q": "Les fluoroquinolones sont un très bon choix de 1ʳᵉ ligne pour les infections digestives car elles s'accumulent en très forte concentration dans la lumière intestinale.",
+            "ans": false,
+            "exp": "<strong>Faux !</strong> Exactement l'inverse (dia 21) : leur <strong>forte réabsorption orale</strong> réduit leur concentration dans le tube digestif (favorisant les résistances), et leur <strong>large spectre</strong> détruit le microbiote → <strong>usage à éviter</strong> dans les infections digestives !"
+      },
+      {
+            "q": "L'association d'une fluoroquinolone avec un AINS augmente le risque de rupture tendineuse, et l'association avec un corticoïde augmente le risque d'épilepsie.",
+            "ans": false,
+            "exp": "<strong>Faux (piège inversé !)</strong> : <strong>+ Corticoïdes → tendinopathies / rupture tendineuse</strong> (Achille) · <strong>+ AINS → toxicité nerveuse / épilepsie</strong> ! Et attention aussi à la <strong>théophylline</strong> (inhibition CYP1A2) et aux <strong>AVK</strong> (hémorragies)."
+      },
+      {
+            "q": "La rifampicine est un puissant inhibiteur du CYP450, ce qui augmente les concentrations sanguines des contraceptifs oraux.",
+            "ans": false,
+            "exp": "<strong>Faux (piège classique !)</strong> : la rifampicine est un <strong>puissant INDUCTEUR enzymatique (CYP450)</strong> ! Elle accélère la dégradation des contraceptifs oraux et <strong>réduit leur efficacité</strong> (d'où les célèbres « enfants rifampicine »)."
+      },
+      {
+            "q": "La fréquence de mutation spontanée de l'ARN polymérase sous rifampicine est d'environ 1/10⁶, ce qui impose de toujours l'utiliser en association dans les infections actives.",
+            "ans": true,
+            "exp": "<strong>Vrai !</strong> Tout foyer infectieux contient &gt; 10⁶ bactéries → des mutants résistants préexistent déjà. La monothérapie (hors prophylaxie courte) sélectionne quasi immédiatement une résistance."
+      },
+      {
+            "q": "La fidaxomicine se lie à la même sous-unité β de l'ARN polymérase que la rifampicine, mais agit sur Clostridium difficile parce qu'elle n'est pas résorbée par voie orale.",
+            "ans": false,
+            "exp": "<strong>Faux (demi-vérité piège !)</strong> : sa <strong>résorption orale est bien nulle</strong> (action locale + triple action croissance/toxines/<strong>spores</strong>), MAIS elle se lie à la <strong>sous-unité β′ et au facteur σ</strong> (<strong>≠ rifampicine</strong> qui se lie à β) → pas de résistance croisée !"
+      }
+],
+      scenes: [
+        {
+          id: "fq_meca",
+          tabTitle: "1. FQ : Cibles, Complexe Ternaire & SAR",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Fluoroquinolones : entrée, 2 cibles (Gyrase / Topo IV) et complexe ternaire</text>
+
+  <!-- Step 1: Gram(-) vs Gram(+) entry + 2 targets -->
+  <g id="s0Entry" opacity="0">
+    <!-- Gram (-) box -->
+    <rect x="40" y="60" width="360" height="156" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="220" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">Bactérie GRAM (−) · 2 membranes</text>
+    <rect x="64" y="96" width="118" height="34" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="123" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Passage par PORINE</text>
+    <path id="pGramN" d="M182,113 L232,113" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arrB)"/>
+    <circle r="4.5" fill="#38bdf8"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#pGramN"/></animateMotion></circle>
+    <rect x="238" y="92" width="146" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="311" y="111" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">ADN GYRASE</text>
+    <text x="311" y="127" text-anchor="middle" font-size="10.5" fill="#b91c1c">Cible prioritaire Gram −</text>
+    <text x="220" y="158" text-anchor="middle" font-size="11" fill="#334155">Rôle : relâcher les nœuds positifs (couper /</text>
+    <text x="220" y="174" text-anchor="middle" font-size="11" fill="#334155">ressouder l'ADN) devant la fourche de réplication</text>
+    <text x="220" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Sous-unités : GyrA (catalyse Tyr) + GyrB (ATP)</text>
+
+    <!-- Gram (+) box -->
+    <rect x="440" y="60" width="360" height="156" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="620" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">Bactérie GRAM (+) · 1 membrane</text>
+    <rect x="462" y="96" width="122" height="34" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="523" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4c1d95">Diffusion directe</text>
+    <path id="pGramP" d="M584,113 L630,113" fill="none" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#arrB)"/>
+    <circle r="4.5" fill="#c4b5fd"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#pGramP"/></animateMotion></circle>
+    <rect x="636" y="92" width="148" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="710" y="111" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">TOPOISOMÉRASE IV</text>
+    <text x="710" y="127" text-anchor="middle" font-size="10.5" fill="#b91c1c">Cible prioritaire Gram +</text>
+    <text x="620" y="158" text-anchor="middle" font-size="11" fill="#334155">Rôle : séparer les deux chromosomes fils</text>
+    <text x="620" y="174" text-anchor="middle" font-size="11" fill="#334155">imbriqués à la fin de la réplication</text>
+    <text x="620" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">Sous-unités : ParC (catalyse Tyr) + ParE (ATP)</text>
+  </g>
+
+  <!-- Step 2: Complexe ternaire -->
+  <g id="s0Ternary" opacity="0">
+    <rect x="40" y="232" width="760" height="154" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="420" y="255" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">COMPLEXE TERNAIRE STABLE : FQ empilées + Enzyme (GyrA/ParC) + ADN coupé</text>
+    <!-- DNA double strand broken -->
+    <path d="M68,305 Q118,284 168,305 T268,305" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+    <path d="M68,318 Q118,338 168,318 T268,318" fill="none" stroke="#16a34a" stroke-width="3.5"/>
+    <path d="M402,305 Q452,284 502,305 T580,305" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+    <path d="M402,318 Q452,338 502,318 T580,318" fill="none" stroke="#16a34a" stroke-width="3.5"/>
+    <!-- Stacked FQ wedge -->
+    <rect x="276" y="276" width="118" height="68" rx="10" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+    <text x="335" y="298" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">2× FQ empilées</text>
+    <text x="335" y="315" text-anchor="middle" font-size="10.5" fill="#fecaca">Tyr bloquée sur ADN</text>
+    <text x="335" y="332" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fef08a">Coupure OUVERTE !</text>
+    <!-- Result badge -->
+    <path d="M590,311 L624,311" fill="none" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arrR)"/>
+    <rect x="632" y="274" width="152" height="74" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="708" y="296" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">Cassures double brin</text>
+    <text x="708" y="314" text-anchor="middle" font-size="11" fill="#7f1d1d">Réplication impossible</text>
+    <text x="708" y="334" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">→ BACTÉRICIDE RAPIDE</text>
+  </g>
+
+  <!-- Step 3: Pharmacophore SAR 4 zones -->
+  <g id="s0Sar" opacity="0">
+    <rect x="40" y="232" width="760" height="154" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="255" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">Carte d'identité chimique (dia 4) — 3 zones fonctionnelles du noyau quinolone</text>
+    <rect x="62" y="272" width="224" height="96" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="174" y="293" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">1. C3–COOH &amp; C4=O (Haut)</text>
+    <text x="174" y="313" text-anchor="middle" font-size="11" fill="#14532d">Cœur INVARIABLE : liaison ADN</text>
+    <text x="174" y="331" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">+ Site de chélation Ca²⁺/Al³⁺/Mg²⁺</text>
+    <text x="174" y="351" text-anchor="middle" font-size="10.5" fill="#166534">(Ne jamais modifier !)</text>
+
+    <rect x="306" y="272" width="228" height="96" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="420" y="293" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">2. C6–Fluor &amp; C7–R7 (Gauche)</text>
+    <text x="420" y="313" text-anchor="middle" font-size="11" fill="#7f1d1d">Liaison directe à l'ENZYME</text>
+    <text x="420" y="331" text-anchor="middle" font-size="11" fill="#7f1d1d">• F en C6 : affinité gyrase +++</text>
+    <text x="420" y="351" text-anchor="middle" font-size="10.5" fill="#991b1b">• R7 (pipérazine / bicycle) : spectre</text>
+
+    <rect x="554" y="272" width="224" height="96" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+    <text x="666" y="293" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">3. N1–R1 &amp; C8–X8 (Bas)</text>
+    <text x="666" y="313" text-anchor="middle" font-size="11" fill="#9a3412">Domaine d'empilement (Stacking)</text>
+    <text x="666" y="331" text-anchor="middle" font-size="11" fill="#9a3412">• Cyclopropyle N1 → activité +++</text>
+    <text x="666" y="351" text-anchor="middle" font-size="10.5" fill="#c2410c">• Méthoxy C8 → Gram+ &amp; anaérobes</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#s0Entry, #s0Ternary, #s0Sar", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Entrée & 2 cibles (Dia 3)",
+              color: "blue",
+              fx: [420, 140],
+              title: "1. Gram (−) vs Gram (+) : entrée différente et 2 cibles enzymatiques",
+              text: "Les <strong>fluoroquinolones</strong> bloquent la réplication de l'ADN bactérien en visant deux topoisomérases de type II : chez les <strong>Gram (−)</strong>, elles entrent par des <strong>porines</strong> et ciblent d'abord l'<strong>ADN gyrase</strong> (sous-unités GyrA/GyrB) ; chez les <strong>Gram (+)</strong>, elles diffusent directement et ciblent d'abord la <strong>topoisomérase IV</strong> (ParC/ParE).",
+              why: "Pendant la réplication, l'ADN s'enroule sur lui-même comme un fil de téléphone torsadé. L'<strong>ADN gyrase</strong> stabilise un nœud positif, coupe le segment arrière et ressoude l'ADN pour relâcher la tension devant la fourche. La <strong>topoisomérase IV</strong>, elle, décroche les deux chromosomes fils imbriqués à la fin de la division.",
+              slideImg: "assets/ch06_figs/fq_action.png",
+              slideDia: "Dia 3",
+              slideCaption: "Dia 3 — Entrée par porine chez Gram (−) vers l'ADN gyrase, diffusion directe chez Gram (+) vers la topoisomérase IV.",
+              examNote: "Toujours distinguer la cible prioritaire : <strong>Gram (−) → ADN gyrase</strong> · <strong>Gram (+) → Topoisomérase IV</strong>.",
+              apply(svg) { svgSet(svg, "#s0Entry", { opacity: 1 }); }
+            },
+            {
+              badge: "Complexe ternaire (Dia 4)",
+              color: "red",
+              fx: [335, 310],
+              title: "2. Le complexe ternaire FQ – Enzyme – ADN → effet bactéricide rapide",
+              text: "Les fluoroquinolones n'inhibent pas simplement l'enzyme libre : deux molécules s'<strong>empilent</strong> (<em>stacked fluoroquinolones</em>) directement dans la coupure d'ADN tenue par la <strong>tyrosine catalytique</strong> de GyrA ou ParC, figeant un <strong>complexe ternaire stable</strong> médicament–enzyme–ADN.",
+              why: "Parce que la fluoroquinolone bloque l'enzyme <strong>coupure ouverte</strong>, l'ADN ne peut plus être ressoudé. L'accumulation de cassures double brin détruit le chromosome bactérien : c'est exactement ce qui explique l'effet <strong>bactéricide rapide</strong> des fluoroquinolones.",
+              slideImg: "assets/ch06_figs/fq_complexe.png",
+              slideDia: "Dia 4",
+              slideCaption: "Dia 4 — À gauche : complexe ternaire (GyrA/ParC + Tyr + GyrB/ParE + FQ empilées dans l'ADN). À droite : zones fonctionnelles.",
+              examNote: "Retiens les 3 partenaires du complexe <strong>ternaire</strong> : <strong>fluoroquinolone + enzyme + ADN</strong>. GyrA/ParC = catalyse ; GyrB/ParE = liaison de l'ATP.",
+              apply(svg) { svgSet(svg, "#s0Entry, #s0Ternary", { opacity: 1 }); }
+            },
+            {
+              badge: "Anatomie chimique (Dia 4)",
+              color: "green",
+              fx: [420, 315],
+              title: "3. Pharmacophore : les 3 zones chimiques du noyau quinolone",
+              text: "La dia 4 découpe le noyau quinolone en 3 zones : <strong>1) C3–COOH et C4=O</strong> (en haut) = <strong>liaison à l'ADN</strong> (cœur invariable) ; <strong>2) C6–Fluor et C7–R7</strong> (à gauche) = <strong>liaison à l'enzyme</strong> ; <strong>3) N1–R1 et C8–X8</strong> (en bas) = <strong>domaine d'empilement (stacking)</strong>.",
+              why: "Cette carte chimique explique TOUT le reste du chapitre ! On ne touche jamais au couple cétone en 4 + acide carboxylique en 3 (indispensable à l'ADN — et c'est aussi lui qui <strong>chélate les cations Ca²⁺, Mg²⁺, Al³⁺, Fe²⁺</strong> !). Toutes les générations ont été créées en modifiant N1, C7 et C8.",
+              slideImg: "assets/ch06_figs/fq_complexe.png",
+              slideDia: "Dia 4",
+              slideCaption: "Dia 4 (droite) — Vert : liaison ADN (C3–COOH / C4=O) · Rose : liaison enzyme (C6–F, C7) · Orange : empilement (N1, C8).",
+              examNote: "Le <strong>fluor en C6</strong> donne le nom « fluoroquinolone » et booste l'affinité pour l'enzyme. Le couple <strong>C3–COOH / C4=O</strong> est à la fois le site de liaison à l'ADN et le site de chélation des cations !",
+              apply(svg) { svgSet(svg, "#s0Entry, #s0Sar", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "fq_resist",
+          tabTitle: "2. FQ : Les 3 Mécanismes de Résistance",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrR1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrO1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Les 3 mécanismes de résistance aux fluoroquinolones (Dias 5 à 7)</text>
+
+  <!-- Central bacterial cell schematic -->
+  <ellipse cx="420" cy="222" rx="165" ry="125" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+  <ellipse cx="420" cy="222" rx="145" ry="105" fill="#ffffff" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <line x1="420" y1="97" x2="420" y2="347" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="330" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">GRAM (−)</text>
+  <text x="510" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">GRAM (+)</text>
+
+  <!-- DNA + Enzymes -->
+  <rect x="372" y="182" width="96" height="34" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="420" y="203" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">ADN</text>
+  <rect x="304" y="238" width="102" height="38" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="355" y="261" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">ADN Gyrase</text>
+  <rect x="434" y="238" width="102" height="38" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="485" y="261" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">Topo IV</text>
+
+  <!-- Mechanism 1: Porin loss -->
+  <g id="s1Res1" opacity="0">
+    <rect x="40" y="72" width="206" height="114" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="143" y="96" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">1. ↘ Perméabilité (Dia 5)</text>
+    <text x="143" y="118" text-anchor="middle" font-size="11" fill="#9a3412">Perte ou fermeture des</text>
+    <text x="143" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">PORINES chez Gram (−)</text>
+    <text x="143" y="156" text-anchor="middle" font-size="10.5" fill="#c2410c">La FQ ne pénètre plus dans</text>
+    <text x="143" y="171" text-anchor="middle" font-size="10.5" fill="#c2410c">la membrane externe.</text>
+    <path d="M246,154 L274,172" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#arrR1)"/>
+    <circle cx="278" cy="176" r="14" fill="#dc2626"/>
+    <text x="278" y="181" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">✕</text>
+  </g>
+
+  <!-- Mechanism 2: Target mutation -->
+  <g id="s1Res2" opacity="0">
+    <rect x="40" y="256" width="212" height="122" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="146" y="280" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">2. Mutation des cibles (Dia 6)</text>
+    <text x="146" y="302" text-anchor="middle" font-size="11" fill="#7f1d1d">Mutations GyrA/GyrB (gyrase)</text>
+    <text x="146" y="318" text-anchor="middle" font-size="11" fill="#7f1d1d">ou ParC/ParE (topo IV)</text>
+    <text x="146" y="340" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">→ Plus de complexe ternaire !</text>
+    <text x="146" y="360" text-anchor="middle" font-size="10.5" fill="#991b1b">Résistance croisée entre FQ</text>
+    <!-- Starburst highlights on both enzymes -->
+    <rect x="300" y="234" width="110" height="46" rx="10" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-dasharray="6 3"/>
+    <rect x="430" y="234" width="110" height="46" rx="10" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-dasharray="6 3"/>
+    <text x="355" y="296" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">MUTÉE !</text>
+    <text x="485" y="296" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">MUTÉE !</text>
+  </g>
+
+  <!-- Mechanism 3: Active efflux -->
+  <g id="s1Res3" opacity="0">
+    <rect x="598" y="96" width="206" height="162" rx="11" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="701" y="120" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">3. Efflux actif (Dia 7)</text>
+    <text x="701" y="142" text-anchor="middle" font-size="11" fill="#4c1d95">Pompes membranaires</text>
+    <text x="701" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">(ex. AcrAB-TolC · Ch. 5)</text>
+    <text x="701" y="182" text-anchor="middle" font-size="10.5" fill="#5b21b6">Expulsent la FQ dès son entrée</text>
+    <text x="701" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Touche Gram − ET Gram + !</text>
+    <text x="701" y="222" text-anchor="middle" font-size="10.5" fill="#4c1d95">Chez Pseudomonas : résistance</text>
+    <text x="701" y="238" text-anchor="middle" font-size="10.5" fill="#4c1d95">croisée avec aminoglycosides.</text>
+    <!-- Active efflux pump arrow ejecting drug out -->
+    <rect x="556" y="154" width="24" height="32" rx="6" fill="#ea580c"/>
+    <path id="pEfflux" d="M530,170 L594,170" fill="none" stroke="#ea580c" stroke-width="3.2" marker-end="url(#arrO1)"/>
+    <circle r="4.5" fill="#fb923c"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#pEfflux"/></animateMotion></circle>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#s1Res1, #s1Res2, #s1Res3", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Résistance 1 (Dia 5)",
+              color: "orange",
+              fx: [278, 176],
+              title: "1. Diminution de la perméabilité (perte de porines — Gram −)",
+              text: "Premier obstacle (dia 5) : la bactérie <strong>Gram (−)</strong> réduit l'expression ou modifie ses <strong>porines</strong> dans la membrane externe. La fluoroquinolone n'arrive plus à atteindre une concentration intracellulaire suffisante.",
+              why: "Ce mécanisme touche spécifiquement les Gram négatifs (comme <em>E. coli</em> ou <em>Pseudomonas aeruginosa</em>) car eux seuls possèdent une membrane externe barrière nécessitant des porines hydrophiles.",
+              examNote: "Lien direct avec la dia 3 : entrée par porine chez Gram (−) ↔ résistance n° 1 par perte de porine.",
+              apply(svg) { svgSet(svg, "#s1Res1", { opacity: 1 }); }
+            },
+            {
+              badge: "Résistance 2 (Dia 6)",
+              color: "red",
+              fx: [420, 260],
+              title: "2. Mutation des cibles (ADN gyrase et Topoisomérase IV)",
+              text: "Deuxième mécanisme (dia 6) : la bactérie acquiert des mutations ponctuelles sur les gènes de l'<strong>ADN gyrase</strong> (GyrA/GyrB) ou de la <strong>topoisomérase IV</strong> (ParC/ParE). L'enzyme continue de fonctionner mais ne lie plus la fluoroquinolone.",
+              why: "Sans liaison à l'enzyme, le <strong>complexe ternaire</strong> ne peut plus se former. Conséquence clinique majeure : une mutation sur la cible entraîne une <strong>résistance croisée</strong> qui diminue l'efficacité de toute la famille des fluoroquinolones (ex. chez les MRSA ou les gonocoques).",
+              examNote: "La mutation des cibles est le mécanisme majeur de haut niveau de résistance : elle touche <strong>Gram (−) ET Gram (+)</strong> et confère une <strong>résistance croisée</strong> entre fluoroquinolones.",
+              apply(svg) { svgSet(svg, "#s1Res1, #s1Res2", { opacity: 1 }); }
+            },
+            {
+              badge: "Résistance 3 (Dia 7)",
+              color: "purple",
+              fx: [568, 170],
+              title: "3. Efflux actif (Gram − et Gram + · pompes type AcrAB-TolC)",
+              text: "Troisième mécanisme (dia 7) : des <strong>pompes d'efflux actif</strong> ancrées dans la membrane expulsent la fluoroquinolone hors de la bactérie dès son entrée, maintenant la concentration intracellulaire sous la CMI.",
+              why: "L'efflux actif existe chez les <strong>Gram (−) ET les Gram (+)</strong> ! Rappels des chapitres précédents : la pompe <strong>AcrAB-TolC</strong> (Ch. 5) évacue activement les fluoroquinolones, et chez <em>Pseudomonas</em> l'efflux peut causer une <strong>résistance croisée avec les aminoglycosides</strong>.",
+              examNote: "Retiens les 3 mécanismes dans l'ordre exact des dias 5–7 : <strong>1. ↘ perméabilité</strong> · <strong>2. mutation des cibles</strong> · <strong>3. efflux actif</strong>.",
+              apply(svg) { svgSet(svg, "#s1Res1, #s1Res2, #s1Res3", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "fq_sar_cmi",
+          tabTitle: "3. SAR, 3 Générations & Courbes CMI",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrG2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Évolution SAR : 1ʳᵉ gén. (Gram −) → Lévofloxacine S(−) → 3ᵉ gén. (Gram +)</text>
+
+  <!-- Step 1: 1st Gen -->
+  <g id="s2Gen1" opacity="0">
+    <rect x="38" y="60" width="248" height="196" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="162" y="82" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">1ʳᵉ Génération · Anti-Gram (−)</text>
+    <text x="162" y="99" text-anchor="middle" font-size="10.5" fill="#3b82f6">AUC-dépendant · 2×/jour</text>
+    <rect x="52" y="110" width="220" height="40" rx="7" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="162" y="127" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Norfloxacine (t½ 3–4 h · ++)</text>
+    <text x="162" y="143" text-anchor="middle" font-size="10" fill="#475569">Pipérazine C7 + Éthyle N1</text>
+    <rect x="52" y="156" width="220" height="42" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="162" y="173" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Ciprofloxacine (t½ 3–4 h · +++)</text>
+    <text x="162" y="189" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Cyclopropyle N1 → Reine Gram −</text>
+    <rect x="52" y="204" width="220" height="40" rx="7" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="162" y="221" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Ofloxacine (t½ 6 h · ++)</text>
+    <text x="162" y="237" text-anchor="middle" font-size="10" fill="#475569">Cycle Morpholine N1–C8 (racémique)</text>
+  </g>
+
+  <!-- Step 2: Oflo -> Levo enantiomer -->
+  <g id="s2Levo" opacity="0">
+    <rect x="302" y="60" width="236" height="196" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="82" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Ofloxacine → Lévofloxacine</text>
+    <text x="420" y="102" text-anchor="middle" font-size="11" fill="#14532d">Carbone asymétrique (CH₃)</text>
+    <text x="420" y="118" text-anchor="middle" font-size="11" fill="#14532d">sur le cycle morpholine</text>
+    <rect x="320" y="130" width="94" height="44" rx="7" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="367" y="149" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">50 % R (+)</text>
+    <text x="367" y="165" text-anchor="middle" font-size="10" fill="#b91c1c">Inactif</text>
+    <rect x="426" y="130" width="94" height="44" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="473" y="149" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">50 % S (−)</text>
+    <text x="473" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">ACTIF ✓</text>
+    <rect x="318" y="186" width="204" height="58" rx="8" fill="#16a34a"/>
+    <text x="420" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">LÉVOFLOXACINE = S(−) pur</text>
+    <text x="420" y="223" text-anchor="middle" font-size="10.5" fill="#dcfce7">t½ 6 h · activité ++++</text>
+    <text x="420" y="238" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fef08a">2× plus active / g que l'ofloxacine !</text>
+  </g>
+
+  <!-- Step 3: 2nd Gen withdrawn -> 3rd Gen Moxi -->
+  <g id="s2Gen3" opacity="0">
+    <rect x="554" y="60" width="248" height="196" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="678" y="82" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">2ᵉ &amp; 3ᵉ Générations</text>
+    <rect x="570" y="94" width="216" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="678" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">2ᵉ génération : TOUTES RETIRÉES</text>
+    <text x="678" y="128" text-anchor="middle" font-size="10" fill="#b91c1c">du marché pour toxicité sévère</text>
+    <rect x="570" y="148" width="216" height="96" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="678" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#4c1d95">3ᵉ gén. : MOXIFLOXACINE</text>
+    <text x="678" y="185" text-anchor="middle" font-size="10.5" fill="#5b21b6">Cyclopropyle N1 + Méthoxy C8</text>
+    <text x="678" y="203" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">t½ = 12 h · SSC-dépendant · 1×/j</text>
+    <text x="678" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4c1d95">Anti-Gram (+) + Anaérobes ✓</text>
+    <text x="678" y="237" text-anchor="middle" font-size="10" fill="#dc2626">Faible sur Pseudomonas !</text>
+  </g>
+
+  <!-- Step 4: CMI Hierarchy Bar (Dia 13) -->
+  <g id="s2Cmi" opacity="0">
+    <rect x="38" y="272" width="764" height="114" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="420" y="294" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">Hiérarchie d'activité sur les courbes CMI (Dia 13 — courbe à gauche = plus active !)</text>
+    <rect x="56" y="308" width="354" height="64" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="233" y="328" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">Sur GRAM (+) : S. pneumoniae, S. aureus</text>
+    <text x="233" y="352" text-anchor="middle" font-size="13" font-weight="800" fill="#4c1d95">MOXI  ≫  lévo = 2× oflo ~ cipro  &gt;  norflo</text>
+
+    <rect x="430" y="308" width="354" height="64" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="607" y="328" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Sur GRAM (−) : E. coli, P. aeruginosa</text>
+    <text x="607" y="352" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">CIPRO  ≫  lévo = 2× oflo  ≫  norflo ~ moxi</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#s2Gen1, #s2Levo, #s2Gen3, #s2Cmi", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "1ʳᵉ génération (Dias 9–10)",
+              color: "blue",
+              fx: [162, 165],
+              title: "1. 1ʳᵉ génération (anti-Gram −) : Norfloxacine, Ciprofloxacine, Ofloxacine",
+              text: "Toutes partagent le noyau quinolone + <strong>F en C6</strong> + <strong>C3–COOH/C4=O</strong>. En jouant sur N1 et C7 (dia 10) : <strong>Norfloxacine</strong> (pipérazine C7 + éthyle N1 ; t½ 3–4 h, ++), <strong>Ciprofloxacine</strong> (<strong>cyclopropyle N1</strong> → activité +++ ; t½ 3–4 h), <strong>Ofloxacine</strong> (cycle <strong>morpholine</strong> N1–C8 → t½ allongée à <strong>6 h</strong>, ++). Paramètre <strong>AUC-dépendant → 2×/jour</strong>.",
+              why: "Regarde la diapo 10 : remplacer le simple éthyle en N1 de la norfloxacine par un <strong>cyclopropyle</strong> donne la <strong>ciprofloxacine</strong>, beaucoup plus active sur les Gram (−). Relier N1 et C8 par un cycle <strong>morpholine</strong> donne l'<strong>ofloxacine</strong> et double la demi-vie (de 3–4 h à 6 h).",
+              slideImg: "assets/ch06_figs/fq_struct.png",
+              slideDia: "Dia 10",
+              slideCaption: "Dia 10 — Structures officielles : Norfloxacine (pipérazine), Ciprofloxacine (cyclopropyle N1), Ofloxacine (cycle morpholine N1–C8).",
+              examNote: "Note les demi-vies exactes de la dia 9 : <strong>Norflo &amp; Cipro = 3–4 h</strong> · <strong>Oflo &amp; Lévo = 6 h</strong> · <strong>2×/jour</strong> (AUC-dépendant).",
+              apply(svg) { svgSet(svg, "#s2Gen1", { opacity: 1 }); }
+            },
+            {
+              badge: "Racémique → S(−) (Dia 11)",
+              color: "green",
+              fx: [420, 165],
+              title: "2. De l'ofloxacine vers la lévofloxacine : l'isomère S(−) pur",
+              text: "Le cycle morpholine de l'<strong>ofloxacine</strong> porte un carbone asymétrique (méthyle) : l'ofloxacine est un <strong>mélange racémique</strong> (50 % R inactif + 50 % S actif). La <strong>lévofloxacine</strong> est l'<strong>isomère S(−) pur</strong> : même t½ (<strong>6 h</strong>), activité <strong>++++</strong>, exactement <strong>2× plus active par gramme que l'ofloxacine</strong> !",
+              why: "C'est le grand point pharmacochimique du chapitre ! La lévofloxacine n'est ni un nouveau mécanisme ni un nouveau spectre : c'est la même molécule que l'ofloxacine dont on a retiré les 50 % d'énantiomère R(+) inactif. Donc à masse égale, tu donnes deux fois plus de principe actif !",
+              slideImg: "assets/ch06_figs/fq_levo.png",
+              slideDia: "Dia 11",
+              slideCaption: "Dia 11 — Zoom sur le carbone asymétrique du cycle morpholine : l'ofloxacine est racémique, la lévofloxacine est l'isomère S(−) actif.",
+              examNote: "★ <strong>Question classique :</strong> Pourquoi la lévofloxacine est-elle 2× plus active par gramme que l'ofloxacine ? Réponse en 1 phrase : l'ofloxacine est racémique (50 % R inactif / 50 % S actif) et la lévofloxacine est l'<strong>énantiomère S(−) pur</strong>.",
+              apply(svg) { svgSet(svg, "#s2Gen1, #s2Levo", { opacity: 1 }); }
+            },
+            {
+              badge: "2ᵉ & 3ᵉ générations (Dia 12)",
+              color: "purple",
+              fx: [678, 175],
+              title: "3. 2ᵉ génération (retirée !) → 3ᵉ génération : Moxifloxacine",
+              text: "Toutes les fluoroquinolones de <strong>2ᵉ génération</strong> (qui amélioraient le Gram +) ont été <strong>retirées du marché pour cause de toxicité</strong>. La <strong>3ᵉ génération</strong> est représentée par la <strong>Moxifloxacine</strong> : <strong>cyclopropyle en N1</strong> + groupement <strong>méthoxy (–OCH₃) en C8</strong> + bicycle en C7 → <strong>t½ = 12 h</strong>, <strong>SSC-dépendant → 1×/jour</strong>, essentiellement <strong>anti-Gram (+)</strong> et <strong>plus active sur les anaérobes</strong>.",
+              why: "L'ajout du <strong>méthoxy en C8</strong> (et du gros substituant en C7) sur le cyclopropyle de la ciprofloxacine a deux effets majeurs : meilleure affinité pour la <strong>topoisomérase IV des Gram (+)</strong> et les <strong>anaérobes</strong>, et demi-vie doublée à <strong>12 heures</strong> (1 seule prise par jour), tout en limitant la phototoxicité des molécules halogénées en C8 qui avaient été retirées !",
+              slideImg: "assets/ch06_figs/fq_moxi.png",
+              slideDia: "Dia 12",
+              slideCaption: "Dia 12 — Structure officielle de la Moxifloxacine : cyclopropyle en N1 + méthoxy en C8 · t½ = 12 h · 1×/jour.",
+              examNote: "Ne cherche pas de noms de 2ᵉ génération : la diapo 12 retient uniquement qu'elles ont <strong>toutes été retirées pour toxicité</strong>. Pour la 3ᵉ gén. : <strong>Moxifloxacine = 1×/j (t½ 12 h) · Gram (+) + anaérobes</strong>.",
+              apply(svg) { svgSet(svg, "#s2Gen1, #s2Levo, #s2Gen3", { opacity: 1 }); }
+            },
+            {
+              badge: "Courbes CMI (Dia 13)",
+              color: "orange",
+              fx: [420, 330],
+              title: "4. Quelle molécule pour quelle bactérie ? Lecture des 4 courbes CMI",
+              text: "Sur les courbes de % cumulé de souches inhibées (dia 13), <strong>plus la courbe est à GAUCHE, plus la CMI est basse = plus la molécule est active</strong> : sur <strong>Gram (+)</strong> (<em>S. pneumoniae</em>, <em>S. aureus</em>) → <strong>moxi ≫ lévo = 2× oflo ~ cipro &gt; norflo</strong> ; sur <strong>Gram (−)</strong> (<em>E. coli</em>, <em>P. aeruginosa</em>) → <strong>cipro ≫ lévo = 2× oflo ≫ norflo ~ moxi</strong>.",
+              why: "Retiens les deux extrêmes en miroir : la <strong>ciprofloxacine</strong> écrase tout sur les <strong>Gram (−) et <em>Pseudomonas</em></strong> (où la moxifloxacine est tout à droite = quasi inactive !). À l'inverse, la <strong>moxifloxacine</strong> écrase tout sur le <strong>pneumocoque et le staphylocoque</strong>. La <strong>norfloxacine</strong> est la plus faible des deux côtés.",
+              slideImg: "assets/ch06_figs/fq_cmi.png",
+              slideDia: "Dia 13",
+              slideCaption: "Dia 13 — Courbes CMI cumulatives sur S. pneumoniae, S. aureus (haut : Gram + → moxi à gauche) et E. coli, P. aeruginosa (bas : Gram − → cipro à gauche).",
+              examNote: "★ <strong>À connaître par cœur :</strong> Gram (+) = <strong>moxi ≫ lévo = 2× oflo ~ cipro &gt; norflo</strong> · Gram (−) = <strong>cipro ≫ lévo = 2× oflo ≫ norflo ~ moxi</strong>.",
+              apply(svg) { svgSet(svg, "#s2Gen1, #s2Levo, #s2Gen3, #s2Cmi", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "fq_ei_pk",
+          tabTitle: "4. EI, Interactions (Frost) & PK",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Toxicités, Interactions (Étude Frost 1992) &amp; Pharmacocinétique des FQ</text>
+
+  <!-- Step 1: 6 Side Effects -->
+  <g id="s3Ei" opacity="0">
+    <rect x="40" y="58" width="760" height="162" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="420" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">6 Effets indésirables majeurs &amp; Contre-indications (Dia 14)</text>
+
+    <rect x="56" y="92" width="234" height="54" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="173" y="111" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">1. Génotoxicité</text>
+    <text x="173" y="131" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">→ CI FEMME ENCEINTE</text>
+
+    <rect x="303" y="92" width="234" height="54" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="420" y="111" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">2. Phototoxicité / Rash</text>
+    <text x="420" y="131" text-anchor="middle" font-size="10.5" fill="#7f1d1d">→ Éviter le soleil ! (+ diarrhées)</text>
+
+    <rect x="550" y="92" width="234" height="54" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="667" y="111" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">3. Cardiotoxicité : QTc ↑</text>
+    <text x="667" y="131" text-anchor="middle" font-size="10.5" fill="#7f1d1d">→ Risque torsades (interactions !)</text>
+
+    <rect x="56" y="154" width="356" height="56" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+    <text x="234" y="173" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">4. Cartilages &amp; Tendons (Achille, tibial...)</text>
+    <text x="234" y="193" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a3412">CI ENFANT · Attention sportifs · ↗↗ si CORTICOÏDES</text>
+
+    <rect x="428" y="154" width="356" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="606" y="173" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">5. Système nerveux (SNC + Périphérique)</text>
+    <text x="606" y="193" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4c1d95">Confusion, épilepsie (↗ si AINS) + neuropathies</text>
+  </g>
+
+  <!-- Step 2: Frost 1992 Chelation Curve -->
+  <g id="s3Frost" opacity="0">
+    <rect x="40" y="232" width="760" height="156" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="420" y="254" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Chélation avec cations Ca²⁺ / Al³⁺ / Mg²⁺ / Fe²⁺ — Étude Frost 1992 (Cipro 750 mg)</text>
+    <!-- Axes -->
+    <line x1="90" y1="364" x2="430" y2="364" stroke="#0f172a" stroke-width="2"/>
+    <line x1="90" y1="364" x2="90" y2="270" stroke="#0f172a" stroke-width="2"/>
+    <text x="260" y="380" text-anchor="middle" font-size="10.5" fill="#475569">Temps (0 à 24 h)</text>
+    <!-- Curve A: Cipro alone -->
+    <path id="pFrostA" d="M90,364 Q122,268 158,295 T310,350 L425,361" fill="none" stroke="#16a34a" stroke-width="3.2"/>
+    <circle r="4.5" fill="#34d399"><animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#pFrostA"/></animateMotion></circle>
+    <!-- Curve B: + CaCO3 -->
+    <path d="M90,364 Q126,310 168,325 T320,356 L425,362" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-dasharray="6 3"/>
+    <!-- Curve C: + Al(OH)3 -->
+    <path d="M90,364 Q132,346 180,352 T340,361 L425,363" fill="none" stroke="#dc2626" stroke-width="3"/>
+
+    <!-- Data Table Right -->
+    <rect x="456" y="268" width="326" height="106" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="619" y="288" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">A. Cipro seule : Cmax 3,18 · AUC 13,5</text>
+    <text x="619" y="312" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">B. + CaCO₃ (850 mg) : AUC 7,8 (−42 %)</text>
+    <text x="619" y="336" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">C. + Al(OH)₃ (600 mg) : AUC 2,1 (−85 % !)</text>
+    <text x="619" y="360" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">→ TOUJOURS ESPACER LES PRISES !</text>
+  </g>
+
+  <!-- Step 3: Other Interactions -->
+  <g id="s3Inter" opacity="0">
+    <rect x="40" y="232" width="760" height="156" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="420" y="255" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">Autres interactions médicamenteuses majeures (Dia 16)</text>
+    <rect x="58" y="272" width="226" height="98" rx="9" fill="#ffffff" stroke="#fdba74"/>
+    <text x="171" y="294" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">Inhibition CYP1A2</text>
+    <text x="171" y="316" text-anchor="middle" font-size="11" fill="#7c2d12">Ralentit la dégradation de la</text>
+    <text x="171" y="336" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">THÉOPHYLLINE</text>
+    <text x="171" y="355" text-anchor="middle" font-size="10.5" fill="#9a3412">(risque de surdosage !)</text>
+
+    <rect x="306" y="272" width="228" height="98" rx="9" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="420" y="294" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">Anticoagulants oraux</text>
+    <text x="420" y="316" text-anchor="middle" font-size="11" fill="#7f1d1d">Effet sur le microbiote</text>
+    <text x="420" y="336" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">→ Risque d'HÉMORRAGIE</text>
+    <text x="420" y="355" text-anchor="middle" font-size="10.5" fill="#991b1b">(contrôler l'INR !)</text>
+
+    <rect x="556" y="272" width="226" height="98" rx="9" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="669" y="294" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">Exacerbation des EI</text>
+    <text x="669" y="316" text-anchor="middle" font-size="11" fill="#4c1d95">+ AINS → toxicité nerveuse</text>
+    <text x="669" y="336" text-anchor="middle" font-size="11" fill="#4c1d95">+ Corticoïdes → tendinopathies</text>
+    <text x="669" y="356" text-anchor="middle" font-size="11" fill="#4c1d95">+ Méd. QTc → torsades</text>
+  </g>
+
+  <!-- Step 4: PK linked to clinical consequences (Dia 19) -->
+  <g id="s3Pk" opacity="0">
+    <rect x="40" y="232" width="760" height="156" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="255" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">Pharmacocinétique (Dia 19) : chaque propriété explique une indication ou un EI !</text>
+    <rect x="58" y="270" width="224" height="102" rx="9" fill="#ffffff" stroke="#86efac"/>
+    <text x="170" y="291" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Absorption</text>
+    <text x="170" y="312" text-anchor="middle" font-size="11" fill="#14532d">Bonne biodisponibilité PO</text>
+    <text x="170" y="330" text-anchor="middle" font-size="10.5" fill="#166534">(≈ IV si pas de cations !)</text>
+    <text x="170" y="352" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">MAIS chélation Ca/Mg/Al/Fe</text>
+
+    <rect x="304" y="270" width="232" height="102" rx="9" fill="#ffffff" stroke="#86efac"/>
+    <text x="420" y="291" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Distribution large</text>
+    <text x="420" y="311" text-anchor="middle" font-size="10.5" fill="#14532d">• SNC → EI neurologiques</text>
+    <text x="420" y="331" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">• Cellulaire → Intracellulaires ✓</text>
+    <text x="420" y="351" text-anchor="middle" font-size="10.5" fill="#dc2626">• Cartilages → Tendons/enfant</text>
+
+    <rect x="558" y="270" width="224" height="102" rx="9" fill="#ffffff" stroke="#86efac"/>
+    <text x="670" y="291" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Élimination</text>
+    <text x="670" y="311" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">• Rénale → Indic. urinaires ✓</text>
+    <text x="670" y="331" text-anchor="middle" font-size="10.5" fill="#14532d">• Hépatique partielle → CYP</text>
+    <text x="670" y="351" text-anchor="middle" font-size="10.5" fill="#14532d">• t½ 3–12 h → 1 à 3×/jour</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#s3Ei, #s3Frost, #s3Inter, #s3Pk", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "6 Toxicités & CI (Dia 14)",
+              color: "red",
+              fx: [420, 140],
+              title: "1. Effets indésirables nombreux : génotoxicité, soleil, tendons, SNC et QTc",
+              text: "Les 6 toxicités clés de la dia 14 : <strong>1) Génotoxicité</strong> (<strong>CI femme enceinte</strong>) ; <strong>2) Phototoxicité / rash</strong> (éviter le soleil !) ; <strong>3) Troubles digestifs / diarrhées</strong> (large spectre) ; <strong>4) Cartilages et tendons</strong> (<strong>CI enfant</strong>, attention sportifs, <strong>↗ si corticoïdes</strong> : tendon d'Achille, tibial postérieur/antérieur, fléchisseur des orteils) ; <strong>5) Système nerveux</strong> central (confusion, hallucinations, <strong>épilepsie ↗ si AINS</strong>) et périphérique (<strong>neuropathies</strong>) ; <strong>6) Prolongation du QTc</strong>.",
+              why: "C'est cette lourde liste d'effets indésirables — dont certains peuvent être <strong>durables ou irréversibles</strong> (rupture du tendon d'Achille, neuropathies périphériques) — qui a motivé le retrait de toute la 2ᵉ génération et la restriction stricte du remboursement en Belgique en 2018.",
+              slideImg: "assets/ch06_figs/fq_tendons.png",
+              slideDia: "Dia 14",
+              slideCaption: "Dia 14 — Phototoxicité, cibles tendineuses (tendon d'Achille, tibial postérieur/antérieur, fléchisseur long des orteils) et neuropathies.",
+              examNote: "Retiens les <strong>2 grandes contre-indications</strong> : <strong>femme enceinte</strong> (génotoxicité) et <strong>enfant</strong> (cartilages de croissance) + les <strong>2 associations à risque majeur</strong> : <strong>+ corticoïdes → tendons</strong> et <strong>+ AINS → épilepsie/SNC</strong>.",
+              apply(svg) { svgSet(svg, "#s3Ei", { opacity: 1 }); }
+            },
+            {
+              badge: "Chélation Frost 1992 (Dia 15)",
+              color: "blue",
+              fx: [220, 320],
+              title: "2. Chélation des cations bi-/trivalents : les chiffres de Frost (1992)",
+              text: "Le couple C3–COOH / C4=O forme des <strong>complexes insolubles non résorbés</strong> avec les cations <strong>Ca²⁺, Mg²⁺, Al³⁺, Fe²⁺, Zn²⁺</strong> (antiacides OTC, compléments alimentaires, produits laitiers). Étude <strong>Frost 1992</strong> (Cipro 750 mg) : seule → Cmax 3,18 / AUC 13,5 ; <strong>+ CaCO₃ (850 mg)</strong> → AUC 7,8 (<strong>−42 %</strong>) ; <strong>+ Al(OH)₃ (600 mg)</strong> → AUC 2,1 (<strong>−85 %</strong> → échec total !).",
+              why: "L'effet est spectaculaire surtout avec l'<strong>aluminium</strong> des antiacides gastriques qui fait chuter la concentration sanguine de plus de 80 % ! Conseil officinal incontournable : <strong>toujours espacer les prises</strong> d'au moins 2 à 4 heures (et penser aux compléments OTC que le patient oublie souvent de mentionner).",
+              slideImg: "assets/ch06_figs/fq_frost.png",
+              slideDia: "Dia 15",
+              slideCaption: "Dia 15 — Étude Frost et al. (1992) : chute dramatique de la Cmax et de l'AUC de la ciprofloxacine avec CaCO₃ (−42 %) et Al(OH)₃ (−85 %).",
+              examNote: "Piège d'officine fréquent : l'interaction n'a PAS lieu au foie, mais <strong>dans l'estomac/intestin</strong> (complexation chimique) → <strong>espacer les prises</strong> suffit à l'éviter !",
+              apply(svg) { svgSet(svg, "#s3Ei, #s3Frost", { opacity: 1 }); }
+            },
+            {
+              badge: "Autres interactions (Dia 16)",
+              color: "orange",
+              fx: [420, 320],
+              title: "3. CYP1A2 (théophylline), anticoagulants oraux et synergies d'EI",
+              text: "En plus de la chélation, la dia 16 souligne 3 autres interactions : <strong>1) Inhibition du CYP1A2</strong> → accumulation toxique de la <strong>théophylline</strong> ; <strong>2) Risque d'hémorragie avec les anticoagulants oraux (AVK)</strong> par perturbation du microbiote intestinal ; <strong>3) Exacerbation des EI</strong> avec les médicaments allongeant le <strong>QTc</strong>, les <strong>AINS</strong> (neurotoxicité) et les <strong>corticoïdes</strong> (tendinopathies).",
+              why: "Distingue bien les mécanismes d'interaction : la chélation agit sur l'<strong>absorption</strong>, la théophylline passe par une inhibition métabolique (<strong>CYP1A2</strong>), les AVK passent par la <strong>flore intestinale</strong> (vitamine K), et AINS / corticoïdes / QTc sont des <strong>interactions pharmacodynamiques</strong> (addition d'effets toxiques).",
+              examNote: "Molécule exemple exacte de la dia 16 pour le CYP1A2 : la <strong>théophylline</strong> (ciprofloxacine = fort inhibiteur CYP1A2).",
+              apply(svg) { svgSet(svg, "#s3Ei, #s3Inter", { opacity: 1 }); }
+            },
+            {
+              badge: "PK → Clinique (Dia 19)",
+              color: "green",
+              fx: [420, 320],
+              title: "4. Pharmacocinétique (dia 19) : chaque propriété explique une indication ou un EI",
+              text: "<strong>Absorption</strong> : excellente biodisponibilité orale (proche de l'IV, sauf cations). <strong>Distribution</strong> : large, pénétration <strong>SNC</strong> (→ EI neurologiques), <strong>accumulation cellulaire</strong> (→ indications intracellulaires), <strong>fixation aux cartilages</strong> (→ EI tendino-cartilagineux). <strong>Élimination</strong> : essentiellement <strong>rénale</strong> (→ indications urinaires), métabolisme hépatique partiel (→ CYP450), <strong>t½ variable</strong> (3–12 h → 1 à 3×/jour).",
+              why: "La dia 19 relie chaque ligne de PK à sa conséquence directe ! Par exemple, comme les FQ s'accumulent dans nos cellules, elles peuvent tuer les germes cachés à l'intérieur des macrophages (<em>Legionella</em>, <em>Chlamydia</em>, <em>Salmonella</em>). Et comme elles sont éliminées actives dans les urines, elles traitent les infections urinaires compliquées.",
+              examNote: "Attention à la <strong>norfloxacine</strong> : sa diffusion tissulaire est mauvaise → inutile dans les prostatites ou pyélonéphrites, contrairement à cipro/lévo !",
+              apply(svg) { svgSet(svg, "#s3Ei, #s3Pk", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "fq_indic",
+          tabTitle: "5. Usage Raisonné & Indications (CBIP)",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Usage raisonné &amp; Indications cliniques des FQ (CBIP · Remboursement mai 2018)</text>
+
+  <!-- Step 1: CBIP warning banner -->
+  <g id="s4Cbip" opacity="0">
+    <rect x="44" y="58" width="752" height="82" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="420" y="81" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">Positionnement CBIP &amp; Remboursement strict (mai 2018) — Réserver aux infections GRAVES</text>
+    <text x="420" y="103" text-anchor="middle" font-size="11" fill="#7f1d1d">Résistances rapides + EI parfois irréversibles (tendons, neuropathies) → ✗ PAS en 1ʳᵉ ligne pour</text>
+    <text x="420" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">cystite simple · bronchite aiguë · gastro-entérite · gonorrhée (résistance croissante !)</text>
+  </g>
+
+  <!-- Step 2: 1st Gen Indications (Gram -) -->
+  <g id="s4Ind1" opacity="0">
+    <rect x="44" y="156" width="366" height="228" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="227" y="180" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">1ʳᵉ Génération · Infections Gram (−)</text>
+    <text x="227" y="197" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3b82f6">cipro ≫ lévo = 2× oflo ≫ norflo ~ moxi</text>
+    <text x="60" y="220" font-size="11" fill="#1e3a8a">✓ IU compliquées (pyélonéphrite, prostatite)</text>
+    <text x="60" y="239" font-size="11" fill="#1e3a8a">✓ Infections à Pseudomonas (ciprofloxacine)</text>
+    <text x="60" y="258" font-size="11" fill="#1e3a8a">✓ Intracellulaires : Legionella, Chlamydia, Salmonella</text>
+    <text x="60" y="277" font-size="11" fill="#1e3a8a">✓ Pelviennes, prostatiques, diverticulites, MST</text>
+    <text x="60" y="296" font-size="11" fill="#1e3a8a">✓ Prophylaxie : méningocoque, chir. uréthr., neutrop.</text>
+    <rect x="58" y="308" width="338" height="62" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="227" y="326" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">✗ ÉVITER en infections digestives !</text>
+    <text x="227" y="344" text-anchor="middle" font-size="10" fill="#7f1d1d">1) Bonne réabsorption → faible conc. intestinale → résistances</text>
+    <text x="227" y="359" text-anchor="middle" font-size="10" fill="#7f1d1d">2) Large spectre → destruction du microbiote</text>
+  </g>
+
+  <!-- Step 3: 2-3rd Gen Indications (Gram +) -->
+  <g id="s4Ind3" opacity="0">
+    <rect x="430" y="156" width="366" height="228" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="613" y="180" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">2ᵉ–3ᵉ Gén. · Gram (+) (Moxifloxacine / Lévo)</text>
+    <text x="613" y="197" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed">moxi ≫ lévo = 2× oflo ~ cipro &gt; norflo</text>
+    <rect x="446" y="210" width="334" height="92" rx="8" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="613" y="229" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">Infections respiratoires à S. pneumoniae</text>
+    <text x="458" y="248" font-size="10.5" fill="#4c1d95">• Voies respiratoires BASSES uniquement (pneumonie)</text>
+    <text x="458" y="264" font-size="10.5" fill="#4c1d95">• Allergie aux β-lactames</text>
+    <text x="458" y="280" font-size="10.5" fill="#4c1d95">• Co-infection intracellulaire suspectée</text>
+    <text x="458" y="295" font-size="10.5" fill="#4c1d95">• Effet bactéricide rapide nécessaire</text>
+
+    <rect x="446" y="312" width="334" height="58" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="613" y="331" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">Peau &amp; tissus mous (polymicrobien)</text>
+    <text x="613" y="350" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">⚠ Piège : les MRSA sont souvent RÉSISTANTS !</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#s4Cbip, #s4Ind1, #s4Ind3", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "CBIP & Remboursement 2018 (Dia 20)",
+              color: "red",
+              fx: [420, 98],
+              title: "1. Usage raisonné (CBIP) & remboursement strict depuis mai 2018",
+              text: "En Belgique, depuis <strong>mai 2018</strong>, le remboursement des fluoroquinolones est strictement limité à certaines indications graves. Le CBIP rappelle qu'au vu des <strong>résistances rapides</strong> et des <strong>EI parfois irréversibles</strong>, elles ne doivent <strong>plus être utilisées en 1ʳᵉ ligne</strong> pour cystite simple, bronchite aiguë, gastro-entérite ou gonorrhée.",
+              why: "Le contact fréquent de bactéries (<em>E. coli</em>, <em>Pseudomonas</em>, <em>S. aureus</em>, gonocoque) avec de faibles doses de quinolones sélectionne très vite des mutants résistants. Réserver les FQ aux infections sévères protège à la fois le patient (EI) et l'écologie bactérienne.",
+              examNote: "Toujours mentionner le <strong>remboursement limité depuis mai 2018</strong> (Belgique) et le principe « <strong>infections graves / compliquées uniquement</strong> ».",
+              apply(svg) { svgSet(svg, "#s4Cbip", { opacity: 1 }); }
+            },
+            {
+              badge: "1ʳᵉ gén. Gram − (Dia 21)",
+              color: "blue",
+              fx: [227, 265],
+              title: "2. Indications 1ʳᵉ gén. (Gram −) & pourquoi ÉVITER les infections digestives",
+              text: "Indications de 1ʳᵉ génération (<strong>cipro ≫ lévo = 2× oflo</strong>) : <strong>infections urinaires compliquées</strong> (pyélonéphrite, prostatite), infections à <strong><em>Pseudomonas</em></strong>, <strong>intracellulaires</strong> (<em>Legionella, Chlamydia, Salmonella</em>), infections <strong>pelviennes/prostatiques/diverticulites</strong>, MST, et <strong>prophylaxie</strong> (méningite à méningocoque, chirurgie transuréthrale, neutropéniques). <strong>Infections digestives : USAGE À ÉVITER !</strong>",
+              why: "<strong>Pourquoi éviter les FQ dans les infections digestives ?</strong> La dia 21 donne <strong>2 raisons précises</strong> : 1) la bonne réabsorption orale réduit la concentration d'antibiotique dans la lumière intestinale → favorise l'<strong>émergence de résistances</strong> ; 2) leur <strong>large spectre</strong> bouleverse toute la flore digestive.",
+              examNote: "★ <strong>Piège d'examen classique :</strong> Sache citer les <strong>2 raisons</strong> pour lesquelles les FQ sont à éviter dans les infections digestives (réabsorption → concentration luminale basse → résistances + large spectre sur la flore).",
+              apply(svg) { svgSet(svg, "#s4Cbip, #s4Ind1", { opacity: 1 }); }
+            },
+            {
+              badge: "2ᵉ–3ᵉ gén. Gram + (Dia 22)",
+              color: "purple",
+              fx: [613, 265],
+              title: "3. Indications 2ᵉ–3ᵉ gén. (Gram + : Moxifloxacine) & piège du MRSA",
+              text: "Pour les molécules anti-Gram (+) (<strong>moxi ≫ lévo = 2× oflo ~ cipro</strong>) : <strong>1) Infections respiratoires à <em>S. pneumoniae</em></strong>, MAIS limitées aux voies respiratoires <strong>basses</strong>, chez les patients <strong>allergiques aux β-lactames</strong>, en cas de suspicion de <strong>co-infection intracellulaire</strong> ou si un <strong>effet bactéricide rapide</strong> est souhaité ; <strong>2) Peau et tissus mous</strong> (alternative en infection polymicrobienne — <strong>attention : les MRSA sont souvent résistants !</strong>).",
+              why: "La moxifloxacine est surnommée « quinolone respiratoire » car elle couvre à la fois le pneumocoque (<em>S. pneumoniae</em>) et les atypiques intracellulaires (<em>Mycoplasma, Chlamydia, Legionella</em>) en une prise par jour. Mais en peau/tissus mous, ne la prescris pas à l'aveugle contre un staphylocoque hospitalier car le <strong>MRSA</strong> résiste très souvent aux FQ.",
+              examNote: "Sur les 4 critères de limitation en pneumonie (dia 22) : <strong>voies basses · allergie β-lactames · co-infection intracellulaire · effet bactéricide rapide</strong>. Et retiens : <strong>MRSA souvent résistant aux FQ</strong> !",
+              apply(svg) { svgSet(svg, "#s4Cbip, #s4Ind1, #s4Ind3", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "arn_rifa",
+          tabTitle: "6. ARN Polymérase : Rifampicine",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrR5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Rifamycines : Rifampicine — ARN Polymérase (β) &amp; 3 Limitations Sévères</text>
+
+  <!-- Step 1: 5 subunits + Rifampicine binds beta -->
+  <g id="s5RifaTarget" opacity="0">
+    <rect x="42" y="60" width="756" height="146" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="420" y="82" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">ARN Polymérase bactérienne : 5 sous-unités (Dia 26)</text>
+
+    <circle cx="118" cy="134" r="28" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="118" y="138" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">αI · αII</text>
+    <text x="118" y="182" text-anchor="middle" font-size="10" fill="#334155">Liaison ADN &amp; assemblage</text>
+
+    <circle cx="256" cy="134" r="32" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
+    <text x="256" y="139" text-anchor="middle" font-size="16" font-weight="800" fill="#991b1b">β</text>
+    <text x="256" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">CIBLE RIFAMPICINE !</text>
+
+    <circle cx="380" cy="134" r="28" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="380" y="139" text-anchor="middle" font-size="15" font-weight="800" fill="#166534">β′</text>
+    <text x="380" y="182" text-anchor="middle" font-size="10" fill="#334155">ADN &amp; catalyse</text>
+
+    <circle cx="486" cy="134" r="24" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="486" y="139" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">ω</text>
+    <text x="486" y="182" text-anchor="middle" font-size="10" fill="#334155">Stabilise β′</text>
+
+    <circle cx="586" cy="134" r="24" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="586" y="139" text-anchor="middle" font-size="14" font-weight="800" fill="#5b21b6">σ</text>
+    <text x="586" y="182" text-anchor="middle" font-size="10" fill="#334155">Holoenzyme</text>
+
+    <rect x="634" y="96" width="148" height="84" rx="10" fill="#dc2626"/>
+    <text x="708" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">RIFAMPICINE</text>
+    <text x="708" y="139" text-anchor="middle" font-size="10.5" fill="#fecaca">Ansamycine (anse)</text>
+    <text x="708" y="157" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fef08a">Bloque l'initiation</text>
+    <text x="708" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fef08a">de l'ARNm !</text>
+  </g>
+
+  <!-- Step 2: Spectre & Indications -->
+  <g id="s5RifaSpec" opacity="0">
+    <rect x="42" y="224" width="356" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="220" y="248" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Spectre &amp; Indications (Dia 27)</text>
+    <text x="58" y="272" font-size="11" font-weight="700" fill="#14532d">Spectre :</text>
+    <text x="58" y="290" font-size="10.5" fill="#14532d">• Gram (+)</text>
+    <text x="58" y="306" font-size="10.5" fill="#14532d">• Certains Gram (−) : N. gonorrhoeae, N. meningitidis, Legionella</text>
+    <text x="58" y="322" font-size="10.5" font-weight="700" fill="#166534">• Mycobacterium tuberculosis (Prix Galien 1960s)</text>
+    <text x="58" y="346" font-size="11" font-weight="700" fill="#1d4ed8">Indications : Tuberculose (assoc.) · Prophylaxie méningite</text>
+    <text x="58" y="364" font-size="10.5" fill="#1d4ed8">(H. influenzae &amp; méningocoque) · Infections osseuses MR</text>
+  </g>
+
+  <!-- Step 3: 3 Severe Limitations -->
+  <g id="s5RifaLim" opacity="0">
+    <rect x="418" y="224" width="380" height="162" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="608" y="248" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">3 Limitations sévères (Dia 28)</text>
+    <rect x="434" y="260" width="348" height="36" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="608" y="276" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">1. Mutation ARN pol = 1 / 10⁶ (foyer &gt; 10⁶ bact.)</text>
+    <text x="608" y="291" text-anchor="middle" font-size="10" fill="#7f1d1d">→ TOUJOURS en ASSOCIATION avec d'autres ATB !</text>
+    <rect x="434" y="302" width="348" height="36" rx="7" fill="#ffffff" stroke="#fdba74"/>
+    <text x="608" y="318" text-anchor="middle" font-size="11" font-weight="800" fill="#c2410c">2. Hépatotoxicité + Puissant INDUCTEUR CYP450</text>
+    <text x="608" y="333" text-anchor="middle" font-size="10" fill="#9a3412">→ Inactive la pilule (« enfants rifampicine ») !</text>
+    <rect x="434" y="344" width="348" height="32" rx="7" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="608" y="364" text-anchor="middle" font-size="11" font-weight="800" fill="#ea580c">3. Coloration ROUGE-ORANGE des urines &amp; larmes</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#s5RifaTarget, #s5RifaSpec, #s5RifaLim", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Structure & Cible β (Dias 25–26)",
+              color: "red",
+              fx: [256, 134],
+              title: "1. Rifampicine (ansamycine) : architecture de l'ARN polymérase et liaison sur β",
+              text: "Découverte au début des années 1960 (CIBA &amp; Lepetit, <strong>Prix Galien</strong> pour avoir révolutionné la tuberculose), la <strong>rifampicine</strong> est une <strong>ansamycine</strong> (grande <strong>anse</strong> macrocyclique). Elle cible l'<strong>ARN polymérase bactérienne</strong> (5 sous-unités : <strong>αI/αII</strong> liaison ADN &amp; assemblage, <strong>β/β′</strong> ADN &amp; catalyse, <strong>ω</strong> stabilise β′, <strong>σ</strong> forme l'holoenzyme) en se liant à la <strong>sous-unité β</strong> → <strong>blocage de l'initiation de la transcription de l'ARNm</strong>.",
+              why: "L'ARN polymérase bactérienne est suffisamment différente de nos ARN polymérases eucaryotes pour assurer une bonne toxicité sélective. La grande anse rigide de la rifampicine se loge dans une poche de la <strong>sous-unité β</strong> juste à la sortie du tunnel de l'ARNm naissant, bloquant l'élongation dès le tout début de la transcription.",
+              slideImg: "assets/ch06_figs/rifampicine_anse.png",
+              slideDia: "Dia 25",
+              slideCaption: "Dia 25 — Structure chimique officielle de la rifampicine mettant en évidence sa grande « anse » macrocyclique (ansamycine).",
+              examNote: "Connais le rôle des 5 sous-unités (dia 26) : <strong>αI/αII</strong> (assemblage), <strong>β/β′</strong> (catalyse), <strong>ω</strong> (stabilise β′), <strong>σ</strong> (holoenzyme) — et surtout : <strong>Rifampicine → sous-unité β</strong> !",
+              apply(svg) { svgSet(svg, "#s5RifaTarget", { opacity: 1 }); }
+            },
+            {
+              badge: "Spectre & Indications (Dia 27)",
+              color: "green",
+              fx: [220, 305],
+              title: "2. Spectre ciblé et 3 grandes indications cliniques de la rifampicine",
+              text: "<strong>Spectre</strong> : <strong>Gram (+)</strong>, certains <strong>Gram (−)</strong> précis (<em>Neisseria gonorrhoeae</em>, <em>Neisseria meningitidis</em>, <em>Legionella pneumophila</em>) et surtout <strong><em>Mycobacterium tuberculosis</em></strong>. <strong>Indications</strong> : 1) <strong>Tuberculose</strong> (toujours en association) ; 2) <strong>Prophylaxie de la méningite</strong> à <em>Haemophilus influenzae</em> et à méningocoques ; 3) <strong>Infections osseuses multirésistantes</strong> (en association).",
+              why: "La rifampicine est une molécule lipophile qui pénètre remarquablement bien dans les tissus profonds, l'<strong>os</strong>, les <strong>biofilms</strong> (prothèses infectées à staphylocoques) et à l'intérieur des macrophages (BK, <em>Legionella</em>). On la garde précieusement pour ces 3 niches thérapeutiques afin de ne pas gaspiller son efficacité.",
+              slideImg: "assets/ch06_figs/arn_pol_dia26.png",
+              slideDia: "Dia 26",
+              slideCaption: "Dia 26 — Schéma officiel de l'ARN polymérase bactérienne à 5 sous-unités (αI, αII, β, β′, ω, σ) et fixation de la rifampicine sur β.",
+              examNote: "Retiens les 3 Gram (−) du spectre (dia 27) : <strong><em>N. gonorrhoeae</em>, <em>N. meningitidis</em>, <em>Legionella</em></strong> — et les 3 indications : <strong>TB, prophylaxie méningite (Hib/méningo), infections osseuses MR</strong>.",
+              apply(svg) { svgSet(svg, "#s5RifaTarget, #s5RifaSpec", { opacity: 1 }); }
+            },
+            {
+              badge: "3 Limitations sévères (Dia 28)",
+              color: "orange",
+              fx: [608, 305],
+              title: "3. Les 3 limitations sévères : mutation 1/10⁶, inducteur CYP450 et coloration rouge",
+              text: "Trois pièges majeurs (dia 28) : <strong>1) Résistance très fréquente</strong> : taux de mutation spontanée de l'ARN polymérase = <strong>1 / 10⁶</strong> ; comme tout foyer infectieux contient <strong>&gt; 10⁶ bactéries</strong>, il faut <strong>TOUJOURS l'associer</strong> à d'autres antibiotiques ! <strong>2) Toxicité hépatique + puissant inducteur enzymatique (CYP450)</strong> → diminue l'efficacité de nombreux médicaments (<strong>contraceptifs oraux</strong> : les « <em>enfants rifampicine</em> » !). <strong>3) Coloration rouge-orange</strong> des <strong>urines et des larmes</strong> (bénin mais à annoncer).",
+              why: "Fais le calcul : dans un abcès ou une caverne tuberculeuse de 10⁸ bactéries, il existe statistiquement déjà ~100 bactéries mutantes résistantes à la rifampicine avant même la 1ʳᵉ gélule ! En monothérapie, elles prennent toute la place en quelques jours. Et sur le plan des interactions, contrairement aux macrolides ou à la ciprofloxacine qui <em>inhibent</em> les CYP, la rifampicine est un des plus puissants <strong>inducteurs</strong> connus : elle accélère la destruction des pilules œstroprogestatives, AVK, antiviraux VIH, etc.",
+              examNote: "★ <strong>Triple réflexe examen sur la rifampicine :</strong> <strong>1/10⁶ → association obligatoire</strong> · <strong>Inducteur CYP450 → échec contraception orale (« enfants rifampicine »)</strong> · <strong>Urines/larmes rouges</strong> (prévenir le patient et porteurs de lentilles !).",
+              apply(svg) { svgSet(svg, "#s5RifaTarget, #s5RifaSpec, #s5RifaLim", { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "arn_fidaxo",
+          tabTitle: "7. Lipiamycines : Fidaxomicine (C. difficile)",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrG6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Lipiamycines : Fidaxomicine (β′ + σ ≠ Rifampicine) &amp; Clostridium difficile</text>
+
+  <!-- Step 1: Head-to-head mechanism vs Rifampicine -->
+  <g id="s6Mech" opacity="0">
+    <rect x="42" y="60" width="364" height="156" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+    <text x="224" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">A. FIDAXOMICINE (Macrocyclique)</text>
+    <text x="224" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">Se lie à : sous-unité β′ + facteur σ</text>
+    <text x="224" y="128" text-anchor="middle" font-size="11" fill="#14532d">Bloque la FORMATION même du complexe</text>
+    <text x="224" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">ouvert ADN – ARN polymérase !</text>
+    <rect x="64" y="160" width="320" height="42" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="224" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Hydrolyse intestinale → métabolite actif (OP-1118)</text>
+    <text x="224" y="194" text-anchor="middle" font-size="10.5" fill="#15803d">AUCUNE résistance croisée avec la rifampicine ✓</text>
+
+    <rect x="434" y="60" width="364" height="156" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="616" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">B. Contraste : RIFAMPICINE (≠)</text>
+    <text x="616" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">Se lie à : sous-unité β uniquement</text>
+    <text x="616" y="128" text-anchor="middle" font-size="11" fill="#7f1d1d">Laisse le complexe ADN-enzyme se former,</text>
+    <text x="616" y="145" text-anchor="middle" font-size="11" fill="#7f1d1d">puis bloque l'initiation / sortie de l'ARNm.</text>
+    <rect x="456" y="160" width="320" height="42" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="616" y="185" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">★ Piège d'examen : β (rifa) vs β′ + σ (fidaxo) !</text>
+  </g>
+
+  <!-- Step 2: Triple Action on C. difficile + Zero Absorption -->
+  <g id="s6Clin" opacity="0">
+    <rect x="42" y="232" width="430" height="154" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="257" y="255" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Triple action sur Clostridium difficile (Anaérobie)</text>
+    <rect x="58" y="268" width="124" height="62" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="120" y="291" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">1. Croissance</text>
+    <text x="120" y="311" text-anchor="middle" font-size="10.5" fill="#1d4ed8">bactérienne ✕</text>
+    <rect x="195" y="268" width="124" height="62" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="257" y="291" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">2. Toxines</text>
+    <text x="257" y="311" text-anchor="middle" font-size="10.5" fill="#6d28d9">production ✕</text>
+    <rect x="332" y="268" width="124" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="394" y="291" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">3. SPORES</text>
+    <text x="394" y="311" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">germination ✕</text>
+    <text x="257" y="356" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">→ Moins de récidives + flore intestinale préservée !</text>
+
+    <rect x="490" y="232" width="308" height="154" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="644" y="255" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">PK &amp; Usage clinique (Dia 31)</text>
+    <text x="644" y="280" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">Résorption orale NULLE ✓</text>
+    <text x="644" y="299" text-anchor="middle" font-size="10.5" fill="#7c2d12">Action 100 % locale dans le tube digestif</text>
+    <text x="644" y="316" text-anchor="middle" font-size="10.5" fill="#7c2d12">→ Excellent profil de sécurité !</text>
+    <rect x="506" y="328" width="276" height="46" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="644" y="347" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">Échec 1ʳᵉ ligne (vanco / métro) ou récidive</text>
+    <text x="644" y="363" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">Frein principal en 1ʳᵉ intention : PRIX !!!</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, "#s6Mech, #s6Clin", { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Cible β′ + σ ≠ Rifa (Dia 30)",
+              color: "green",
+              fx: [224, 130],
+              title: "1. Fidaxomicine : lipiamycine macrocyclique bloquant β′ + σ (≠ rifampicine !)",
+              text: "La <strong>fidaxomicine</strong> (famille des <strong>lipiamycines</strong>) est un <strong>antibiotique macrocyclique</strong> dont l'hydrolyse intestinale produit un <strong>métabolite actif</strong> (privé du groupement ester latéral). Son mécanisme est <strong>DIFFÉRENT de la rifampicine</strong> : elle se lie à la <strong>sous-unité β′ ET au facteur σ</strong>, empêchant la <strong>formation même du complexe ouvert ADN-enzyme</strong>.",
+              why: "Compare les deux étapes de la dia 30 : la fidaxomicine bloque en amont (l'holoenzyme ne parvient même pas à s'ouvrir sur l'ADN), alors que la rifampicine agit sur la sous-unité β après la formation du complexe. Deux sites de liaison différents → <strong>aucune résistance croisée entre rifampicine et fidaxomicine</strong> !",
+              slideImg: "assets/ch06_figs/fdx_struct.png",
+              slideDia: "Dia 30",
+              slideCaption: "Dia 30 — Structure macrocyclique de la fidaxomicine (avec groupement hydrolysé du métabolite actif) et schéma comparant Fidaxomicine (β′+σ) vs Rifampicine (β).",
+              examNote: "★ <strong>Contraste n° 1 du chapitre (écrit en gros sur la dia 30 : « ≠ rifampicine ») :</strong> Rifampicine = <strong>sous-unité β</strong> (initiation ARNm) · Fidaxomicine = <strong>sous-unité β′ + facteur σ</strong> (formation du complexe ADN-enzyme).",
+              apply(svg) { svgSet(svg, "#s6Mech", { opacity: 1 }); }
+            },
+            {
+              badge: "C. difficile, spores & prix (Dia 31)",
+              color: "blue",
+              fx: [420, 310],
+              title: "2. Triple action sur Clostridium difficile, résorption orale nulle et frein du prix",
+              text: "Active sur les bactéries <strong>anaérobies</strong> dont <strong><em>Clostridium difficile</em></strong> avec une <strong>triple action</strong> : inhibe <strong>1) la croissance bactérienne</strong>, <strong>2) la production de toxines</strong> et <strong>3) la germination des spores</strong> ! <strong>Résorption orale nulle</strong> → donnée <em>per os</em> pour une <strong>action locale</strong> dans le tube digestif avec un <strong>excellent profil de sécurité</strong>. Réservée aux <strong>échecs de 1ʳᵉ ligne (vancomycine, métronidazole) ou aux récidives</strong> à cause de son <strong>prix très élevé</strong> !",
+              why: "Pourquoi la fidaxomicine réduit-elle autant les rechutes de colite pseudomembraneuse ? Parce qu'elle a un <strong>spectre étroit</strong> (elle respecte le reste du microbiote protecteur) ET qu'elle bloque la <strong>germination des spores</strong> résistantes de <em>C. difficile</em> ! Sans son coût élevé, ce serait la molécule idéale dès le premier épisode.",
+              slideImg: "assets/ch06_figs/fdx_struct.png",
+              slideDia: "Dia 30–31",
+              slideCaption: "Dia 31 — Triple action (croissance, toxines, spores) · Résorption orale nulle → action strictement locale · Usage clinique en échec/récidive (prix !!!).",
+              examNote: "Retiens les <strong>3 cibles sur <em>C. difficile</em></strong> (croissance + toxines + <strong>spores</strong>), la <strong>résorption orale nulle</strong> (comme la vancomycine orale !) et la raison de sa 2ᵉ ligne : <strong>le PRIX !!!</strong>",
+              apply(svg) { svgSet(svg, "#s6Mech, #s6Clin", { opacity: 1 }); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initChapter(window.CHAPTER_DATA);
+  </script>
+</body>
+</html>

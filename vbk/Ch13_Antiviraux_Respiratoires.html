@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 13 — Antiviraux des Virus Respiratoires (Version Cours Intégral) | Van Bambeke</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine.js"></script>
+  <script>
+    window.CHAPTER_DATA = {
+      id: "ch13",
+      num: "13",
+      dias: "18 dias • Cours Intégral",
+      title: "Antiviraux des Virus Respiratoires",
+      subtitle: "Grippe Influenza (Oseltamivir & Vaccin), RSV (Palivizumab, Nirsévimab, Abrysvo®) & COVID-19 (Paxlovid®, Remdesivir)",
+      prev: "Ch12_Antiviraux_VIH.html",
+      next: "Ch14_Antiviraux_Hepatites.html",
+      mnemo: "🫁 « Grippe = Oseltamivir (neuraminidase, gagne 1–2 j, vaccin annuel) ; RSV = Nirsévimab (< 1 an), Palivizumab (< 2 ans haut risque) & Abrysvo® ; COVID = Paxlovid® (PO, CYP3A4+++) & Remdesivir (IV, O₂, rein/foie/INR) ! »",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Classe",
+            "Cible / Mécanisme",
+            "Spectre",
+            "Effets indésirables",
+            "Pièges & CI"
+      ],
+      "rows": [
+            [
+                  "<b>Oseltamivir (Tamiflu®)</b>",
+                  "Inhibiteur de la neuraminidase (sel phosphate de prodrogue PO)",
+                  "Neuraminidase (analogue 2-déoxy 4-amino de l'acide sialique → bloque libération virions)",
+                  "Virus Influenza A & B",
+                  "Nausées, vomissements, céphalées",
+                  "Hydrolysé par les estérases ; traitement gagne 1–2 jours ; efficace en prophylaxie ; ne remplace PAS le vaccin annuel"
+            ],
+            [
+                  "<b>Palivizumab</b>",
+                  "Anticorps monoclonal (IM)",
+                  "Protéine de fusion F du VRS (RSV)",
+                  "Prévention passive des infections respiratoires basses graves à VRS",
+                  "Fièvre (fréquent), anaphylaxie, éruption cutanée",
+                  "Réservé aux enfants < 2 ans à RISQUE ÉLEVÉ d'infection"
+            ],
+            [
+                  "<b>Nirsévimab (Beyfortus®)</b>",
+                  "Anticorps monoclonal longue durée (IM)",
+                  "Protéine de fusion F du VRS (RSV)",
+                  "Prévention passive des infections respiratoires basses à VRS",
+                  "Fièvre (fréquent), anaphylaxie, éruption cutanée",
+                  "Nouveau-nés et nourrissons jusqu'à 1 an (1 seule injection IM). Alternative : vaccin maternel Abrysvo® pendant la grossesse"
+            ],
+            [
+                  "<b>Nirmatrelvir + Ritonavir (Paxlovid®)</b>",
+                  "Inhibiteur de protéase + Booster CYP3A4 (PO)",
+                  "Liaison à la cystéine du site actif de la protéase du SARS-CoV-2",
+                  "COVID-19 ambulatoire chez patients à risque accru de forme sévère",
+                  "Dysgueusie, troubles digestifs",
+                  "Substrat/inhibiteur CYP3A4 → TRÈS nombreuses interactions bidirectionnelles ! (> 65 ans sous-représentés dans l'étude : 12,8 %)"
+            ],
+            [
+                  "<b>Remdesivir (Veklury®)</b>",
+                  "Inhibiteur de l'ARN polymérase virale (IV)",
+                  "ARN polymérase ARN-dépendante du SARS-CoV-2 + erreurs de lecture",
+                  "Pneumonie COVID-19 nécessitant oxygénothérapie ou à risque accru de forme sévère",
+                  "Toxicité rénale et hépatique, allongement du temps de prothrombine → risque de saignement",
+                  "Voie IV uniquement ; substrat CYP3A4/2D6 et P-gp/transporteurs → nombreuses interactions"
+            ]
+      ]
+},
+      card7: [
+      [
+            "⚙️ Mécanisme",
+            "Grippe : Oseltamivir (analogue de l'acide sialique) bloque la neuraminidase et empêche la libération des virions. RSV : Ac monoclonaux anti-protéine de fusion F (palivizumab, nirsévimab). COVID-19 : Nirmatrelvir lie la cystéine de la protéase (boosté ritonavir) ; Remdesivir inhibe l'ARN polymérase et induit des erreurs de lecture."
+      ],
+      [
+            "🛡️ Résistance",
+            "Variabilité des antigènes de surface HA et NA du virus Influenza → vaccin anti-grippe annuel adapté aux souches prévalentes."
+      ],
+      [
+            "💊 PK / Voies",
+            "Oseltamivir = sel phosphate de prodrogue orale activé par les estérases. Palivizumab & Nirsévimab = voie IM. Paxlovid® = PO, ritonavir inhibe CYP3A4. Remdesivir = IV, substrat CYP3A4/2D6 et P-gp."
+      ],
+      [
+            "🎯 Spectre",
+            "Chaque antiviral est spécifique de son virus : Influenza (oseltamivir), VRS/RSV (palivizumab, nirsévimab, Abrysvo®), SARS-CoV-2 (Paxlovid®, remdesivir)."
+      ],
+      [
+            "🏥 Indications",
+            "Grippe = prophylaxie efficace, gain modeste (1–2 j) en traitement. RSV = prévention des bronchiolites graves (< 1 an nirsévimab, < 2 ans haut risque palivizumab, ou vaccin maternel Abrysvo®). COVID-19 = Paxlovid® ambulatoire à risque ; Remdesivir IV en pneumonie sous O₂."
+      ],
+      [
+            "⚠️ Effets indésirables",
+            "RSV AcM = fièvre (fréquent), anaphylaxie, éruption cutanée. Paxlovid® = interactions CYP3A4 massives. Remdesivir = toxicité rénale et hépatique + allongement temps de prothrombine (saignement)."
+      ],
+      [
+            "🚨 Pièges examen",
+            "Les 4 fonctions de la neuraminidase ! Oseltamivir ne gagne que 1–2 j en traitement. 70 % des nourrissons hospitalisés pour RSV ont < 6 mois. Dans l'étude Paxlovid®, seuls 12,8 % avaient > 65 ans ! Remdesivir allonge le temps de prothrombine !"
+      ]
+],
+      quiz: [
+      {
+            "q": "Quel est le rôle principal de la neuraminidase du virus Influenza bloqué par l'oseltamivir ?",
+            "opts": [
+                  "Répliquer l'ARN viral dans le noyau",
+                  "Cliver l'acide sialique de surface pour libérer les virions, éviter leur agrégation et prévenir l'inactivation par le mucus",
+                  "Assurer la fusion membranaire du RSV",
+                  "Cliver les polyprotéines du SARS-CoV-2"
+            ],
+            "ans": 1,
+            "exp": "La neuraminidase clive le lien α2,3 de l'acide sialique : elle libère les nouveaux virions, détruit les récepteurs HA, évite l'agrégation virale et protège le virus du mucus respiratoire."
+      },
+      {
+            "q": "Quelle proportion des nourrissons hospitalisés pour infection à RSV a moins de 6 mois (données de Rochester) ?",
+            "opts": [
+                  "10 %",
+                  "25 %",
+                  "70 %",
+                  "95 %"
+            ],
+            "ans": 2,
+            "exp": "70 % des nourrissons nécessitant une hospitalisation pour RSV ont moins de 6 mois (contre 25 % en ambulatoire), d'où l'intérêt majeur du nirsévimab < 1 an et du vaccin maternel Abrysvo®."
+      },
+      {
+            "q": "Quelle différence distingue le palivizumab et le nirsévimab contre le RSV ?",
+            "opts": [
+                  "Le nirsévimab est oral",
+                  "Le palivizumab cible les enfants < 2 ans à haut risque, tandis que le nirsévimab protège les nouveau-nés et nourrissons jusqu'à 1 an",
+                  "Le palivizumab cible la grippe",
+                  "Le nirsévimab est un vaccin maternel"
+            ],
+            "ans": 1,
+            "exp": "Tous deux sont des anticorps monoclonaux IM dirigés contre la protéine de fusion F du VRS, mais leurs populations cibles et schémas diffèrent (le vaccin maternel est Abrysvo®)."
+      },
+      {
+            "q": "Quelles précautions majeures accompagnent l'administration IV de remdesivir dans la COVID-19 ?",
+            "opts": [
+                  "Surveillance uniquement dermatologique",
+                  "Toxicité rénale et hépatique, interactions CYP3A4/2D6/P-gp et allongement du temps de prothrombine (risque de saignement)",
+                  "Contre-indication avec le paracétamol seul",
+                  "Aucune interaction car élimination pulmonaire"
+            ],
+            "ans": 1,
+            "exp": "Le remdesivir expose à une toxicité rénale et hépatique, de nombreuses interactions (CYP3A4/2D6, P-gp) et un allongement du temps de prothrombine augmentant le risque hémorragique."
+      }
+],
+      scenes: [
+        {
+          id: "sc_influenza",
+          tabTitle: "1. Grippe (Influenza) & Oseltamivir",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">Virus Influenza : Antigènes HA/NA, Neuraminidase &amp; Oseltamivir</text>
+  <g id="grp-ha-na" opacity="0.25">
+    <rect x="35" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="159" y="96" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">VIRUS INFLUENZA</text>
+    <circle cx="159" cy="185" r="54" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="159" y="180" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="700">RNPs (ARN)</text>
+    <text x="159" y="198" text-anchor="middle" fill="#7dd3fc" font-size="10">Intérieur virion</text>
+    <text x="159" y="274" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">Hémagglutinine (HA)</text>
+    <text x="159" y="294" text-anchor="middle" fill="#cbd5e1" font-size="11">Fixation sur acide sialique (entrée)</text>
+    <text x="159" y="324" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700">Neuraminidase (NA)</text>
+    <text x="159" y="344" text-anchor="middle" fill="#cbd5e1" font-size="11">Clivage acide sialique (sortie)</text>
+  </g>
+  <g id="grp-osel" opacity="0.25">
+    <rect x="296" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="420" y="96" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">NEURAMINIDASE &amp; OSELTAMIVIR</text>
+    <text x="420" y="126" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="700">4 rôles de la NA (clive lien α2,3) :</text>
+    <text x="420" y="148" text-anchor="middle" fill="#e2e8f0" font-size="10">1. Libération des particules virales</text>
+    <text x="420" y="168" text-anchor="middle" fill="#e2e8f0" font-size="10">2. Détruit récepteurs des HA</text>
+    <text x="420" y="188" text-anchor="middle" fill="#e2e8f0" font-size="10">3. Évite agrégation en surface</text>
+    <text x="420" y="208" text-anchor="middle" fill="#e2e8f0" font-size="10">4. Évite inactivation par le mucus</text>
+    <rect x="313" y="232" width="214" height="122" rx="8" fill="#064e3b"/>
+    <text x="420" y="256" text-anchor="middle" fill="#d1fae5" font-size="13" font-weight="700">Oseltamivir (PO)</text>
+    <text x="420" y="278" text-anchor="middle" fill="#6ee7b7" font-size="11">Analogue 2-déoxy 4-amino</text>
+    <text x="420" y="298" text-anchor="middle" fill="#a7f3d0" font-size="11">de l'acide sialique</text>
+    <text x="420" y="320" text-anchor="middle" fill="#fde68a" font-size="10">Sel phosphate de prodrogue</text>
+    <text x="420" y="338" text-anchor="middle" fill="#fde68a" font-size="10">→ activé par les estérases !</text>
+  </g>
+  <g id="grp-flu-clin" opacity="0.25">
+    <rect x="557" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="681" y="96" text-anchor="middle" fill="#fde68a" font-size="15" font-weight="700">CLINIQUE &amp; VACCIN</text>
+    <rect x="574" y="118" width="214" height="72" rx="8" fill="#78350f"/>
+    <text x="681" y="144" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">Traitement curatif :</text>
+    <text x="681" y="168" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">On gagne seulement 1–2 jours !</text>
+    <rect x="574" y="206" width="214" height="62" rx="8" fill="#064e3b"/>
+    <text x="681" y="232" text-anchor="middle" fill="#d1fae5" font-size="12" font-weight="700">Prophylaxie :</text>
+    <text x="681" y="252" text-anchor="middle" fill="#6ee7b7" font-size="12">Efficace (sujets à risque)</text>
+    <rect x="574" y="284" width="214" height="70" rx="8" fill="#1e1b4b" stroke="#818cf8"/>
+    <text x="681" y="310" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="700">VACCIN ANTI-GRIPPE</text>
+    <text x="681" y="332" text-anchor="middle" fill="#a5b4fc" font-size="10">Annuel : adapté aux antigènes</text>
+    <text x="681" y="346" text-anchor="middle" fill="#a5b4fc" font-size="10">de surface des souches prévalentes</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#grp-ha-na,#grp-osel,#grp-flu-clin').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "1. Virus Influenza",
+              color: "blue",
+              fx: [159, 210],
+              title: "Dias 1–4 : Constituants du virus Influenza et antigènes de surface (HA & NA)",
+              text: "Le chapitre 13 aborde trois grands virus respiratoires : <b>Influenza (grippe)</b>, le <b>RSV</b> et le <b>SARS-CoV-2 (COVID-19)</b>. Sur les diapositives 2 à 4, le virus Influenza montre une architecture bien précise : à l'intérieur se trouvent les <b>ribonucléoprotéines (RNPs)</b> contenant l'ARN viral, et à la surface de son enveloppe lipidique pointent deux glycoprotéines majeures qui servent aussi d'antigènes de surface : l'<b>hémagglutinine (HA)</b>, qui permet au virus de se fixer sur les résidus d'acide sialique des cellules respiratoires pour y pénétrer, et la <b>neuraminidase (NA)</b>, qui joue le rôle inverse indispensable lors de la sortie et de la dissémination des nouvelles particules virales.",
+              why: "C'est l'équilibre entre HA (qui colle le virus à l'acide sialique) et NA (qui coupe l'acide sialique pour le libérer) qui explique toute la pharmacologie de l'oseltamivir.",
+              slideImg: "assets/ch13_figs/fig_influenza.png",
+              slideDia: "Dia 4 • Virus Influenza : antigènes de surface",
+              slideCaption: "Hémagglutinine (HA) et neuraminidase (NA) exposées à la surface du virion grippal.",
+              examNote: "Influenza = RNPs internes + enveloppe portant Hémagglutinine (entrée) et Neuraminidase (sortie).",
+              apply(svg) { svg.querySelector('#grp-ha-na').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "2. Neuraminidase & Oseltamivir",
+              color: "green",
+              fx: [420, 210],
+              title: "Dias 5–8 : Les 4 fonctions de la neuraminidase & chimie de l'oseltamivir",
+              text: "Sur la diapositive 6, la <b>neuraminidase</b> clive la liaison osidique α2,3 de l'<b>acide sialique</b> terminal des glycoprotéines cellulaires auxquelles les nouveaux virions restent attachés. Elle remplit <b>4 fonctions clés</b> : 1) favoriser la <b>libération des particules virales</b> ; 2) <b>détruire les récepteurs de surface</b> reconnus par les hémagglutinines ; 3) <b>prévenir l'agrégation des virus</b> à la surface cellulaire ; et 4) <b>prévenir l'inactivation par le mucus respiratoire</b> (lui-même riche en acide sialique !). Sur les dias 7–8, l'<b>oseltamivir</b> est un analogue <b>2-déoxy 4-amino de l'acide sialique</b> : il s'administre par <b>voie orale</b> sous forme de <b>sel phosphate de prodrogue</b>, puis est activé par les <b>estérases</b> pour bloquer le site actif de la neuraminidase et piéger les virions sur la cellule infectée.",
+              why: "Sans neuraminidase, les nouveaux virus restent littéralement collés en grappes à la cellule qu'ils viennent de fabriquer et sont englués dans le mucus : l'infection ne peut plus se propager !",
+              slideImg: "assets/ch13_figs/fig_oseltamivir.png",
+              slideDia: "Dia 8 • Structure et activation de l'oseltamivir",
+              slideCaption: "Sel phosphate de prodrogue orale d'oseltamivir (analogue 2-déoxy 4-amino de l'acide sialique), hydrolysé par les estérases.",
+              examNote: "4 fonctions NA : libération, destruction récepteurs HA, anti-agrégation, protection contre le mucus. Oseltamivir = analogue acide sialique, prodrogue PO activée par estérases.",
+              apply(svg) { svg.querySelector('#grp-ha-na').setAttribute('opacity','1'); svg.querySelector('#grp-osel').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "3. Clinique & Vaccin Grippe",
+              color: "amber",
+              fx: [681, 210],
+              title: "Dias 9–11 : Efficacité réelle de l'oseltamivir (1–2 j vs prophylaxie) & vaccin annuel",
+              text: "Quelle est l'<b>efficacité clinique</b> réelle de l'oseltamivir (dias 9–10) ? En <b>traitement curatif</b> d'une grippe déclarée (données JAMA), le bénéfice reste très modeste : <b>on gagne seulement 1 à 2 jours</b> sur la durée des symptômes (et uniquement si le traitement est initié très tôt). En revanche, en <b>prophylaxie</b> (par exemple dans une maison de repos ou chez des patients fragiles exposés), son efficacité est nettement meilleure. Mais la pierre angulaire de la lutte contre la grippe reste la prévention par le <b>vaccin anti-grippe annuel</b> (dia 11), qui doit être reformulé chaque année en fonction des <b>antigènes de surface (HA et NA) des souches prévalentes</b> en circulation.",
+              why: "Retenez le message de santé publique clair du cours : l'oseltamivir n'est pas un médicament miracle pour la grippe courante (gain de 1–2 jours), il est surtout utile en prophylaxie ou chez les patients fragiles, et ne remplace jamais la vaccination annuelle !",
+              slideImg: "assets/ch13_figs/fig_flu_eff.png",
+              slideDia: "Dia 9 • Efficacité clinique de l'oseltamivir",
+              slideCaption: "Gain modeste de 1 à 2 jours en traitement curatif contre une efficacité avérée en prophylaxie.",
+              examNote: "Oseltamivir : traitement = gagne 1–2 jours ; prophylaxie = efficace. Vaccin annuel indispensable (souches prévalentes HA/NA).",
+              apply(svg) { svg.querySelectorAll('#grp-ha-na,#grp-osel,#grp-flu-clin').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_rsv",
+          tabTitle: "2. RSV (Palivizumab, Nirsévimab)",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">Virus Respiratoire Syncytial (RSV) : Vulnérabilité &amp; Prévention</text>
+  <g id="grp-rsv-epi" opacity="0.25">
+    <rect x="40" y="70" width="355" height="300" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="217" y="106" text-anchor="middle" fill="#7dd3fc" font-size="16" font-weight="700">POIDS DU RSV CHEZ LE NOURRISSON</text>
+    <rect x="62" y="132" width="311" height="86" rx="10" fill="#7f1d1d"/>
+    <text x="217" y="164" text-anchor="middle" fill="#fecaca" font-size="22" font-weight="700">70 % &lt; 6 mois</text>
+    <text x="217" y="192" text-anchor="middle" fill="#fee2e2" font-size="12">des nourrissons HOSPITALISÉS pour RSV</text>
+    <rect x="62" y="236" width="311" height="106" rx="10" fill="#0c4a6e"/>
+    <text x="217" y="264" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="700">En comparaison (ambulatoire) :</text>
+    <text x="217" y="290" text-anchor="middle" fill="#e0f2fe" font-size="12">• 25 % ont moins de 6 mois</text>
+    <text x="217" y="316" text-anchor="middle" fill="#e0f2fe" font-size="12">• 38 % ont plus de 2 ans</text>
+  </g>
+  <g id="grp-rsv-prev" opacity="0.25">
+    <rect x="425" y="70" width="375" height="300" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+    <text x="612" y="106" text-anchor="middle" fill="#6ee7b7" font-size="16" font-weight="700">PRÉVENTION ANTI-PROTÉINE F</text>
+    <rect x="445" y="124" width="335" height="68" rx="8" fill="#064e3b"/>
+    <text x="612" y="148" text-anchor="middle" fill="#d1fae5" font-size="13" font-weight="700">Nirsévimab (IM) — Ac monoclonal</text>
+    <text x="612" y="170" text-anchor="middle" fill="#6ee7b7" font-size="11">Nouveau-nés &amp; nourrissons jusqu'à 1 an</text>
+    <rect x="445" y="204" width="335" height="64" rx="8" fill="#1e293b" stroke="#34d399"/>
+    <text x="612" y="228" text-anchor="middle" fill="#a7f3d0" font-size="13" font-weight="700">Palivizumab (IM) — Ac monoclonal</text>
+    <text x="612" y="250" text-anchor="middle" fill="#cbd5e1" font-size="11">Enfants &lt; 2 ans à RISQUE ÉLEVÉ</text>
+    <text x="612" y="296" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">EI : Fièvre (fréquent), anaphylaxie, rash</text>
+    <rect x="445" y="314" width="335" height="40" rx="8" fill="#451a03"/>
+    <text x="612" y="339" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">Alternative : Vaccin maternel Abrysvo® (grossesse)</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#grp-rsv-epi,#grp-rsv-prev').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "4. Épidémiologie RSV",
+              color: "blue",
+              fx: [217, 220],
+              title: "Dias 12–13 : Infections respiratoires à RSV — pourquoi cibler les tout-petits ?",
+              text: "Deuxième virus respiratoire majeur (dias 12–13) : le <b>virus respiratoire syncytial (VRS / RSV)</b>, première cause de bronchiolite sévère du nourrisson. Les données épidémiologiques de Rochester (dia 13) montrent de manière frappante la vulnérabilité extrême des tout-petits : parmi les nourrissons <b>nécessitant une hospitalisation</b> pour infection à RSV, <b>70 % avaient moins de 6 mois</b> ! En comparaison, parmi les enfants pris en charge en <b>ambulatoire</b>, seulement <b>25 % avaient moins de 6 mois</b> et <b>38 % avaient plus de 2 ans</b>. C'est précisément parce que les formes graves frappent dans les tout premiers mois de vie que la stratégie repose sur une protection précoce des nouveau-nés et nourrissons.",
+              why: "Ce chiffre de 70 % d'hospitalisations avant 6 mois explique toute la logique clinique : il faut protéger le bébé dès la naissance, avant même que son propre système immunitaire ne soit pleinement mature.",
+              slideImg: "assets/ch13_figs/fig_rsv_epi.png",
+              slideDia: "Dia 13 • Distribution par âge des infections à RSV",
+              slideCaption: "70 % des nourrissons hospitalisés pour RSV ont moins de 6 mois (étude de Rochester, NY).",
+              examNote: "RSV : 70 % des hospitalisations surviennent chez les nourrissons < 6 mois → priorité à la prévention précoce.",
+              apply(svg) { svg.querySelector('#grp-rsv-epi').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "5. AcM RSV & Abrysvo®",
+              color: "green",
+              fx: [612, 220],
+              title: "Dia 14 : Palivizumab, Nirsévimab (anti-protéine F) & vaccin maternel Abrysvo®",
+              text: "Sur la diapositive 14, deux <b>anticorps monoclonaux</b> administrés par voie <b>intramusculaire</b> ciblent la <b>protéine de fusion F du VRS</b> pour empêcher le virus d'infecter les cellules respiratoires : 1) le <b>palivizumab</b>, destiné à la prévention des infections respiratoires basses graves nécessitant une hospitalisation chez les <b>enfants de moins de 2 ans à risque élevé</b> ; 2) le <b>nirsévimab</b>, indiqué beaucoup plus largement pour la prévention des infections des voies respiratoires inférieures à VRS chez <b>les nouveau-nés et nourrissons jusqu'à 1 an</b>. Leurs effets secondaires possibles sont la <b>fièvre (fréquent)</b>, l'<b>anaphylaxie</b> et les <b>éruptions cutanées</b>. Note importante du cours : une autre stratégie consiste à protéger le nourrisson par <b>vaccination maternelle pendant la grossesse</b> avec le vaccin <b>Abrysvo®</b> (transfert transplacentaire d'anticorps).",
+              why: "Retenez les 3 options anti-RSV et leur cible exacte : Palivizumab (< 2 ans à haut risque), Nirsévimab (tous nouveau-nés/nourrissons < 1 an), et Abrysvo® (vaccin maternel pendant la grossesse).",
+              slideImg: "assets/ch13_figs/fig_rsv_mab.png",
+              slideDia: "Dia 14 • Palivizumab, Nirsévimab et Abrysvo®",
+              slideCaption: "Anticorps monoclonaux anti-protéine F du VRS (voie IM) et alternative par vaccination maternelle.",
+              examNote: "Palivizumab (< 2 ans haut risque) & Nirsévimab (< 1 an) = AcM IM anti-protéine F ; EI = fièvre, anaphylaxie, rash. Alternative = vaccin maternel Abrysvo®.",
+              apply(svg) { svg.querySelector('#grp-rsv-epi').setAttribute('opacity','1'); svg.querySelector('#grp-rsv-prev').setAttribute('opacity','1'); }
+            }
+          ]
+        },
+        {
+          id: "sc_covid",
+          tabTitle: "3. COVID-19 (Paxlovid® & Remdesivir)",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">COVID-19 (SARS-CoV-2) : Nirmatrelvir + Ritonavir (PO) &amp; Remdesivir (IV)</text>
+  <g id="grp-cov-cib" opacity="0.25">
+    <rect x="40" y="65" width="760" height="82" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="420" y="94" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">DEUX CIBLES ANTIVIRALES DIRECTES DU SARS-CoV-2</text>
+    <text x="420" y="122" text-anchor="middle" fill="#e2e8f0" font-size="12">1. Protéase virale (cystéine du site actif) : Nirmatrelvir + Ritonavir  |  2. ARN polymérase (+ erreurs de lecture) : Remdesivir</text>
+  </g>
+  <g id="grp-pax" opacity="0.25">
+    <rect x="40" y="168" width="365" height="220" rx="12" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
+    <text x="222" y="198" text-anchor="middle" fill="#fda4af" font-size="15" font-weight="700">NIRMATRELVIR + RITONAVIR (PO)</text>
+    <text x="222" y="226" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Indication : Ambulatoire à risque sévère</text>
+    <text x="222" y="252" text-anchor="middle" fill="#fde68a" font-size="11">Ritonavir = booster CYP3A4</text>
+    <rect x="60" y="270" width="325" height="58" rx="8" fill="#7f1d1d"/>
+    <text x="222" y="294" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700">⚠️ INTERACTIONS CYP3A4 MASSIVES !</text>
+    <text x="222" y="314" text-anchor="middle" fill="#fee2e2" font-size="10">Modifient PK Paxlovid OU co-médicaments</text>
+    <text x="222" y="358" text-anchor="middle" fill="#cbd5e1" font-size="11">Note étude : &gt; 65 ans sous-représentés (12,8 %)</text>
+  </g>
+  <g id="grp-rem" opacity="0.25">
+    <rect x="435" y="168" width="365" height="220" rx="12" fill="#1e293b" stroke="#818cf8" stroke-width="2.5"/>
+    <text x="617" y="198" text-anchor="middle" fill="#c7d2fe" font-size="15" font-weight="700">REMDESIVIR (IV)</text>
+    <text x="617" y="226" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Pneumonie COVID sous O₂ (ou haut risque)</text>
+    <text x="617" y="252" text-anchor="middle" fill="#a5b4fc" font-size="11">Bénéfice surtout en air ambiant / O₂ bas débit</text>
+    <rect x="455" y="270" width="325" height="98" rx="8" fill="#312e81"/>
+    <text x="617" y="294" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">PRÉCAUTIONS D'USAGE :</text>
+    <text x="617" y="316" text-anchor="middle" fill="#e0e7ff" font-size="11">• Toxicité rénale et hépatique</text>
+    <text x="617" y="336" text-anchor="middle" fill="#c7d2fe" font-size="11">• Substrat CYP3A4/2D6 &amp; P-gp (interactions)</text>
+    <text x="617" y="356" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">• ↑ Temps de prothrombine → SAIGNEMENT !</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#grp-cov-cib,#grp-pax,#grp-rem').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "6. Cibles COVID-19",
+              color: "blue",
+              fx: [420, 106],
+              title: "Dias 15–16 : Cibles des antiviraux contre le SARS-CoV-2",
+              text: "Troisième volet du chapitre (dias 15–16) : les médicaments antiviraux directs contre la <b>COVID-19 (SARS-CoV-2)</b>. Contrairement aux anticorps ou aux anti-inflammatoires, ces deux antiviraux bloquent directement la réplication intracellulaire du coronavirus à deux niveaux distincts : 1) le <b>nirmatrelvir</b> se lie à la <b>cystéine du site actif de la protéase virale</b> pour empêcher le clivage des polyprotéines virales, et il est associé au <b>ritonavir</b> qui joue le rôle de <b>booster pharmacocinétique par inhibition du CYP3A4</b> (exactement comme dans le VIH !) ; 2) le <b>remdesivir</b> agit en aval sur la réplication du génome comme <b>inhibiteur de l'ARN polymérase virale</b>, tout en induisant des <b>erreurs de lecture</b> qui bloquent la production de nouveaux virus.",
+              why: "Faites le pont direct avec le chapitre 12 (VIH) : on retrouve le même principe du booster ritonavir sur le CYP3A4, avec exactement les mêmes enjeux d'interactions médicamenteuses !",
+              slideImg: "assets/ch13_figs/fig_covid_cibles.png",
+              slideDia: "Dia 16 • Cibles des médicaments actifs sur la COVID-19",
+              slideCaption: "Site d'action du nirmatrelvir (+ ritonavir) sur la protéase et du remdesivir sur l'ARN polymérase du SARS-CoV-2.",
+              examNote: "Nirmatrelvir = cystéine du site actif de la protéase (+ ritonavir booster CYP3A4). Remdesivir = ARN polymérase virale + erreurs de lecture.",
+              apply(svg) { svg.querySelector('#grp-cov-cib').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "7. Paxlovid® (PO)",
+              color: "red",
+              fx: [222, 275],
+              title: "Dia 17 : Traitement oral Nirmatrelvir + Ritonavir — indication, limite d'étude & CYP3A4",
+              text: "La diapositive 17 détaille le traitement oral <b>nirmatrelvir + ritonavir (Paxlovid®)</b>. Son <b>indication</b> est claire : les <b>patients ambulatoires atteints de COVID-19 qui présentent un risque accru de développer une forme sévère</b>. Regardez la remarque critique d'analyse de l'essai clinique soulignée par le cours : les <b>patients âgés de plus de 65 ans étaient sous-représentés dans cette étude, avec seulement 12,8 % de l'effectif</b>, alors qu'ils constituent précisément une grande part des patients à risque en pratique ! Surtout, en raison du <b>ritonavir</b> et du métabolisme par le <b>CYP3A4</b>, ce traitement expose à de <b>très nombreuses interactions médicamenteuses</b> pouvant modifier soit la pharmacocinétique du couple nirmatrelvir/ritonavir, soit celle des médicaments co-administrés (statines, anticoagulants, immunosuppresseurs, antiarythmiques...).",
+              why: "À l'officine, avant de délivrer une boîte de Paxlovid®, vérifier l'intégralité du traitement chronique du patient vis-à-vis du CYP3A4 est un acte pharmaceutique vital !",
+              slideImg: "assets/ch13_figs/fig_paxlovid.png",
+              slideDia: "Dia 17 • Traitement oral : nirmatrelvir + ritonavir",
+              slideCaption: "Efficacité clinique, sous-représentation des > 65 ans (12,8 %), indication ambulatoire et interactions CYP3A4.",
+              examNote: "Paxlovid® = PO ambulatoire à risque de forme grave ; > 65 ans = seulement 12,8 % dans l'essai ; interactions CYP3A4 bidirectionnelles majeures !",
+              apply(svg) { svg.querySelector('#grp-cov-cib').setAttribute('opacity','1'); svg.querySelector('#grp-pax').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "8. Remdesivir (IV)",
+              color: "purple",
+              fx: [617, 275],
+              title: "Dia 18 : Traitement IV Remdesivir — indications O₂ et précautions d'usage",
+              text: "Enfin, la diapositive 18 présente le traitement intraveineux par <b>remdesivir</b>. Ses <b>indications</b> sont la <b>pneumonie à COVID-19 nécessitant une oxygénothérapie</b> (les courbes cliniques montrent surtout un bénéfice en air ambiant et sous oxygène à bas débit, bien moins chez les patients déjà ventilés) ainsi que la pneumonie à COVID-19 à risque accru d'évolution vers une forme sévère. Retenez les <b>trois précautions d'usage majeures</b> listées sur la dia 18 : 1) <b>toxicité rénale et hépatique</b> ; 2) <b>substrat du CYP3A4, du CYP2D6 et de la P-gp</b> (ou d'autres transporteurs), source de <b>nombreuses interactions médicamenteuses</b> ; et 3) <b>allongement du temps de prothrombine</b>, exposant le patient à un <b>risque de saignement</b> !",
+              why: "Le détail « allongement du temps de prothrombine → risque de saignement » est un point très spécifique du cours de Van Bambeke sur le remdesivir : à connaître absolument !",
+              slideImg: "assets/ch13_figs/fig_remdesivir.png",
+              slideDia: "Dia 18 • Traitement IV : remdesivir",
+              slideCaption: "Efficacité selon le besoin en oxygène, indications hospitalières et précautions (rein, foie, CYP/P-gp, prothrombine).",
+              examNote: "Remdesivir = IV, pneumonie COVID sous O₂ (ou haut risque) ; précautions = rein + foie + CYP3A4/2D6/P-gp + allongement temps de prothrombine (saignement).",
+              apply(svg) { svg.querySelectorAll('#grp-cov-cib,#grp-pax,#grp-rem').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initChapter(window.CHAPTER_DATA);
+  </script>
+</body>
+</html>

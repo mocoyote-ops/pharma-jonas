@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="creme">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Carte Interactive des Opiacés — Pr Hermans (Ch. 1)</title>
+<style>
+  :root, [data-theme="creme"] {
+    --bg: #f8f5ef; --surface: #ffffff; --surface-2: #f2ede3; --border: #dfd7c8;
+    --text: #22201c; --muted: #655f55; --accent: #2c5f8a; --accent-soft: #e6eff7;
+    --z-top: rgba(190, 24, 93, 0.12); --z-top-b: rgba(190, 24, 93, 0.30); --z-top-t: #9d174d;
+    --z-mid: rgba(217, 119, 6, 0.13); --z-mid-b: rgba(180, 83, 9, 0.30); --z-mid-t: #92400e;
+    --z-bot: rgba(15, 118, 110, 0.12); --z-bot-b: rgba(15, 118, 110, 0.30); --z-bot-t: #115e59;
+    --shadow: 0 4px 18px rgba(34, 32, 28, 0.06);
+  }
+  [data-theme="blanc"] {
+    --bg: #f7f9fc; --surface: #ffffff; --surface-2: #eef2f7; --border: #d8e0ea;
+    --text: #161e2e; --muted: #5a677a; --accent: #1d4ed8; --accent-soft: #e8f0fe;
+    --z-top: rgba(190, 24, 93, 0.08); --z-top-b: rgba(190, 24, 93, 0.25); --z-top-t: #9d174d;
+    --z-mid: rgba(217, 119, 6, 0.08); --z-mid-b: rgba(217, 119, 6, 0.25); --z-mid-t: #92400e;
+    --z-bot: rgba(15, 118, 110, 0.08); --z-bot-b: rgba(15, 118, 110, 0.25); --z-bot-t: #115e59;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="sauge"] {
+    --bg: #eef3ef; --surface: #fafcfa; --surface-2: #e3ece5; --border: #c9d9cc;
+    --text: #1c2820; --muted: #4f6356; --accent: #2d6a4f; --accent-soft: #dff0e6;
+    --z-top: rgba(180, 60, 95, 0.11); --z-top-b: rgba(160, 50, 85, 0.28); --z-top-t: #881337;
+    --z-mid: rgba(190, 120, 30, 0.11); --z-mid-b: rgba(160, 95, 20, 0.28); --z-mid-t: #78350f;
+    --z-bot: rgba(30, 115, 95, 0.11); --z-bot-b: rgba(25, 100, 80, 0.28); --z-bot-t: #134e4a;
+    --shadow: 0 4px 18px rgba(28, 40, 32, 0.06);
+  }
+  [data-theme="nordique"] {
+    --bg: #edf1f5; --surface: #f8fafc; --surface-2: #e2e8f0; --border: #cbd5e1;
+    --text: #1e293b; --muted: #52637a; --accent: #3b6ea5; --accent-soft: #e0ecf8;
+    --z-top: rgba(185, 50, 90, 0.10); --z-top-b: rgba(170, 45, 85, 0.26); --z-top-t: #881337;
+    --z-mid: rgba(200, 120, 25, 0.10); --z-mid-b: rgba(175, 100, 20, 0.26); --z-mid-t: #78350f;
+    --z-bot: rgba(20, 120, 110, 0.10); --z-bot-b: rgba(15, 105, 95, 0.26); --z-bot-t: #115e59;
+    --shadow: 0 4px 18px rgba(30, 41, 59, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 30; }
+  .title-block h1 { margin: 0; font-size: 1.16rem; font-weight: 700; }
+  .title-block p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+  .theme-group { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+  .theme-btn { border: none; background: transparent; color: var(--muted); font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .theme-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .toolbar { max-width: 1440px; margin: 14px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.79rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .pill:hover { border-color: var(--accent); }
+  .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .pill.toggle-on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .pill.quiz-on { background: #b45309; color: #fff; border-color: #b45309; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .main-grid { max-width: 1440px; margin: 14px auto 28px; padding: 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+  @media (max-width: 1080px) { .main-grid { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+  .map-card { padding: 16px 18px 18px; }
+  .map-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .map-header h2 { margin: 0; font-size: 0.98rem; font-weight: 700; }
+  .map-subtitle { font-size: 0.77rem; color: var(--muted); }
+  .svg-wrap { width: 100%; overflow-x: auto; }
+  svg#chart { width: 100%; min-width: 680px; height: auto; display: block; user-select: none; }
+  .legend-bar { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.77rem; color: var(--muted); align-items: center; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .halo-purple { width: 15px; height: 15px; border-radius: 50%; border: 2.5px dashed #7c3aed; display: inline-block; }
+  .halo-red { width: 15px; height: 15px; border-radius: 50%; border: 2.5px dotted #dc2626; display: inline-block; }
+  .atypical-section { margin-top: 16px; padding: 14px 16px; }
+  .atypical-section h3 { margin: 0 0 4px; font-size: 0.94rem; font-weight: 700; }
+  .atypical-section p.sub { margin: 0 0 12px; font-size: 0.78rem; color: var(--muted); }
+  .atypical-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
+  .atyp-card { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+  .atyp-card:hover { border-color: var(--accent); }
+  .atyp-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .atyp-card .name { font-weight: 700; font-size: 0.87rem; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .atyp-card .brand { font-size: 0.74rem; color: var(--muted); margin-top: 1px; }
+  .atyp-card .mech { font-size: 0.76rem; margin-top: 5px; color: var(--text); }
+  .badge { font-size: 0.67rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+  .detail-panel { padding: 16px 18px; position: sticky; top: 74px; }
+  .detail-header { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .detail-title { margin: 0; font-size: 1.15rem; font-weight: 800; }
+  .detail-brand { font-size: 0.81rem; color: var(--muted); margin-top: 2px; }
+  .kv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .kv-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+  .kv-box .lbl { font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+  .kv-box .val { font-size: 0.85rem; font-weight: 700; margin-top: 2px; }
+  .section-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 13px 0 6px; }
+  .rec-row { display: grid; grid-template-columns: 118px 1fr 32px; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 0.77rem; }
+  .rec-bar-bg { height: 8.5px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .rec-bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+  .rec-val { text-align: right; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+  .info-box { background: var(--surface-2); border-left: 3.5px solid var(--accent); border-radius: 6px; padding: 9px 11px; font-size: 0.8rem; margin-top: 10px; }
+  .info-box.warn { border-left-color: #b91c1c; background: rgba(185, 28, 28, 0.07); }
+  .info-box.meta { border-left-color: #7c3aed; background: rgba(124, 58, 237, 0.07); }
+  .info-box strong { display: block; margin-bottom: 2px; font-size: 0.77rem; }
+  .compare-box { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--border); }
+  .compare-select { width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.81rem; font-weight: 600; }
+  .quiz-banner { display: none; background: #fef3c7; color: #78350f; border: 1px solid #f59e0b; border-radius: 10px; padding: 9px 14px; margin-bottom: 12px; font-size: 0.82rem; font-weight: 600; justify-content: space-between; align-items: center; gap: 10px; }
+  .quiz-banner.show { display: flex; }
+  .drug-node { cursor: pointer; transition: opacity 0.2s; }
+  .drug-node.dimmed { opacity: 0.16; }
+  .drug-node:hover circle.main-dot { stroke-width: 3; }
+  .drug-label { font-size: 12px; font-weight: 700; fill: var(--text); pointer-events: none; }
+  .drug-sub { font-size: 10px; font-weight: 600; fill: var(--muted); pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <h1>Carte Interactive des Opiacés — Pr Hermans (Ch. 1)</h1>
+    <p>Axe vertical : <strong>Puissance relative à la Morphine = 1 (échelle log 0,05× → 500×)</strong> · Axe horizontal : <strong>Activité sur le récepteur μ (Antagoniste ↔ Agoniste partiel ↔ Agoniste pur)</strong> · 3<sup>e</sup> dimension : <strong>Prodrogues CYP2D6</strong> &amp; <strong>Mécanismes mixtes (5-HT/NA)</strong></p>
+  </div>
+  <div class="theme-group">
+    <button class="theme-btn active" data-set-theme="creme">Crème</button>
+    <button class="theme-btn" data-set-theme="blanc">Blanc</button>
+    <button class="theme-btn" data-set-theme="sauge">Sauge</button>
+    <button class="theme-btn" data-set-theme="nordique">Nordique</button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="pill-group" id="familyFilters">
+    <button class="pill active" data-family="ALL">Tous</button>
+    <button class="pill" data-family="FORT"><span class="dot" style="background:#be123c"></span>Palier 3 (Agonistes forts)</button>
+    <button class="pill" data-family="FAIBLE"><span class="dot" style="background:#0f766e"></span>Palier 2 (Faibles / Modérés)</button>
+    <button class="pill" data-family="MIXTE"><span class="dot" style="background:#7c3aed"></span>Partiels / Mixtes μ-κ</button>
+    <button class="pill" data-family="ANTAG"><span class="dot" style="background:#1d4ed8"></span>Antagonistes μ</button>
+  </div>
+  <div class="pill-group">
+    <button class="pill toggle-on" id="btnArrows">➔ Flèches prodrogues CYP2D6</button>
+    <button class="pill toggle-on" id="btnHalos">◎ Halos 5-HT/NA &amp; Risque sevrage</button>
+    <button class="pill" id="btnQuiz">🎯 Mode Test (Masquer noms)</button>
+  </div>
+</div>
+
+<div class="main-grid">
+  <div>
+    <div class="card map-card">
+      <div class="quiz-banner" id="quizBanner">
+        <span>🎯 Mode Test : identifie chaque opiacé d'après sa puissance (Y) et son activité intrinsèque μ (X), puis clique pour révéler !</span>
+        <button class="pill" id="btnRevealAll" style="padding:4px 10px;font-size:0.75rem;">Tout révéler</button>
+      </div>
+      <div class="map-header">
+        <h2>Puissance analgésique (× Morphine) × Activité intrinsèque μ (Efficacité)</h2>
+        <span class="map-subtitle">Rappel clé : <strong>Puissance ≠ Efficacité</strong> (ex. Buprénorphine = 25× plus puissante mais agoniste partiel → plafond !)</span>
+      </div>
+      <div class="svg-wrap">
+        <svg id="chart" viewBox="0 0 860 590" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="legend-bar">
+        <span class="legend-item"><span class="halo-purple"></span> <strong>Halo violet</strong> = double mécanisme (opioïde + <strong>5-HT / NA</strong>)</span>
+        <span class="legend-item"><span class="halo-red"></span> <strong>Halo rouge</strong> = <strong>NE PAS associer à la morphine</strong> (crise de sevrage !)</span>
+        <span class="legend-item">⚠️ <strong>Tolérance</strong> : forte sur analgésie/euphorie/dép. resp., mais <strong>AUCUNE tolérance</strong> sur <strong>myosis</strong> et <strong>constipation</strong> !</span>
+      </div>
+    </div>
+
+    <div class="card atypical-section">
+      <h3>Usages spécifiques, périphériques &amp; associations anti-abus (Cours Pr Hermans)</h3>
+      <p class="sub">Clique pour inspecter les pièges d'examen : Valtran® (effet 1er passage naloxone), lopéramide, dextrométhorphane, rotation des opioïdes.</p>
+      <div class="atypical-grid" id="atypicalGrid"></div>
+    </div>
+  </div>
+  <aside class="card detail-panel" id="detailPanel"></aside>
+</div>
+
+<script>
+const DRUGS = [
+  // === ULTRA-PUISSANTS (> 10x) ===
+  {
+    id: "sufentanil", name: "Sufentanil", brand: "Zalviso® (sublingual)", family: "FORT",
+    familyLabel: "Agoniste μ ultra-puissant (Palier 3)", color: "#be123c",
+    potency: 420, potText: "~500× Morphine", xScore: 92, xLabel: "Agoniste pur μ (anesthésie/aigu)",
+    isMixed5HT: false, withdrawalRisk: false,
+    profile: { MU: 100, KAPPA: 40, MONO: 0, RESP: 98, DEP: 95, CONST: 85 },
+    metabolite: "Très haute lipophilicité → action ultra-rapide.",
+    summary: "Dérivé du fentanyl extrêmement puissant. Utilisé en anesthésiologie et en comprimés sublinguaux (Zalviso®) en milieu hospitalier pour douleurs aiguës post-opératoires.",
+    examTips: "Surveiller étroitement la dépression respiratoire (sensibilité au CO2 réduite)."
+  },
+  {
+    id: "fentanyl", name: "Fentanyl", brand: "Durogesic® (patch 3j / spray)", family: "FORT",
+    familyLabel: "Agoniste μ/κ très puissant (Palier 3)", color: "#be123c",
+    potency: 180, potText: "~100–300× Morphine", xScore: 84, xLabel: "Agoniste pur μ (patch / sublingual)",
+    isMixed5HT: false, withdrawalRisk: false,
+    profile: { MU: 98, KAPPA: 50, MONO: 0, RESP: 95, DEP: 95, CONST: 80 },
+    metabolite: "Patch transdermique = 3 jours (concentration constante, compliance, peu d'abus, mais €€€). Sublingual / spray nasal = douleurs paroxystiques cancéreuses.",
+    summary: "Très liposoluble. Anesthésie (IV), douleurs chroniques sévères stabilisées (patch 3j), accès douloureux paroxystiques (sublingual, spray nasal).",
+    examTips: "⚠️ Piège Hermans : 1) Toujours STABILISER d'abord la douleur avant de passer au patch ! 2) Effets anticholinergiques (prudence âgés, prostate, glaucome)."
+  },
+  {
+    id: "buprenorphine", name: "Buprénorphine", brand: "Temgesic® / Subutex® / Transtec®", family: "MIXTE",
+    familyLabel: "Agoniste PARTIEL μ + Antag./Ago. κ", color: "#7c3aed",
+    potency: 25, potText: "~25× Morphine (haute affinité)", xScore: -16, xLabel: "Agoniste PARTIEL μ (effet plafond)",
+    isMixed5HT: false, withdrawalRisk: true,
+    profile: { MU: 58, KAPPA: 30, MONO: 0, RESP: 38, DEP: 55, CONST: 60 },
+    metabolite: "Sublingual (Temgesic® douleur / Subutex® toxicomanie), injectable ou patch 3 jours. Durée longue (6–8h).",
+    summary: "Très forte affinité pour μ mais activité intrinsèque PARTIELLE → analgésie efficace avec MOINS de dépression respiratoire et moins de dépendance.",
+    examTips: "🎯 2 pièges classiques : 1) NE PAS associer à la morphine (déplace la morphine → crise de sevrage !) ; 2) DIFFICILEMENT antagonisé par la Naloxone (dissociation très lente des récepteurs μ) !"
+  },
+
+  // === PALIER 3 (1x -> 10x) ===
+  {
+    id: "oxycodone", name: "Oxycodone", brand: "OxyContin® / OxyNorm®", family: "FORT",
+    familyLabel: "Agoniste puissant μ/κ (Palier 3)", color: "#be123c",
+    potency: 1.8, potText: "~1,5–2× Morphine", xScore: 76, xLabel: "Agoniste pur μ (rotation opioïdes)",
+    isMixed5HT: false, withdrawalRisk: false,
+    profile: { MU: 94, KAPPA: 60, MONO: 0, RESP: 88, DEP: 92, CONST: 88 },
+    metabolite: "Cinétique moins variable entre individus que la morphine. Existe en combo PO Oxycodone + Naloxone (Targinact® : anti-constipation / anti-abus).",
+    summary: "Analgésie très efficace, alternative majeure à la morphine.",
+    examTips: "Rotation des opioïdes : alternance régulière (~15 jours) entre morphine et oxycodone pour limiter la tolérance !"
+  },
+  {
+    id: "methadone", name: "Méthadone", brand: "Traitement substitution / douleur", family: "FORT",
+    familyLabel: "Agoniste puissant μ/κ (longue durée)", color: "#be123c",
+    potency: 1.4, potText: "~1–2× Morphine", xScore: 62, xLabel: "Agoniste pur μ (peu sédatif, longue t½)",
+    isMixed5HT: false, withdrawalRisk: false,
+    profile: { MU: 90, KAPPA: 45, MONO: 15, RESP: 82, DEP: 85, CONST: 75 },
+    metabolite: "Voie orale, action prolongée (max 2×/jour), sevrage plus modéré mais plus long.",
+    summary: "Utilisée surtout en détoxification / maintenance des toxicomanes (évite les pics euphorisants et les symptômes de manque). Peu sédatif.",
+    examTips: "Retenir : voie orale, action prolongée, peu sédatif, sevrage plus modéré."
+  },
+  {
+    id: "morphine", name: "Morphine", brand: "MS Contin® / Sirop de morphine", family: "FORT",
+    familyLabel: "Agoniste pur μ/κ de RÉFÉRENCE (Palier 3)", color: "#be123c",
+    potency: 1.0, potText: "1× (RÉFÉRENCE : 10 mg IV = 30 mg PO)", xScore: 86, xLabel: "Agoniste pur μ (1er choix douleur sévère)",
+    isMixed5HT: false, withdrawalRisk: false,
+    profile: { MU: 96, KAPPA: 65, MONO: 0, RESP: 90, DEP: 95, CONST: 95 },
+    metabolite: "Fort effet de 1er passage hépatique (glucuronoconjugaison → ratio IV/PO = 1/3 !). t½ courte → toutes les 4h (ou 12h en forme retard).",
+    summary: "1er choix pour les douleurs sévères. Agit sur les composantes sensorielle et émotionnelle de la douleur. Libère de l'histamine (hypotension, prurit, bronchoconstriction).",
+    examTips: "Équivalence du cours : 10 mg IV = 30 mg PO = 120 mg codéine = 500 mg aspirine. Attention asthme/BPCO (dép. resp + histamine). Pas de tolérance au myosis ni à la constipation !"
+  },
+
+  // === PALIER 2 / MODERES (0.05x -> 0.5x) ===
+  {
+    id: "tapentadol", name: "Tapentadol", brand: "Palexia® (STUPÉFIANT)", family: "FAIBLE",
+    familyLabel: "Agoniste μ + Inhibiteur recapture NA", color: "#0f766e",
+    potency: 0.35, potText: "~0,3–0,4× Morphine", xScore: 44, xLabel: "Agoniste μ + NA (actif directement)",
+    isMixed5HT: true, withdrawalRisk: false,
+    profile: { MU: 65, KAPPA: 20, MONO: 80, RESP: 50, DEP: 65, CONST: 55 },
+    metabolite: "Contrairement au tramadol, il est ACTIF SANS BESOIN de métabolisation CYP2D6 !",
+    summary: "Similaire au tramadol mais plus actif directement (sans passer par CYP2D6) → classé comme STUPÉFIANT en Belgique.",
+    examTips: "Différence examen Tramadol vs Tapentadol : Tapentadol = pas besoin de CYP2D6, pas d'action 5-HT majeure (surtout NA + μ), mais STUP !"
+  },
+  {
+    id: "pethidine", name: "Péthidine", brand: "(Analgésie rapide/brève)", family: "FAIBLE",
+    familyLabel: "Agoniste μ/κ (puissance modérée)", color: "#0f766e",
+    potency: 0.28, potText: "~0,2–0,3× Morphine", xScore: 68, xLabel: "Agoniste μ bref (pas douleurs sévères)",
+    isMixed5HT: true, withdrawalRisk: false,
+    profile: { MU: 72, KAPPA: 45, MONO: 40, RESP: 75, DEP: 80, CONST: 65 },
+    metabolite: "⚠️ Métabolite actif NORPÉTHIDINE = neuroexcitateur → CONVULSIONS (accumulation dangereuse en insuffisance rénale !).",
+    summary: "Analgésie rapide et brève mais efficacité moyenne (inadaptée aux douleurs sévères prolongées).",
+    examTips: "🎯 Piège d'examen : Norpéthidine → convulsions (insuffisance rénale) + risque de syndrome sérotoninergique avec ISRS/IMAO !"
+  },
+  {
+    id: "pentazocine", name: "Pentazocine", brand: "(Activité mixte κ / μ)", family: "MIXTE",
+    familyLabel: "Agoniste κ + Antagoniste μ", color: "#7c3aed",
+    potency: 0.25, potText: "~0,25× Morphine", xScore: -48, xLabel: "Agoniste κ / ANTAGONISTE μ",
+    isMixed5HT: false, withdrawalRisk: true,
+    profile: { MU: 5, KAPPA: 85, MONO: 0, RESP: 35, DEP: 35, CONST: 40 },
+    metabolite: "Efficacité moyenne, moins de dépendance et de tolérance que la morphine.",
+    summary: "Analgésie via les récepteurs κ, mais bloque les récepteurs μ. Provoque hallucinations (dysphorie κ) et troubles cardiovasculaires.",
+    examTips: "⚠️ NE PAS associer à la morphine (antagoniste μ → déclenche une crise de sevrage chez le patient dépendant !)."
+  },
+  {
+    id: "tramadol", name: "Tramadol", brand: "Contramal® / Zaldiar® (+ paracétamol)", family: "FAIBLE",
+    familyLabel: "Opioïde faible + Inhib. recapture 5-HT & NA", color: "#0f766e",
+    potency: 0.16, potText: "~0,15× Morphine (100–400 mg/j)", xScore: 26, xLabel: "Opioïde faible + 5-HT/NA (Palier 2)",
+    isMixed5HT: true, withdrawalRisk: false,
+    profile: { MU: 48, KAPPA: 25, MONO: 85, RESP: 25, DEP: 35, CONST: 40 },
+    metabolite: "CYP2D6 → O-DESMÉTHYLTRAMADOL (200× plus actif sur μ, passe bien BHE !). Isomère (+) = opiacé + 5-HT ; Isomère (-) = NA.",
+    summary: "Renforce les voies inhibitrices descendantes via 5-HT et NA + action opioïde via son métabolite CYP2D6. Peu de dépression respiratoire.",
+    examTips: "🎯 3 pièges majeurs : 1) Association avec ISRS → SYNDROME SÉROTONINERGIQUE ! 2) Abaisse le seuil épileptique ; 3) Inefficace chez métaboliseurs lents CYP2D6 (ou inhibiteurs 2D6 comme paroxétine/fluoxétine) !"
+  },
+  {
+    id: "codeine", name: "Codéine", brand: "(Palier 2 + Antitussif)", family: "FAIBLE",
+    familyLabel: "Prodrogue opioïde faible (Palier 2)", color: "#0f766e",
+    potency: 0.09, potText: "~0,1× Morphine (120 mg = 500 mg aspirine)", xScore: 52, xLabel: "Prodrogue → Morphine (CYP2D6)",
+    isMixed5HT: false, withdrawalRisk: false,
+    profile: { MU: 42, KAPPA: 25, MONO: 0, RESP: 30, DEP: 35, CONST: 88 },
+    metabolite: "Partiellement métabolisée par CYP2D6 en MORPHINE (active) ! Attention aux polymorphismes génétiques (lents = inefficace / ultrarapides = intoxication !).",
+    summary: "Agoniste modéré par voie orale pour douleurs moyennes et antitussif puissant. Très constipant (pas d'usage prolongé).",
+    examTips: "Polymorphisme CYP2D6 (métaboliseurs lents vs ultrarapides) + interaction avec inhibiteurs CYP2D6 (ex. paroxétine/fluoxétine)."
+  },
+
+  // === ANTAGONISTES PURS MU ===
+  {
+    id: "naloxone", name: "Naloxone", brand: "Narcan® (IV urgence) / Valtran® (PO)", family: "ANTAG",
+    familyLabel: "Antagoniste pur puissant des récepteurs μ", color: "#1d4ed8",
+    potency: 4.5, potText: "Antagoniste μ (t½ courte 1–2 h)", xScore: -88, xLabel: "Antagoniste pur μ (IV urgence)",
+    isMixed5HT: false, withdrawalRisk: true,
+    profile: { MU: 0, KAPPA: 0, MONO: 0, RESP: 0, DEP: 0, CONST: 0 },
+    metabolite: "Très fort effet de 1er passage hépatique per os → exploité dans Valtran® (tilidine + naloxone) !",
+    summary: "Antidote d'urgence (IV) des intoxications/overdoses aux opiacés. Lève immédiatement la dépression respiratoire.",
+    examTips: "🎯 2 pièges : 1) Durée courte (1–2h) → RÉPÉTER l'injection sinon réapparition de l'overdose ! 2) Peu efficace sur la buprénorphine (dissociation lente)."
+  },
+  {
+    id: "naltrexone", name: "Naltrexone", brand: "Nalorex® (PO longue durée)", family: "ANTAG",
+    familyLabel: "Antagoniste pur μ longue durée (PO)", color: "#1d4ed8",
+    potency: 0.7, potText: "Antagoniste μ (action prolongée PO)", xScore: -82, xLabel: "Antagoniste pur μ (cures désintox)",
+    isMixed5HT: false, withdrawalRisk: true,
+    profile: { MU: 0, KAPPA: 0, MONO: 0, RESP: 0, DEP: 0, CONST: 0 },
+    metabolite: "Active par voie orale, durée d'action prolongée (≠ naloxone).",
+    summary: "Utilisée en usage chronique dans les cures de désintoxication (opiacés, alcool) pour bloquer les effets euphorisants en cas de rechute.",
+    examTips: "Bien distinguer Naloxone (IV, urgence, courte durée) vs Naltrexone (PO, chronique, longue durée)."
+  }
+];
+
+const ATYPICALS = [
+  {
+    id: "valtran", name: "Tilidine + Naloxone", brand: "Valtran® (association anti-abus)",
+    familyLabel: "Astuce pharmacocinétique : 1er passage hépatique", badgeColor: "#1d4ed8", badgeText: "Anti-abus PO",
+    potText: "Agoniste modéré + Antagoniste", xLabel: "Dose normale vs Overdose",
+    profile: { MU: 55, KAPPA: 20, MONO: 0, RESP: 20, DEP: 15, CONST: 45 },
+    metabolite: "À BASSE dose PO : naloxone détruite au 1er passage hépatique → tilidine agit. À FORTE dose (ou IV) : 1er passage saturé → naloxone passe et BLOQUE l'euphorie !",
+    summary: "Association ingénieuse empêchant le détournement par les toxicomanes. Même principe appliqué aujourd'hui à Oxycodone + Naloxone et Buprénorphine + Naloxone.",
+    examTips: "🎯 Question classique d'Hermans : expliquer le mécanisme du Valtran® à basse dose vs forte dose !"
+  },
+  {
+    id: "loperamide", name: "Lopéramide & Diphénoxylate", brand: "Imodium® (périphérique)",
+    familyLabel: "Agoniste opioïde EXCLUSIVEMENT périphérique", badgeColor: "#0f766e", badgeText: "Antidiarrhéique · 0 BHE",
+    potText: "Action intestinale pure", xLabel: "Diminue péristaltisme",
+    profile: { MU: 85, KAPPA: 10, MONO: 0, RESP: 0, DEP: 0, CONST: 98 },
+    metabolite: "Ne traverse PAS la barrière hémato-encéphalique (expulsé par P-gp) → aucun effet central aux doses normales !",
+    summary: "Exploite l'effet constipant des opiacés (↑ tonus sphincters, ↓ péristaltisme) sans analgésie ni dépendance centrale.",
+    examTips: "Se souvenir que le récepteur μ intestinal est responsable de la constipation (sans tolérance)."
+  },
+  {
+    id: "dextro", name: "Dextrométhorphane", brand: "Antitussif central",
+    familyLabel: "Dérivé opioïde antitussif (+ effet 5-HT)", badgeColor: "#7c3aed", badgeText: "Antitussif · ⚠ 5-HT",
+    potText: "Pas analgésique", xLabel: "Inhibe réflexe de toux",
+    profile: { MU: 10, KAPPA: 10, MONO: 70, RESP: 5, DEP: 15, CONST: 5 },
+    metabolite: "Dérivé morphinique sans action analgésique significative, mais inhibe la recapture de la sérotonine !",
+    summary: "Inhibe le centre de la toux. Largement utilisé en automédication.",
+    examTips: "⚠️ Cité aussi dans le chapitre Antidépresseurs : risque de SYNDROME SÉROTONINERGIQUE en association avec ISRS ou IMAO !"
+  },
+  {
+    id: "rotation", name: "Rotation des opioïdes", brand: "Stratégie anti-tolérance",
+    familyLabel: "Alternance tous les ~15 jours (Morphine ↔ Oxycodone)", badgeColor: "#b45309", badgeText: "Tolérance croisée incomplète",
+    potText: "Maintien de l'analgésie", xLabel: "Douleur chronique sévère",
+    profile: { MU: 95, KAPPA: 60, MONO: 0, RESP: 85, DEP: 90, CONST: 90 },
+    metabolite: "La tolérance est incomplète entre deux agonistes différents.",
+    summary: "Remplacer régulièrement (env. tous les 15 jours) un agoniste opiacé par un autre (ex. morphine ↔ oxycodone) permet de limiter la tolérance et les effets indésirables.",
+    examTips: "Toujours penser à associer un laxatif dès le début d'un traitement opiacé chronique (aucune tolérance à la constipation !)."
+  }
+];
+
+const ARROWS = [
+  { from: "codeine", to: "morphine", label: "CYP2D6 → Morphine", curve: 45 },
+  { from: "tramadol", to: "tapentadol", label: "CYP2D6 → ODMT (200×)", curve: -36 }
+];
+
+let activeFamily = "ALL", showArrows = true, showHalos = true, quizMode = false, revealedIds = new Set(), selectedDrug = DRUGS.find(d => d.id === "morphine"), compareDrugId = "";
+const W = 860, H = 590, PAD = { top: 44, right: 34, bottom: 56, left: 78 }, PLOT_W = W - PAD.left - PAD.right, PLOT_H = H - PAD.top - PAD.bottom;
+
+function potToY(p) {
+  // log10 from 0.05 (-1.3) at bottom to 500 (+2.7) at top -> span = 4.0
+  const norm = (2.7 - Math.log10(Math.max(0.05, Math.min(500, p)))) / 4.0;
+  return PAD.top + norm * PLOT_H;
+}
+function scoreToX(s) { return PAD.left + 34 + ((s + 100) / 200) * (PLOT_W - 68); }
+
+function renderChart() {
+  const svg = document.getElementById("chart");
+  const st = getComputedStyle(document.documentElement), g = v => st.getPropertyValue(v).trim();
+  const y500 = potToY(500), y10 = potToY(10), y05 = potToY(0.5), y005 = potToY(0.05);
+
+  let html = `<defs><marker id="arrPurp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" /></marker></defs>
+  <rect x="${PAD.left}" y="${y500}" width="${PLOT_W}" height="${y10 - y500}" fill="${g('--z-top')}" stroke="${g('--z-top-b')}" stroke-width="1" />
+  <rect x="${PAD.left}" y="${y10}" width="${PLOT_W}" height="${y05 - y10}" fill="${g('--z-mid')}" stroke="${g('--z-mid-b')}" stroke-width="1" />
+  <rect x="${PAD.left}" y="${y05}" width="${PLOT_W}" height="${y005 - y05}" fill="${g('--z-bot')}" stroke="${g('--z-bot-b')}" stroke-width="1" />
+
+  <text x="${PAD.left + 12}" y="${y500 + 21}" text-anchor="start" font-size="12.5" font-weight="800" fill="${g('--z-top-t')}">Très haute puissance (&gt; 10× Morphine)</text>
+  <text x="${PAD.left + 12}" y="${y500 + 36}" text-anchor="start" font-size="10.8" font-weight="600" fill="${g('--z-top-t')}" opacity="0.85">Anesthésie · Patchs 3j · Douleurs cancéreuses (sauf buprénorphine = partiel)</text>
+
+  <text x="${PAD.left + 12}" y="${y10 + 21}" text-anchor="start" font-size="12.5" font-weight="800" fill="${g('--z-mid-t')}">Palier 3 — Puissants (1× – 10× Morphine)</text>
+  <text x="${PAD.left + 12}" y="${y10 + 36}" text-anchor="start" font-size="10.8" font-weight="600" fill="${g('--z-mid-t')}" opacity="0.85">Douleurs sévères · Rotation Morphine ↔ Oxycodone</text>
+
+  <text x="${PAD.left + 12}" y="${y05 + 21}" text-anchor="start" font-size="12.5" font-weight="800" fill="${g('--z-bot-t')}">Palier 2 — Faibles à modérés (&lt; 0,5×)</text>
+  <text x="${PAD.left + 12}" y="${y05 + 36}" text-anchor="start" font-size="10.8" font-weight="600" fill="${g('--z-bot-t')}" opacity="0.85">Douleurs moyennes · Prodrogues CYP2D6 &amp; mixtes 5-HT/NA</text>
+
+  <text x="${PAD.left + 10}" y="${PAD.top - 12}" text-anchor="start" font-size="11.5" font-weight="800" fill="#1d4ed8">← ANTAGONISTE μ (0%)</text>
+  <text x="${scoreToX(-15)}" y="${PAD.top - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">AGONISTE PARTIEL / κ</text>
+  <text x="${PAD.left + PLOT_W - 10}" y="${PAD.top - 12}" text-anchor="end" font-size="11.5" font-weight="800" fill="#be123c">AGONISTE PUR μ (100%) →</text>`;
+
+  [500, 100, 10, 1, 0.1].forEach(t => {
+    const y = potToY(t);
+    html += `<line x1="${PAD.left - 6}" y1="${y}" x2="${PAD.left}" y2="${y}" stroke="${g('--text')}" stroke-width="1.3" />
+      <line x1="${PAD.left}" y1="${y}" x2="${PAD.left + PLOT_W}" y2="${y}" stroke="${g('--border')}" stroke-width="0.7" opacity="0.55" />
+      <text x="${PAD.left - 10}" y="${y + 4}" text-anchor="end" font-size="11.5" font-weight="700" fill="${g('--text')}">${t}×</text>`;
+  });
+  html += `<text transform="translate(20, ${PAD.top + PLOT_H / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="${g('--text')}">Puissance relative (Morphine = 1× — échelle log)</text>`;
+
+  [{ s: -85, t: "Antagoniste pur μ" }, { s: -32, t: "Mixte κ / Partiel μ" }, { s: 32, t: "Agoniste faible/mixte" }, { s: 85, t: "Agoniste pur puissant μ" }].forEach(xl => {
+    const x = scoreToX(xl.s);
+    html += `<line x1="${x}" y1="${PAD.top + PLOT_H}" x2="${x}" y2="${PAD.top + PLOT_H + 6}" stroke="${g('--muted')}" stroke-width="1.2" />
+      <text x="${x}" y="${PAD.top + PLOT_H + 21}" text-anchor="middle" font-size="11" font-weight="700" fill="${g('--muted')}">${xl.t}</text>`;
+  });
+  html += `<text x="${PAD.left + PLOT_W / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="800" fill="${g('--text')}">Activité intrinsèque sur le récepteur μ (Efficacité maximale)</text>`;
+
+  if (showArrows) {
+    const c = DRUGS.find(d => d.id === "codeine"), m = DRUGS.find(d => d.id === "morphine");
+    const op = (activeFamily === "ALL" || activeFamily === "FAIBLE") ? 0.85 : 0.12;
+    const x1 = scoreToX(c.xScore), y1 = potToY(c.potency), x2 = scoreToX(m.xScore), y2 = potToY(m.potency);
+    const mx = (x1 + x2) / 2 + 44, my = (y1 + y2) / 2;
+    const dx = x2 - mx, dy = y2 - my, dist = Math.hypot(dx, dy) || 1;
+    html += `<g opacity="${op}">
+      <path d="M ${x1} ${y1} Q ${mx} ${my} ${x2 - (dx / dist) * 14} ${y2 - (dy / dist) * 14}" fill="none" stroke="#7c3aed" stroke-width="2.1" stroke-dasharray="5 3" marker-end="url(#arrPurp)" />
+      <rect x="${mx - 62}" y="${my - 10}" width="124" height="17" rx="5" fill="${g('--surface')}" opacity="0.9" stroke="#7c3aed" stroke-width="0.7" />
+      <text x="${mx}" y="${my + 2}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c3aed">CYP2D6 → Morphine</text>
+    </g>`;
+  }
+
+  DRUGS.forEach(d => {
+    const x = scoreToX(d.xScore), y = potToY(d.potency);
+    const isSel = selectedDrug && selectedDrug.id === d.id, isDim = activeFamily !== "ALL" && d.family !== activeFamily;
+    const hide = quizMode && !revealedIds.has(d.id);
+    let lx = x + 13, ly = y + 4, anchor = "start";
+    if (["sufentanil", "fentanyl", "morphine", "oxycodone", "pethidine"].includes(d.id)) { lx = x - 14; anchor = "end"; }
+    if (d.id === "methadone") { lx = x - 14; ly = y + 8; anchor = "end"; }
+    if (d.id === "tramadol") { lx = x - 14; ly = y + 4; anchor = "end"; }
+    if (d.id === "codeine") { lx = x - 14; ly = y + 4; anchor = "end"; }
+
+    html += `<g class="drug-node ${isDim ? 'dimmed' : ''}" data-id="${d.id}">`;
+    if (showHalos && d.isMixed5HT) html += `<circle cx="${x}" cy="${y}" r="14.5" fill="rgba(124, 58, 237, 0.11)" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="3.5 2.5" />`;
+    if (showHalos && d.withdrawalRisk) html += `<circle cx="${x}" cy="${y}" r="14.5" fill="rgba(220, 38, 38, 0.09)" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="2 2.5" />`;
+    if (isSel) html += `<circle cx="${x}" cy="${y}" r="18.5" fill="none" stroke="#1d4ed8" stroke-width="2.5" opacity="0.85" />`;
+    html += `<circle class="main-dot" cx="${x}" cy="${y}" r="8.5" fill="${d.color}" stroke="#ffffff" stroke-width="2" />`;
+    html += `<text class="drug-label" x="${lx}" y="${ly}" text-anchor="${anchor}">${hide ? "???" : d.name}</text>`;
+    if (!hide && d.brand && !d.brand.startsWith("(")) html += `<text class="drug-sub" x="${lx}" y="${ly + 12}" text-anchor="${anchor}">${d.brand}</text>`;
+    html += `</g>`;
+  });
+  svg.innerHTML = html;
+  svg.querySelectorAll(".drug-node").forEach(n => n.addEventListener("click", () => {
+    const id = n.getAttribute("data-id"), drug = DRUGS.find(d => d.id === id);
+    if (drug) { if (quizMode) revealedIds.add(id); selectedDrug = drug; renderChart(); renderAtypicals(); renderDetail(); }
+  }));
+}
+
+function renderAtypicals() {
+  const grid = document.getElementById("atypicalGrid");
+  grid.innerHTML = ATYPICALS.map(a => {
+    const sel = selectedDrug && selectedDrug.id === a.id ? "selected" : "", hide = quizMode && !revealedIds.has(a.id);
+    return `<div class="atyp-card ${sel}" data-atyp-id="${a.id}">
+      <div class="name"><span>${hide ? "???" : a.name}</span><span class="badge" style="background:${a.badgeColor}18;color:${a.badgeColor};border:1px solid ${a.badgeColor}44;">${a.badgeText}</span></div>
+      <div class="brand">${hide ? "Clique pour révéler" : a.brand}</div>
+      <div class="mech">${a.familyLabel}</div>
+    </div>`;
+  }).join("");
+  grid.querySelectorAll(".atyp-card").forEach(c => c.addEventListener("click", () => {
+    const id = c.getAttribute("data-atyp-id"), item = ATYPICALS.find(a => a.id === id);
+    if (item) { if (quizMode) revealedIds.add(id); selectedDrug = item; renderChart(); renderAtypicals(); renderDetail(); }
+  }));
+}
+
+const pColor = k => ({ MU: "#be123c", KAPPA: "#7c3aed", MONO: "#0f766e", RESP: "#dc2626", DEP: "#b45309", CONST: "#475569" }[k] || "#334155");
+const pLabel = k => ({ MU: "Récepteur μ", KAPPA: "Récepteur κ", MONO: "5-HT / NA", RESP: "Dép. respiratoire", DEP: "Dépendance", CONST: "Constip. / Myosis" }[k] || k);
+
+function renderDetail() {
+  const panel = document.getElementById("detailPanel"), d = selectedDrug;
+  if (!d) return;
+  const all = [...DRUGS, ...ATYPICALS], comp = all.find(x => x.id === compareDrugId);
+  const bars = ["MU", "KAPPA", "MONO", "RESP", "DEP", "CONST"].map(k => {
+    const v = d.profile[k] || 0;
+    const cHtml = comp ? `<div class="rec-bar-bg" style="height:6px;margin-top:2px;opacity:0.8;"><div class="rec-bar-fill" style="width:${comp.profile[k] || 0}%;background:#64748b;"></div></div>` : "";
+    return `<div class="rec-row"><span>${pLabel(k)}</span><div><div class="rec-bar-bg"><div class="rec-bar-fill" style="width:${v}%;background:${pColor(k)};"></div></div>${cHtml}</div><span class="rec-val">${v >= 75 ? "+++" : v >= 45 ? "++" : v >= 15 ? "+" : "0"}</span></div>`;
+  }).join("");
+
+  panel.innerHTML = `<div class="detail-header"><h3 class="detail-title">${d.name}</h3><div class="detail-brand">${d.brand || ""} · ${d.familyLabel}</div></div>
+    <div class="kv-row">
+      <div class="kv-box"><div class="lbl">Puissance</div><div class="val">${d.potText}</div></div>
+      <div class="kv-box"><div class="lbl">Profil clinique</div><div class="val">${d.xLabel}</div></div>
+    </div>
+    <div class="section-lbl">Profil récepteurs &amp; effets majeurs</div>
+    ${bars}
+    ${comp ? `<div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">Barre grise fine = <strong>${comp.name}</strong></div>` : ""}
+    <div class="info-box"><strong>Mécanisme &amp; usage</strong>${d.summary}</div>
+    ${d.metabolite ? `<div class="info-box meta"><strong>➔ Pharmacocinétique / Métabolite</strong>${d.metabolite}</div>` : ""}
+    <div class="info-box warn"><strong>🎯 Points clés examen Pr Hermans</strong>${d.examTips}</div>
+    <div class="compare-box">
+      <div class="section-lbl" style="margin-top:0;">Comparer avec un autre opiacé</div>
+      <select class="compare-select" id="compareSelect">
+        <option value="">— Aucune comparaison —</option>
+        ${all.filter(x => x.id !== d.id).map(x => `<option value="${x.id}" ${x.id === compareDrugId ? "selected" : ""}>${x.name}</option>`).join("")}
+      </select>
+    </div>`;
+  document.getElementById("compareSelect").addEventListener("change", e => { compareDrugId = e.target.value; renderDetail(); });
+}
+
+document.querySelectorAll(".theme-btn").forEach(btn => btn.addEventListener("click", () => {
+  const t = btn.getAttribute("data-set-theme");
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("hermans_ad_theme", t);
+  document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b === btn));
+  renderChart();
+}));
+const savedTheme = localStorage.getItem("hermans_ad_theme");
+if (savedTheme) {
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-set-theme") === savedTheme));
+}
+document.querySelectorAll("#familyFilters .pill").forEach(btn => btn.addEventListener("click", () => {
+  activeFamily = btn.getAttribute("data-family");
+  document.querySelectorAll("#familyFilters .pill").forEach(b => b.classList.toggle("active", b === btn));
+  renderChart();
+}));
+document.getElementById("btnArrows").addEventListener("click", function() { showArrows = !showArrows; this.classList.toggle("toggle-on", showArrows); renderChart(); });
+document.getElementById("btnHalos").addEventListener("click", function() { showHalos = !showHalos; this.classList.toggle("toggle-on", showHalos); renderChart(); });
+document.getElementById("btnQuiz").addEventListener("click", function() { quizMode = !quizMode; revealedIds.clear(); this.classList.toggle("quiz-on", quizMode); document.getElementById("quizBanner").classList.toggle("show", quizMode); renderChart(); renderAtypicals(); });
+document.getElementById("btnRevealAll").addEventListener("click", () => { DRUGS.forEach(d => revealedIds.add(d.id)); ATYPICALS.forEach(a => revealedIds.add(a.id)); renderChart(); renderAtypicals(); });
+
+renderChart(); renderAtypicals(); renderDetail();
+</script>
+</body>
+</html>

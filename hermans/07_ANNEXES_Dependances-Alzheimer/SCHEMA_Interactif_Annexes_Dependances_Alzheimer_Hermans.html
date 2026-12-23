@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="creme">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Carte Interactive Annexes : Dépendances, TDAH &amp; Alzheimer — Pr Hermans</title>
+<style>
+  :root, [data-theme="creme"] {
+    --bg: #f8f5ef; --surface: #ffffff; --surface-2: #f2ede3; --border: #dfd7c8;
+    --text: #22201c; --muted: #655f55; --accent: #2c5f8a; --accent-soft: #e6eff7;
+    --z1: rgba(15, 118, 110, 0.10); --z1-b: rgba(15, 118, 110, 0.26); --z1-t: #115e59;
+    --z2: rgba(217, 119, 6, 0.11); --z2-b: rgba(180, 83, 9, 0.28); --z2-t: #92400e;
+    --z3: rgba(185, 28, 28, 0.10); --z3-b: rgba(185, 28, 28, 0.26); --z3-t: #991b1b;
+    --z4: rgba(124, 58, 237, 0.10); --z4-b: rgba(124, 58, 237, 0.26); --z4-t: #5b21b6;
+    --shadow: 0 4px 18px rgba(34, 32, 28, 0.06);
+  }
+  [data-theme="blanc"] {
+    --bg: #f7f9fc; --surface: #ffffff; --surface-2: #eef2f7; --border: #d8e0ea;
+    --text: #161e2e; --muted: #5a677a; --accent: #1d4ed8; --accent-soft: #e8f0fe;
+    --z1: rgba(15, 118, 110, 0.07); --z1-b: rgba(15, 118, 110, 0.22); --z1-t: #115e59;
+    --z2: rgba(217, 119, 6, 0.08); --z2-b: rgba(180, 83, 9, 0.24); --z2-t: #92400e;
+    --z3: rgba(185, 28, 28, 0.07); --z3-b: rgba(185, 28, 28, 0.22); --z3-t: #991b1b;
+    --z4: rgba(124, 58, 237, 0.07); --z4-b: rgba(124, 58, 237, 0.22); --z4-t: #5b21b6;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="sauge"] {
+    --bg: #eef3ef; --surface: #fafcfa; --surface-2: #e3ece5; --border: #c9d9cc;
+    --text: #1c2820; --muted: #4f6356; --accent: #2d6a4f; --accent-soft: #dff0e6;
+    --z1: rgba(30, 115, 95, 0.10); --z1-b: rgba(25, 100, 80, 0.25); --z1-t: #134e4a;
+    --z2: rgba(190, 120, 30, 0.10); --z2-b: rgba(160, 95, 20, 0.25); --z2-t: #78350f;
+    --z3: rgba(180, 60, 75, 0.10); --z3-b: rgba(160, 50, 65, 0.25); --z3-t: #881337;
+    --z4: rgba(115, 65, 180, 0.10); --z4-b: rgba(100, 55, 160, 0.25); --z4-t: #581c87;
+    --shadow: 0 4px 18px rgba(28, 40, 32, 0.06);
+  }
+  [data-theme="nordique"] {
+    --bg: #edf1f5; --surface: #f8fafc; --surface-2: #e2e8f0; --border: #cbd5e1;
+    --text: #1e293b; --muted: #52637a; --accent: #3b6ea5; --accent-soft: #e0ecf8;
+    --z1: rgba(20, 120, 110, 0.09); --z1-b: rgba(15, 105, 95, 0.24); --z1-t: #115e59;
+    --z2: rgba(200, 120, 25, 0.09); --z2-b: rgba(175, 100, 20, 0.24); --z2-t: #78350f;
+    --z3: rgba(185, 50, 70, 0.09); --z3-b: rgba(170, 45, 65, 0.24); --z3-t: #881337;
+    --z4: rgba(120, 60, 190, 0.09); --z4-b: rgba(110, 50, 175, 0.24); --z4-t: #5b21b6;
+    --shadow: 0 4px 18px rgba(30, 41, 59, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 30; }
+  .title-block h1 { margin: 0; font-size: 1.16rem; font-weight: 700; }
+  .title-block p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+  .theme-group { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+  .theme-btn { border: none; background: transparent; color: var(--muted); font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .theme-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .toolbar { max-width: 1440px; margin: 14px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.79rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .pill:hover { border-color: var(--accent); }
+  .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .pill.quiz-on { background: #b45309; color: #fff; border-color: #b45309; }
+  .main-grid { max-width: 1440px; margin: 14px auto 28px; padding: 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+  @media (max-width: 1080px) { .main-grid { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+  .map-card { padding: 16px 18px 18px; }
+  .map-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .map-header h2 { margin: 0; font-size: 0.98rem; font-weight: 700; }
+  .map-subtitle { font-size: 0.77rem; color: var(--muted); }
+  .svg-wrap { width: 100%; overflow-x: auto; }
+  svg#chart { width: 100%; min-width: 680px; height: auto; display: block; user-select: none; }
+  .detail-panel { padding: 16px 18px; position: sticky; top: 74px; }
+  .detail-header { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .detail-title { margin: 0; font-size: 1.15rem; font-weight: 800; }
+  .detail-brand { font-size: 0.81rem; color: var(--muted); margin-top: 2px; }
+  .kv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .kv-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+  .kv-box .lbl { font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+  .kv-box .val { font-size: 0.85rem; font-weight: 700; margin-top: 2px; }
+  .info-box { background: var(--surface-2); border-left: 3.5px solid var(--accent); border-radius: 6px; padding: 9px 11px; font-size: 0.8rem; margin-top: 10px; }
+  .info-box.warn { border-left-color: #b91c1c; background: rgba(185, 28, 28, 0.07); }
+  .info-box.meta { border-left-color: #0f766e; background: rgba(15, 118, 110, 0.07); }
+  .info-box strong { display: block; margin-bottom: 2px; font-size: 0.77rem; }
+  .quiz-banner { display: none; background: #fef3c7; color: #78350f; border: 1px solid #f59e0b; border-radius: 10px; padding: 9px 14px; margin-bottom: 12px; font-size: 0.82rem; font-weight: 600; justify-content: space-between; align-items: center; gap: 10px; }
+  .quiz-banner.show { display: flex; }
+  .drug-node { cursor: pointer; }
+  .drug-node:hover circle.main-dot { stroke-width: 3; }
+  .drug-label { font-size: 12px; font-weight: 700; fill: var(--text); pointer-events: none; }
+  .drug-sub { font-size: 10px; font-weight: 600; fill: var(--muted); pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <h1>Carte Interactive Annexes : Dépendances, TDAH &amp; Alzheimer — Pr Hermans</h1>
+    <p>Bascule entre <strong>Annexe 1 (Dépendances &amp; TDAH : Tabac, Alcool, Opiacés)</strong> et <strong>Annexe 2 (Maladie d'Alzheimer : Cholinergique vs NMDA)</strong></p>
+  </div>
+  <div class="theme-group">
+    <button class="theme-btn active" data-set-theme="creme">Crème</button>
+    <button class="theme-btn" data-set-theme="blanc">Blanc</button>
+    <button class="theme-btn" data-set-theme="sauge">Sauge</button>
+    <button class="theme-btn" data-set-theme="nordique">Nordique</button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="pill-group" id="modeTabs">
+    <button class="pill active" data-mode="DEP">🧠 Annexe 1 : Dépendances &amp; TDAH</button>
+    <button class="pill" data-mode="ALZ">🧩 Annexe 2 : Maladie d'Alzheimer</button>
+  </div>
+  <div class="pill-group">
+    <button class="pill" id="btnQuiz">🎯 Mode Test (Masquer noms)</button>
+  </div>
+</div>
+
+<div class="main-grid">
+  <div class="card map-card">
+    <div class="quiz-banner" id="quizBanner">
+      <span>🎯 Mode Test : devine chaque médicament selon sa position sur la carte, puis clique pour révéler !</span>
+      <button class="pill" id="btnRevealAll" style="padding:4px 10px;font-size:0.75rem;">Tout révéler</button>
+    </div>
+    <div class="map-header">
+      <h2 id="mapTitle">Annexe 1 : Stratégie pharmacologique (X) × Cible / Dépendance (Y)</h2>
+      <span class="map-subtitle">Clique sur n'importe quel point pour voir sa fiche d'examen →</span>
+    </div>
+    <div class="svg-wrap">
+      <svg id="chart" viewBox="0 0 860 540" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
+  <aside class="card detail-panel" id="detailPanel"></aside>
+</div>
+
+<script>
+const DEP_DRUGS = [
+  // X: 0..25 Substitution, 25..50 Anti-craving / Agoniste partiel, 50..75 Antagonisme / Aversion, 75..100 TDAH (récompense)
+  // Y: 80 Tabac, 50 Alcool, 20 Opiacés
+  {
+    id: "nicotine", name: "Nicotine", brand: "Patchs / Gommes / Sprays", color: "#0f766e",
+    x: 12, y: 82, col: "Substitution", row: "Tabagisme",
+    summary: "Thérapie de substitution : soulage les symptômes de sevrage sans les goudrons/CO. 1 cigarette = 0,8 à 1,5 mg de nicotine.",
+    extra: "Sans soutien psycho/pharmacologique, le taux d'échec à 1 an est de 95–98 %.",
+    examTips: "Principe général : substitution = remplacer le toxique par un agoniste à cinétique plus lente/contrôlée."
+  },
+  {
+    id: "varenicline", name: "Varénicline", brand: "Champix®", color: "#b45309",
+    x: 36, y: 86, col: "Agoniste partiel", row: "Tabagisme",
+    summary: "Agoniste PARTIEL des récepteurs nicotiniques α4β2 : 1) soulage le manque (effet agoniste partiel) ; 2) bloque le plaisir si le patient fume une cigarette (effet antagoniste compétitif) !",
+    extra: "Effets indésirables : troubles digestifs (nausées), neurologiques et psychiatriques (surveillance humeur).",
+    examTips: "🎯 Retenir le double effet de l'agoniste partiel (comme la buprénorphine pour les opiacés) !"
+  },
+  {
+    id: "bupropione_tab", name: "Bupropione", brand: "Zyban® (ex-amfébutamone)", color: "#b45309",
+    x: 40, y: 72, col: "Anti-craving (NA/DA)", row: "Tabagisme",
+    summary: "Inhibiteur de la recapture NA et DA (antidépresseur Wellbutrin XR®). Soutien à la motivation et diminution du craving tabagique.",
+    extra: "⚠️ Abaisse le seuil épileptique !",
+    examTips: "Lien direct avec le chapitre 3 (Antidépresseurs)."
+  },
+  {
+    id: "diazepam_alc", name: "Diazépam (BZD longue t½)", brand: "Valium®", color: "#0f766e",
+    x: 12, y: 50, col: "Substitution sevrage aigu", row: "Alcoolisme",
+    summary: "Traitement du sevrage alcoolique aigu (prévient les convulsions et le delirium tremens en remplaçant l'effet GABA de l'alcool).",
+    extra: "Demi-vie longue pour une décroissance douce.",
+    examTips: "Ne pas confondre : BZD = sevrage aigu, Acamprosate/Disulfirame/Naltrexone = maintien de l'abstinence !"
+  },
+  {
+    id: "acamprosate", name: "Acamprosate", brand: "Campral®", color: "#b45309",
+    x: 38, y: 52, col: "Anti-craving (GABA/Glut)", row: "Alcoolisme",
+    summary: "Réduit l'envie compulsive de boire (craving) après sevrage en rééquilibrant la transmission GABA / Glutamate.",
+    extra: "Maintien de l'abstinence.",
+    examTips: "À distinguer du disulfirame (aversion) et de la naltrexone (blocage du plaisir)."
+  },
+  {
+    id: "disulfirame", name: "Disulfirame", brand: "Antabuse®", color: "#b91c1c",
+    x: 62, y: 56, col: "Aversion (Antabuse)", row: "Alcoolisme",
+    summary: "Inhibe l'acétaldéhyde déshydrogénase → si prise d'alcool, accumulation toxique d'ACÉTALDÉHYDE (bouffées vasomotrices, nausées violentes, tachycardie, malaise) !",
+    extra: "Dissuasion psychologique / aversion (attention à tout alcool caché !).",
+    examTips: "🎯 Diapo 20 : bloque la transformation de l'acétaldéhyde en acétate."
+  },
+  {
+    id: "naltrexone_alc", name: "Naltrexone", brand: "Nalorex® (PO)", color: "#b91c1c",
+    x: 63, y: 34, col: "Antagoniste μ (bloque plaisir)", row: "Alcool & Opiacés",
+    summary: "Antagoniste opioïde μ par voie orale à longue durée d'action. Bloque la récompense / euphorie liée aux opiacés et à l'alcool (hors RCP en Belgique selon diapo 21).",
+    extra: "Cures de désintoxication chroniques (≠ Naloxone IV en urgence).",
+    examTips: "S'oppose au renforcement positif de la voie mésolimbique (VTA → noyau accumbens)."
+  },
+  {
+    id: "methadone_sub", name: "Méthadone & Buprénorphine", brand: "Méthadone / Subutex®", color: "#0f766e",
+    x: 13, y: 18, col: "Substitution opiacés", row: "Opiacés",
+    summary: "Méthadone = agoniste μ pur longue durée PO ; Buprénorphine = agoniste partiel μ sublingual (moins de dépression respiratoire).",
+    extra: "Permettent de stabiliser le patient sans pics euphorisants ni manque.",
+    examTips: "Ne jamais associer buprénorphine + morphine/méthadone (crise de sevrage !)."
+  },
+  {
+    id: "methylphenidate", name: "Méthylphénidate", brand: "Rilatine® (+ Atomoxétine)", color: "#7c3aed",
+    x: 87, y: 55, col: "TDAH (Voie récompense)", row: "TDAH",
+    summary: "Psychostimulant (inhibe recapture DA/NA) indiqué dans le TDAH (trouble de la motivation / voie de la récompense VTA → cortex préfrontal).",
+    extra: "Rappel du cours : atomoxétine = inhibiteur recapture NA non stimulant dans le TDAH.",
+    examTips: "Présenté dans l'Annexe 1 comme pathologie des voies de la récompense (lien TDAH ↔ vulnérabilité aux abus si non traité)."
+  }
+];
+
+const ALZ_DRUGS = [
+  // X: 0..50 Inhibiteurs Cholinestérase (AChE), 50..100 Antagoniste NMDA (Glutamate)
+  // Y: 80 Léger à Modéré, 25 Modéré à Sévère
+  {
+    id: "donepezil", name: "Donépézil", brand: "Aricept® (1×/j)", color: "#0f766e",
+    x: 24, y: 78, col: "Inhibiteur AChE", row: "Stade léger à modéré",
+    summary: "Inhibiteur réversible et sélectif de l'acétylcholinestérase centrale. Compense la dégénérescence précoce des neurones cholinergiques (hypothèse cholinergique).",
+    extra: "Effets indésirables cholinergiques : nausées, vomissements, diarrhées, anorexie, perte de poids, bradycardie. Réévaluer après 4–6 semaines.",
+    examTips: "🎯 Effet symptomatique uniquement (ralentit la progression / retarde le placement en institution). Réponse meilleure chez porteurs ApoE2/ApoE3 que ApoE4 !"
+  },
+  {
+    id: "rivastigmine", name: "Rivastigmine", brand: "Exelon® (gélules / patch)", color: "#0f766e",
+    x: 16, y: 60, col: "Inhibiteur AChE + BuChE", row: "Stade léger à modéré",
+    summary: "Inhibiteur pseudo-irréversible de l'AChE et de la butyrylcholinestérase. Disponible en patch transdermique (meilleure tolérance digestive).",
+    extra: "Mêmes effets digestifs cholinergiques et réévaluation à 4–6 semaines.",
+    examTips: "Aussi utilisée dans la démence associée à la maladie de Parkinson."
+  },
+  {
+    id: "galantamine", name: "Galantamine", brand: "Reminyl®", color: "#0f766e",
+    x: 34, y: 62, col: "Inhib. AChE + modul. nicotinique", row: "Stade léger à modéré",
+    summary: "Inhibiteur réversible de l'AChE + modulation allostérique positive des récepteurs nicotiniques.",
+    extra: "Historique du cours : Physostigmine (fève de Calabar, trop courte) et Tacrine (1994, retirée car hépatotoxique !).",
+    examTips: "Ne pas associer avec des anticholinergiques (ATC, bipéridène, antihistaminiques H1) qui annulent son effet !"
+  },
+  {
+    id: "memantine", name: "Mémantine", brand: "Ebixa®", color: "#7c3aed",
+    x: 75, y: 28, col: "Antagoniste NMDA (Glutamate)", row: "Stade modéré à sévère",
+    summary: "Apparentée à l'amantadine (antiparkinsonien). FAIBLE antagoniste non-compétitif du récepteur NMDA : stabilise la transmission glutamatergique excitatrice (évite l'excitotoxicité).",
+    extra: "Effets indésirables : hallucinations, confusion, vertiges, céphalées, fatigue.",
+    examTips: "🎯 Diapo 8 : indiquée dans les formes MODÉRÉES à SÉVÈRES (≠ inhibiteurs AChE = léger à modéré) !"
+  }
+];
+
+let mode = "DEP", quizMode = false, revealedIds = new Set(), selectedDrug = DEP_DRUGS[1];
+const W = 860, H = 540, PAD = { top: 48, right: 24, bottom: 52, left: 82 }, PLOT_W = W - PAD.left - PAD.right, PLOT_H = H - PAD.top - PAD.bottom;
+const xToPx = p => PAD.left + (p / 100) * PLOT_W;
+const yToPx = p => PAD.top + ((100 - p) / 100) * PLOT_H;
+
+function renderChart() {
+  const svg = document.getElementById("chart");
+  const st = getComputedStyle(document.documentElement), g = v => st.getPropertyValue(v).trim();
+  const drugs = mode === "DEP" ? DEP_DRUGS : ALZ_DRUGS;
+  let html = "";
+
+  if (mode === "DEP") {
+    document.getElementById("mapTitle").textContent = "Annexe 1 : Stratégie pharmacologique (X) × Type de dépendance / TDAH (Y)";
+    const x0 = PAD.left, x1 = xToPx(25), x2 = xToPx(50), x3 = xToPx(75), x4 = PAD.left + PLOT_W;
+    html += `
+      <rect x="${x0}" y="${PAD.top}" width="${x1 - x0}" height="${PLOT_H}" fill="${g('--z1')}" stroke="${g('--z1-b')}" stroke-width="1" />
+      <rect x="${x1}" y="${PAD.top}" width="${x2 - x1}" height="${PLOT_H}" fill="${g('--z2')}" stroke="${g('--z2-b')}" stroke-width="1" />
+      <rect x="${x2}" y="${PAD.top}" width="${x3 - x2}" height="${PLOT_H}" fill="${g('--z3')}" stroke="${g('--z3-b')}" stroke-width="1" />
+      <rect x="${x3}" y="${PAD.top}" width="${x4 - x3}" height="${PLOT_H}" fill="${g('--z4')}" stroke="${g('--z4-b')}" stroke-width="1" />
+      <text x="${(x0+x1)/2}" y="${PAD.top - 14}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${g('--z1-t')}">1. SUBSTITUTION</text>
+      <text x="${(x1+x2)/2}" y="${PAD.top - 14}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${g('--z2-t')}">2. ANTI-CRAVING / PARTIEL</text>
+      <text x="${(x2+x3)/2}" y="${PAD.top - 14}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${g('--z3-t')}">3. AVERSION / ANTAGONISME</text>
+      <text x="${(x3+x4)/2}" y="${PAD.top - 14}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${g('--z4-t')}">4. TDAH (RÉCOMPENSE)</text>
+      <line x1="${PAD.left}" y1="${yToPx(66)}" x2="${x4}" y2="${yToPx(66)}" stroke="${g('--border')}" stroke-dasharray="4 4" />
+      <line x1="${PAD.left}" y1="${yToPx(34)}" x2="${x4}" y2="${yToPx(34)}" stroke="${g('--border')}" stroke-dasharray="4 4" />
+      <text x="${PAD.left - 10}" y="${yToPx(82)}" text-anchor="end" font-size="11.5" font-weight="800" fill="${g('--text')}">Tabac</text>
+      <text x="${PAD.left - 10}" y="${yToPx(50)}" text-anchor="end" font-size="11.5" font-weight="800" fill="${g('--text')}">Alcool</text>
+      <text x="${PAD.left - 10}" y="${yToPx(18)}" text-anchor="end" font-size="11.5" font-weight="800" fill="${g('--text')}">Opiacés</text>
+      <text x="${PAD.left + PLOT_W/2}" y="${H - 12}" text-anchor="middle" font-size="12" font-weight="800" fill="${g('--text')}">Stratégie thérapeutique sur la voie de la récompense (VTA → Noyau Accumbens)</text>`;
+  } else {
+    document.getElementById("mapTitle").textContent = "Annexe 2 : Maladie d'Alzheimer — Cible (X) × Stade clinique (Y)";
+    const x0 = PAD.left, xMid = xToPx(50), xEnd = PAD.left + PLOT_W;
+    html += `
+      <rect x="${x0}" y="${PAD.top}" width="${xMid - x0}" height="${PLOT_H}" fill="${g('--z1')}" stroke="${g('--z1-b')}" stroke-width="1" />
+      <rect x="${xMid}" y="${PAD.top}" width="${xEnd - xMid}" height="${PLOT_H}" fill="${g('--z4')}" stroke="${g('--z4-b')}" stroke-width="1" />
+      <text x="${(x0+xMid)/2}" y="${PAD.top - 14}" text-anchor="middle" font-size="12" font-weight="800" fill="${g('--z1-t')}">HYPOTHÈSE CHOLINERGIQUE (Inhibiteurs AChE)</text>
+      <text x="${(xMid+xEnd)/2}" y="${PAD.top - 14}" text-anchor="middle" font-size="12" font-weight="800" fill="${g('--z4-t')}">EXCITOTOXICITÉ GLUTAMATE (Antagoniste NMDA)</text>
+      <line x1="${PAD.left}" y1="${yToPx(48)}" x2="${xEnd}" y2="${yToPx(48)}" stroke="${g('--border')}" stroke-dasharray="4 4" />
+      <text x="${PAD.left - 10}" y="${yToPx(72)}" text-anchor="end" font-size="11" font-weight="800" fill="#0f766e">Léger à</text>
+      <text x="${PAD.left - 10}" y="${yToPx(72)+14}" text-anchor="end" font-size="11" font-weight="800" fill="#0f766e">modéré</text>
+      <text x="${PAD.left - 10}" y="${yToPx(26)}" text-anchor="end" font-size="11" font-weight="800" fill="#5b21b6">Modéré à</text>
+      <text x="${PAD.left - 10}" y="${yToPx(26)+14}" text-anchor="end" font-size="11" font-weight="800" fill="#5b21b6">sévère</text>
+      <text x="${PAD.left + PLOT_W/2}" y="${H - 12}" text-anchor="middle" font-size="12" font-weight="800" fill="${g('--text')}">Cible pharmacologique (AChE vs NMDA) — Effet symptomatique uniquement</text>`;
+  }
+
+  drugs.forEach(d => {
+    const x = xToPx(d.x), y = yToPx(d.y);
+    const isSel = selectedDrug && selectedDrug.id === d.id;
+    const hide = quizMode && !revealedIds.has(d.id);
+    html += `<g class="drug-node" data-id="${d.id}">`;
+    if (isSel) html += `<circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#1d4ed8" stroke-width="2.5" opacity="0.85" />`;
+    html += `<circle class="main-dot" cx="${x}" cy="${y}" r="9.5" fill="${d.color}" stroke="#ffffff" stroke-width="2" />`;
+    html += `<text class="drug-label" x="${x}" y="${y + 24}" text-anchor="middle">${hide ? "???" : d.name}</text>`;
+    if (!hide) html += `<text class="drug-sub" x="${x}" y="${y + 36}" text-anchor="middle">${d.brand}</text>`;
+    html += `</g>`;
+  });
+
+  svg.innerHTML = html;
+  svg.querySelectorAll(".drug-node").forEach(n => n.addEventListener("click", () => {
+    const id = n.getAttribute("data-id"), drug = drugs.find(d => d.id === id);
+    if (drug) { if (quizMode) revealedIds.add(id); selectedDrug = drug; renderChart(); renderDetail(); }
+  }));
+}
+
+function renderDetail() {
+  const panel = document.getElementById("detailPanel"), d = selectedDrug;
+  if (!d) return;
+  panel.innerHTML = `<div class="detail-header"><h3 class="detail-title">${d.name}</h3><div class="detail-brand">${d.brand}</div></div>
+    <div class="kv-row">
+      <div class="kv-box"><div class="lbl">Stratégie / Cible</div><div class="val">${d.col}</div></div>
+      <div class="kv-box"><div class="lbl">Indication / Stade</div><div class="val">${d.row}</div></div>
+    </div>
+    <div class="info-box"><strong>Mécanisme &amp; rôle</strong>${d.summary}</div>
+    ${d.extra ? `<div class="info-box meta"><strong>➔ Détails importants</strong>${d.extra}</div>` : ""}
+    <div class="info-box warn"><strong>🎯 Points clés examen Pr Hermans</strong>${d.examTips}</div>`;
+}
+
+document.querySelectorAll(".theme-btn").forEach(btn => btn.addEventListener("click", () => {
+  const t = btn.getAttribute("data-set-theme");
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("hermans_ad_theme", t);
+  document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b === btn));
+  renderChart();
+}));
+const savedTheme = localStorage.getItem("hermans_ad_theme");
+if (savedTheme) {
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-set-theme") === savedTheme));
+}
+document.querySelectorAll("#modeTabs .pill").forEach(btn => btn.addEventListener("click", () => {
+  mode = btn.getAttribute("data-mode");
+  document.querySelectorAll("#modeTabs .pill").forEach(b => b.classList.toggle("active", b === btn));
+  selectedDrug = mode === "DEP" ? DEP_DRUGS[1] : ALZ_DRUGS[0];
+  renderChart(); renderDetail();
+}));
+document.getElementById("btnQuiz").addEventListener("click", function() {
+  quizMode = !quizMode; revealedIds.clear();
+  this.classList.toggle("quiz-on", quizMode);
+  document.getElementById("quizBanner").classList.toggle("show", quizMode);
+  renderChart();
+});
+document.getElementById("btnRevealAll").addEventListener("click", () => {
+  [...DEP_DRUGS, ...ALZ_DRUGS].forEach(d => revealedIds.add(d.id));
+  renderChart();
+});
+
+renderChart(); renderDetail();
+</script>
+</body>
+</html>

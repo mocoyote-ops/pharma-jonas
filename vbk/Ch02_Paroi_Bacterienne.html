@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 02 — Antibiotiques Actifs sur la Paroi : β-Lactames, Glycopeptides &amp; Fosfomycine (Version Cours Intégral) | Van Bambeke</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine.js"></script>
+  <script>
+    window.CHAPTER_DATA = {
+      id: "ch02",
+      num: "02",
+      dias: "Dias 1–51 · Version Cours Intégral (2024–2025)",
+      title: "Antibiotiques Actifs sur la Paroi : β-Lactames, Glycopeptides & Fosfomycine",
+      subtitle: "Cours intégral diapo par diapo : peptidoglycane (PBP), β-lactamases (k3≫k2) & inhibiteurs (clavulanate, tazobactam, avibactam), PBP2a (MRSA → ceftaroline) & PBP mosaïques, pharmacochimie (acido-stabilité, prodrogues, encombrement, zwittérions), tableaux comparatifs, PK/EI/interactions (flucloxacilline + paracétamol !), glycopeptides et fosfomycine.",
+      prev: "Ch01_Principes_PKPD.html",
+      next: "Ch03_Membrane_Colistine.html",
+      mnemo: "<strong>« PBP : k3 ≪ k2 ↔ β-lactamase : k3 ≫ k2 · MRSA (PBP2a) = Ceftaroline ou Vancomycine · Flucloxacilline + Paracétamol = acidose métabolique · Glycopeptides = D-Ala-D-Ala, 0 p.o. · Fosfomycine = MurA monodose IU ! »</strong>",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Classe",
+            "Cible / Mécanisme",
+            "Spectre",
+            "Effets indésirables",
+            "Pièges & CI"
+      ],
+      "rows": [
+            [
+                  "<b>Pénicilline G / Pénicilline V</b>",
+                  "Pénicillines (pénames)",
+                  "PBP (transpeptidases) · Détruites par β-lactamases",
+                  "Gram (+) (streptocoques β-hémolytiques : pharyngite)",
+                  "Allergies IgE (croisées céphalos), IgM tardives",
+                  "Péni G = IV (hydrolyse acide) · Péni V = p.o. hors repas (magistrale en Belgique)."
+            ],
+            [
+                  "<b>Flucloxacilline / Oxacilline</b>",
+                  "Isoxazolylpénicillines",
+                  "PBP · Encombrement stérique → résistent aux pénicillinases",
+                  "Staphylocoques MSSA (peau &amp; tissus mous)",
+                  "Allergies, troubles digestifs",
+                  "p.o. HORS des repas · ⚠ + PARACÉTAMOL = acidose métabolique mortelle (3 cas BE) !"
+            ],
+            [
+                  "<b>Amoxicilline (± Acide clavulanique)</b>",
+                  "Aminopénicilline (zwittérion)",
+                  "PBP + substrat suicide des β-lactamases (clavulanate)",
+                  "Large G+ / G− (porines) · Respiratoire, IU E. coli, endocardite",
+                  "Clavulanate = hépatotoxicité + intolérance GI · Rash si MNI",
+                  "Amox/clav PENDANT les repas · + Allopurinol = rash ↑ · Privilégier amox seule si pas de β-lactamase."
+            ],
+            [
+                  "<b>Pipéracilline/Tazobactam · Témocilline</b>",
+                  "Uréidopénicilline / 6α-méthoxypénicilline",
+                  "PBP · Témocilline = groupement –OCH3 anti-β-lactamases",
+                  "Pipéracilline = large + Pseudomonas · Témocilline = G− producteurs BLSE",
+                  "Colite à C. difficile, convulsions à fortes doses",
+                  "IV hospitalier · Témocilline = longue t½ (forte liaison aux protéines)."
+            ],
+            [
+                  "<b>Céfazoline (1G) · Céfuroxime-axétil (2G)</b>",
+                  "Céphalosporines 1G / 2G",
+                  "PBP · Céfuroxime-axétil = prodrogue estérifiée orale",
+                  "1G = Gram (+) (prophylaxie) · 2G = G+, résiste β-lactam., G− faible",
+                  "Allergie croisée IgE, diarrhée",
+                  "Céfuroxime-axétil p.o. JUSTE APRÈS le repas · Bonne diffusion SNC (céphalos &gt; pénis)."
+            ],
+            [
+                  "<b>Céfotaxime / Ceftriaxone (3G) · Ceftazidime / Céfépime / Ceftolozane</b>",
+                  "Céphalosporines 3G / 4G",
+                  "PBP · Encombrement stérique (ceftazidime) · Sensibles BLSE (sauf + avibactam)",
+                  "3G = large G+/G− · Ceftazidime, Céfépime, Ceftolozane = anti-Pseudomonas !",
+                  "Colite à C. difficile, allergies",
+                  "IV hospitalier · Ceftriaxone = longue t½ (liaison prot.) + élimination hépatique."
+            ],
+            [
+                  "<b>Ceftaroline (5G)</b>",
+                  "Céphalosporine anti-MRSA",
+                  "Site allostérique de la PBP2a → ouvre le site catalytique !",
+                  "SEULE β-lactame active sur MRSA + large spectre G−",
+                  "Profil β-lactame hospitalier",
+                  "IV hospitalier · Sensible aux BLSE."
+            ],
+            [
+                  "<b>Méropénème · Aztréonam</b>",
+                  "Carbapénème / Monobactame",
+                  "PBP · Méropénème = orientation inversée sur C asymétrique",
+                  "Méropénème = ultra-large + Ps. (sauf β-lact. Zn²⁺) · Aztréonam = G− SEUL (+ Ps.)",
+                  "Colite C. diff., convulsions",
+                  "IV hospitalier · Perte de porines → résistance imipénème."
+            ],
+            [
+                  "<b>Vancomycine / Téicoplanine</b>",
+                  "Glycopeptides",
+                  "Substrat D-Ala-D-Ala → bloquent les transglycosidases",
+                  "Gram (+) EXCLUSIVEMENT (MRSA, entérocoques, C. difficile)",
+                  "Syndrome de l'homme rouge (perf. lente), phlébite, néphro- &amp; ototoxicité",
+                  "Résorption orale NULLE (IV = MRSA ; p.o. = C. diff.) · Monitoring sérique · Éviter aminosides."
+            ],
+            [
+                  "<b>Fosfomycine</b>",
+                  "Inhibiteur de MurA",
+                  "Analogue du substrat de MurA (1re étape cytoplasmique)",
+                  "Bactéricide large spectre G+ / G− · 0 résistance croisée",
+                  "Troubles gastro-intestinaux",
+                  "Biodisp. ~50 %, actif 36–48 h dans urines → SEULE indication : MONODOSE cystite simple."
+            ]
+      ]
+},
+      card7: [
+      [
+            "⚙️ Mécanisme",
+            "β-lactames miment D-Ala-D-Ala et acylent les transpeptidases (PBP : k3 ≪ k2). Glycopeptides se lient au substrat D-Ala-D-Ala (bloquent transglycosidases). Fosfomycine inhibe MurA (1re étape cytoplasmique)."
+      ],
+      [
+            "🛡️ Résistance",
+            "β-lactames : 1) β-lactamases à sérine ou Zn²⁺ (k3 ≫ k2 ; inhibiteurs clavulanate, tazobactam, avibactam) ; 2) PBP2a (MRSA → seule ceftaroline) &amp; PBP mosaïques (pneumocoque → hautes doses) ; 3) porines (imipénème) ; 4) efflux tripartite MDR. Glycopeptides : VRE (USA &gt; Europe). Fosfomycine : 0 résistance croisée."
+      ],
+      [
+            "💊 PK / Voies",
+            "β-lactames : temps-dép. (fractionner) · Prises : hors repas (flucloxacilline, péni V), juste après (céfuroxime-axétil), pendant (amox/clav, céfalexine, céfadroxil) · SNC (céphalos &gt; pénis) · Longues t½ : ceftriaxone, témocilline. Glycopeptides : abs. orale NULLE, SSC-dép., téicoplanine = longue t½ (chaîne lipophile). Fosfomycine : 50 % p.o., urines 36–48 h."
+      ],
+      [
+            "🎯 Spectre",
+            "Péni G/V = G+ · Isoxazolylpén. = MSSA · Aminopén. (zwittérions) = G+/G− · 3G/4G (ceftazidime, céfépime, ceftolozane) + pipéracilline + méropénème + aztréonam = Pseudomonas · Ceftaroline = MRSA · Glycopeptides = G+ EXCLUSIF · Fosfomycine = large G+/G−."
+      ],
+      [
+            "🏥 Indications",
+            "β-lactames orales = 1er choix ville (respiratoire, pharyngite, peau, IU) ; parentérales = hôpital (nosocomiales, septicémies, endocardites). Glycopeptides = hôpital (IV MRSA, p.o. C. difficile). Fosfomycine = MONODOSE cystite non compliquée."
+      ],
+      [
+            "⚠️ Effets indésirables",
+            "β-lactames : allergies IgE (croisées céphalos) et IgM, C. difficile, hépatotoxicité/GI (clavulanate), convulsions hautes doses, rash MNI. Glycopeptides : homme rouge (perfusion lente !), phlébite, néphro-/ototoxicité (monitoring). Fosfomycine : GI."
+      ],
+      [
+            "🚨 Pièges examen",
+            "1) PBP (k3 ≪ k2) vs β-lactamase (k3 ≫ k2). 2) Ceftaroline = SEULE β-lactame anti-MRSA (site allostérique PBP2a). 3) Flucloxacilline + Paracétamol = acidose métabolique mortelle (3 cas BE) ! 4) Vancomycine p.o. = C. difficile (action locale), IV = MRSA."
+      ]
+],
+      quiz: [
+      {
+            "q": "Quelle différence cinétique fondamentale distingue une PBP (cible) d'une β-lactamase (enzyme de résistance) ?",
+            "opts": [
+                  "PBP : k3 >> k2 ; β-lactamase : k3 << k2",
+                  "PBP : k3 << k2 (complexe acyl-enzyme stable bloqué) ; β-lactamase : k3 >> k2 (hydrolyse rapide de l'ATB)",
+                  "Elles ont toutes deux k3 = k2"
+            ],
+            "ans": 1,
+            "exp": "Dans une PBP, l'étape d'hydrolyse k3 est très lente (k3 << k2), bloquant l'enzyme. Dans une β-lactamase, k3 >> k2 : l'antibiotique est rapidement hydrolysé et l'enzyme régénérée."
+      },
+      {
+            "q": "Quelle est la SEULE β-lactame active sur les Staphylococcus aureus résistants à la méthicilline (MRSA, PBP2a) ?",
+            "opts": [
+                  "Ceftazidime",
+                  "Méropénème",
+                  "Ceftaroline"
+            ],
+            "ans": 2,
+            "exp": "La ceftaroline se lie d'abord au site allostérique de la PBP2a, ce qui induit un changement de conformation ouvrant l'accès au site catalytique !"
+      },
+      {
+            "q": "Quelle interaction médicamenteuse peut provoquer une acidose métabolique mortelle (3 cas déclarés en Belgique) ?",
+            "opts": [
+                  "Amoxicilline + ibuprofène",
+                  "Flucloxacilline + paracétamol",
+                  "Céfuroxime + oméprazole"
+            ],
+            "ans": 1,
+            "exp": "L'association flucloxacilline + paracétamol expose à un risque mortel d'acidose métabolique, surtout chez les sujets à risque (femme, dénutrition, IR, alcoolisme, grossesse)."
+      },
+      {
+            "q": "Pourquoi prescrit-on la vancomycine par voie orale dans la colite à Clostridium difficile ?",
+            "opts": [
+                  "Pour sa biodisponibilité orale de 100 %",
+                  "Parce que sa résorption orale est NULLE, permettant une action strictement locale dans le tube digestif",
+                  "Pour éviter la néphrotoxicité lors d'une endocardite"
+            ],
+            "ans": 1,
+            "exp": "Les glycopeptides ne sont pas résorbés par voie orale : la voie orale reste dans la lumière intestinale contre C. difficile, tandis que la voie IV est obligatoire pour les infections systémiques à MRSA."
+      }
+],
+      scenes: [
+        {
+          id: "s0",
+          tabTitle: "1. Peptidoglycane, PBP & 4 Résistances",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Peptidoglycane (PBP), β-Lactamases (k3 &gt;&gt; k2) &amp; Les 4 Résistances (Dias 3–15)</text>
+  <g id="v2s0Pbp" opacity="0">
+    <rect x="40" y="58" width="372" height="158" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Mode d'Action : Mimétisme D-Ala-D-Ala (Dias 3–6)</text>
+    <text x="54" y="102" font-size="10.5" fill="#1e3a8a">• Transglycosidases (NAG–NAM) → ÉLONGATION</text>
+    <text x="54" y="121" font-size="10.5" font-weight="800" fill="#1d4ed8">• Transpeptidases (PBP) → RÉTICULATION (perte D-Ala)</text>
+    <text x="54" y="140" font-size="10.5" fill="#1e3a8a">• Carboxypeptidases → régulation de la synthèse</text>
+    <text x="54" y="162" font-size="10.5" font-weight="800" fill="#166534">• β-lactame mime D-Ala-D-Ala → acyle la PBP :</text>
+    <text x="54" y="180" font-size="10.5" font-weight="800" fill="#166534">  intermédiaire stable (k3 ≪ k2) → enzyme BLOQUÉE !</text>
+  </g>
+  <g id="v2s0Bl" opacity="0">
+    <rect x="428" y="58" width="372" height="158" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">β-Lactamases (k3 &gt;&gt; k2) &amp; Inhibiteurs (Dias 7–11)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#dc2626">• β-lactamases à sérine ou à Zn²⁺ : k3 ≫ k2 → ATB détruit !</text>
+    <text x="444" y="122" font-size="10.5" font-weight="700" fill="#14532d">• Substrats suicides (sans chaîne acylamino) :</text>
+    <text x="444" y="142" font-size="10.5" font-weight="800" fill="#166534">  - Acide clavulanique (naturel) &amp; Tazobactam</text>
+    <text x="444" y="164" font-size="10.5" font-weight="800" fill="#5b21b6">• AVIBACTAM : inhibiteur large spectre (hôpital !)</text>
+    <text x="444" y="186" font-size="10" fill="#dc2626">⚠ Évolution vers BLSE &amp; carbapénémases (Zn²⁺)</text>
+  </g>
+  <g id="v2s0Res" opacity="0">
+    <rect x="40" y="234" width="760" height="152" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="420" y="258" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">Les 3 Autres Résistances : PBP2a, PBP Mosaïques, Porines &amp; Efflux (Dias 12–15)</text>
+    <text x="58" y="284" font-size="10.5" font-weight="800" fill="#dc2626">• MRSA (S. aureus) : PBP2a de faible affinité → résiste à TOUTES les β-lactames SAUF LA CEFTAROLINE !</text>
+    <text x="58" y="308" font-size="10.5" font-weight="700" fill="#b45309">• S. pneumoniae : PBP mosaïques → résistance de niveau intermédiaire SURMONTABLE par HAUTES DOSES !</text>
+    <text x="58" y="332" font-size="10.5" font-weight="700" fill="#1e3a8a">• Gram (−) : répression des PORINES (surtout résistance à l'imipénème)</text>
+    <text x="58" y="354" font-size="10.5" font-weight="700" fill="#5b21b6">• Gram (−) : pompes à EFFLUX tripartites → multirésistance (β-lac + FQ + Tétra + Macro + CHL / AG)</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, '#v2s0Pbp, #v2s0Bl, #v2s0Res', { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Peptidoglycane & PBP (Dias 1–6)",
+              color: "blue",
+              fx: [226, 140],
+              title: "1. Synthèse du peptidoglycane et inhibition des transpeptidases (PBP)",
+              text: "La paroi bactérienne repose sur le <strong>peptidoglycane</strong>, assemblé à l'extérieur du cytoplasme par trois types d'enzymes (dia 3) : les <strong>transglycosidases</strong> qui relient les sucres <strong>NAG et NAM</strong> (<strong>élongation</strong>), les <strong>transpeptidases (= PBP, penicillin binding proteins)</strong> qui lient les chaînes d'acides aminés en éliminant le <strong>D-Ala terminal</strong> (<strong>réticulation</strong>), et les <strong>carboxypeptidases</strong> qui régulent cette synthèse. Les <strong>β-lactames</strong> possèdent une stéréochimie très proche du dipeptide <strong>D-Ala-D-Ala</strong> (dia 5) : la PBP les prend pour son substrat naturel, ouvre le cycle β-lactame et forme un <strong>intermédiaire acyl-enzyme très stable</strong> qui bloque durablement l'enzyme (dia 6).",
+              why: "Sans réticulation par les PBP, la paroi se fragilise et la bactérie éclate sous la pression osmotique — et comme les cellules humaines n'ont pas de peptidoglycane, la sélectivité est maximale !",
+              slideImg: "assets/ch02_figs/ch02_pbp_meca.png",
+              slideDia: "Dia 6 — Inhibition covalente des transpeptidases (PBP) par les β-lactames",
+              slideCaption: "Formation d'un intermédiaire acyl-enzyme stable qui bloque la synthèse du peptidoglycane.",
+              examNote: "Transglycosidases = élongation (NAG-NAM) · Transpeptidases (PBP) = réticulation · β-lactames miment D-Ala-D-Ala et bloquent les PBP.",
+              apply(svg) { svgSet(svg, '#v2s0Pbp', { opacity: 1 }); }
+            },
+            {
+              badge: "β-Lactamases & Inhibiteurs (Dias 7–11)",
+              color: "green",
+              fx: [614, 140],
+              title: "2. β-lactamases (k3 ≫ k2) et inhibiteurs suicides ou à large spectre",
+              text: "Comme vu au chapitre 1, les bactéries opposent <strong>4 mécanismes de résistance</strong> aux β-lactames (dia 7, Thomson 2005). Le plus répandu chez les staphylocoques et de nombreux Gram (−) est l'<strong>inactivation par les β-lactamases</strong> (à sérine ou à <strong>Zn²⁺</strong>, dia 8), qui évoluent vers des spectres toujours plus larges. La diapositive 9 révèle le secret cinétique : PBP et β-lactamases réagissent par les mêmes étapes (k1, k2 acylation, k3 hydrolyse), mais pour une <strong>PBP, k3 ≪ k2</strong> (enzyme bloquée), alors que pour une <strong>β-lactamase, k3 ≫ k2</strong> (antibiotique détruit et enzyme régénérée !). Pour les contrer, on associe des <strong>inhibiteurs de β-lactamases</strong> (dias 10–11) : <strong>acide clavulanique</strong> (naturel) et <strong>tazobactam</strong>, qui sont des <strong>substrats suicides</strong> dépourvus de chaîne latérale acylamino, ainsi que l'<strong>avibactam</strong>, inhibiteur à large spectre réservé à l'usage hospitalier.",
+              why: "Retenez bien la comparaison k3 ≪ k2 versus k3 ≫ k2 (dia 9) : tout est une question de vitesse d'hydrolyse de l'intermédiaire acyl-enzyme !",
+              slideImg: "assets/ch02_figs/ch02_k2_k3.png",
+              slideDia: "Dia 9 — Comparaison cinétique PBP (k3 ≪ k2) vs β-lactamase (k3 ≫ k2)",
+              slideCaption: "Une même réaction chimique en 3 étapes, mais des vitesses d'hydrolyse k3 diamétralement opposées.",
+              examNote: "PBP : k3 ≪ k2 · β-lactamase : k3 ≫ k2 · Substrats suicides : ac. clavulanique & tazobactam (pas de chaîne acylamino) · Avibactam = large spectre hôpital.",
+              apply(svg) { svgSet(svg, '#v2s0Pbp, #v2s0Bl', { opacity: 1 }); }
+            },
+            {
+              badge: "PBP2a, Mosaïques, Porines & Efflux (Dias 12–15)",
+              color: "red",
+              fx: [420, 310],
+              title: "3. Modification de cible (MRSA, pneumocoque), porines et pompes à efflux",
+              text: "Les diapositives 12 à 15 détaillent les trois autres résistances. Deuxième mécanisme : la <strong>modification de cible</strong>. Chez <em>Staphylococcus aureus</em> résistant à la méthicilline (<strong>MRSA</strong>, dia 12), la bactérie produit une <strong>PBP2a</strong> de très faible affinité qui assure la synthèse du peptidoglycane en présence d'antibiotique et confère une résistance de haut niveau à <strong>toutes les β-lactames SAUF la ceftaroline</strong>. Chez <em>Streptococcus pneumoniae</em> (dia 13), des <strong>gènes mosaïques</strong> codent pour des PBP d'affinité réduite donnant une résistance de niveau <strong>intermédiaire, surmontable par des doses élevées</strong>. Troisième mécanisme chez les Gram (−) (dia 14) : la <strong>répression des porines</strong> (canaux hydrophiles de la membrane externe), cause majeure de résistance à l'<strong>imipénème</strong>. Quatrième mécanisme chez les Gram (−) (dia 15) : les <strong>pompes à efflux tripartites</strong> qui expulsent les antibiotiques depuis le cytosol ou le périplasme vers l'extérieur, créant un <strong>phénotype de multirésistance</strong> (β-lactames + fluoroquinolones + tétracyclines + macrolides + chloramphénicol, ou + aminoglycosides).",
+              why: "Bien opposer les deux modifications de PBP : MRSA (PBP2a) = résistance absolue (seule la ceftaroline passe), alors que S. pneumoniae (PBP mosaïques) = résistance intermédiaire qu'on peut vaincre en augmentant la dose d'amoxicilline !",
+              slideImg: "assets/ch02_figs/ch02_pbp2a.png",
+              slideDia: "Dia 12 — Résistance par PBP2a chez Staphylococcus aureus (MRSA)",
+              slideCaption: "La PBP2a remplace les PBP bloquées et résiste à toutes les β-lactames sauf la ceftaroline.",
+              examNote: "MRSA (PBP2a) = toutes β-lactames R SAUF ceftaroline · Pneumocoque (PBP mosaïques) = R intermédiaire surmontable à HAUTES DOSES · Porines = imipénème · Efflux = MDR.",
+              apply(svg) { svgSet(svg, '#v2s0Pbp, #v2s0Bl, #v2s0Res', { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "s1",
+          tabTitle: "2. Pharmacochimie & SAR des β-Lactames",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Pharmacochimie des β-Lactames : 6 Noyaux &amp; 4 Défis Structure-Activité (Dias 16–27)</text>
+  <g id="v2s1Acid" opacity="0">
+    <rect x="40" y="58" width="372" height="160" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">1. Acido-Stabilité &amp; Prodrogues (Dias 16–20)</text>
+    <text x="54" y="102" font-size="10.5" fill="#1e3a8a">• 6 noyaux : péname, clavame, carbapénème,</text>
+    <text x="54" y="118" font-size="10.5" fill="#1e3a8a">  céphème, oxacéphème, monobactame</text>
+    <text x="54" y="138" font-size="10.5" font-weight="700" fill="#dc2626">• Péni G : hydrolysée par l'acide gastrique !</text>
+    <text x="54" y="158" font-size="10.5" font-weight="800" fill="#166534">• Solution A : groupe ATTRACT. d'e⁻ (Péni V, Amox, Oxa)</text>
+    <text x="54" y="178" font-size="10.5" font-weight="800" fill="#1d4ed8">• Solution B : PRODROGUES estérifiées (masquent COOH) :</text>
+    <text x="54" y="195" font-size="10" fill="#1e40af">  Céfuroxime-axétil &amp; Pivmécillinam (voie orale !)</text>
+  </g>
+  <g id="v2s1Res" opacity="0">
+    <rect x="428" y="58" width="372" height="160" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">2. Résister aux β-Lactamases (Dias 21–24)</text>
+    <text x="444" y="106" font-size="10.5" font-weight="800" fill="#92400e">• A) ENCOMBREMENT STÉRIQUE sur chaîne latérale :</text>
+    <text x="444" y="123" font-size="10" fill="#78350f">  Oxacilline (isoxazolylpénic.) &amp; Ceftazidime</text>
+    <text x="444" y="148" font-size="10.5" font-weight="800" fill="#92400e">• B) ORIENTATION INVERSÉE sur C asymétrique :</text>
+    <text x="444" y="165" font-size="10" fill="#78350f">  Carbapénèmes (Méropénème)</text>
+    <text x="444" y="190" font-size="10.5" font-weight="800" fill="#92400e">• C) Groupement –OCH3 sur le cycle : Témocilline !</text>
+  </g>
+  <g id="v2s1Spec" opacity="0">
+    <rect x="40" y="236" width="760" height="150" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="260" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">3. Élargir aux Gram (−) &amp; 4. Vaincre les MRSA (Dias 25–27)</text>
+    <text x="58" y="286" font-size="10.5" font-weight="800" fill="#1d4ed8">• Gram (−) : traverser les PORINES → taille/charge : créer des ZWITTÉRIONS (COO⁻ + NH3⁺) :</text>
+    <text x="58" y="305" font-size="10.5" fill="#1e3a8a">  Aminopénicillines (Ampicilline R=H, Amoxicilline R=OH) &amp; C3G (Ceftazidime)</text>
+    <text x="58" y="334" font-size="10.5" font-weight="800" fill="#dc2626">• MRSA (PBP2a) : CEFTAROLINE (CFT) → se fixe au SITE ALLOSTÉRIQUE de la PBP2a,</text>
+    <text x="58" y="352" font-size="10.5" font-weight="700" fill="#7f1d1d">  change sa conformation et ouvre le SITE CATALYTIQUE pour l'inactiver !</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, '#v2s1Acid, #v2s1Res, #v2s1Spec', { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Noyaux, Acido-stabilité & Prodrogues (Dias 16–20)",
+              color: "blue",
+              fx: [226, 140],
+              title: "1. Les 6 noyaux β-lactames, l'acido-stabilité et les prodrogues orales",
+              text: "La diapositive 16 présente les <strong>6 grands noyaux</strong> : <strong>péname</strong> (pénicillines), <strong>clavame</strong> (inhibiteurs), <strong>carbapénème</strong>, <strong>céphème</strong> (céphalosporines), <strong>oxacéphème</strong> et <strong>monobactame</strong>. Premier défi de pharmacochimie (dia 17) : la <strong>pénicilline G</strong> est détruite par l'acidité gastrique (tension du cycle β-lactame + carbonyle très électrophile attaqué par la chaîne acyle). Pour la rendre active par voie orale, deux stratégies : 1) ajouter un <strong>groupe attracteur d'électrons</strong> sur la chaîne latérale (dia 18 : <strong>pénicilline V, amoxicilline, oxacilline</strong>) ; 2) masquer la fonction acide carboxylique sous forme d'<strong>ester prodrogue</strong> mieux absorbé puis hydrolysé par l'homme (dias 19–20 : <strong>céfuroxime-axétil</strong> et <strong>pivmécillinam</strong>).",
+              why: "Savoir relier la structure chimique à la voie d'administration évite tout par-cœur inutile : si la fonction acide est masquée par un ester (axétil, piv-), c'est une prodrogue orale !",
+              slideImg: "assets/ch02_figs/ch02_noyaux.png",
+              slideDia: "Dia 16 — Les 6 noyaux de la famille des β-lactames",
+              slideCaption: "Péname, clavame, carbapénème, céphème, oxacéphème et monobactame.",
+              examNote: "Acido-stabilité = groupe attracteur (Péni V, Amox, Oxa) · Prodrogues orales (ester sur COOH) = Céfuroxime-axétil, Pivmécillinam.",
+              apply(svg) { svgSet(svg, '#v2s1Acid', { opacity: 1 }); }
+            },
+            {
+              badge: "Résister aux β-lactamases (Dias 21–24)",
+              color: "amber",
+              fx: [614, 140],
+              title: "2. Les 3 stratégies chimiques pour résister aux β-lactamases",
+              text: "Deuxième défi de pharmacochimie (dias 21–24) : empêcher les β-lactamases d'hydrolyser le cycle β-lactame tout en conservant l'activité sur les PBP. Le cours présente <strong>3 modifications structurales</strong> : 1) augmenter l'<strong>encombrement stérique</strong> sur la chaîne latérale pour gêner l'accès de l'enzyme (dia 22 : <strong>oxacilline</strong> et <strong>ceftazidime</strong>) ; 2) changer l'<strong>orientation spatiale de la chaîne sur le carbone asymétrique</strong>, caractéristique des <strong>carbapénèmes</strong> comme le <strong>méropénème</strong> (dia 23) ; 3) greffer un groupement <strong>méthoxy (–OCH3)</strong> directement sur le cycle β-lactame, comme dans la <strong>témocilline</strong> (dia 24).",
+              why: "Ces 3 mécanismes de protection chimique (encombrement, inversion stéréochimique, méthoxy) reviennent très souvent en QCM de pharmacochimie !",
+              slideImg: "assets/ch02_figs/ch02_acido_stab.png",
+              slideDia: "Dia 17 — Sensibilité à l'hydrolyse acide et modifications de la chaîne latérale",
+              slideCaption: "Rôle de la chaîne latérale dans la protection du cycle β-lactame contre l'hydrolyse.",
+              examNote: "3 parades chimiques anti-β-lactamases : 1) encombrement stérique (oxacilline, ceftazidime), 2) orientation inversée (méropénème), 3) –OCH3 sur le cycle (témocilline).",
+              apply(svg) { svgSet(svg, '#v2s1Acid, #v2s1Res', { opacity: 1 }); }
+            },
+            {
+              badge: "Gram (−) & Ceftaroline anti-MRSA (Dias 25–27)",
+              color: "green",
+              fx: [420, 310],
+              title: "3. Zwittérions pour les Gram (−) et mécanisme allostérique de la ceftaroline sur MRSA",
+              text: "Troisième défi (dias 25–26) : <strong>élargir le spectre vers les Gram (−)</strong>. Pour franchir la membrane externe via les <strong>porines</strong>, la taille et la charge sont déterminantes : une simple fonction acide carboxylique libre traverse mal, d'où une activité faible sur les Gram (−). En introduisant une fonction amine ionisable, on crée des molécules plus polaires de type <strong>zwittérion</strong> (COO⁻ et NH3⁺) qui franchissent aisément les porines : c'est le principe des <strong>aminopénicillines</strong> (<strong>ampicilline</strong> R=H, <strong>amoxicilline</strong> R=OH) et des <strong>céphalosporines de 3ᵉ génération</strong> comme la <strong>ceftazidime</strong>. Quatrième défi (dia 27) : <strong>rester actif sur les MRSA</strong>. La <strong>ceftaroline</strong> possède une chaîne particulière qui se fixe d'abord au <strong>site allostérique de la PBP2a</strong>, induit un changement de conformation et ouvre l'accès au <strong>site catalytique</strong> pour l'inactiver !",
+              why: "Le mécanisme à deux temps de la ceftaroline sur la PBP2a (site allostérique → ouverture du site catalytique) est une découverte majeure (PNAS 2013) que Van Bambeke adore interroger.",
+              slideImg: "assets/ch02_figs/ch02_ceftaroline.png",
+              slideDia: "Dia 27 — Ceftaroline : fixation allostérique ouvrant le site catalytique de la PBP2a (MRSA)",
+              slideCaption: "Seule β-lactame capable d'inactiver la PBP2a grâce à sa double interaction allostérique et catalytique.",
+              examNote: "Gram (−) = zwittérions (porines : ampicilline, amoxicilline, ceftazidime) · MRSA = Ceftaroline (site allostérique → ouvre site catalytique PBP2a).",
+              apply(svg) { svgSet(svg, '#v2s1Acid, #v2s1Res, #v2s1Spec', { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "s2",
+          tabTitle: "3. Spectres Comparatifs des β-Lactames",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Tableaux Comparatifs : Pénicillines, Céphalosporines, Carbapénèmes &amp; Monobactames (Dias 28–30)</text>
+  <g id="v2s2Pen" opacity="0">
+    <rect x="40" y="58" width="244" height="324" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="162" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">PÉNICILLINES (Dia 28)</text>
+    <text x="52" y="106" font-size="10" font-weight="700" fill="#1e3a8a">• Péni G : G+ · p.o. faible · βL non</text>
+    <text x="52" y="130" font-size="10" font-weight="700" fill="#1e3a8a">• Péni V / Clomét. : G+ · p.o. bonne</text>
+    <text x="52" y="156" font-size="10" font-weight="800" fill="#166534">• Isoxazolylpén. : G+ · p.o. bonne ·</text>
+    <text x="52" y="172" font-size="10" font-weight="800" fill="#166534">  RÉSISTENT β-lactamases (MSSA) !</text>
+    <text x="52" y="198" font-size="10" fill="#1e3a8a">• Ampicilline : G+/G− · p.o. faible</text>
+    <text x="52" y="222" font-size="10" font-weight="800" fill="#1d4ed8">• Amoxicilline : G+/G− · p.o. bonne</text>
+    <text x="52" y="238" font-size="9.5" fill="#dc2626">  (détruite par βL → + clavulanate)</text>
+    <text x="52" y="266" font-size="10" font-weight="700" fill="#5b21b6">• Ticarcilline / Pipéracilline :</text>
+    <text x="52" y="282" font-size="10" fill="#4c1d95">  G+/G− (+ Ps.) · IV seul · βL non</text>
+  </g>
+  <g id="v2s2Cep" opacity="0">
+    <rect x="298" y="58" width="244" height="324" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">CÉPHALOSPORINES (Dia 29)</text>
+    <text x="310" y="106" font-size="10" fill="#14532d">• 1G Céfazoline : G+ · βL mauvaise</text>
+    <text x="310" y="130" font-size="10" fill="#14532d">• 2G Céfuroxime : G+ · βL bonne · G− faible</text>
+    <text x="310" y="156" font-size="10" font-weight="700" fill="#166534">• 3G Céfotaxime / Ceftriaxone* :</text>
+    <text x="310" y="172" font-size="9.5" fill="#14532d">  G+ &amp; G− · βL bonne (* longue t½)</text>
+    <text x="310" y="198" font-size="10" font-weight="800" fill="#1d4ed8">• ANTI-PSEUDOMONAS (βL très bonne**) :</text>
+    <text x="310" y="216" font-size="10" fill="#1e3a8a">  - Ceftazidime (G+ insuffisant !)</text>
+    <text x="310" y="234" font-size="10" fill="#1e3a8a">  - Céfépime &amp; Ceftolozane (G+ moyen)</text>
+    <text x="310" y="262" font-size="10" font-weight="800" fill="#dc2626">• 5G Ceftaroline : G+ (MRSA !) + G−</text>
+    <text x="310" y="294" font-size="9.5" font-weight="700" fill="#dc2626">** Toutes sensibles aux BLSE !</text>
+  </g>
+  <g id="v2s2Car" opacity="0">
+    <rect x="556" y="58" width="244" height="324" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="678" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">CARBA. &amp; MONOBACT. (Dia 30)</text>
+    <text x="570" y="114" font-size="11" font-weight="800" fill="#5b21b6">MÉROPÉNÈME (Carbapénème)</text>
+    <text x="570" y="136" font-size="10.5" fill="#4c1d95">• Gram (+) : OUI</text>
+    <text x="570" y="156" font-size="10.5" fill="#4c1d95">• Gram (−) : OUI (+ Pseudomonas !)</text>
+    <text x="570" y="176" font-size="10.5" font-weight="700" fill="#166534">• Résist. β-lactam. : + (SAUF Zn²⁺)</text>
+    <line x1="570" y1="204" x2="786" y2="204" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="570" y="232" font-size="11" font-weight="800" fill="#1d4ed8">AZTRÉONAM (Monobactame)</text>
+    <text x="570" y="254" font-size="10.5" font-weight="800" fill="#dc2626">• Gram (+) : NON !</text>
+    <text x="570" y="274" font-size="10.5" font-weight="700" fill="#166534">• Gram (−) : OUI (+ Pseudomonas !)</text>
+    <text x="570" y="294" font-size="10.5" fill="#4c1d95">• Résist. β-lactam. : variable</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, '#v2s2Pen, #v2s2Cep, #v2s2Car', { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Tableau des Pénicillines (Dia 28)",
+              color: "blue",
+              fx: [162, 210],
+              title: "1. Propriétés comparatives des pénicillines (spectre, biodisponibilité, β-lactamases)",
+              text: "Le tableau de la diapositive 28 compare les grandes sous-classes de pénicillines : 1) <strong>Pénicilline G</strong> : Gram (+), biodisponibilité orale faible (IV), sensible aux β-lactamases ; 2) <strong>Pénicilline V et clométocilline</strong> : Gram (+), bonne biodisponibilité orale, sensibles aux β-lactamases ; 3) <strong>Isoxazolylpénicillines</strong> (oxacilline, flucloxacilline) : Gram (+), bonne biodisponibilité orale et <strong>seules pénicillines résistantes aux pénicillinases staphylococciques</strong> ; 4) <strong>Ampicilline</strong> (faible p.o.) vs <strong>Amoxicilline</strong> (bonne p.o.) : spectre élargi Gram (+)/(−), mais sensibles aux β-lactamases (d'où + acide clavulanique) ; 5) <strong>Ticarcilline et Pipéracilline</strong> : spectre élargi Gram (+)/(−) incluant <em>Pseudomonas</em>, uniquement IV, sensibles aux β-lactamases (d'où + tazobactam).",
+              why: "Remarquez la différence entre ampicilline (mauvaise biodisponibilité orale) et amoxicilline (excellente biodisponibilité orale) : un seul –OH change tout en pharmacocinétique !",
+              slideImg: "assets/ch02_figs/ch02_table_peni.png",
+              slideDia: "Dia 28 — Tableau comparatif des pénicillines",
+              slideCaption: "Comparaison spectre, biodisponibilité orale et résistance aux β-lactamases des 8 pénicillines du cours.",
+              examNote: "Isoxazolylpénicillines = résistent β-lactamases · Amoxicilline > Ampicilline en biodisp. orale · Pipéracilline = IV anti-Pseudomonas.",
+              apply(svg) { svgSet(svg, '#v2s2Pen', { opacity: 1 }); }
+            },
+            {
+              badge: "Tableau des Céphalosporines (Dia 29)",
+              color: "green",
+              fx: [420, 210],
+              title: "2. Évolution des céphalosporines (1G → 5G) : Gram (−), Pseudomonas, MRSA & BLSE",
+              text: "Le tableau de la diapositive 29 résume l'évolution des céphalosporines : <strong>1G (céfazoline)</strong> : Gram (+), mauvaise résistance aux β-lactamases, pas de Gram (−). <strong>2G (céfuroxime / axétil)</strong> : Gram (+), bonne résistance aux β-lactamases, faible Gram (−). <strong>3G (céfotaxime, ceftriaxone)</strong> : Gram (+) et Gram (−), bonne résistance aux β-lactamases ; noter la <strong>longue demi-vie de la ceftriaxone</strong>. <strong>Anti-<em>Pseudomonas</em></strong> : <strong>ceftazidime</strong> (Gram + insuffisant !), <strong>céfépime</strong> (4G, Gram + moyen) et <strong>ceftolozane</strong> (Gram + moyen). <strong>5G (ceftaroline)</strong> : Gram (+) incluant les <strong>MRSA</strong> et Gram (−). Piège majeur : les molécules à « très bonne » résistance aux β-lactamases restent toutes <strong>sensibles aux β-lactamases à spectre élargi (BLSE)</strong> !",
+              why: "À l'examen, retenez le triplet anti-Pseudomonas (Ceftazidime, Céfépime, Ceftolozane), la ceftazidime faible sur Gram (+), la ceftriaxone à longue demi-vie, et la ceftaroline seule active sur MRSA.",
+              slideImg: "assets/ch02_figs/ch02_table_ceph.png",
+              slideDia: "Dia 29 — Tableau comparatif des céphalosporines (1G à 5G)",
+              slideCaption: "Progression du spectre Gram (−), activité anti-Pseudomonas, anti-MRSA et sensibilité aux BLSE.",
+              examNote: "Anti-Pseudomonas : Ceftazidime (G+ insuffisant), Céfépime, Ceftolozane · Longue t½ : Ceftriaxone · MRSA : Ceftaroline · Toutes sensibles aux BLSE !",
+              apply(svg) { svgSet(svg, '#v2s2Pen, #v2s2Cep', { opacity: 1 }); }
+            },
+            {
+              badge: "Carbapénèmes & Monobactames (Dia 30)",
+              color: "purple",
+              fx: [678, 210],
+              title: "3. Méropénème (ultra-large sauf Zn²⁺) et Aztréonam (strictement Gram −)",
+              text: "La diapositive 30 complète le panorama avec deux classes hospitalières injectables. Le <strong>méropénème</strong> (carbapénème) offre le spectre le plus large : actif sur les <strong>Gram (+)</strong> et les <strong>Gram (−) y compris <em>Pseudomonas</em></strong>, et résistant aux β-lactamases <strong>sauf les métallo-β-lactamases à zinc (Zn²⁺)</strong>. À l'opposé, l'<strong>aztréonam</strong> (monobactame) n'a <strong>aucune activité sur les Gram (+)</strong> : son spectre est strictement limité aux <strong>Gram (−) incluant <em>Pseudomonas</em></strong>, avec une résistance variable aux β-lactamases.",
+              why: "L'aztréonam est un grand classique de QCM : c'est la β-lactame « miroir » des glycopeptides (aztréonam = Gram − seul ; vancomycine = Gram + seul) !",
+              examNote: "Méropénème = G+ & G− (+ Pseudomonas), résiste aux β-lactamases sauf Zn²⁺ · Aztréonam = Gram (−) UNIQUEMENT (+ Pseudomonas), 0 activité Gram (+).",
+              apply(svg) { svgSet(svg, '#v2s2Pen, #v2s2Cep, #v2s2Car', { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "s3",
+          tabTitle: "4. PK, Sécurité, Interactions & Clinique β-Lactames",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">β-Lactames : PK (Moments de Prise), Sécurité, Interactions &amp; Clinique (Dias 31–38)</text>
+  <g id="v2s3Pk" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">PK &amp; Moments de Prise Orale (Dias 31–32)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="700" fill="#dc2626">• HORS repas : Flucloxacilline, Péni V (magistrale)</text>
+    <text x="54" y="121" font-size="10.5" font-weight="700" fill="#166534">• JUSTE APRÈS repas : Céfuroxime-axétil</text>
+    <text x="54" y="140" font-size="10.5" font-weight="700" fill="#1d4ed8">• PENDANT repas : Amox/clav*, Céfalexine, Céfadroxil</text>
+    <text x="54" y="160" font-size="10" fill="#1e3a8a">• SNC : céphalosporines &gt; pénicillines · Liaison prot. ~50 %</text>
+    <text x="54" y="178" font-size="10" fill="#1e3a8a">• Élim. rénale (foie : ceftriaxone, céfotaxime)</text>
+    <text x="54" y="196" font-size="10" font-weight="700" fill="#5b21b6">• t½ courte (sauf ceftriaxone, témocilline) → fractionner !</text>
+  </g>
+  <g id="v2s3Ei" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">EI &amp; Interactions Critiques (Dias 33–35)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="700" fill="#dc2626">• Allergies IgE (croisées céphalos) &amp; IgM tardives</text>
+    <text x="444" y="120" font-size="10.5" fill="#7f1d1d">• Diarrhée / C. diff. · Clavulanate = foie + GI</text>
+    <text x="444" y="138" font-size="10.5" fill="#7f1d1d">• Convulsions (fortes doses) · Rash si MNI / allopurinol</text>
+    <text x="444" y="158" font-size="10.5" font-weight="700" fill="#b45309">• + AVK : risque d'hémorragie (flore intestinale)</text>
+    <text x="444" y="182" font-size="10.5" font-weight="800" fill="#dc2626">★ FLUCLOXACILLINE + PARACÉTAMOL =</text>
+    <text x="444" y="199" font-size="10.5" font-weight="800" fill="#991b1b">   ACIDOSE MÉTABOLIQUE MORTELLE (3 cas BE) !</text>
+  </g>
+  <g id="v2s3Cli" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Usages Cliniques : Ville (Orale) vs Hôpital (Parentérale) (Dias 36–38)</text>
+    <text x="58" y="286" font-size="10.5" font-weight="700" fill="#14532d">• Ville (1er choix) : Respiratoire S. pneumo (aminopén. ± inhib., C2G) · Pharyngite (Péni V) · Peau Staph (isoxazolylpén.) · IU E. coli (aminopén.)</text>
+    <text x="58" y="312" font-size="10.5" font-weight="700" fill="#1d4ed8">• Prophylaxie hôpital : C1G (céfazoline) ; aminopénicilline pour endocardite d'Osler</text>
+    <text x="58" y="338" font-size="10.5" font-weight="700" fill="#5b21b6">• Hôpital (IV) : Respiratoire bas (C2G/C3G) · Gram (−) compliquées (uréido, C3G/C4G, carbap.) · Septicémies/endocardites/peau compl. (C3G)</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, '#v2s3Pk, #v2s3Ei, #v2s3Cli', { opacity: 0 }); },
+          steps: [
+            {
+              badge: "PK & Moments de prise (Dias 31–32)",
+              color: "blue",
+              fx: [226, 140],
+              title: "1. Pharmacocinétique : moments de prise orale, SNC et demi-vie",
+              text: "En général, les β-lactames ont une mauvaise absorption orale, sauf les <strong>prodrogues</strong> et les <strong>zwittérions</strong>. Au comptoir (dia 31), retenez les <strong>3 moments de prise</strong> : <strong>hors des repas</strong> pour la <strong>flucloxacilline</strong> et la <strong>pénicilline V</strong> (préparation magistrale en Belgique) ; <strong>juste après le repas</strong> pour le <strong>céfuroxime-axétil</strong> ; <strong>pendant les repas</strong> pour <strong>amoxicilline/acide clavulanique</strong> (pour limiter l'intolérance digestive), <strong>céfalexine</strong> et <strong>céfadroxil</strong>. Côté distribution et élimination (dia 32) : large diffusion avec pénétration dans le <strong>SNC (céphalosporines &gt; pénicillines)</strong>, liaison protéique autour de 50 %, élimination généralement <strong>rénale</strong> (sauf métabolisme hépatique pour ceftriaxone et céfotaxime), et <strong>demi-vie courte</strong> (sauf <strong>ceftriaxone et témocilline</strong>, fortement liées aux protéines) imposant des administrations répétées.",
+              why: "Ce tableau des moments de prise (dia 31) est directement utile au comptoir de la pharmacie et tombe régulièrement dans les questions pratiques de posologie !",
+              slideImg: "assets/ch02_figs/ch02_prodrogues.png",
+              slideDia: "Dia 19 — Céfuroxime-axétil : prodrogue orale à prendre juste après le repas",
+              slideCaption: "L'estérification de la fonction acide améliore la résorption intestinale, optimisée juste après un repas.",
+              examNote: "Hors repas : flucloxacilline, péni V · Juste après : céfuroxime-axétil · Pendant : amox/clav, céfalexine, céfadroxil · Longue t½ : ceftriaxone, témocilline.",
+              apply(svg) { svgSet(svg, '#v2s3Pk', { opacity: 1 }); }
+            },
+            {
+              badge: "EI & Interactions critiques (Dias 33–35)",
+              color: "red",
+              fx: [614, 140],
+              title: "2. Allergies IgE/IgM, C. difficile, clavulanate et flucloxacilline + paracétamol",
+              text: "Les β-lactames ont globalement une excellente sécurité, mais 5 effets secondaires sont critiques (dias 33–34) : 1) les <strong>allergies</strong> (réactions précoces anaphylactiques IgE-médiées — urticaire, bronchospasme, choc — et retardées IgE-médiées comme l'œdème laryngé, <strong>croisées avec les céphalosporines</strong> ; réactions tardives IgM-médiées : rash, néphrite interstitielle, anémie hémolytique) ; 2) <strong>diarrhée et colite pseudomembraneuse à <em>C. difficile</em></strong> (molécules large spectre à l'hôpital) ; 3) <strong>toxicité hépatique et intolérance digestive de l'acide clavulanique</strong> (donc privilégier l'amoxicilline seule si pas de producteur de β-lactamase !) ; 4) <strong>convulsions</strong> à fortes doses si BHE perméable ; 5) <strong>éruption morbilliforme</strong> en cas de mononucléose infectieuse. Côté <strong>interactions</strong> (dia 35) : <strong>anti-vitamine K</strong> (hémorragie via flore intestinale), <strong>allopurinol + aminopénicillines</strong> (rash), et le piège mortel : <strong>flucloxacilline + paracétamol = acidose métabolique</strong> (3 cas déclarés en Belgique ; facteurs de risque : femme, dénutrition, infection, grossesse, régime végétarien, insuffisance rénale, hépatopathie alcoolique).",
+              why: "L'interaction flucloxacilline + paracétamol (accumulation d'acide pyroglutamique / 5-oxoproline) est mise en avant avec 3 cas belges réels : ne la ratez sous aucun prétexte !",
+              examNote: "Allergie IgE croisée céphalos · Clavulanate = foie + GI · MNI ou allopurinol + amox = rash · AVK = hémorragie · Flucloxacilline + Paracétamol = acidose métabolique mortelle !",
+              apply(svg) { svgSet(svg, '#v2s3Pk, #v2s3Ei', { opacity: 1 }); }
+            },
+            {
+              badge: "Usages cliniques & Synthèse (Dias 36–38)",
+              color: "green",
+              fx: [420, 310],
+              title: "3. Indications en médecine ambulatoire vs hospitalière et l'essentiel β-lactames",
+              text: "Les β-lactames sont très souvent des médicaments de <strong>premier choix</strong> grâce à leur sécurité et à la grande expérience clinique (dias 36–38). En <strong>médecine ambulatoire (voie orale)</strong> : infections respiratoires hautes et basses à <em>S. pneumoniae</em> (aminopénicillines ± inhibiteur, C2G), pharyngite à streptocoque β-hémolytique (pénicilline V en magistrale), infections de la peau et tissus mous à staphylocoques (isoxazolylpénicillines résistantes aux β-lactamases), infections urinaires à <em>E. coli</em> (aminopénicillines), et prophylaxie (C1G ; aminopénicilline pour l'endocardite d'Osler). En <strong>médecine hospitalière (voie parentérale)</strong> : infections respiratoires basses (C2G–C3G), infections compliquées à Gram (−) — pneumonies nosocomiales, infections abdominales, urinaires, péritonites — (uréidopénicillines, C3G–C4G, carbapénèmes), et septicémies, endocardites ou infections cutanées compliquées (C3G).",
+              why: "Bien distinguer ce qui relève de l'officine (amoxicilline, flucloxacilline, céfuroxime-axétil, péni V) et ce qui reste hospitalier parentéral (C3G/C4G, pipéracilline/tazo, carbapénèmes).",
+              examNote: "Ville : respiratoire (amox ± clav, C2G), pharyngite (Péni V), peau (flucloxacilline), IU (amox) · Hôpital : prophylaxie (C1G), G− compliquées (uréido, C3G/C4G, carbap.).",
+              apply(svg) { svgSet(svg, '#v2s3Pk, #v2s3Ei, #v2s3Cli', { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "s4",
+          tabTitle: "5. Glycopeptides & Fosfomycine",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Glycopeptides (Vancomycine / Téicoplanine) &amp; Fosfomycine (MurA) (Dias 39–51)</text>
+  <g id="v2s4Gly" opacity="0">
+    <rect x="40" y="58" width="372" height="166" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Glycopeptides : D-Ala-D-Ala &amp; Gram (+) (Dias 39–43)</text>
+    <text x="54" y="102" font-size="10.5" font-weight="800" fill="#1d4ed8">• Peptide cyclique + sucres (+ chaîne lipophile téico.)</text>
+    <text x="54" y="122" font-size="10.5" font-weight="700" fill="#166534">• Lient le SUBSTRAT D-Ala-D-Ala → bloquent</text>
+    <text x="54" y="138" font-size="10.5" fill="#1e3a8a">  les transglycosidases (et transpeptidases)</text>
+    <text x="54" y="160" font-size="10.5" font-weight="800" fill="#dc2626">• Spectre GRAM (+) EXCLUSIF (trop volumineux !)</text>
+    <text x="54" y="178" font-size="10" fill="#1e3a8a">  Staphylocoques (MRSA), Entérocoques, C. difficile</text>
+    <text x="54" y="198" font-size="10" fill="#b45309">• Résistance VRE plus fréquente aux USA qu'en Europe</text>
+  </g>
+  <g id="v2s4Pk" opacity="0">
+    <rect x="428" y="58" width="372" height="166" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">PK, Indications &amp; Toxicité (Dias 44–47)</text>
+    <text x="444" y="102" font-size="10.5" font-weight="800" fill="#166534">• Abs. orale NULLE : IV (MRSA) / p.o. (C. difficile !)</text>
+    <text x="444" y="121" font-size="10" fill="#7f1d1d">• SNC : faible (vanco, méningites) / insuff. (téicoplanine)</text>
+    <text x="444" y="139" font-size="10" fill="#7f1d1d">• Élim. rénale (IR → ajuster) · Téico = longue t½ · SSC-dép.</text>
+    <text x="444" y="160" font-size="10.5" font-weight="800" fill="#dc2626">• Syndrome HOMME ROUGE (histamine) → perf. LENTE !</text>
+    <text x="444" y="180" font-size="10.5" font-weight="800" fill="#dc2626">• NÉPHRO- &amp; OTOTOXICITÉ → monitoring + éviter AG !</text>
+    <text x="444" y="199" font-size="10" fill="#7f1d1d">• Phlébite au site d'injection · Réservés à l'hôpital</text>
+  </g>
+  <g id="v2s4Fos" opacity="0">
+    <rect x="40" y="242" width="760" height="144" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="266" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">FOSFOMYCINE : Inhibiteur Précoce de MurA — Monodose Urinaire (Dias 48–51)</text>
+    <text x="58" y="292" font-size="10.5" font-weight="800" fill="#14532d">• Petite molécule analogue du substrat de MurA (UDP-N-acétylglucosamine énolpyruvyl transférase)</text>
+    <text x="58" y="316" font-size="10.5" font-weight="700" fill="#166534">• Bactéricide, large spectre (G+/G−), AUCUNE résistance croisée avec les autres antibiotiques</text>
+    <text x="58" y="340" font-size="10.5" font-weight="800" fill="#1d4ed8">• Biodisp. ~50 %, élimination urinaire rapide active 36–48 h → SEULE indication : MONODOSE cystite simple (EI : GI)</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, '#v2s4Gly, #v2s4Pk, #v2s4Fos', { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Glycopeptides : Structure & D-Ala-D-Ala (Dias 39–43)",
+              color: "blue",
+              fx: [226, 140],
+              title: "1. Glycopeptides (vancomycine, téicoplanine) : liaison au substrat D-Ala-D-Ala et Gram (+)",
+              text: "Les <strong>glycopeptides</strong> (vancomycine, téicoplanine) sont de grosses molécules constituées d'un <strong>peptide cyclique</strong> et de <strong>sucres</strong> ; la <strong>téicoplanine</strong> porte en plus une <strong>chaîne lipophile</strong> qui augmente sa liaison aux protéines et allonge sa demi-vie (dia 41). À l'inverse des β-lactames qui bloquent l'enzyme, les glycopeptides se lient directement au <strong>substrat D-Ala-D-Ala</strong> et empêchent par encombrement la réticulation (inhibition surtout des <strong>transglycosidases</strong>, dia 42). Trop volumineux pour franchir la membrane externe des Gram (−), leur spectre est <strong>exclusivement Gram (+)</strong> : staphylocoques (MRSA), entérocoques et <em>Clostridium difficile</em> (dia 43 ; résistance des entérocoques VRE plus fréquente aux USA qu'en Europe).",
+              why: "Bien retenir la distinction élégante entre les deux classes : β-lactames = inhibiteurs de l'ENZYME (PBP), glycopeptides = bloqueurs du SUBSTRAT (D-Ala-D-Ala) !",
+              slideImg: "assets/ch02_figs/ch02_glyco_meca.png",
+              slideDia: "Dia 42 — Mode d'action des glycopeptides : liaison au D-Ala-D-Ala",
+              slideCaption: "En encapsulant le D-Ala-D-Ala terminal, les glycopeptides bloquent les transglycosidases et la réticulation.",
+              examNote: "Glycopeptides : lient D-Ala-D-Ala (bloquent transglycosidases) · Gram (+) EXCLUSIF · Téicoplanine = chaîne lipophile → ↑ liaison prot. et t½.",
+              apply(svg) { svgSet(svg, '#v2s4Gly', { opacity: 1 }); }
+            },
+            {
+              badge: "Glycopeptides : PK, Voies & Toxicité (Dias 44–47)",
+              color: "red",
+              fx: [614, 140],
+              title: "2. Résorption orale nulle, voies IV vs p.o., homme rouge et néphro-/ototoxicité",
+              text: "La pharmacocinétique des glycopeptides (dia 44) est dictée par leur taille : leur <strong>absorption orale est nulle</strong>. Conséquence clinique directe (dia 45) : on utilise la <strong>voie intraveineuse</strong> pour une action systémique hospitalière sur les infections sévères à <strong>MRSA</strong> (endocardites, septicémies, os/tissus mous, méningites uniquement avec la vancomycine car la téicoplanine pénètre insuffisamment dans le SNC), et la <strong>voie orale</strong> uniquement pour une <strong>action locale</strong> (décontamination digestive et <strong>colite à <em>C. difficile</em></strong>). Élimination rénale (ajuster en insuffisance rénale), action <strong>SSC-dépendante</strong> (perfusion continue possible pour la vancomycine à demi-vie courte). Trois effets secondaires majeurs (dia 46) : <strong>phlébite</strong>, <strong>syndrome de l'homme rouge</strong> (libération d'histamine et hypotension → <strong>perfusion lente</strong> !), et <strong>toxicité rénale et auditive</strong> → <strong>monitoring des taux sériques</strong> et éviter d'associer d'autres néphro-/ototoxiques (aminoglycosides).",
+              why: "Ce sont des molécules de dernier recours hospitalier dont l'usage est strictement restreint pour limiter l'émergence de résistances.",
+              slideImg: "assets/ch02_figs/ch02_glyco_struct.png",
+              slideDia: "Dia 41 — Structure chimique des glycopeptides (chaîne lipophile de la téicoplanine)",
+              slideCaption: "La taille polaire explique la résorption orale nulle ; la chaîne lipophile de la téicoplanine prolonge sa demi-vie.",
+              examNote: "Abs. orale nulle → IV (MRSA) / p.o. (C. difficile) · SSC-dépendant · Homme rouge → perfusion lente · Néphro-/ototoxicité → monitoring + éviter aminosides.",
+              apply(svg) { svgSet(svg, '#v2s4Gly, #v2s4Pk', { opacity: 1 }); }
+            },
+            {
+              badge: "Fosfomycine : MurA & Monodose (Dias 48–51)",
+              color: "green",
+              fx: [420, 310],
+              title: "3. Fosfomycine : inhibition précoce de MurA et monodose urinaire",
+              text: "Les quatre dernières diapositives (48–51) présentent la <strong>fosfomycine</strong>. Cette toute petite molécule époxyde-phosphonate est un analogue du substrat de l'enzyme <strong>MurA</strong> (UDP-N-acétylglucosamine énolpyruvyl transférase), bloquant la toute première étape cytoplasmique de synthèse du peptidoglycane. Elle est <strong>bactéricide à large spectre (Gram + et Gram −)</strong> couvrant les germes urinaires, sans <strong>aucune résistance croisée</strong> avec les autres antibiotiques. Sa biodisponibilité orale est d'environ <strong>50 %</strong> et son élimination urinaire rapide maintient une activité antibactérienne pendant <strong>36 à 48 heures</strong> dans les urines. Sa <strong>seule indication</strong> est donc la <strong>monodose pour les infections urinaires non compliquées</strong> (inadaptée aux infections sévères ou récurrentes), avec pour principaux effets indésirables des troubles gastro-intestinaux.",
+              why: "Bien retenir le triplet unique de la fosfomycine : cible MurA, zéro résistance croisée, monodose cystite non compliquée (activité urinaire 36–48 h) !",
+              slideImg: "assets/ch02_figs/ch02_fosfo_mura.png",
+              slideDia: "Dia 50 — Fosfomycine : structure chimique et inhibition de MurA",
+              slideCaption: "Analogue du substrat de MurA bloquant la première étape de synthèse des précurseurs du peptidoglycane.",
+              examNote: "Fosfomycine = inhibe MurA · bactéricide large spectre · 0 résistance croisée · biodisp. 50 %, urines 36–48 h → MONODOSE cystite non compliquée.",
+              apply(svg) { svgSet(svg, '#v2s4Gly, #v2s4Pk, #v2s4Fos', { opacity: 1 }); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initChapter(window.CHAPTER_DATA);
+  </script>
+</body>
+</html>

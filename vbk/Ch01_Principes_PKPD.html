@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 01 — Principes de Chimiothérapie Anti-infectieuse &amp; PK/PD (Version Cours Intégral) | Van Bambeke</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine.js"></script>
+  <script>
+    window.CHAPTER_DATA = {
+      id: "ch01",
+      num: "01",
+      dias: "Dias 1–46 · Version Cours Intégral (2024–2025)",
+      title: "Principes de Chimiothérapie Anti-infectieuse & PK/PD",
+      subtitle: "Cours intégral diapo par diapo : toxicité sélective, cibles antivirales/antibactériennes/antifongiques, résistances & pression de sélection (Baym 2016), consommation & One Health, rôle du pharmacien, bactéricide vs bactériostatique, EPA, CMI/EUCAST et les 4 modèles PK/PD complets.",
+      prev: null,
+      next: "Ch02_Paroi_Bacterienne.html",
+      mnemo: "<strong>« β-lactames = T &gt; CMI (&gt;50 %, fractionner !) · Aminosides = Pic / CMI (&gt;8, 1×/j !) · Glyco/Tetra/Macro/Oxazo = SSC / CMI (&gt;125) · FQ = SSC/CMI &gt;125 ET Pic/CMI &gt;8 ! »</strong>",
+      molTable: {
+      "headers": [
+            "Classe d'antibiotique",
+            "Type d'activité",
+            "Effet post-ATB",
+            "Paramètre PK/PD clé",
+            "Stratégie posologique"
+      ],
+      "rows": [
+            [
+                  "<strong>β-lactames</strong> (pénicillines, céphalos, carbap.)",
+                  "Lentement bactéricide (temps-dép.)",
+                  "Peu ou pas",
+                  "<strong>T &gt; CMI &gt; 50 %</strong>",
+                  "Optimiser la durée → <strong>fractionner les prises</strong> (ou perfusion continue)"
+            ],
+            [
+                  "<strong>Aminoglycosides</strong> (gentamicine, amikacine, tobramycine)",
+                  "Bactéricide rapide (conc.-dép.)",
+                  "Prolongé",
+                  "<strong>Pic / CMI &gt; 8</strong>",
+                  "Optimiser le pic → <strong>toute la dose en 1× / jour</strong>"
+            ],
+            [
+                  "<strong>Glycopeptides, Tétracyclines, Macrolides, Oxazolidinones</strong>",
+                  "Temps-dép. (bactériostatiques / lent. bactéric.)",
+                  "Prolongé",
+                  "<strong>SSC / CMI &gt; 125</strong>",
+                  "Optimiser la quantité totale → <strong>ajuster la dose journalière</strong>"
+            ],
+            [
+                  "<strong>Fluoroquinolones</strong> (cipro, lévo, moxi)",
+                  "Bactéricide (conc.-dép.)",
+                  "Modéré",
+                  "<strong>SSC / CMI &gt; 125 ET Pic / CMI &gt; 8</strong>",
+                  "Ajuster la dose et le nb de prises selon la demi-vie (SSC = Dose / Cl)"
+            ]
+      ]
+},
+      card7: [
+      [
+            "Toxicité sélective",
+            "Tuer/bloquer le pathogène sans léser l'hôte : facile sur bactéries (procaryotes : 5 cibles — paroi, membrane, ribosome 70S, ac. nucléiques, enzymes), plus difficile sur champignons (eucaryotes : ergostérol, glycanes) et virus (entrée/sortie, enzymes virales, prodrogues activées)."
+      ],
+      [
+            "Résistance & One Health",
+            "4 mécanismes antibactériens (inactivation, modif. cible, imperméabilisation/porines, efflux) · Pression de sélection (division ~20 min, Baym 2016) · Corrélation consommation/résistance (Bronzwaer 2002) · Stracy 2022 (IU récidivantes) · Portage de plasmides dans le microbiote &amp; One Health."
+      ],
+      [
+            "Rôle du pharmacien",
+            "Sans ordonnance : symptomatique + éducation non-prise d'ATB + retour si symptômes &gt; 48–72 h. Sur prescription : adéquation posologie/durée/schéma PK/PD, prévention interactions (biodisponibilité, toxicité) &amp; détection effets secondaires / compliance."
+      ],
+      [
+            "CMI, EUCAST & PK/PD (★)",
+            "EUCAST : S (dose standard), <strong>I (sensible si forte exposition / haute dose)</strong>, R (résistant). β-lactames : <strong>T &gt; CMI &gt; 50 %</strong> (fractionner 4×/j bat doubler la dose !) · Aminosides : <strong>Pic/CMI &gt; 8</strong> (1×/j) · Glyco/Tetra/Macro/Oxazo : <strong>SSC/CMI &gt; 125</strong> · FQ : <strong>SSC/CMI &gt; 125 + Pic/CMI &gt; 8</strong>."
+      ]
+],
+      quiz: [
+      {
+            "q": "Pour une β-lactame (t½ = 2 h, Vd = 0,2 L/kg), quelle modification augmente le plus le T > CMI à dose journalière égale (4 g/j) ?",
+            "opts": [
+                  "Passer de 1 g × 2/j à 2 g × 2/j",
+                  "Passer de 1 g × 2/j à 1 g × 4/j (fractionner)",
+                  "Donner 4 g en 1×/j"
+            ],
+            "ok": 1,
+            "exp": "À 4 g/j, 2 g × 2/j donne T>CMI(16) ≈ 60 %, alors que 1 g × 4/j monte à 100 % ! Pour les β-lactames, fractionner les prises est bien plus efficace."
+      },
+      {
+            "q": "Quel paramètre PK/PD et quel schéma posologique caractérisent les aminoglycosides ?",
+            "opts": [
+                  "T > CMI > 50 %, 4×/jour",
+                  "Pic / CMI > 8, toute la dose en 1×/jour",
+                  "SSC / CMI > 125, 3×/jour"
+            ],
+            "ok": 1,
+            "exp": "Les aminoglycosides sont concentration-dépendants avec un effet post-antibiotique prolongé → Pic/CMI > 8 en 1 seule prise journalière."
+      },
+      {
+            "q": "Selon les définitions officielles de l'EUCAST, que signifie la catégorie « I » sur un antibiogramme ?",
+            "opts": [
+                  "Souche moyennement résistante à ne jamais traiter",
+                  "Souche cliniquement sensible à condition d'augmenter l'exposition (haute dose)",
+                  "Souche résistante uniquement in vitro"
+            ],
+            "ok": 1,
+            "exp": "I signifie « Sensible à forte exposition » : une forte probabilité de succès thérapeutique si l'on augmente la dose ou optimise le schéma PK/PD."
+      },
+      {
+            "q": "Pourquoi les antifongiques ont-ils moins de cibles sélectives que les antibactériens ?",
+            "opts": [
+                  "Les champignons n'ont pas d'ADN",
+                  "Les champignons sont des eucaryotes proches des cellules humaines",
+                  "Les champignons ne se divisent pas"
+            ],
+            "ok": 1,
+            "exp": "Les bactéries sont des procaryotes (paroi peptidoglycane, ribosomes 70S), alors que les champignons sont des eucaryotes (cibles limitées : ergostérol et glycanes)."
+      }
+],
+      scenes: [
+        {
+          id: "s0",
+          tabTitle: "1. Toxicité Sélective & Cibles",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Toxicité Sélective : Les 3 Mondes de Cibles Anti-infectieuses (Dias 1–5)</text>
+  <g id="v1s0Princ" opacity="0">
+    <rect x="40" y="54" width="760" height="44" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="420" y="73" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">Principe fondateur : bloquer la croissance ou tuer le pathogène SANS léser les cellules de l'hôte</text>
+    <text x="420" y="90" text-anchor="middle" font-size="10" fill="#14532d">Tout repose sur la distance évolutive (procaryotes vs eucaryotes vs virus) → recherche de cibles spécifiques !</text>
+  </g>
+  <g id="v1s0Bac" opacity="0">
+    <rect x="40" y="110" width="244" height="276" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="162" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">BACTÉRIES (Procaryotes)</text>
+    <text x="54" y="154" font-size="10.5" font-weight="700" fill="#1e3a8a">5 grandes cibles spécifiques :</text>
+    <text x="54" y="178" font-size="10.5" fill="#1e40af">1. PAROI (β-lactames, glycop.)</text>
+    <text x="54" y="202" font-size="10.5" fill="#1e40af">2. MEMBRANE (polymyxines)</text>
+    <text x="54" y="226" font-size="10.5" fill="#1e40af">3. RIBOSOME (macro, tetra, AG)</text>
+    <text x="54" y="250" font-size="10.5" fill="#1e40af">4. AC. NUCLÉIQUES (FQ, ansamyc.)</text>
+    <text x="54" y="274" font-size="10.5" fill="#1e40af">5. ENZYMES (sulfamides, TMP)</text>
+    <text x="54" y="320" font-size="10.5" font-weight="800" fill="#166534">✓ Métabolisme très distinct de</text>
+    <text x="54" y="338" font-size="10.5" font-weight="800" fill="#166534">  l'hôte → haute sélectivité !</text>
+  </g>
+  <g id="v1s0Vir" opacity="0">
+    <rect x="298" y="110" width="244" height="276" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="420" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">VIRUS (Parasites obligatoires)</text>
+    <text x="312" y="154" font-size="10.5" font-weight="700" fill="#4c1d95">3 stratégies antivirales :</text>
+    <text x="312" y="182" font-size="10.5" fill="#4c1d95">1. Entrée ou sortie de la cellule</text>
+    <text x="312" y="212" font-size="10.5" fill="#4c1d95">2. Enzymes virales spécifiques</text>
+    <text x="312" y="230" font-size="10" fill="#6b21a8">   (polymérases, protéases, intégr.)</text>
+    <text x="312" y="262" font-size="10.5" font-weight="700" fill="#166534">3. Cellules infectées : prodrogues</text>
+    <text x="312" y="280" font-size="10" font-weight="700" fill="#166534">   activées par enzymes virales</text>
+    <text x="312" y="328" font-size="10" fill="#5b21b6">Utilisent la machinerie de l'hôte →</text>
+    <text x="312" y="344" font-size="10" fill="#5b21b6">cibler uniquement ce qui est viral !</text>
+  </g>
+  <g id="v1s0Fon" opacity="0">
+    <rect x="556" y="110" width="244" height="276" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="678" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">CHAMPIGNONS (Eucaryotes)</text>
+    <text x="570" y="154" font-size="10.5" font-weight="700" fill="#78350f">Peu de cibles spécifiques :</text>
+    <text x="570" y="184" font-size="10.5" font-weight="700" fill="#92400e">1. ERGOSTÉROL &amp; synthèse</text>
+    <text x="570" y="202" font-size="10" fill="#78350f">   (polyènes, azoles, allylamines)</text>
+    <text x="570" y="234" font-size="10.5" font-weight="700" fill="#92400e">2. SYNTHÈSE des GLYCANES</text>
+    <text x="570" y="252" font-size="10" fill="#78350f">   (échinocandines — paroi)</text>
+    <text x="570" y="284" font-size="10" fill="#64748b">3. Ac. nucléiques (5-FC, griséo.)*</text>
+    <text x="570" y="300" font-size="9.5" fill="#64748b">   *non utilisés en clinique</text>
+    <text x="570" y="330" font-size="10.5" font-weight="800" fill="#dc2626">⚠ Eucaryotes → toxicité</text>
+    <text x="570" y="348" font-size="10.5" font-weight="800" fill="#dc2626">  hôte beaucoup plus fréquente !</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, '#v1s0Princ, #v1s0Bac, #v1s0Vir, #v1s0Fon', { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Intro & Toxicité sélective (Dias 1–2)",
+              color: "green",
+              fx: [420, 76],
+              title: "1. Le principe fondateur : la toxicité sélective pour l'agent pathogène",
+              text: "Le but de toute chimiothérapie anti-infectieuse est, <strong>a minima, d'empêcher la croissance</strong>, ou mieux, de <strong>tuer l'agent infectieux</strong> sans causer de dommages aux cellules de l'hôte. Plus le pathogène est éloigné de l'être humain dans l'arbre du vivant (procaryotes vs eucaryotes), plus il est facile de trouver des <strong>cibles biochimiques spécifiques</strong>.",
+              why: "Ce principe de toxicité sélective gouverne l'ensemble du cours de FARM2114 : dès qu'une cible existe aussi chez l'humain (comme chez les champignons ou les virus), la marge thérapeutique se rétrécit.",
+              examNote: "Toxicité sélective = empêcher la croissance (statique) ou tuer (cide) le pathogène SANS léser l'hôte → recherche de cibles spécifiques.",
+              apply(svg) { svgSet(svg, '#v1s0Princ', { opacity: 1 }); }
+            },
+            {
+              badge: "Cibles virales & bactériennes (Dias 3–4)",
+              color: "blue",
+              fx: [290, 240],
+              title: "2. Cibles potentielles antivirales (3 axes) et antibactériennes (5 grandes cibles)",
+              text: "Pour les <strong>virus</strong> (parasites cellulaires obligatoires, dia 3), on dispose de <strong>3 stratégies</strong> : bloquer l'<strong>entrée ou la sortie</strong> de la cellule, inhiber des <strong>enzymes virales spécifiques</strong>, ou cibler les cellules infectées via des <strong>prodrogues activées par des enzymes virales</strong>. Pour les <strong>bactéries</strong> (procaryotes, dia 4), leur métabolisme distinct offre <strong>5 grandes cibles</strong> : la <strong>paroi</strong> (β-lactames, glycopeptides), la <strong>membrane</strong> (polymyxines, lipopeptides), la <strong>synthèse protéique</strong> (tétracyclines, macrolides, aminoglycosides), la <strong>réplication et transcription des acides nucléiques</strong> (fluoroquinolones, ansamycines) et des <strong>enzymes métaboliques</strong> (sulfamides, diaminopyridines).",
+              why: "La diapositive 4 constitue littéralement le plan de toute la partie antibactérienne du cours : chaque grande cible correspond aux chapitres suivants (Ch. 2 Paroi, Ch. 3 Membrane, Ch. 4–5 Ribosome, Ch. 6 Acides nucléiques, Ch. 7 Enzymes).",
+              slideImg: "assets/ch01_figs/ch01_cibles_bact.png",
+              slideDia: "Dia 4 — Cibles potentielles antibactériennes",
+              slideCaption: "Les 5 grandes cibles antibactériennes : Paroi, Membrane, Synthèse protéique, Réplication/Transcription des acides nucléiques et Enzymes métaboliques.",
+              examNote: "Virus : entrée/sortie, enzymes virales, prodrogues activées dans la cellule infectée · Bactéries : 5 cibles (paroi, membrane, ribosome, ac. nucléiques, enzymes).",
+              apply(svg) { svgSet(svg, '#v1s0Princ, #v1s0Bac, #v1s0Vir', { opacity: 1 }); }
+            },
+            {
+              badge: "Cibles antifongiques (Dia 5)",
+              color: "amber",
+              fx: [678, 240],
+              title: "3. Cibles potentielles antifongiques : la difficulté des eucaryotes",
+              text: "Les <strong>champignons sont des eucaryotes</strong> très proches de nos cellules : il existe donc <strong>très peu de cibles spécifiques</strong>. On exploite surtout deux différences majeures : 1) l'<strong>ergostérol membranaire et sa synthèse</strong> (polyènes, azoles, allylamines), qui remplace le cholestérol humain ; 2) la <strong>synthèse des glycanes</strong> de la paroi fongique (échinocandines). Les inhibiteurs de la synthèse des acides nucléiques (5-fluorocytosine, griséofulvine) ne sont plus utilisés en clinique de routine.",
+              why: "Comprendre que champignon = eucaryote explique d'emblée pourquoi l'arsenal antifongique est beaucoup plus restreint et souvent plus toxique (ou source d'interactions CYP avec les azoles) que les antibactériens.",
+              examNote: "Champignons = eucaryotes → 2 cibles cliniques majeures : ergostérol (polyènes, azoles, allylamines) et glycanes (échinocandines). 5-FC et griséofulvine : non utilisés en clinique.",
+              apply(svg) { svgSet(svg, '#v1s0Princ, #v1s0Bac, #v1s0Vir, #v1s0Fon', { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "s1",
+          tabTitle: "2. Résistance, One Health & Pharmacien",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Résistance, Pression de Sélection, Belgique, One Health &amp; Pharmacien (Dias 6–25)</text>
+  <g id="v1s1Res" opacity="0">
+    <rect x="40" y="56" width="372" height="156" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="226" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">Mécanismes de Résistance (Dias 6–8)</text>
+    <text x="54" y="96" font-size="10" font-weight="700" fill="#7f1d1d">• Bactéries (4 mécanismes, Mesaros 2005) :</text>
+    <text x="60" y="112" font-size="9.8" fill="#7f1d1d">  1) Inactivation enzymatique · 2) Modif. de cible</text>
+    <text x="60" y="128" font-size="9.8" fill="#7f1d1d">  3) Imperméabilisation (porines) · 4) Efflux actif</text>
+    <text x="54" y="150" font-size="10" font-weight="700" fill="#5b21b6">• Virus : modif. déterminants surface / mutation enzymes</text>
+    <text x="54" y="170" font-size="10" font-weight="700" fill="#b45309">• Champignons : mutation enzymes / modif. membrane</text>
+  </g>
+  <g id="v1s1Sel" opacity="0">
+    <rect x="428" y="56" width="372" height="156" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="614" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">Pression de Sélection &amp; Épidémiologie (Dias 9–17)</text>
+    <text x="442" y="96" font-size="10" font-weight="700" fill="#9a3412">• Division ~20 min → mutations spontanées + sélection</text>
+    <text x="442" y="114" font-size="10" fill="#7c2d12">• Expérience « en live » MEGA-plate (Baym, Science 2016)</text>
+    <text x="442" y="134" font-size="10" font-weight="700" fill="#dc2626">• Corrélation directe ventes ATB ↔ résistance (Bronzwaer)</text>
+    <text x="442" y="154" font-size="10" fill="#7c2d12">• Belgique (ESAC-Net / AMR 2021) : impact COVID,</text>
+    <text x="442" y="170" font-size="10" font-weight="700" fill="#991b1b">  résistance fréquente (1/8 à 1/5 patients concernés !)</text>
+  </g>
+  <g id="v1s1One" opacity="0">
+    <rect x="40" y="226" width="372" height="160" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="246" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Risques Individuels &amp; One Health (Dias 18–23)</text>
+    <text x="54" y="268" font-size="10" font-weight="700" fill="#dc2626">• Patient : échec, récidive (IU, Stracy Science 2022)</text>
+    <text x="54" y="286" font-size="10" fill="#1e3a8a">• Portage de plasmides dans la flore commensale →</text>
+    <text x="54" y="302" font-size="10" fill="#1e3a8a">  transfert d'un pathogène A vers un pathogène B !</text>
+    <text x="54" y="324" font-size="10" font-weight="700" fill="#166534">• Communauté : gènes ARG partout (air, poussière)</text>
+    <text x="54" y="342" font-size="10" font-weight="700" fill="#166534">• One Health : humains ↔ animaux ↔ environnement</text>
+  </g>
+  <g id="v1s1Pha" opacity="0">
+    <rect x="428" y="226" width="372" height="160" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="246" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">Pharmacien &amp; Bon Usage (Dias 24–25)</text>
+    <text x="442" y="268" font-size="10" font-weight="700" fill="#14532d">• Sans ordonnance : symptomatique + éducation</text>
+    <text x="442" y="284" font-size="10" fill="#14532d">  non-prise d'ATB + revenir si &gt; 48–72 h</text>
+    <text x="442" y="306" font-size="10" font-weight="700" fill="#1d4ed8">• Sur prescription : posologie, durée, schéma PK/PD</text>
+    <text x="442" y="326" font-size="10" font-weight="700" fill="#dc2626">• Prévenir interférences (toxicité, ↓ biodisponibilité)</text>
+    <text x="442" y="346" font-size="10" fill="#14532d">• Détecter effets secondaires &amp; mauvaise compliance</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, '#v1s1Res, #v1s1Sel, #v1s1One, #v1s1Pha', { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Mécanismes de résistance (Dias 6–8)",
+              color: "red",
+              fx: [226, 134],
+              title: "1. Comment virus, bactéries et champignons résistent aux anti-infectieux",
+              text: "Chaque grande classe de pathogènes développe ses parades : les <strong>virus</strong> (dia 6) modifient leurs déterminants de surface (entrée) ou mutent leurs enzymes cibles (réplication) ; les <strong>bactéries</strong> (dia 7, Mesaros 2005) combinent <strong>4 grands mécanismes</strong> — inactivation enzymatique, modification de la cible, diminution de perméabilité (porines) et efflux actif ; les <strong>champignons</strong> (dia 8) mutent leurs enzymes cibles ou modifient la composition de leur membrane.",
+              why: "Ces 4 mécanismes antibactériens reviendront systématiquement dans chaque chapitre (β-lactamases, PBP2a, porines, pompes à efflux) : les maîtriser dès le chapitre 1 simplifie toute la suite.",
+              slideImg: "assets/ch01_figs/ch01_resistances.png",
+              slideDia: "Dia 7 — Mécanismes de résistance aux antibactériens (Mesaros 2005)",
+              slideCaption: "Les 4 grands mécanismes de résistance bactérienne : inactivation enzymatique, modification de cible, imperméabilisation et efflux actif.",
+              examNote: "4 mécanismes antibactériens : inactivation, modification de cible, imperméabilisation, efflux · Virus : surface / enzymes · Champignons : enzymes / composition membranaire.",
+              apply(svg) { svgSet(svg, '#v1s1Res', { opacity: 1 }); }
+            },
+            {
+              badge: "Pression de sélection (Dias 9–13)",
+              color: "amber",
+              fx: [614, 108],
+              title: "2. Pression de sélection et démonstration en direct (Baym et al., Science 2016)",
+              text: "Une bactérie se divise environ toutes les <strong>20 minutes</strong> : des <strong>mutations spontanées</strong> surviennent naturellement au hasard. Lorsqu'on expose la population à un antibiotique, les bactéries sensibles sont éliminées tandis que les rares mutants résistants survivent et se multiplient librement : c'est la <strong>pression de sélection</strong> (dia 9). L'expérience célèbre de <strong>Baym et al. (Science 2016, dias 10–13)</strong> sur la boîte géante MEGA-plate montre en direct des bactéries franchir des bandes de concentrations croissantes (1×, 10×, 100×, 1000×) en quelques jours seulement !",
+              why: "L'antibiotique ne « crée » pas la résistance par magie : il sélectionne impitoyablement les mutants déjà apparus ou favorisés par des concentrations sous-optimales.",
+              examNote: "Division ~20 min → mutations spontanées → l'ATB élimine les sensibles et sélectionne les résistants (Baym 2016 : franchissement rapide de gradients croissants).",
+              apply(svg) { svgSet(svg, '#v1s1Res, #v1s1Sel', { opacity: 1 }); }
+            },
+            {
+              badge: "Europe & Belgique (Dias 14–17)",
+              color: "red",
+              fx: [614, 154],
+              title: "3. Consommation d'antibiotiques et résistance en Europe et en Belgique",
+              text: "L'étude européenne de <strong>Bronzwaer et al. (2002, dia 14)</strong> démontre une <strong>corrélation linéaire directe</strong> entre les ventes ambulatoires de pénicillines et le taux de résistance des pneumocoques dans chaque pays de l'UE. En <strong>Belgique</strong> (données ESAC-Net 2020 et rapport annuel AMR 2021, dias 15–17), la consommation ambulatoire reste historiquement élevée malgré une baisse ponctuelle liée au <strong>COVID</strong>, et la résistance touche déjà concrètement <strong>1 patient sur 8 à 1 patient sur 5</strong> selon les germes surveillés.",
+              why: "Ces chiffres belges rappellent que la résistance n'est pas un problème lointain ou purement hospitalier : elle est directement tirée par la consommation en médecine de ville.",
+              examNote: "Bronzwaer 2002 : corrélation directe ventes ATB ↔ résistance pneumocoques · Belgique : baisse temporaire pendant le COVID, résistance déjà à 1/8–1/5 patients.",
+              apply(svg) { svgSet(svg, '#v1s1Res, #v1s1Sel', { opacity: 1 }); }
+            },
+            {
+              badge: "Risques, One Health & Pharmacien (Dias 18–25)",
+              color: "green",
+              fx: [420, 306],
+              title: "4. Risques individuels, microbiote, approche One Health et rôle clé du pharmacien",
+              text: "<strong>Pour le patient</strong> (dias 18–20) : échec thérapeutique et récidive (<strong>Stracy et al., Science 2022</strong> : plus de résistance après un ATB préalable dans les infections urinaires récidivantes) + <strong>portage de bactéries résistantes dans le microbiote commensal</strong>, très dangereux pour les résistances <strong>plasmidiques</strong> transférables d'un pathogène A vers un pathogène B ! <strong>Pour la communauté</strong> (dias 21–23) : les gènes de résistance (<strong>ARG</strong>) sont partout (air, poussières, malades, bien-portants) et circulent entre humains, animaux et environnement (<strong>One Health</strong>). <strong>Le pharmacien</strong> (dias 24–25) agit sur deux fronts : sans ordonnance (symptomatique + éduquer à ne pas prendre d'ATB + revenir si &gt; <strong>48–72 h</strong>) et sur prescription (vérifier <strong>posologie, durée, schéma PK/PD</strong>, interférences médicamenteuses, effets secondaires et compliance).",
+              why: "Les diapositives 24–25 définissent votre mission quotidienne de futur pharmacien d'officine : vous êtes le dernier rempart du bon usage des antibiotiques.",
+              examNote: "Stracy 2022 (IU récidivantes) · Plasmides dans flore commensale · One Health (ARG) · Pharmacien : symptomatique + retour 48–72 h ; sur Rx = posologie/durée/schéma PK/PD + interactions + compliance.",
+              apply(svg) { svgSet(svg, '#v1s1Res, #v1s1Sel, #v1s1One, #v1s1Pha', { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "s2",
+          tabTitle: "3. Bactéricide, EPA, CMI & EUCAST",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Activité Antibiotique, EPA, CMI, Seuils EUCAST &amp; Pont PK/PD (Dias 26–33)</text>
+  <g id="v1s2Act" opacity="0">
+    <rect x="40" y="58" width="372" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">3 Profils d'Activité &amp; EPA (Dias 27–28)</text>
+    <text x="54" y="104" font-size="10.5" font-weight="700" fill="#b45309">• Bactériostatiques : stoppent la croissance</text>
+    <text x="54" y="120" font-size="10" fill="#78350f">  (oxazolidinones, tétracyclines, macrolides)</text>
+    <text x="54" y="140" font-size="10.5" font-weight="700" fill="#1d4ed8">• Lentement bactéricides : glycopeptides, β-lactames</text>
+    <text x="54" y="160" font-size="10.5" font-weight="800" fill="#166534">• Rapidement bactéricides : aminosides, FQ</text>
+    <text x="54" y="186" font-size="10.5" font-weight="700" fill="#5b21b6">• Effet Post-Antibiotique (EPA) : retard de recroissance</text>
+    <text x="54" y="202" font-size="10" fill="#4c1d95">  après arrêt de l'exposition (test par dilution 1/100)</text>
+  </g>
+  <g id="v1s2Cmi" opacity="0">
+    <rect x="428" y="58" width="372" height="162" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">CMI, Antibiogramme &amp; EUCAST (Dias 29–31)</text>
+    <text x="444" y="104" font-size="10.5" font-weight="800" fill="#14532d">• CMI = plus petite conc. inhibant la croissance (dil. 2×)</text>
+    <text x="444" y="124" font-size="10.5" font-weight="700" fill="#166534">• S (Sensible) : succès élevé à posologie standard</text>
+    <text x="444" y="144" font-size="10.5" font-weight="700" fill="#b45309">• I (Sensible à forte exposition) : succès si HAUTE DOSE</text>
+    <text x="444" y="164" font-size="10.5" font-weight="800" fill="#dc2626">• R (Résistant) : échec probable même à forte dose</text>
+    <text x="444" y="190" font-size="10" fill="#1e3a8a">Notice (ex. ciprofloxacine) : la sensibilité combine</text>
+    <text x="444" y="204" font-size="10" font-weight="700" fill="#1e3a8a">activité intrinsèque + profil PK + pharmacodynamie !</text>
+  </g>
+  <g id="v1s2Pk" opacity="0">
+    <rect x="40" y="238" width="760" height="148" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="420" y="260" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">Les 3 Paramètres PK/PD &amp; Courbes Time-Kill (Craig &amp; Ebert 1990, Dias 32–33)</text>
+    <text x="58" y="286" font-size="10.8" font-weight="700" fill="#1d4ed8">1. T &gt; CMI : % du temps où la concentration dépasse la CMI (ex. ticarcilline : plateau rapide !)</text>
+    <text x="58" y="310" font-size="10.8" font-weight="700" fill="#166534">2. Cmax / CMI (Pic / CMI) : pic plasmatique divisé par CMI (ex. tobramycine : tue plus vite si ↑ conc.)</text>
+    <text x="58" y="334" font-size="10.8" font-weight="700" fill="#7c3aed">3. SSC / CMI (AUC / CMI) : surface sous la courbe sur 24 h divisée par CMI (ex. ciprofloxacine)</text>
+    <text x="58" y="360" font-size="10" fill="#78350f">Les time-kill curves sur P. aeruginosa (1/4× à 64× CMI) prouvent visuellement temps- vs concentration-dépendance !</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, '#v1s2Act, #v1s2Cmi, #v1s2Pk', { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Bactéricide & EPA (Dias 26–28)",
+              color: "blue",
+              fx: [226, 140],
+              title: "1. Bactériostatique vs bactéricide et Effet Post-Antibiotique (EPA)",
+              text: "On caractérise l'activité intrinsèque d'un antibiotique par sa cinétique de bactéricidie (Barcia-Macay 2006, dia 27) : <strong>bactériostatiques</strong> (préviennent la croissance : oxazolidinones, tétracyclines, macrolides), <strong>lentement bactéricides</strong> (glycopeptides, β-lactames) et <strong>rapidement bactéricides</strong> (aminoglycosides, fluoroquinolones). L'<strong>effet post-antibiotique (EPA, dia 28)</strong> est le <strong>retard à la recroissance bactérienne après l'arrêt de l'exposition</strong> (démontré in vitro par une dilution 1/100).",
+              why: "L'EPA explique pourquoi certaines classes (aminosides, macrolides, glycopeptides) continuent d'empêcher la reprise bactérienne même quand leur concentration plasmatique repasse sous la CMI !",
+              examNote: "Statiques : oxazolidinones, tétracyclines, macrolides · Lentement cides : glycopeptides, β-lactames · Rapidement cides : aminosides, FQ · EPA = retard de recroissance après élimination.",
+              apply(svg) { svgSet(svg, '#v1s2Act', { opacity: 1 }); }
+            },
+            {
+              badge: "CMI & Catégories EUCAST (Dias 29–31)",
+              color: "green",
+              fx: [614, 140],
+              title: "2. Antibiogramme, CMI (dilutions 2×), seuils EUCAST (S, I, R) et notices",
+              text: "L'<strong>antibiogramme</strong> sur gélose donne une évaluation approximative de la sensibilité, alors que la <strong>CMI (Concentration Minimale Inhibitrice, dia 29)</strong> mesure par dilutions successives de facteur 2 la plus petite concentration qui empêche toute croissance visible. Les données de l'<strong>EUCAST (dias 30–31)</strong> classent les souches en <strong>S</strong> (sensible à dose standard), <strong>I</strong> (<strong>cliniquement sensible si haute dose / forte exposition</strong>) et <strong>R</strong> (résistant même à exposition augmentée). La notion de sensibilité intègre toujours l'<strong>activité intrinsèque + la PK + la PD</strong>.",
+              why: "Piège d'examen classique : « I » ne veut PAS dire « résistant » ou « inutilisable », mais bien « sensible si on augmente la dose ou optimise le schéma d'administration » !",
+              slideImg: "assets/ch01_figs/ch01_cmi_eucast.png",
+              slideDia: "Dia 29 — Antibiogramme vs détermination de la CMI par dilutions 2×",
+              slideCaption: "Comparaison de l'antibiogramme sur gélose (S, I, R) et de la mesure précise de la CMI par dilutions sériées.",
+              examNote: "CMI = plus petite concentration inhibant la croissance · EUCAST : S (dose standard), I (sensible si forte exposition / haute dose), R (échec même à forte dose).",
+              apply(svg) { svgSet(svg, '#v1s2Act, #v1s2Cmi', { opacity: 1 }); }
+            },
+            {
+              badge: "3 indices PK/PD & Time-Kill (Dias 32–33)",
+              color: "amber",
+              fx: [420, 310],
+              title: "3. Les 3 paramètres PK/PD et les courbes time-kill (Craig & Ebert 1990)",
+              text: "En superposant la courbe de concentration plasmatique (PK) à la ligne horizontale de la CMI (PD, dia 32), on définit <strong>3 grands indices PK/PD</strong> : 1) le <strong>T &gt; CMI</strong> (temps passé au-dessus de la CMI) ; 2) le rapport <strong>Cmax / CMI</strong> (ou Pic / CMI) ; 3) le rapport <strong>SSC / CMI</strong> (Surface Sous la Courbe sur 24 h divisée par la CMI). Les <strong>time-kill curves</strong> in vitro de <strong>Craig &amp; Ebert (1990, dia 33)</strong> sur <em>Pseudomonas aeruginosa</em> (de 1/4× à 64× la CMI) opposent visuellement la <strong>ticarcilline</strong> (temps-dépendante : saturer la concentration n'accélère plus la bactéricidie) à la <strong>tobramycine</strong> et la <strong>ciprofloxacine</strong> (concentration-dépendantes : plus la concentration monte, plus la destruction est rapide et profonde).",
+              why: "C'est cette expérience fondatrice de Craig & Ebert (1990) qui a révolutionné la façon de doser tous les antibiotiques modernes !",
+              slideImg: "assets/ch01_figs/ch01_pkpd_courbe.png",
+              slideDia: "Dia 32 — Les 3 paramètres PK/PD sur la courbe concentration-temps",
+              slideCaption: "Visualisation de Cmax/CMI, T > CMI et SSC/CMI par rapport à la ligne horizontale de la CMI.",
+              examNote: "3 indices PK/PD : T > CMI, Cmax/CMI (Pic/CMI) et SSC/CMI. Craig & Ebert 1990 : ticarcilline = temps-dép. ; tobramycine & ciprofloxacine = concentration-dép.",
+              apply(svg) { svgSet(svg, '#v1s2Act, #v1s2Cmi, #v1s2Pk', { opacity: 1 }); }
+            }
+          ]
+        },
+        {
+          id: "s3",
+          tabTitle: "4. Les 4 Modèles PK/PD en Pratique",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="800" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Application Pratique des 4 Modèles PK/PD : Adapter la Posologie (Dias 34–46)</text>
+  <g id="v1s3Bl" opacity="0">
+    <rect x="40" y="58" width="372" height="156" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="78" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">1. β-LACTAMES : T &gt; CMI &gt; 50 % (Dias 34–37)</text>
+    <text x="54" y="98" font-size="10" fill="#1e3a8a">• Temps-dép. · Pas d'EPA · Ex. t½ = 2 h, Vd = 0,2 L/kg</text>
+    <text x="54" y="118" font-size="10.2" font-weight="700" fill="#dc2626">• 1 g × 2/j (2 g/j) → CMI 8: 65 % · 16: 50 % · 32: 30 %</text>
+    <text x="54" y="138" font-size="10.2" fill="#b45309">• 2 g × 2/j (4 g/j) → CMI 8: 75 % · 16: 60 % · 32: 40 %</text>
+    <text x="54" y="158" font-size="10.2" font-weight="800" fill="#166534">• 1 g × 4/j (4 g/j) → CMI 8: 100 % · 16: 100 % · 32: 70 % !</text>
+    <text x="54" y="186" font-size="10.5" font-weight="800" fill="#1d4ed8">⟹ FRACTIONNER LES PRISES (ou perf. continue) !</text>
+  </g>
+  <g id="v1s3Ag" opacity="0">
+    <rect x="428" y="58" width="372" height="156" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="614" y="78" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">2. AMINOSIDES (Pic/CMI &gt; 8) &amp; 3. SSC/CMI &gt; 125 (Dias 38–41)</text>
+    <text x="442" y="98" font-size="10" fill="#14532d">• Aminosides (t½ = 1 h, Vd = 0,25) : conc.-dép. + EPA long</text>
+    <text x="442" y="116" font-size="10" font-weight="700" fill="#dc2626">  3 mg/kg 1×/j : CMI 0,5 → 24 ; CMI 2 → 6 (insuffisant !)</text>
+    <text x="442" y="134" font-size="10" font-weight="800" fill="#166534">  6 mg/kg 1×/j : CMI 0,5 → 48 ; CMI 2 → 12 ✓ (1×/JOUR !)</text>
+    <text x="442" y="160" font-size="10" font-weight="800" fill="#5b21b6">• Modèle 3 : Glyco, Tetra, Macro, Oxazo (temps + EPA)</text>
+    <text x="442" y="178" font-size="10" font-weight="700" fill="#4c1d95">  ⟹ SSC / CMI &gt; 125 → optimiser la dose journalière !</text>
+  </g>
+  <g id="v1s3Fq" opacity="0">
+    <rect x="40" y="232" width="760" height="154" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="420" y="254" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">4. FLUOROQUINOLONES : SSC/CMI &gt; 125 ET Pic/CMI &gt; 8 — Cas Pneumocoque (Dias 42–46)</text>
+    <text x="58" y="278" font-size="10.2" font-weight="700" fill="#4c1d95">• 3 Lois : 1) SSC &amp; Pic ∝ Dose · 2) SSC indépendante du nb de prises (PAS le pic !) · 3) SSC = Dose / Cl (longue t½ → dose + faible)</text>
+    <text x="58" y="302" font-size="10.2" font-weight="800" fill="#166534">• Moxifloxacine 400 mg/24h (SSC = 48, limite PD = 0,4) → CMI pneumocoques ≪ limite PD (large sécurité !)</text>
+    <text x="58" y="324" font-size="10.2" font-weight="700" fill="#b45309">• Lévofloxacine 500 mg/24h (SSC = 73, limite PD = 0,6) → CMI ~ limite PD → nécessite 1000 mg/24h (SSC = 146, limite = 1,2) !</text>
+    <text x="58" y="352" font-size="10" fill="#4c1d95">Source : Lismond et al. 2007 — Distribution cumulative des CMI de pneumocoques isolés en Belgique (pneumonie communautaire).</text>
+  </g>
+</svg>`,
+          reset(svg) { svgSet(svg, '#v1s3Bl, #v1s3Ag, #v1s3Fq', { opacity: 0 }); },
+          steps: [
+            {
+              badge: "Modèle 1 : β-lactames (Dias 34–37)",
+              color: "blue",
+              fx: [226, 136],
+              title: "1. β-lactames (T > CMI > 50 %) : pourquoi fractionner bat doubler la dose",
+              text: "Les <strong>β-lactames</strong> ont une activité <strong>temps-dépendante</strong> et peu ou pas d'EPA : leur indice clé est <strong>T &gt; CMI &gt; 50 %</strong> (dia 34). Pour une β-lactame modèle (t½ = 2 h, Vd = 0,2 L/kg) : à <strong>1 g × 2/j</strong> (2 g/j, dia 35), T&gt;CMI vaut 65 % (CMI 8), 50 % (CMI 16) et 30 % (CMI 32). Si l'on <strong>double la dose unitaire</strong> à <strong>2 g × 2/j</strong> (4 g/j, dia 36), on gagne peu (75 %, 60 %, 40 %). Mais si l'on <strong>fractionne la même dose de 4 g/j en 1 g × 4/j</strong> (dia 37), on grimpe à <strong>100 %</strong> (CMI 8 et 16) et <strong>70 %</strong> (CMI 32) !",
+              why: "C'est LA démonstration chiffrée préférée de Van Bambeke à l'examen : pour une β-lactame à demi-vie courte, fractionner les prises (ou perfuser en continu) est beaucoup plus puissant que doubler la dose unitaire.",
+              slideImg: "assets/ch01_figs/ch01_betalac_ex.png",
+              slideDia: "Dia 37 — Exemple pratique β-lactame : 4×1 g/j vs 2×2 g/j",
+              slideCaption: "Multiplier le nombre d'administrations (4×1 g/j) maximise le temps au-dessus de la CMI (100 % pour CMI 8 et 16, 70 % pour CMI 32).",
+              examNote: "β-lactames : T > CMI > 50 % · 1 g×4/j (100 % sur CMI 16) surclasse largement 2 g×2/j (60 %) à même dose totale de 4 g/j !",
+              apply(svg) { svgSet(svg, '#v1s3Bl', { opacity: 1 }); }
+            },
+            {
+              badge: "Modèles 2 & 3 : Aminosides & SSC/CMI (Dias 38–41)",
+              color: "green",
+              fx: [614, 136],
+              title: "2. Aminosides (Pic/CMI > 8 en 1×/j) et Modèle 3 (SSC/CMI > 125)",
+              text: "<strong>Modèle 2 — Aminoglycosides (dias 38–40)</strong> : activité <strong>concentration-dépendante</strong> et <strong>EPA prolongé</strong> → objectif <strong>Pic / CMI &gt; 8</strong> en administrant <strong>toute la dose en 1× / jour</strong>. Pour un aminoside (t½ = 1 h, Vd = 0,25 L/kg) : à <strong>3 mg/kg 1×/j</strong> (dia 39), Pic/CMI vaut 24 pour CMI = 0,5 mais seulement <strong>6</strong> (insuffisant !) pour CMI = 2 ; passer à <strong>6 mg/kg 1×/j</strong> (dia 40) monte Pic/CMI à 48 (CMI 0,5) et <strong>12</strong> (CMI 2 ✓). <strong>Modèle 3 (dia 41)</strong> : <strong>glycopeptides, tétracyclines, macrolides, oxazolidinones</strong> sont temps-dépendants avec un <strong>EPA prolongé</strong> → indice <strong>SSC / CMI &gt; 125</strong> (ajuster la dose journalière totale).",
+              why: "En donnant l'aminoside en une seule dose quotidienne, on maximise le pic bactéricide tout en laissant les concentrations redescendre à zéro entre deux prises, ce qui protège le rein et l'oreille pendant que l'EPA empêche les bactéries de repousser !",
+              examNote: "Aminosides : Pic/CMI > 8 → 1×/j (3 mg/kg insuffisant si CMI = 2, 6 mg/kg → Pic/CMI = 12) · Glyco/Tetra/Macro/Oxazo : SSC/CMI > 125.",
+              apply(svg) { svgSet(svg, '#v1s3Bl, #v1s3Ag', { opacity: 1 }); }
+            },
+            {
+              badge: "Modèle 4 : Fluoroquinolones & Pneumocoque (Dias 42–46)",
+              color: "purple",
+              fx: [420, 310],
+              title: "3. Fluoroquinolones (SSC/CMI > 125 ET Pic/CMI > 8) & choix sur pneumocoques belges",
+              text: "<strong>Modèle 4 — Fluoroquinolones (dias 42–45)</strong> : concentration-dépendantes avec EPA moins prolongé → il faut <strong>SSC / CMI &gt; 125 ET Pic / CMI &gt; 8</strong>. Retenez les <strong>3 lois</strong> : 1) SSC et pic sont proportionnels à la dose ; 2) la <strong>SSC est indépendante du nombre de prises</strong> (mais PAS le pic !) ; 3) <strong>SSC = Dose / Cl</strong>, donc une molécule à longue demi-vie atteint la même SSC à dose plus faible. <strong>Cas pratique belge (Lismond 2007, dia 46)</strong> sur les pneumocoques de pneumonie communautaire : la <strong>moxifloxacine 400 mg/24h</strong> (SSC = 48, limite PD = 0,4) laisse les CMI très loin sous sa limite, alors que la <strong>lévofloxacine 500 mg/24h</strong> (SSC = 73, limite PD = 0,6) frôle la limite et impose souvent <strong>1000 mg/24h</strong> (SSC = 146, limite = 1,2).",
+              why: "Ce graphique final (dia 46) montre comment un pharmacien compare objectivement deux fluoroquinolones : ce n'est pas la dose en milligrammes qui compte, mais la marge entre la distribution réelle des CMI et la limite PD !",
+              slideImg: "assets/ch01_figs/ch01_fq_pneumo.png",
+              slideDia: "Dia 46 — Lévofloxacine vs Moxifloxacine sur S. pneumoniae en Belgique",
+              slideCaption: "Distribution cumulative des CMI de pneumocoques en Belgique (Lismond 2007) : MXF 400 mg offre une large marge PD ; LVX 500 mg est à la limite (1000 mg/j requis).",
+              examNote: "FQ : SSC/CMI > 125 ET Pic/CMI > 8 · SSC = Dose/Cl (indépendante du nb de prises, contrairement au pic) · Pneumocoque : MXF 400 mg >> LVX 500 mg (nécessite 1000 mg/j).",
+              apply(svg) { svgSet(svg, '#v1s3Bl, #v1s3Ag, #v1s3Fq', { opacity: 1 }); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initChapter(window.CHAPTER_DATA);
+  </script>
+</body>
+</html>

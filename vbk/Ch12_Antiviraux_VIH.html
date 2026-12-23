@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 12 — Antiviraux Anti-VIH (Version Cours Intégral) | Van Bambeke</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="assets/engine.js"></script>
+  <script>
+    window.CHAPTER_DATA = {
+      id: "ch12",
+      num: "12",
+      dias: "32 dias • Cours Intégral",
+      title: "Antiviraux Anti-VIH",
+      subtitle: "NRTI/NtRTI, NNRTI, Inhibiteurs de Protéase + Boosters (Ritonavir/Cobicistat), Entrée (Fostemsavir, Maraviroc) & Intégrase",
+      prev: "Ch11_Antiviraux_Herpes.html",
+      next: "Ch13_Antiviraux_Respiratoires.html",
+      mnemo: "🛡️ « 4 cibles VIH : Transcriptase Inverse (NRTI mitochondrie / NNRTI allostérique), Protéase (Phe-Pro + boosters Ritonavir/Cobicistat), Entrée (Fostemsavir gp120, Maraviroc CCR5), Intégrase (-tégravir, glucuronoconjugaison) ! »",
+      molTable: {
+      "headers": [
+            "Molécule",
+            "Classe",
+            "Cible / Mécanisme",
+            "Spectre",
+            "Effets indésirables",
+            "Pièges & CI"
+      ],
+      "rows": [
+            [
+                  "<b>Zidovudine (AZT), Lamivudine (3TC), Emtricitabine (FTC), Abacavir (ABC)</b>",
+                  "NRTI (Inhib. nucléosidiques RT)",
+                  "Site actif de la transcriptase inverse (terminateurs de chaîne sans 3'-OH)",
+                  "VIH-1/2 (+ HBV pour 3TC et FTC)",
+                  "Hyperlactacidémie / acidose lactique sévère, hépatomégalie & stéatose (ADN pol. γ mitochondriale, surtout AZT), myélotoxicité (+ ganciclovir)",
+                  "Passent LCR et barrière placentaire (prévention mère-enfant) ; fréquence dictée par t½ cellulaire des formes 3P"
+            ],
+            [
+                  "<b>Ténofovir (TDF / TAF)</b>",
+                  "NtRTI (Analogue nucléotidique)",
+                  "Transcriptase inverse (lien phosphonate stable → pas de 1re phosphorylation)",
+                  "VIH-1/2 + HBV",
+                  "Néphrotoxicité tubulaire, acidose lactique rare",
+                  "Substrat P-gp (boosté par cobicistat), usage très fréquent en Belgique"
+            ],
+            [
+                  "<b>Névirapine, Rilpivirine, Étravirine, Éfavirenz</b>",
+                  "NNRTI (Non nucléosidiques)",
+                  "Site allostérique non compétitif de la RT (VIH-1)",
+                  "VIH-1 — ZÉRO résistance croisée avec les NRTI !",
+                  "Névirapine : auto-inducteur (t½ 45 h → 25 h) ; Rilpivirine : QT prolongé, somnolence, dépression, éruptions cutanées",
+                  "Rilpivirine : ↓ absorption si IPP ! Nombreuses interactions CYP (IP, azolés, rifampicine, macrolides)"
+            ],
+            [
+                  "<b>Darunavir, Lopinavir, Fosamprenavir + Ritonavir / Cobicistat</b>",
+                  "Inhibiteurs de Protéase (IP) + Booster",
+                  "Protéase du VIH (miment le lien Phe-Pro → virions immatures)",
+                  "VIH-1/2 (mutations peuvent causer des résistances croisées)",
+                  "Syndrome de lipodystrophie (bosse de bison, graisse abdominale, hyperglycémie, dyslipidémie, risque CV) ; darunavir : diarrhée, vomissements, rash",
+                  "Noyaux aromatiques = substrats CYP3A4 → co-administrés avec ritonavir ou cobicistat → interactions CYP3A4 MASSIVES !"
+            ],
+            [
+                  "<b>Fostemsavir (temsavir)</b>",
+                  "Inhibiteur d'attachement (prodrogue PO)",
+                  "Se lie à la gp120 (dans gp160) et bloque l'attachement au récepteur CD4",
+                  "VIH-1 multirésistant uniquement, en association",
+                  "Prolongement QTc, céphalées, éruptions cutanées, syndrome de restauration immunitaire (IRIS)",
+                  "Substrat CYP3A4 & transporteurs → inducteurs CYP3A4 réduisent les taux de temsavir"
+            ],
+            [
+                  "<b>Maraviroc</b>",
+                  "Antagoniste du corécepteur CCR5 (PO)",
+                  "Cavité de CCR5 → changement de conformation empêchant la liaison à gp120",
+                  "VIH-1 à tropisme CCR5 uniquement (souches multirésistantes)",
+                  "Troubles GI, hépatotoxicité, risque accru d'infections",
+                  "Substrat CYP450 et P-gp (t½ ~10 h, 2×/j) → adapter dose selon co-traitements"
+            ],
+            [
+                  "<b>Raltégravir, Dolutégravir, Cabotégravir, Bictégravir</b>",
+                  "Inhibiteurs d'Intégrase (INSTI)",
+                  "Intégrase virale (bloque l'intégration de l'ADN viral dans le génome hôte)",
+                  "VIH-1/2 — 1re intention en combinaison !",
+                  "Céphalées, vertiges, fatigue, arthralgies, troubles GI, prise de poids, éruptions cutanées",
+                  "Glucuronoconjugaison (PAS de CYP sauf elvitégravir) ; Rifampicine ↓ taux (induction UGT) ; IPP ↑ résorption à pH neutre ; passent le placenta"
+            ]
+      ]
+},
+      card7: [
+      [
+            "⚙️ Mécanisme",
+            "4 grandes cibles : 1) Transcriptase inverse (NRTI/NtRTI terminateurs + NNRTI allostériques) ; 2) Protéase (miment Phe-Pro, boostés par ritonavir/cobicistat) ; 3) Entrée (Fostemsavir sur gp120, Maraviroc sur CCR5) ; 4) Intégrase (-tégravir)."
+      ],
+      [
+            "🛡️ Résistance",
+            "Toujours en combinaison (trithérapie) pour empêcher les résistances. Zéro résistance croisée NRTI ↔ NNRTI. Résistances croisées possibles entre IP."
+      ],
+      [
+            "💊 PK / Voies",
+            "NRTI : t½ plasmatique courte mais posologie dictée par t½ cellulaire des formes 3P. Névirapine : auto-inducteur (45 h → 25 h à J15). IP : faible biodisp. → boostés CYP3A4 par ritonavir/cobicistat. INSTI : glucuronoconjugaison (pas de CYP sauf elvitégravir), passent le placenta."
+      ],
+      [
+            "🎯 Spectre",
+            "VIH-1 (et VIH-2 sauf NNRTI et inhibiteurs d'entrée). Double action VIH/HBV pour 3TC, FTC et ténofovir."
+      ],
+      [
+            "🏥 Indications",
+            "1re intention en combinaison : NRTI + INSTI (ou NNRTI ou IP boosté). Souches multirésistantes : fostemsavir (gp120) ou maraviroc (tropisme CCR5)."
+      ],
+      [
+            "⚠️ Effets indésirables",
+            "NRTI = acidose lactique/stéatose mitochondriale ; NNRTI = rash/SNC/QT (rilpivirine) ; IP = lipodystrophie + diabète/CV ; Fostemsavir = QTc + IRIS ; Maraviroc = hépatotoxicité ; INSTI = prise de poids."
+      ],
+      [
+            "🚨 Pièges examen",
+            "Rilpivirine + IPP = ↓ absorption (contrairement aux INSTI où les IPP ↑ l'absorption à pH neutre !). Rifampicine ↓ les INSTI par induction de la glucuronoconjugaison ! Réflexe absolu : hiv-druginteractions.org (ex. contraceptifs oraux)."
+      ]
+],
+      quiz: [
+      {
+            "q": "Pourquoi le ténofovir est-il classé comme analogue nucléotidique (NtRTI) et non nucléosidique (NRTI) ?",
+            "opts": [
+                  "Il cible la protéase",
+                  "Il possède déjà un lien phosphonate stable qui le dispense de la 1re phosphorylation",
+                  "Il ne pénètre pas dans la cellule",
+                  "Il n'est actif que sur le VIH-2"
+            ],
+            "ans": 1,
+            "exp": "Le ténofovir porte un groupement phosphonate stable mimant l'adénosine monophosphate : il ne nécessite que deux phosphorylations cellulaires."
+      },
+      {
+            "q": "Pourquoi augmente-t-on la posologie de la névirapine après 15 jours de traitement ?",
+            "opts": [
+                  "Parce que son absorption baisse avec le temps",
+                  "Parce qu'elle est auto-inductrice de son propre métabolisme hépatique (t½ chute de 45 h à 25 h)",
+                  "Pour prévenir la lipodystrophie",
+                  "Parce qu'elle inhibe le CYP3A4"
+            ],
+            "ans": 1,
+            "exp": "La névirapine induit son propre métabolisme hépatique : sa demi-vie passe de 45 h après dose unique à 25 h en administration répétée."
+      },
+      {
+            "q": "Quel est le rôle du cobicistat ou du ritonavir à faible dose dans les combinaisons contenant du darunavir ou du lopinavir ?",
+            "opts": [
+                  "Détruire directement la gp120",
+                  "Inhiber le CYP3A4 (et la P-gp pour cobicistat) afin de booster la biodisponibilité et la demi-vie de l'IP",
+                  "Prévenir l'acidose lactique",
+                  "Remplacer la glucuronoconjugaison"
+            ],
+            "ans": 1,
+            "exp": "Les IP miment un résidu Phe (noyau aromatique = excellent substrat des CYP3A4) : le ritonavir ou le cobicistat (sans action antivirale) bloque le CYP3A4 pour doper leurs concentrations."
+      },
+      {
+            "q": "Comment la rifampicine et les IPP interagissent-ils avec le raltégravir (inhibiteur d'intégrase) ?",
+            "opts": [
+                  "La rifampicine augmente ses taux et les IPP les diminuent",
+                  "La rifampicine diminue ses taux (induction de la glucuronoconjugaison) et les IPP augmentent sa résorption orale à pH neutre",
+                  "Aucune interaction car pas de CYP",
+                  "Les deux provoquent une bradycardie"
+            ],
+            "ans": 1,
+            "exp": "Les INSTI sont métabolisés par glucuronoconjugaison (UGT) : la rifampicine induit cette voie et fait chuter les concentrations, tandis que les IPP augmentent leur absorption orale (à l'inverse de la rilpivirine !)."
+      }
+],
+      scenes: [
+        {
+          id: "sc_vih_intro_nrti",
+          tabTitle: "1. Cycle VIH & NRTI / NtRTI",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">Cycle du VIH (4 Cibles) &amp; Inhibiteurs Nucléos(t)idiques de RT</text>
+  <g id="grp-4cibles" opacity="0.25">
+    <rect x="35" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="159" y="96" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">LES 4 CIBLES DU VIH</text>
+    <rect x="52" y="114" width="214" height="50" rx="8" fill="#0c4a6e"/>
+    <text x="159" y="136" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="700">1. Transcriptase Inverse</text>
+    <text x="159" y="154" text-anchor="middle" fill="#7dd3fc" font-size="10">NRTI / NtRTI &amp; NNRTI</text>
+    <rect x="52" y="176" width="214" height="50" rx="8" fill="#451a03"/>
+    <text x="159" y="198" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">2. Protéase virale</text>
+    <text x="159" y="216" text-anchor="middle" fill="#fde68a" font-size="10">IP + boosters CYP3A4</text>
+    <rect x="52" y="238" width="214" height="50" rx="8" fill="#500724"/>
+    <text x="159" y="260" text-anchor="middle" fill="#fbcfe8" font-size="12" font-weight="700">3. Attachement / Entrée</text>
+    <text x="159" y="278" text-anchor="middle" fill="#f9a8d4" font-size="10">gp120 (Fostemsavir) / CCR5</text>
+    <rect x="52" y="300" width="214" height="50" rx="8" fill="#064e3b"/>
+    <text x="159" y="322" text-anchor="middle" fill="#d1fae5" font-size="12" font-weight="700">4. Intégrase (-tégravir)</text>
+    <text x="159" y="340" text-anchor="middle" fill="#6ee7b7" font-size="10">Intégration ADN viral</text>
+  </g>
+  <g id="grp-nrti-mol" opacity="0.25">
+    <rect x="296" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+    <text x="420" y="96" text-anchor="middle" fill="#c7d2fe" font-size="15" font-weight="700">NRTI &amp; NtRTI (SITE ACTIF)</text>
+    <text x="420" y="128" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">Pyrimidines :</text>
+    <text x="420" y="148" text-anchor="middle" fill="#cbd5e1" font-size="11">Zidovudine (AZT)</text>
+    <text x="420" y="168" text-anchor="middle" fill="#6ee7b7" font-size="11">Lamivudine (3TC) • Emtricitabine (FTC)</text>
+    <text x="420" y="200" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">Purines :</text>
+    <text x="420" y="220" text-anchor="middle" fill="#6ee7b7" font-size="11">Abacavir (ABC)</text>
+    <rect x="313" y="242" width="214" height="72" rx="8" fill="#312e81"/>
+    <text x="420" y="266" text-anchor="middle" fill="#e0e7ff" font-size="12" font-weight="700">Ténofovir (NtRTI)</text>
+    <text x="420" y="286" text-anchor="middle" fill="#c7d2fe" font-size="11">Lien phosphonate stable</text>
+    <text x="420" y="304" text-anchor="middle" fill="#fde68a" font-size="10">Évite la 1re phosphorylation</text>
+    <text x="420" y="346" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">Terminateurs sans 3'-OH</text>
+  </g>
+  <g id="grp-nrti-pk" opacity="0.25">
+    <rect x="557" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+    <text x="681" y="96" text-anchor="middle" fill="#fda4af" font-size="15" font-weight="700">PK &amp; MITOCHONDRIES</text>
+    <text x="681" y="128" text-anchor="middle" fill="#e2e8f0" font-size="11">• Bonne biodisponibilité orale</text>
+    <text x="681" y="150" text-anchor="middle" fill="#7dd3fc" font-size="11">• Diffusent LCR + Placenta</text>
+    <text x="681" y="170" text-anchor="middle" fill="#6ee7b7" font-size="10">(prévention fœto-maternelle)</text>
+    <text x="681" y="198" text-anchor="middle" fill="#fde68a" font-size="11">• Posologie = t½ cellulaire 3P</text>
+    <rect x="574" y="220" width="214" height="90" rx="8" fill="#7f1d1d"/>
+    <text x="681" y="244" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700">ADN pol. γ mitochondriale :</text>
+    <text x="681" y="266" text-anchor="middle" fill="#fee2e2" font-size="11">Hyperlactacidémie / Acidose lactique</text>
+    <text x="681" y="286" text-anchor="middle" fill="#fde68a" font-size="11">Hépatomégalie &amp; stéatose (AZT)</text>
+    <text x="681" y="340" text-anchor="middle" fill="#fca5a5" font-size="11">AZT + Ganciclovir → Myélosuppression</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#grp-4cibles,#grp-nrti-mol,#grp-nrti-pk').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "1. VIH & 4 Cibles",
+              color: "blue",
+              fx: [159, 210],
+              title: "Dias 1–5 : Histoire naturelle du VIH, transmission, 4 cibles & historique",
+              text: "Le VIH (virus de l'immunodéficience humaine) est un rétrovirus à ARN qui détruit progressivement les lymphocytes T CD4+, menant en l'absence de traitement au stade SIDA et aux infections opportunistes (dias 2–3). Sa transmission est sanguine, sexuelle et materno-fœtale. Comme le VIH se réplique intensément et mute très vite, la stratégie moderne repose sur des <b>combinaisons d'antirétroviraux</b> ciblant plusieurs étapes clés du cycle viral (dia 4) : <b>1) la transcriptase inverse</b> (NRTI/NtRTI et NNRTI), <b>2) la protéase virale</b> (inhibiteurs de protéase), <b>3) l'attachement et l'entrée</b> (gp120 / CCR5), et <b>4) l'intégrase virale</b>. Depuis l'apparition de la zidovudine à la fin des années 1980 (dia 5), l'enrichissement de cet arsenal a transformé une maladie mortelle en infection chronique contrôlable.",
+              why: "Visualiser les 4 étapes numérotées du schéma de la dia 4 est la meilleure carte mentale pour structurer tout le chapitre sans jamais confondre les classes.",
+              slideImg: "assets/ch12_figs/fig_cibles_vih.png",
+              slideDia: "Dia 4 • Cibles des médicaments actifs sur le VIH",
+              slideCaption: "Les 4 grandes cibles pharmacologiques du cycle réplicatif du VIH.",
+              examNote: "4 cibles VIH : 1) Transcriptase inverse, 2) Protéase, 3) Entrée/Attachement, 4) Intégrase. Toujours traiter en combinaison !",
+              apply(svg) { svg.querySelector('#grp-4cibles').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "2. NRTI & NtRTI",
+              color: "purple",
+              fx: [420, 210],
+              title: "Dias 6–9 : Transcriptase inverse, analogues nucléosidiques (NRTI) & ténofovir (NtRTI)",
+              text: "Première cible : la <b>transcriptase inverse</b> (sous-unité p66, dias 6–7), qui possède deux sites de liaison bien distincts — le <b>site catalytique</b> pour les NRTI/NtRTI et une poche allostérique pour les NNRTI. Les <b>analogues nucléosidiques (NRTI)</b> (dia 8) comprennent des analogues de bases <b>pyrimidiques</b> — <b>zidovudine (AZT)</b>, <b>lamivudine (3TC)</b> et <b>emtricitabine (FTC)</b> — et un analogue de base <b>purique</b> — l'<b>abacavir (ABC)</b>. Tous sont dépourvus de groupement 3'-OH : une fois triphosphorylés dans la cellule, ils agissent comme <b>terminateurs de chaîne</b>. Sur la dia 9, le <b>ténofovir</b> est un <b>analogue nucléotidique (NtRTI)</b> mimant l'adénosine monophosphate : il possède déjà un <b>lien phosphonate stable</b>, ce qui le dispense de la première phosphorylation ! Lamivudine, emtricitabine, abacavir et ténofovir sont d'usage très fréquent en Belgique.",
+              why: "Faites bien la distinction chimique entre NRTI (nucléosides à 3 phosphorylations) et NtRTI (ténofovir, phosphonate déjà mono-phosphorylé, stable vis-à-vis des phosphatases).",
+              slideImg: "assets/ch12_figs/fig_nrti_struct.png",
+              slideDia: "Dia 8 • Analogues nucléosidiques (NRTI)",
+              slideCaption: "Structures des analogues pyrimidiques (AZT, 3TC, FTC) et purique (ABC) sans 3'-OH.",
+              examNote: "NRTI fréquents en Belgique : 3TC, FTC, ABC + NtRTI Ténofovir (lien phosphonate stable). Tous sont des terminateurs de chaîne.",
+              apply(svg) { svg.querySelector('#grp-4cibles').setAttribute('opacity','1'); svg.querySelector('#grp-nrti-mol').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "3. PK & Toxicité NRTI",
+              color: "red",
+              fx: [681, 210],
+              title: "Dias 10–11 : PK des NRTI (placenta, t½ cellulaire) & toxicité mitochondriale",
+              text: "En <b>pharmacocinétique</b> (dia 10), les NRTI ont une <b>bonne biodisponibilité orale</b> et une large distribution dans les liquides de l'organisme, y compris le <b>LCR</b>. Fait clinique essentiel : ils <b>passent la barrière placentaire</b>, ce qui permet la <b>prévention de la contamination fœto-maternelle</b>. Subtilité PK classique : leur <b>demi-vie plasmatique est courte</b>, mais la fréquence d'administration est dictée par la <b>demi-vie intracellulaire des formes triphosphorylées</b> actives ! Sur la dia 11, retenez les <b>effets secondaires communs à toute la classe</b> : <b>hyperlactacidémie</b> (pouvant mener à une <b>acidose lactique sévère</b>), <b>hépatomégalie et stéatose</b>, dus à l'<b>inhibition de l'ADN polymérase mitochondriale</b> (surtout marqué avec la zidovudine). Côté interactions : l'association d'<b>AZT (zidovudine) avec le ganciclovir</b> (ou d'autres médicaments myélotoxiques) augmente fortement le risque de <b>myélosuppression</b>.",
+              why: "Deux grands classiques d'examen sur ces deux dias : 1) pourquoi donne-t-on un NRTI 1 à 2 fois par jour malgré une t½ plasmatique courte ? Grâce à la t½ intracellulaire de la forme 3P ! 2) Pourquoi l'acidose lactique ? Toxicité sur l'ADN polymérase mitochondriale !",
+              slideImg: "assets/ch12_figs/fig_tenofovir.png",
+              slideDia: "Dia 9 • Analogue nucléotidique : ténofovir",
+              slideCaption: "Comparaison de l'adénosine monophosphate et du ténofovir avec son lien phosphonate stable.",
+              examNote: "NRTI : passent LCR & placenta ; posologie = t½ cellulaire 3P ; EI de classe = acidose lactique + hépatomégalie/stéatose (ADN pol. mitochondriale) ; AZT + ganciclovir = myélosuppression.",
+              apply(svg) { svg.querySelectorAll('#grp-4cibles,#grp-nrti-mol,#grp-nrti-pk').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_vih_nnrti_ip",
+          tabTitle: "2. NNRTI & Protéase (Mécanisme)",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">NNRTI (Site Allostérique) &amp; Inhibiteurs de Protéase (Phe-Pro)</text>
+  <g id="grp-nnrti-pk" opacity="0.25">
+    <rect x="35" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+    <text x="159" y="96" text-anchor="middle" fill="#d8b4fe" font-size="15" font-weight="700">NNRTI : PK &amp; ACTION</text>
+    <text x="159" y="124" text-anchor="middle" fill="#e2e8f0" font-size="11">Névirapine • Rilpivirine • Étravirine</text>
+    <rect x="52" y="142" width="214" height="58" rx="8" fill="#3b0764"/>
+    <text x="159" y="166" text-anchor="middle" fill="#f3e8ff" font-size="12" font-weight="700">Allostériques non compétitifs</text>
+    <text x="159" y="186" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">0 résistance croisée avec NRTI !</text>
+    <rect x="52" y="216" width="214" height="72" rx="8" fill="#451a03"/>
+    <text x="159" y="240" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">Névirapine = auto-inducteur</text>
+    <text x="159" y="260" text-anchor="middle" fill="#fef3c7" font-size="11">t½ : 45 h → 25 h (après 15 j)</text>
+    <text x="159" y="278" text-anchor="middle" fill="#fca5a5" font-size="10">→ Augmenter posologie à J15 !</text>
+    <text x="159" y="322" text-anchor="middle" fill="#cbd5e1" font-size="11">Autres : longue t½ (1–2×/j)</text>
+    <text x="159" y="344" text-anchor="middle" fill="#94a3b8" font-size="10">Forte liaison aux protéines</text>
+  </g>
+  <g id="grp-nnrti-ei" opacity="0.25">
+    <rect x="296" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+    <text x="420" y="96" text-anchor="middle" fill="#fda4af" font-size="15" font-weight="700">NNRTI : INTERACTIONS &amp; EI</text>
+    <text x="420" y="128" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">Inducteurs / Inhibiteurs CYP</text>
+    <text x="420" y="150" text-anchor="middle" fill="#cbd5e1" font-size="11">Interactions majeures avec :</text>
+    <text x="420" y="170" text-anchor="middle" fill="#e2e8f0" font-size="11">IP, azolés, rifampicine, macrolides</text>
+    <rect x="313" y="196" width="214" height="90" rx="8" fill="#7f1d1d"/>
+    <text x="420" y="220" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700">Pièges RILPIVIRINE :</text>
+    <text x="420" y="242" text-anchor="middle" fill="#fef08a" font-size="11">• Prolongation intervalle QT</text>
+    <text x="420" y="264" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">• ↓ Absorption orale si IPP !</text>
+    <text x="420" y="318" text-anchor="middle" fill="#e2e8f0" font-size="11">EI SNC : somnolence, dépression</text>
+    <text x="420" y="342" text-anchor="middle" fill="#fca5a5" font-size="11">Éruptions cutanées (parfois sévères)</text>
+  </g>
+  <g id="grp-ip-mech" opacity="0.25">
+    <rect x="557" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="681" y="96" text-anchor="middle" fill="#fde68a" font-size="15" font-weight="700">INHIBITEURS PROTÉASE</text>
+    <text x="681" y="126" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700">Darunavir • Lopinavir</text>
+    <text x="681" y="146" text-anchor="middle" fill="#94a3b8" font-size="11">(Fosamprenavir prodrogue)</text>
+    <rect x="574" y="168" width="214" height="74" rx="8" fill="#78350f"/>
+    <text x="681" y="192" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">Miment la liaison Phe-Pro</text>
+    <text x="681" y="212" text-anchor="middle" fill="#fde68a" font-size="11">Empêchent clivage polyprotéines</text>
+    <text x="681" y="230" text-anchor="middle" fill="#fed7aa" font-size="10">→ Virions immatures non infectieux</text>
+    <rect x="574" y="262" width="214" height="76" rx="8" fill="#1e1b4b" stroke="#f87171"/>
+    <text x="681" y="286" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">Mutations protéase VIH</text>
+    <text x="681" y="308" text-anchor="middle" fill="#e2e8f0" font-size="11">Peuvent conférer des</text>
+    <text x="681" y="326" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">résistances croisées entre IP !</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#grp-nnrti-pk,#grp-nnrti-ei,#grp-ip-mech').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "4. NNRTI : Action & PK",
+              color: "purple",
+              fx: [159, 210],
+              title: "Dias 12–13 : NNRTI allostériques, 0 résistance croisée & auto-induction névirapine",
+              text: "Les <b>analogues non nucléosidiques (NNRTI)</b> — <b>névirapine</b>, <b>rilpivirine</b> (usage fréquent en Belgique), <b>étravirine</b> et <b>éfavirenz</b> — sont des <b>inhibiteurs allostériques non compétitifs</b> de la transcriptase inverse (dia 12). Ne se fixant pas au site actif et ne nécessitant aucune phosphorylation, ils n'ont <b>aucune résistance croisée avec les NRTI</b> ! Sur la dia 13, leur pharmacocinétique présente deux profils : la <b>névirapine</b> est éliminée par métabolisation hépatique et est un <b>inducteur de son propre métabolisme</b> : sa demi-vie passe de <b>45 h après dose unique à 25 h après administration répétée</b>, imposant d'<b>augmenter la posologie après 15 jours</b> de traitement. Les autres (éfavirenz, étravirine, rilpivirine) ont une forte liaison aux protéines, une demi-vie prolongée (1–2×/j), et sont inducteurs/inhibiteurs de plusieurs CYP450 sans modifier fortement leur propre métabolisme.",
+              why: "L'auto-induction de la névirapine (45 h → 25 h après 15 jours) est un grand classique des questions de pharmacocinétique clinique en pharmacologie.",
+              slideImg: "assets/ch12_figs/fig_nnrti.png",
+              slideDia: "Dia 12 • Analogues non nucléosidiques (NNRTI)",
+              slideCaption: "Névirapine, rilpivirine et étravirine : inhibiteurs allostériques sans résistance croisée avec les NRTI.",
+              examNote: "NNRTI = allostériques non compétitifs, 0 résistance croisée NRTI. Névirapine = auto-inducteur (t½ 45 h → 25 h → ↑ dose à J15).",
+              apply(svg) { svg.querySelector('#grp-nnrti-pk').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "5. NNRTI : Interactions & EI",
+              color: "red",
+              fx: [420, 210],
+              title: "Dia 14 : Interactions CYP des NNRTI & pièges de la rilpivirine (QT, IPP, SNC)",
+              text: "Parce que les NNRTI sont inducteurs ou inhibiteurs de divers <b>cytochromes P450</b> (dia 14 / num. 16), ils génèrent de <b>nombreuses interactions médicamenteuses</b>, particulièrement délicates chez les patients VIH exposés aux <b>infections opportunistes</b> : interactions avec les <b>inhibiteurs de protéase</b>, les <b>antifongiques azolés</b>, la <b>rifampicine</b> et les <b>macrolides</b>. Retenez les quatre points clés spécifiques à la <b>rilpivirine</b> : 1) <b>prolongation de l'intervalle QT</b> ; 2) <b>réduction de l'absorption orale en cas de prise d'IPP</b> (qui augmentent le pH gastrique — la rilpivirine exige un milieu acide !) ; 3) <b>effets sur le système nerveux central</b> (somnolence, dépression) ; et 4) <b>éruptions cutanées</b> (pouvant être sévères dans cette classe).",
+              why: "Comparez d'ores et déjà l'effet des IPP sur deux classes VIH : avec la rilpivirine, les IPP DIMINUENT l'absorption (à éviter !), alors qu'avec les inhibiteurs d'intégrase (dia 29), les IPP AUGMENTENT la résorption à pH neutre !",
+              slideImg: "assets/ch12_figs/fig_nnrti_int.png",
+              slideDia: "Dia 14 • Interactions et effets indésirables des NNRTI",
+              slideCaption: "Interactions CYP majeures et spécificités de la rilpivirine (QT, IPP, SNC, rash).",
+              examNote: "NNRTI = interactions CYP (IP, azolés, rifampicine, macrolides). Rilpivirine = ↑ QT + ↓ absorption si IPP + somnolence/dépression + rash.",
+              apply(svg) { svg.querySelector('#grp-nnrti-pk').setAttribute('opacity','1'); svg.querySelector('#grp-nnrti-ei').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "6. Protéase : Mécanisme",
+              color: "amber",
+              fx: [681, 210],
+              title: "Dias 15–18 : Inhibiteurs de protéase, mimétisme Phe-Pro et résistances croisées",
+              text: "Deuxième grande cible du cycle VIH (dias 15–18) : la <b>protéase virale</b>. Après traduction de l'ARN viral, le VIH produit de longues polyprotéines inactives qui doivent être découpées par la protéase virale au niveau d'une liaison peptidique spécifique <b>Phénylalanine–Proline (Phe-Pro)</b> pour former des particules virales matures et infectieuses. Les <b>inhibiteurs de protéase (IP)</b> — dérivés de la logique de la pepstatine A, comme le <b>darunavir</b> (d'usage fréquent en Belgique), le <b>lopinavir</b> ou le <b>fosamprenavir</b> (prodrogue) — <b>miment cette liaison Phe-Pro</b> sans pouvoir être clivés : ils bloquent le site actif de la protéase et forcent le virus à bourgeonner sous forme de <b>virions immatures non infectieux</b>. Attention (dia 18) : les <b>mutations du gène de la protéase</b> peuvent conférer des <b>résistances croisées</b> entre différents inhibiteurs de protéase.",
+              why: "Le détail chimique « ils miment tous une Phénylalanine (noyau aromatique) » n'est pas anodine : à la diapo suivante, c'est exactement ce noyau aromatique qui explique pourquoi les IP sont massivement détruits par le CYP3A4 !",
+              slideImg: "assets/ch12_figs/fig_ip_phepro.png",
+              slideDia: "Dia 16 • Site de clivage Phe-Pro de la protéase VIH",
+              slideCaption: "La protéase virale coupe une liaison Phe-Pro que les inhibiteurs de protéase miment pour bloquer la maturation.",
+              examNote: "IP (darunavir, lopinavir) = miment la liaison Phe-Pro → virions immatures. Mutations du gène protéase → résistances croisées possibles.",
+              apply(svg) { svg.querySelectorAll('#grp-nnrti-pk,#grp-nnrti-ei,#grp-ip-mech').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_vih_ip_pk_entree",
+          tabTitle: "3. Boosters, Lipodystrophie & Entrée",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">Boosters CYP3A4, Syndrome de Lipodystrophie &amp; Inhibiteurs d'Entrée</text>
+  <g id="grp-booster" opacity="0.25">
+    <rect x="35" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="159" y="96" text-anchor="middle" fill="#fde68a" font-size="15" font-weight="700">EFFET BOOSTER CYP3A4</text>
+    <text x="159" y="126" text-anchor="middle" fill="#cbd5e1" font-size="11">Noyaux aromatiques (Phe)</text>
+    <text x="159" y="146" text-anchor="middle" fill="#fca5a5" font-size="11">= substrats CYP3A4 → faible biodisp.</text>
+    <rect x="52" y="168" width="214" height="72" rx="8" fill="#78350f"/>
+    <text x="159" y="192" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">Ritonavir (faible dose)</text>
+    <text x="159" y="212" text-anchor="middle" fill="#fde68a" font-size="11">Ex: Kaletra® (200 mg + 50 mg)</text>
+    <text x="159" y="230" text-anchor="middle" fill="#6ee7b7" font-size="10">↑↑ taux &amp; t½ du lopinavir</text>
+    <rect x="52" y="254" width="214" height="84" rx="8" fill="#312e81"/>
+    <text x="159" y="278" text-anchor="middle" fill="#e0e7ff" font-size="12" font-weight="700">Cobicistat</text>
+    <text x="159" y="298" text-anchor="middle" fill="#c7d2fe" font-size="11">Inhib. CYP3A4, 2D6, P-gp</text>
+    <text x="159" y="318" text-anchor="middle" fill="#fde68a" font-size="10">SANS action antivirale !</text>
+    <text x="159" y="358" text-anchor="middle" fill="#94a3b8" font-size="10">(darunavir, elvitégravir, ténofovir)</text>
+  </g>
+  <g id="grp-lipo" opacity="0.25">
+    <rect x="296" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+    <text x="420" y="96" text-anchor="middle" fill="#fda4af" font-size="15" font-weight="700">LIPODYSTROPHIE (IP)</text>
+    <text x="420" y="128" text-anchor="middle" fill="#e2e8f0" font-size="11">• Bajoues &amp; dépôts graisseux face</text>
+    <text x="420" y="150" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">• Cou (« bosse de bison ») &amp; tronc</text>
+    <text x="420" y="172" text-anchor="middle" fill="#e2e8f0" font-size="11">• Graisse abdominale profonde</text>
+    <text x="420" y="194" text-anchor="middle" fill="#e2e8f0" font-size="11">• Lipomes &amp; hyperplasie seins</text>
+    <rect x="313" y="216" width="214" height="74" rx="8" fill="#7f1d1d"/>
+    <text x="420" y="240" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="700">Hyperglycémie, hyperinsulinémie</text>
+    <text x="420" y="260" text-anchor="middle" fill="#fee2e2" font-size="11">↑ Lipides sériques</text>
+    <text x="420" y="280" text-anchor="middle" fill="#fde68a" font-size="10">→ Diabète T2 &amp; risque CV !</text>
+    <text x="420" y="330" text-anchor="middle" fill="#cbd5e1" font-size="11">Darunavir : diarrhée,</text>
+    <text x="420" y="350" text-anchor="middle" fill="#cbd5e1" font-size="11">vomissements, rash</text>
+  </g>
+  <g id="grp-entree-det" opacity="0.25">
+    <rect x="557" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#ec4899" stroke-width="2"/>
+    <text x="681" y="96" text-anchor="middle" fill="#f9a8d4" font-size="15" font-weight="700">ATTACHEMENT &amp; ENTRÉE</text>
+    <rect x="574" y="116" width="214" height="106" rx="8" fill="#500724"/>
+    <text x="681" y="140" text-anchor="middle" fill="#fbcfe8" font-size="12" font-weight="700">Fostemsavir (→ temsavir)</text>
+    <text x="681" y="160" text-anchor="middle" fill="#f9a8d4" font-size="11">Bloque gp120 → empêche CD4</text>
+    <text x="681" y="180" text-anchor="middle" fill="#fde68a" font-size="10">CYP3A4 • QTc • Céphalées • IRIS</text>
+    <text x="681" y="202" text-anchor="middle" fill="#cbd5e1" font-size="10">VIH-1 multirésistant</text>
+    <rect x="574" y="238" width="214" height="114" rx="8" fill="#3b0764"/>
+    <text x="681" y="262" text-anchor="middle" fill="#e9d5ff" font-size="12" font-weight="700">Maraviroc (PO 2×/j)</text>
+    <text x="681" y="282" text-anchor="middle" fill="#d8b4fe" font-size="11">Antagoniste CCR5 (conformation)</text>
+    <text x="681" y="302" text-anchor="middle" fill="#fca5a5" font-size="10">CYP450/P-gp • Hépatotox • Infections</text>
+    <text x="681" y="324" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">Tropisme CCR5 uniquement !</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#grp-booster,#grp-lipo,#grp-entree-det').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "7. PK IP & Boosters",
+              color: "amber",
+              fx: [159, 210],
+              title: "Dias 19–21 : Noyaux aromatiques, CYP3A4 et effet booster (Ritonavir / Cobicistat)",
+              text: "Pourquoi les inhibiteurs de protéase posent-ils un tel défi pharmacocinétique (dia 19) ? Leur poids moléculaire élevé, leur mauvaise solubilité et leur instabilité donnent une <b>faible biodisponibilité</b> et une <b>demi-vie courte</b> (quelques heures). Surtout, parce qu'ils miment une <b>phénylalanine</b>, ils possèdent tous des <b>noyaux aromatiques</b> qui sont d'excellents substrats du <b>cytochrome P450 3A4</b> ! D'où l'astuce géniale du <b>booster pharmacocinétique</b> (dias 20–21) : on co-administre le <b>ritonavir à faible dose</b> (ex. Kaletra® : 200 mg lopinavir + 50 mg ritonavir) pour inhiber le CYP3A4 et faire exploser les concentrations plasmatiques de l'IP (courbe de la dia 21). Alternative moderne : le <b>cobicistat</b>, inhibiteur du <b>CYP3A4, du CYP2D6 et de la P-gp</b>, <b>sans aucune action antivirale propre</b>, utilisé comme booster avec le darunavir, l'elvitégravir ou le ténofovir (via la P-gp).",
+              why: "Comparez ritonavir (ancien IP reconverti en booster à faible dose) et cobicistat (molécule purement booster, zéro activité antivirale, bloque aussi la P-gp et le CYP2D6).",
+              slideImg: "assets/ch12_figs/fig_protease_pk.png",
+              slideDia: "Dia 21 • Influence du ritonavir sur le profil PK du lopinavir",
+              slideCaption: "L'ajout de 50 mg de ritonavir multiplie spectaculairement la concentration plasmatique du lopinavir.",
+              examNote: "IP = noyaux aromatiques (Phe) → substrats CYP3A4 → boostés par ritonavir (faible dose) ou cobicistat (inhib. 3A4/2D6/P-gp, sans action antivirale).",
+              apply(svg) { svg.querySelector('#grp-booster').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "8. Lipodystrophie",
+              color: "red",
+              fx: [420, 210],
+              title: "Dia 22 : Effets secondaires des IP — le syndrome de lipodystrophie",
+              text: "La diapositive 22 (num. 25) est entièrement dédiée à l'effet indésirable emblématique des inhibiteurs de protéase : le <b>syndrome de lipodystrophie</b>. Il associe des anomalies spectaculaires de la répartition des graisses — <b>bajoues et dépôts graisseux sur la face</b>, dépôts de graisse au niveau du cou (<b>« bosse de bison »</b>) et du tronc, <b>accumulation de graisse derrière les muscles abdominaux</b>, <b>lipomes disséminés</b> et <b>hyperplasie graisseuse des seins</b> — à des désordres métaboliques majeurs : <b>hyperglycémie, hyperinsulinémie</b> et <b>augmentation des lipides sériques</b>. À long terme, cela expose le patient à un risque accru de <b>diabète non insulinodépendant</b> et de <b>maladie cardiovasculaire</b>. Pour le darunavir, retenez aussi les effets plus courants : diarrhée, vomissements et rash cutané.",
+              why: "Savoir décrire les deux versants du syndrome de lipodystrophie — morphologique (redistribution des graisses, bosse de bison) ET métabolique (insulinorésistance, dyslipidémie, risque CV) — rapporte tous les points sur les IP.",
+              slideImg: "assets/ch12_figs/fig_lipo.png",
+              slideDia: "Dia 22 • Effets secondaires des inhibiteurs de protéase",
+              slideCaption: "Manifestations morphologiques et métaboliques du syndrome de lipodystrophie sous IP.",
+              examNote: "IP = syndrome de lipodystrophie (bosse de bison, graisse abdominale, hyperglycémie/hyperinsulinémie, ↑ lipides → diabète T2 + risque CV). Darunavir = diarrhée, vomissements, rash.",
+              apply(svg) { svg.querySelector('#grp-booster').setAttribute('opacity','1'); svg.querySelector('#grp-lipo').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "9. Inhibiteurs d'Entrée",
+              color: "purple",
+              fx: [681, 210],
+              title: "Dias 23–27 : Attachement et entrée — Fostemsavir (gp120) & Maraviroc (CCR5)",
+              text: "Troisième cible du cycle VIH (dias 23–27) : l'<b>attachement et l'entrée</b> du virus, qui nécessitent la liaison de la <b>gp120</b> virale au récepteur <b>CD4</b> puis au corécepteur <b>CCR5</b>, suivie de la fusion via <b>gp41</b>. Deux médicaments oraux réservés aux <b>souches de VIH-1 multirésistantes</b> en association : 1) le <b>fostemsavir</b> (prodrogue du <b>temsavir</b>, dias 24–25) se lie directement à la sous-unité <b>gp120</b> (dans gp160) et bloque l'attachement au CD4. Substrat du CYP3A4 et de transporteurs (taux réduits par les inducteurs CYP3A4), il peut provoquer un <b>allongement du QTc</b>, des céphalées, des rashs et un <b>syndrome de restauration immunitaire (IRIS)</b>. 2) le <b>maraviroc</b> (dias 26–27) se loge dans la cavité du corécepteur <b>CCR5</b>, modifie sa conformation et empêche l'interaction avec gp120. Métabolisé par CYP450 et substrat P-gp (t½ ~10 h, 2×/j, dose à adapter), il n'est actif que sur les virus à <b>tropisme CCR5</b> ; EI : troubles GI, <b>hépatotoxicité</b> et <b>risque accru d'infections</b>.",
+              why: "Retenez que le maraviroc cible une protéine de l'HÔTE (CCR5) et non du virus — d'où l'hypothèse d'une réponse immunitaire légèrement altérée expliquant le risque d'infections — et l'obligation absolue d'un tropisme CCR5 !",
+              slideImg: "assets/ch12_figs/fig_entree.png",
+              slideDia: "Dia 23 • Récepteurs et corécepteurs d'entrée du VIH",
+              slideCaption: "Interaction gp120–CD4–CCR5 et gp41 lors de l'entrée du VIH dans le lymphocyte T.",
+              examNote: "Fostemsavir (temsavir) = gp120, CYP3A4, QTc + IRIS, VIH-1 multiR. Maraviroc = CCR5, CYP450/P-gp (2×/j), hépatotox + infections, tropisme CCR5 requis !",
+              apply(svg) { svg.querySelectorAll('#grp-booster,#grp-lipo,#grp-entree-det').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        },
+        {
+          id: "sc_vih_insti_bilan",
+          tabTitle: "4. Intégrase, Bilan & Interactions",
+          svg: `<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="840" height="420" rx="16" fill="#0f172a"/>
+  <text x="420" y="34" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">Inhibiteurs d'Intégrase (-tégravir), Synthèse &amp; Interactions VIH</text>
+  <g id="grp-insti-det" opacity="0.25">
+    <rect x="35" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="159" y="96" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">INTÉGRASE (-TÉGRAVIR)</text>
+    <text x="159" y="124" text-anchor="middle" fill="#a7f3d0" font-size="11">Ralté- • Doluté- • Caboté- • Bictégravir</text>
+    <rect x="52" y="142" width="214" height="66" rx="8" fill="#064e3b"/>
+    <text x="159" y="166" text-anchor="middle" fill="#d1fae5" font-size="12" font-weight="700">Glucuronoconjugaison</text>
+    <text x="159" y="186" text-anchor="middle" fill="#6ee7b7" font-size="11">PAS de CYP (sauf elvitégravir)</text>
+    <text x="159" y="202" text-anchor="middle" fill="#a7f3d0" font-size="10">Passent le placenta (mère-enfant)</text>
+    <text x="159" y="236" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">+ Rifampicine → ↓ taux (UGT)</text>
+    <text x="159" y="260" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">+ IPP → ↑ résorption (pH neutre)</text>
+    <text x="159" y="294" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">EI : Prise de poids,</text>
+    <text x="159" y="314" text-anchor="middle" fill="#cbd5e1" font-size="11">céphalées, vertiges, fatigue,</text>
+    <text x="159" y="334" text-anchor="middle" fill="#cbd5e1" font-size="11">arthralgies, GI, rash</text>
+  </g>
+  <g id="grp-bilan6" opacity="0.25">
+    <rect x="296" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="420" y="96" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">STRATÉGIE : 6 FAMILLES</text>
+    <rect x="313" y="116" width="214" height="122" rx="8" fill="#0c4a6e"/>
+    <text x="420" y="140" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="700">1re INTENTION (Combinaisons)</text>
+    <text x="420" y="164" text-anchor="middle" fill="#bae6fd" font-size="11">• NRTI (acidose lactique / foie)</text>
+    <text x="420" y="186" text-anchor="middle" fill="#bae6fd" font-size="11">• NNRTI (CYP, rash, QT rilpi)</text>
+    <text x="420" y="208" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">• Inhib. Intégrase (UGT, poids)</text>
+    <text x="420" y="228" text-anchor="middle" fill="#fde68a" font-size="11">• Inhib. Protéase (boosters, lipo)</text>
+    <rect x="313" y="254" width="214" height="96" rx="8" fill="#500724"/>
+    <text x="420" y="278" text-anchor="middle" fill="#fbcfe8" font-size="12" font-weight="700">SOUCHES MULTIRÉSISTANTES</text>
+    <text x="420" y="302" text-anchor="middle" fill="#f9a8d4" font-size="11">• Inhib. attachement (Fostemsavir)</text>
+    <text x="420" y="324" text-anchor="middle" fill="#e9d5ff" font-size="11">• Antagoniste CCR5 (Maraviroc)</text>
+  </g>
+  <g id="grp-check" opacity="0.25">
+    <rect x="557" y="65" width="248" height="310" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="681" y="96" text-anchor="middle" fill="#fde68a" font-size="15" font-weight="700">RÉFLEXE INTERACTIONS</text>
+    <rect x="574" y="122" width="214" height="72" rx="8" fill="#451a03"/>
+    <text x="681" y="148" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">hiv-druginteractions.org</text>
+    <text x="681" y="172" text-anchor="middle" fill="#fde68a" font-size="11">Vérifier CHAQUE co-médication !</text>
+    <text x="681" y="228" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">Exemple du cours :</text>
+    <text x="681" y="252" text-anchor="middle" fill="#f8fafc" font-size="12">CONTRACEPTIFS ORAUX</text>
+    <text x="681" y="278" text-anchor="middle" fill="#cbd5e1" font-size="11">Inducteurs CYP / Boosters →</text>
+    <text x="681" y="300" text-anchor="middle" fill="#fca5a5" font-size="11">Échec contraceptif ou toxicité !</text>
+    <text x="681" y="336" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">INSTI (hors elvitégravir) = sûrs ✓</text>
+  </g>
+</svg>`,
+          reset(svg) { svg.querySelectorAll('#grp-insti-det,#grp-bilan6,#grp-check').forEach(g=>g.setAttribute('opacity','0.25')); },
+          steps: [
+            {
+              badge: "10. Inhib. d'Intégrase",
+              color: "green",
+              fx: [159, 210],
+              title: "Dias 28–29 : Inhibiteurs d'intégrase (-tégravir), glucuronoconjugaison & interactions",
+              text: "Quatrième et dernière grande cible (dias 28–29) : les <b>inhibiteurs d'intégrase (INSTI)</b> — <b>raltégravir, dolutégravir, cabotégravir et bictégravir</b> (tous d'usage très fréquent en Belgique). Ils empêchent l'intégration de l'ADN viral dans nos chromosomes. Côté PK : résorption orale (ex. raltégravir 400 mg 2×/j), <b>pas de métabolisme par le CYP450 (sauf l'elvitégravir)</b> mais par <b>glucuronoconjugaison</b>, et ils <b>passent la barrière placentaire</b> (prévention mère-enfant). Effets secondaires : maux de tête, vertiges, fatigue, arthralgies, troubles GI (nausées, diarrhées), <b>prise de poids</b> et éruptions cutanées. Interactions clés à retenir : <b>pas d'interaction CYP</b> (sauf elvitégravir), mais <b>+ rifampicine = diminution des taux</b> par induction de la glucuronoconjugaison, et <b>+ IPP = augmentation de la résorption orale à pH neutre</b> !",
+              why: "Attention au piège d'examen sur la rifampicine : même si un médicament ne passe pas par les CYP450, la rifampicine induit aussi la glucuronoconjugaison (UGT) et diminue donc les taux de raltégravir !",
+              slideImg: "assets/ch12_figs/fig_integrase.png",
+              slideDia: "Dia 28 • Inhibiteurs d'intégrase (-tégravir)",
+              slideCaption: "Raltégravir, dolutégravir, cabotégravir et bictégravir : pilier moderne des combinaisons anti-VIH.",
+              examNote: "INSTI = glucuronoconjugaison (0 CYP sauf elvitégravir) + passage placentaire + prise de poids. Rifampicine ↓ taux (UGT) ; IPP ↑ résorption !",
+              apply(svg) { svg.querySelector('#grp-insti-det').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "11. Synthèse des 6 Familles",
+              color: "blue",
+              fx: [420, 210],
+              title: "Dia 30 : Tableau récapitulatif — 1re intention vs souches multirésistantes",
+              text: "La diapositive 30 (num. 34) synthétise l'ensemble des <b>6 familles anti-VIH</b> en deux groupes stratégiques. En <b>première intention en combinaison</b> : 1) les <b>NRTI</b> (terminateurs de chaîne, t½ courte, acidose lactique et hépatotoxicité) ; 2) les <b>NNRTI</b> (allostériques, t½ longue, métabolisme hépatique, rashs sévères, SNC, formule sanguine, interactions CYP et QT pour rilpivirine) ; 3) les <b>inhibiteurs d'intégrase</b> (glucuronoconjugaison, céphalées, GI, prise de poids, rash, baisse des taux avec la rifampicine) ; et 4) les <b>inhibiteurs de protéase</b> (t½ courte, co-administrés avec boosters, lipodystrophie et interactions CYP). En recours pour les <b>souches multirésistantes</b> : 5) l'<b>inhibiteur d'attachement</b> (fostemsavir : CYP/transporteurs, QTc, céphalées, restauration immunitaire) et 6) l'<b>antagoniste CCR5</b> (maraviroc : CYP/P-gp, hépatotoxicité, risque d'infections).",
+              why: "Ce tableau de la dia 30 est littéralement la grille de correction mentale de l'examen : pour chaque famille, reliez instantanément 1 trait PK + 1 EI signature + 1 interaction.",
+              slideImg: "assets/ch12_figs/fig_vih_essentiel.png",
+              slideDia: "Dia 30 • Médicaments anti-VIH : l'essentiel en quelques mots",
+              slideCaption: "Tableau récapitulatif complet des 6 familles antirétrovirales (usage, PK, EI et interactions).",
+              examNote: "1re intention : NRTI, NNRTI, INSTI, IP boostés. Souches multiR : Fostemsavir (attachement) et Maraviroc (CCR5).",
+              apply(svg) { svg.querySelector('#grp-insti-det').setAttribute('opacity','1'); svg.querySelector('#grp-bilan6').setAttribute('opacity','1'); }
+            },
+            {
+              badge: "12. hiv-druginteractions.org",
+              color: "amber",
+              fx: [681, 210],
+              title: "Dias 31–32 : Outil hiv-druginteractions.org & l'exemple des contraceptifs oraux",
+              text: "Les deux dernières diapositives (dias 31–32) rappellent le réflexe professionnel indispensable de tout pharmacien face à un patient sous traitement antirétroviral : vérifier systématiquement chaque co-médication sur le site de référence de l'Université de Liverpool, <b>hiv-druginteractions.org/checker</b>. L'exemple concret choisi par le cours (dia 32) est celui des <b>contraceptifs oraux</b> : les inducteurs enzymatiques (comme certains NNRTI) et les boosters/inhibiteurs de protéase modifient profondément le métabolisme des œstroprogestatifs, exposant soit à un <b>échec contraceptif</b> (grossesse non désirée), soit à une majoration des effets indésirables. À l'inverse, les NRTI et la majorité des inhibiteurs d'intégrase non boostés (dolutégravir, raltégravir, bictégravir) évitent ces interactions CYP et simplifient grandement la prise en charge !",
+              why: "En officine, un patient traité pour le VIH qui demande une pilule contraceptive, une statine, un IPP ou un antibiotique est une situation réelle quotidienne : savoir consulter hiv-druginteractions.org évite des erreurs graves.",
+              slideImg: "assets/ch12_figs/fig_vih_contraceptifs.png",
+              slideDia: "Dia 32 • Exemple d'interactions : contraceptifs oraux et anti-VIH",
+              slideCaption: "Tableau d'interactions entre antirétroviraux et contraceptifs hormonaux sur hiv-druginteractions.org.",
+              examNote: "Toujours vérifier les co-médications sur hiv-druginteractions.org (exemple clé du cours : contraceptifs oraux avec NNRTI / IP boostés vs INSTI).",
+              apply(svg) { svg.querySelectorAll('#grp-insti-det,#grp-bilan6,#grp-check').forEach(g=>g.setAttribute('opacity','1')); }
+            }
+          ]
+        }
+      ]
+    };
+    window.initChapter(window.CHAPTER_DATA);
+  </script>
+</body>
+</html>
